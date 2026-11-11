@@ -78,7 +78,8 @@ V7_内容生产智囊团队_2026-11-09/             # 六份分工文档 + 04_pr
 V8_实时在场与陪伴创作_2026-11-09/           # 02_presence_contract.json【在场层唯一权威表】
 V9_下一个方向_2026-11-09/
 V10_暂缓重启与多模态兼容层_2026-11-10/
-V11_混合管线与低成本视频增强_2026-11-11/</code></pre>
+V11_混合管线与低成本视频增强_2026-11-11/
+V12_废旧资产二次腾飞_2026-11-11/             # 叙事再定位版（数据资产有实据，硬件待填）</code></pre>
 <h3>3.2 可运行资产（Demo / 代码，建议带走）</h3>
 <pre><code>V4_数字资产管线_2026-10-18/demo/            # 真跑过的管线：game/liuyi.html + pipeline/ + outputs/ + report/
 V5_屏幕捕捉评估_2026-10-21/exp/             # 屏幕可观测性实验（capture_frames.js + field_matrix.py + frames.json）
@@ -87,7 +88,7 @@ V8_实时在场与陪伴创作_2026-11-09/demo/      # presence/（P0-P5 骨架�
 .build/md2html.py                          # 【工具】MD→HTML 转换器（下面 §5 有用法）</code></pre>
 <h3>3.3 参赛与专题（建议带走）</h3>
 <pre><code>参赛物料_史官_2026-11-10/                   # 提交总表/海报/PPT/进程规划/获奖评估/评委问答预案
-法律专题_玩家高光数据权属与免责_2026-11-11/  # ⚠️ 只有 01_一手原文摘录.md，02/03 待整合
+法律专题_玩家高光数据权属与免责_2026-11-11/  # ✅ 已补齐：01_一手原文摘录 + 00_权属分析 + 02_免责协议草案（草案·须律师确认）
 素材库_精彩游戏瞬间_2026-11-09/             # 素材参考
 .workbuddy/memory/                         # 项目长期记忆与每日日志（接手 AI 必读）</code></pre>
 <h3>3.4 可忽略 / 可按需裁剪（体积大头）</h3>
@@ -111,7 +112,7 @@ V7_.../demo/outputs/_validation/*.png      # 1.9MB 生成图中间产物
 <hr>
 <h2>六、当前待办（接手 AI 可以做的开发任务）</h2>
 <blockquote><p>⚠️ 注意 V10 的指令是「0–3 月不写一行新代码」——所以<strong>动手前先问机主本次要推进哪一项</strong>，别自作主张大改。</p></blockquote>
-<div class="tw"><table><thead><tr><th>#</th><th>任务</th><th>类型</th><th>前置条件</th></tr></thead><tbody><tr><td>1</td><td><strong>法律专题落盘</strong>：把 <code>法律专题_.../</code> 的 6 席底稿整合为 <code>02_权属分析.md</code> + <code>03_免责协议草案.md</code>（现只有 <code>01_一手原文摘录.md</code>）</td><td>文档</td><td>底稿须取回；标注"草案·非法律意见书·须执业律师确认"</td></tr><tr><td>2</td><td><strong>参赛 demo 切 live + 国产视觉</strong>：把视觉 provider 从 Gemini 换成豆包 Seed-2.0-Mini，实现全链路数据不出境</td><td>代码</td><td>需机主提供国产 API key；须先实测</td></tr><tr><td>3</td><td><strong>预录视频输入适配器</strong>：加 ffmpeg 抽帧 → 观测层（V11 路线），让"先录好的视频"能当输入</td><td>代码</td><td>机主已确认方向；小时级扩展</td></tr><tr><td>4</td><td><strong>V11 实测清单</strong>：360P+超分+补帧 vs 直接生成成本对比、补帧模型授权、抽卡标准与回本相关性、低码率录屏画质损失、标识落点</td><td>实验</td><td>均带判负线，须实测</td></tr><tr><td>5</td><td><strong>参赛物料收尾</strong>：AI 标识补正（V10 §7.1）、海报/PPT 改 hackathon 版、「史官」改名</td><td>文档</td><td><strong>均须本人确认</strong></td></tr><tr><td>6</td><td><strong>废旧资产二次腾飞大叙事</strong>：落地为文件（用户已表达，尚未成文）</td><td>文档</td><td>待机主确认是否据此改对外叙事</td></tr><tr><td>7</td><td><strong>V6 悬置实验</strong>：游戏 UI OCR 准确率 + "看起来对但错"率实测（¥0.05、一小时，V5 11 帧 + field_matrix.py）</td><td>实验</td><td>未完成</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>#</th><th>任务</th><th>类型</th><th>前置条件</th></tr></thead><tbody><tr><td>1</td><td>~~<strong>法律专题落盘</strong>~~ ✅ <strong>已完成（2026-11-11）</strong>：<code>00_权属分析.md</code> + <code>02_免责协议草案.md</code> 已补齐，基于 <code>01_一手原文摘录.md</code>，未回源条文标 <code>[未回源]</code>、结论标 <code>[推断·须法务确认]</code></td><td>文档</td><td>~~底稿须取回~~ 完成</td></tr><tr><td>2</td><td><strong>参赛 demo 切 live + 国产视觉</strong>：把视觉 provider 从 Gemini 换成豆包 Seed-2.0-Mini，实现全链路数据不出境</td><td>代码</td><td>需机主提供国产 API key；须先实测</td></tr><tr><td>3</td><td><strong>预录视频输入适配器</strong>：加 ffmpeg 抽帧 → 观测层（V11 路线），让"先录好的视频"能当输入</td><td>代码</td><td>机主已确认方向；小时级扩展</td></tr><tr><td>4</td><td><strong>V11 实测清单</strong>：360P+超分+补帧 vs 直接生成成本对比、补帧模型授权、抽卡标准与回本相关性、低码率录屏画质损失、标识落点</td><td>实验</td><td>均带判负线，须实测</td></tr><tr><td>5</td><td><strong>参赛物料收尾</strong>：AI 标识补正（V10 §7.1）、海报/PPT 改 hackathon 版、「史官」改名</td><td>文档</td><td><strong>均须本人确认</strong></td></tr><tr><td>6</td><td>~~<strong>废旧资产二次腾飞大叙事</strong>~~ ✅ <strong>已落地（V12，2026-11-11）</strong>：<code>V12_废旧资产二次腾飞_2026-11-11/00_版本说明.md</code>；数据资产已盘点有实据，<strong>硬件资产 <code>[待填]</code> 须机主补</strong></td><td>文档</td><td>硬件清单待机主补充</td></tr><tr><td>7</td><td><strong>V6 悬置实验</strong>：游戏 UI OCR 准确率 + "看起来对但错"率实测（¥0.05、一小时，V5 11 帧 + field_matrix.py）</td><td>实验</td><td>未完成</td></tr></tbody></table></div>
 <p><strong>紧急时间线</strong>（参赛相关，<code><span class="tag t-blue">事实</span></code>）：线上报名截至 <strong>2026-11-15 22:00</strong>、作品提交截至 <strong>2026-11-18 22:00</strong>、线下赛 <strong>11-20~22</strong>（国家会展中心·上海虹桥）。</p>
 <hr>
 <h2>七、迁移与打包建议（怎么把这项目带到另一台电脑）</h2>
