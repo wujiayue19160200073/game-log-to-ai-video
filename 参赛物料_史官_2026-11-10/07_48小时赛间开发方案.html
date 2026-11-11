@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>48 小时赛间开发方案</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>48 小时赛间开发方案</h1><div class="meta">虹桥黑客松 · AI+Agent 赛道 · 按最严格赛制设计</div></div></header>
+<div class="wrap">
+<blockquote><p>编制日期：2026-11-12 ｜ 适用：虹桥国际科技周黑客松 2026（11-20~22，国家会展中心·上海虹桥） <strong>前提假设</strong>：赛制为 48 小时现场极限开发，多数同类赛事<strong>禁止提交赛前已有项目</strong>（Intellibus / SDC / ETH Beijing 明文禁止；AAAI/MLH 系允许用赛前"想法"，但代码须赛间写）。 ⚠️ <strong>虹桥完整规则页未公开</strong>，本方案按「最严格口径」设计：<strong>赛间新建仓库、赛间写代码</strong>。若确认规则宽松，再按 <code>08_组委会确认问询</code> 的答复调整。</p></blockquote>
+<hr>
+<h2>〇、一句话策略</h2>
+<p><strong>不要把现有仓库搬过去；把「方法」带过去，赛间只做一个能当场跑通的窄闭环。</strong></p>
+<p>理由（三条）：</p>
+<ol><li>现有 <code>game-log-to-ai-video</code> 仓库 commit 时间戳全在赛前（2026-11-11），<strong>是"赛前开发"的直接证据</strong>，带成品去有取消资格风险。</li><li>48 小时做不完"四产物全链路"，硬做必然半成品，演示翻车概率高 <code><span class="tag t-purple">推断</span></code>。</li><li>评委在游园会只看一件事：<strong>有没有一个能当场跑、能互动、说清价值的 Demo</strong>。窄而深 &gt; 全而烂。</li></ol>
+<hr>
+<h2>一、赛间做什么：只做一个「证据链解说闭环」</h2>
+<h3>1.1 选定范围（砍到只剩一条主干）</h3>
+<pre><code>一段预录游戏画面（1080p）
+   → 逐帧结构化抽取（字段 + V/D/X 三态 + confidence + evidence）
+   → 交叉校验（日志/画面一致性）
+   → 生成解说稿（每句标注依据来源）
+   → TTS 配音 + 30 秒成片
+   → 界面展示「哪句有据、哪句被标 X」</code></pre>
+<p><strong>明确不做</strong>（赛间一律不碰）：</p>
+<ul><li>❌ 小说 / 剧本两条产物（四产物砍到一产物）</li><li>❌ 360P→超分→补帧（用现成工具，不自研）</li><li>❌ 多智能体"六人团队"叙事（现场只保留 2 个角色：抽取器 + 撰稿器）</li><li>❌ 实时屏幕捕捉（用预录视频当输入，稳定）</li><li>❌ 对外发布 / 联网分发</li></ul>
+<h3>1.2 为什么选这条</h3>
+<div class="tw"><table><thead><tr><th>理由</th><th>说明</th></tr></thead><tbody><tr><td><strong>可当场演示</strong></td><td>观众能看见"这句话的依据在这一帧"——这是唯一能让外行 3 秒看懂的"哇点"</td></tr><tr><td><strong>差异化最硬</strong></td><td>V/D/X 证据链是全部对标（Mousify / ZenStory / Layer）<strong>都没做成可视化产品</strong>的点</td></tr><tr><td><strong>技术风险最低</strong></td><td>无实时捕捉、无长链路、无多模型编排，翻车面最小</td></tr><tr><td><strong>与参赛叙事一致</strong></td><td>直接回答"为什么不用现成工具"——因为现成工具给不出证据链</td></tr></tbody></table></div>
+<hr>
+<h2>二、赛间技术选型（全部用现成，不自研）</h2>
+<div class="tw"><table><thead><tr><th>环节</th><th>用什么</th><th>理由</th></tr></thead><tbody><tr><td>视频抽帧</td><td><code>ffmpeg -vf fps=1</code></td><td>一条命令，无依赖</td></tr><tr><td>结构化抽取</td><td><strong>豆包 Seed-2.0-Mini</strong>（数据不出境）或 Gemini（若允许出境）</td><td>已有 provider 抽象层经验，赛间直接调 API</td></tr><tr><td>三态判定</td><td><strong>prompt 契约</strong>（V/D/X + confidence + evidence），不写状态机</td><td>降级为 prompt，工作量差 10 倍</td></tr><tr><td>交叉校验</td><td>一个 ~300 行 Python 脚本</td><td>唯一"自研"的部分，见 §四</td></tr><tr><td>解说稿</td><td>同一模型二次调用</td><td>复用同一 key</td></tr><tr><td>TTS</td><td>豆包 TTS 或 edge-tts</td><td>edge-tts 免费、无需 key</td></tr><tr><td>成片</td><td>ffmpeg 合成</td><td>已有经验</td></tr><tr><td>界面</td><td><strong>单页 HTML + 原生 JS</strong>（不用框架）</td><td>双击即开，零安装，评委能自己点</td></tr><tr><td>版本管理</td><td><strong>赛间新建 repo</strong></td><td>合规</td></tr></tbody></table></div>
+<blockquote><p><strong>原则</strong>：48 小时内<strong>不引入任何需要编译、需要 Docker、需要 GPU 的组件</strong>。</p></blockquote>
+<hr>
+<h2>三、48 小时时间轴（按 11-20 09:00 起算）</h2>
+<div class="tw"><table><thead><tr><th>时段</th><th>任务</th><th>产出</th><th>判定标准</th></tr></thead><tbody><tr><td><strong>D1 09:00–10:00</strong></td><td>环境就绪：ffmpeg、API key、抽帧脚本跑通一段 30 秒素材</td><td>能抽出 30 帧</td><td>帧文件落盘可查</td></tr><tr><td><strong>D1 10:00–13:00</strong></td><td>抽取 prompt 调通：单帧 → V/D/X JSON</td><td>30 帧全部出 JSON</td><td>JSON 结构稳定，字段不缺</td></tr><tr><td><strong>D1 13:00–14:00</strong></td><td>午饭 + 复盘：抽 5 帧人工核对，算准确率</td><td>一页准确率记录</td><td><strong>准确率 ≥70% 才继续</strong>，否则换模型</td></tr><tr><td><strong>D1 14:00–18:00</strong></td><td>交叉校验脚本：画面 vs 日志（或画面内部一致性）</td><td><code>facts.json</code></td><td>能标出"冲突/单侧可见"</td></tr><tr><td><strong>D1 18:00–22:00</strong></td><td>解说稿生成 + 每句标注依据</td><td>带 <code>[依据: frame_012]</code> 的稿子</td><td>每句都能指到帧</td></tr><tr><td><strong>D1 22:00–D2 02:00</strong></td><td>TTS + ffmpeg 出 30 秒成片（第一版）</td><td>能播的 mp4</td><td>有声有画有字幕</td></tr><tr><td><strong>D2 02:00–08:00</strong></td><td>休息（强制，避免现场崩溃）</td><td>—</td><td>—</td></tr><tr><td><strong>D2 08:00–12:00</strong></td><td>前端界面：证据高亮 + X 态标红</td><td>可双击打开的 HTML</td><td>点一句台词能跳到对应帧</td></tr><tr><td><strong>D2 12:00–15:00</strong></td><td>端到端串一遍，修断点</td><td>一条命令/一个按钮出全流程</td><td>连续跑 3 次不崩</td></tr><tr><td><strong>D2 15:00–17:00</strong></td><td><strong>演示脚本排练 ×5 遍</strong> + 录屏备份</td><td>3 分钟讲稿</td><td>卡壳少于 1 次</td></tr><tr><td><strong>D2 17:00–</strong></td><td>提交 + 游园会展示</td><td>—</td><td>—</td></tr></tbody></table></div>
+<blockquote><p>⚠️ <strong>止损线</strong>：</p>
+<ul><li>D1 14:00 抽取准确率 &lt;70% → 放弃"逐帧抽取"，改为"关键帧 + 人工标注兜底"</li><li>D2 12:00 端到端跑不通 → 降级为"预跑结果 + 现场讲解"（并<strong>如实说明</strong>是预跑）</li><li>任何时候 → 不伪造"实时"效果</li></ul></blockquote>
+<hr>
+<h2>四、唯一值得自研的部件：<code>facts.json</code> 交叉校验表</h2>
+<p>赛间 48 小时，把 90% 时间花在现成能力上，只留<strong>这一个</strong>自研：</p>
+<pre><code>{
+  &quot;session_id&quot;: &quot;...&quot;,
+  &quot;fields&quot;: [
+    {
+      &quot;field&quot;: &quot;ending_stats&quot;,
+      &quot;value&quot;: &quot;决策点 7 / 日志 12 条&quot;,
+      &quot;source&quot;: &quot;log&quot;,              // log | screen | both
+      &quot;consistency&quot;: &quot;conflict&quot;,    // consistent | conflict | single_sided
+      &quot;status&quot;: &quot;V&quot;,                // V 直读 | D 推断 | X 画面不存在
+      &quot;confidence&quot;: 0.92,
+      &quot;evidence&quot;: &quot;frame_018.png 右下角统计栏&quot;
+    }
+  ],
+  &quot;conflicts&quot;: [...]
+}</code></pre>
+<p><strong>现场演示话术</strong>：「你看这一条，日志说决策点 7 次，画面统计栏显示 7，一致，标 V；这一条画面里根本没有，标 X，我们的系统不会编。」</p>
+<hr>
+<h2>五、演示脚本（3 分钟，背熟）</h2>
+<div class="tw"><table><thead><tr><th>时间</th><th>说什么</th><th>做什么</th></tr></thead><tbody><tr><td>0:00–0:30</td><td>"游戏内容生产最大的问题不是生成不出，是<strong>生成的东西没人敢用</strong>——数值错了、剧情错了，玩家一眼就看出来。"</td><td>放一段错误案例</td></tr><tr><td>0:30–1:30</td><td>"我们的做法：把画面逐帧抽成结构化字段，每个字段标三种状态——<strong>V 是画面直接读到的，D 是推算的，X 是画面里根本没有的</strong>。看不准就标 X，绝不编。"</td><td>打开界面，点一条 X 态</td></tr><tr><td>1:30–2:30</td><td>"然后每一句解说都能指回它的依据。客户验收时，可以逐句查。"</td><td>点台词 → 跳到对应帧</td></tr><tr><td>2:30–3:00</td><td>"我们不做'更炫的视频'，我们做'<strong>敢让你查的内容</strong>'。"</td><td>收尾</td></tr></tbody></table></div>
+<hr>
+<h2>六、团队分工（1–4 人）</h2>
+<div class="tw"><table><thead><tr><th>角色</th><th>职责</th><th>1 人时怎么办</th></tr></thead><tbody><tr><td>抽取/后端</td><td>抽帧、prompt、校验脚本</td><td>全部自己来（时间紧）</td></tr><tr><td>前端/演示</td><td>HTML 界面、证据高亮</td><td>D2 上午集中做</td></tr><tr><td>内容/讲稿</td><td>解说稿、演示话术</td><td>提前写好，现场只填数据</td></tr><tr><td>商务/答辩</td><td>应对评委提问</td><td><strong>必须有</strong>（见 <code>05_评委问答预案</code>）</td></tr></tbody></table></div>
+<p><strong>1 人参赛的现实建议</strong>：砍掉前端，用 <strong>终端输出 + 截图</strong> 演示；把省下的时间全投在"抽取准确率"和"讲稿"上。</p>
+<hr>
+<h2>七、合规红线（赛间同样有效）</h2>
+<ul><li>✅ 只用<strong>自有/授权游戏</strong>素材（用项目自带的《七日·柳驿》demo 游戏最安全）</li><li>✅ 生成的解说/成片若对外展示，<strong>须标 AI 生成</strong>（显式+隐式）</li><li>❌ 不采集第三方游戏日志</li><li>❌ 不抓抖音/平台视频再加工</li><li>❌ 不对外发布、不代提交</li><li>⚠️ 若用云 API，优先<strong>国产模型</strong>（数据不出境）</li></ul>
+<hr>
+<h2>八、赛前必须准备好的东西（现在到 11-19）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>事项</th><th>截止</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>确认规则（见 <code>08_组委会确认问询</code>）</td><td>尽快</td><td><code>[待办]</code></td></tr><tr><td>2</td><td>报名 + 组队 + 进选手群</td><td><strong>11-15 22:00</strong></td><td><code>[待办]</code></td></tr><tr><td>3</td><td>备好 2 段 30 秒素材（自有游戏）</td><td>11-19</td><td><code>[待办]</code></td></tr><tr><td>4</td><td>申请豆包 API key + 充值少量额度</td><td>11-19</td><td><code>[待办]</code></td></tr><tr><td>5</td><td>笔记本装好 ffmpeg / Python / 浏览器</td><td>11-19</td><td><code>[待办]</code></td></tr><tr><td>6</td><td>打印演示脚本 + 评委问答预案</td><td>11-19</td><td><code>[待办]</code></td></tr><tr><td>7</td><td>订成都→虹桥机票（早订 ¥500–800）</td><td>尽快</td><td><code>[待办]</code></td></tr></tbody></table></div>
+<hr>
+<p>*本方案按最严格赛制设计；若组委会确认允许赛前项目，可按 <code>08</code> 的答复放宽为"现有项目 + 赛间新增功能 + README 声明"。*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>
