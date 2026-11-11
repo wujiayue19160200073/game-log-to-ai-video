@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>权属分析：玩家高光数据归谁、我方能不能用</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>权属分析：玩家高光数据归谁、我方能不能用</h1><div class="meta">法律专题 · 基于一手原文的分析底稿（非法律意见书）</div></div></header>
+<div class="wrap">
+<blockquote><p><strong>本文件不是法律意见书</strong>，是基于 <code>01_一手原文摘录.md</code> 原文的<strong>分析底稿</strong>。所有适用性结论标 <code>[推断，须法务确认]</code>；凡摘录里没有的条文，本文件<strong>不补写内容、只标 <code>[未回源]</code></strong>。 依据版本：腾讯《游戏许可及服务协议》2025-09-01 版（抓取于 2026-11-11）；「数据二十条」2022-12-19；《个人信息保护法》2021-11-01 施行；《AI 生成合成内容标识办法》2025-09-01 施行。 ⚠️ <strong>协议会变</strong>。摘录 §1.5（10.1）明确腾讯可单方变更协议且继续使用即视为接受 → 本分析绑定「2025-09-01 版 + 2026-11-11 抓取日期」，协议一改须复核。</p></blockquote>
+<hr>
+<h2>一、一句话结论</h2>
+<p><strong>在腾讯协议文本层面，「游戏账号所有权」「游戏数据所有权和知识产权」「连续动态画面著作权」都归腾讯；玩家拿到的是「限非商业目的」的许可。因此对我方而言，<code>[推断，须法务确认]</code>：未经腾讯书面许可，把腾讯游戏的画面/数据用于商业性内容生产，处于高风险区；而「自有/授权游戏 + 非商业演示 + 标识齐全」是相对安全的窄带。</strong></p>
+<p><strong>但这句话有三个必须同时成立的限定</strong>（缺一不可）：</p>
+<ol><li>这是<strong>平台协议</strong>的文本结论，不是生效裁判 —— 协议条款本身是否有效，需《民法典》第 497 条、《消法》第 26 条审查 <code>[未回源]</code>。</li><li>协议 7.3 自带但书「<strong>国家法律法规另有规定的从其规定</strong>」，且 7.2(5) 承认玩家<strong>可能</strong>享有著作人身权 —— 说明协议自己承认有法律优先的情形。</li><li>「游戏数据」（合同定义）≠「画面著作权」≠「个人信息权益」，三者是不同客体，<strong>不能混为一谈</strong>（详见 §三）。</li></ol>
+<hr>
+<h2>二、四层权属，逐层拆</h2>
+<h3>第 1 层：账号与游戏数据 —— 协议明写归腾讯</h3>
+<p><code><span class="tag t-blue">事实·平台规则</span></code> 摘录 §1.1：</p>
+<ul><li><strong>2.6</strong>：游戏账号「<strong>其所有权属于腾讯</strong>」，玩家只有使用权；且<strong>不得</strong>转让/出租/借用给他人用于「直播、录制、代打代练等<strong>商业性使用</strong>」。</li><li><strong>1.7</strong>：「游戏数据」= 服务器记录的角色/虚拟物品/行为日志/购买日志等。</li></ul>
+<p><code><span class="tag t-blue">事实·平台规则</span></code> 摘录 §1.3 <strong>7.3</strong>（直接回答"数据归谁"）：</p>
+<blockquote><p>游戏数据的所有权和知识产权归腾讯所有……<strong>但国家法律法规另有规定的从其规定</strong>。</p></blockquote>
+<p><code>[推断，须法务确认]</code>：</p>
+<ul><li>这一层最硬。<strong>账号、服务器侧日志，几乎无争议归腾讯</strong>。</li><li>但注意两个缝：① 7.3 的但书保留了法律优先；② "游戏数据"是<strong>服务器记录</strong>的定义，<strong>玩家本地录屏文件是否属于"游戏数据"并未在本条定义内</strong>（这是可争点，但不是安全区，见第 2 层）。</li></ul>
+<h3>第 2 层：画面（连续动态画面）—— 著作权归腾讯，且商业使用/网络传播须书面同意</h3>
+<p><code><span class="tag t-blue">事实·平台规则</span></code> 摘录 §1.3 <strong>7.1</strong>：</p>
+<blockquote><p>腾讯游戏运行呈现的<strong>连续动态画面</strong>……著作权等均归腾讯……<strong>未经腾讯事先书面同意，您不得以任何方式……进行商业性使用或通过信息网络传播腾讯游戏内容。</strong></p></blockquote>
+<p><code>[推断，须法务确认]</code>：</p>
+<ul><li><strong>"连续动态画面"是游戏高光/录屏的核心客体</strong>。腾讯把它的著作权写归自己，并要求商业使用/网络传播<strong>事先书面同意</strong>。</li><li>这条是<strong>"卖内容"路线（V1 已判死）</strong>的直接依据；也是<strong>"卖产能给官方授权客户"</strong>必须拿到书面授权的原因（V7 主定位）。</li><li>⚠️ 若做<strong>自有 IP 游戏</strong>（如项目 demo《七日·柳驿》），此条<strong>不适用</strong>——这正是 V1–V11 反复强调"只做自有/授权游戏"的根。</li></ul>
+<h3>第 3 层：录制/直播/传播 —— 4.2 明文禁止，4.1 只允许"非商业 + 截屏"</h3>
+<p><code><span class="tag t-blue">事实·平台规则</span></code> 摘录 §1.2：</p>
+<ul><li><strong>4.2</strong>：不得未经腾讯许可「以任何方式<strong>录制、直播或向他人传播</strong>腾讯游戏内容」。</li><li><strong>4.1</strong>：许可「<strong>非商业目的</strong>」使用，列举中含「<strong>截屏</strong>」。</li></ul>
+<p><code>[推断，须法务确认]</code> ⚠️ <strong>关键辨析（摘录已提示）</strong>：</p>
+<ul><li><strong>4.1 允许「截屏」，4.2 禁止「录制」—— 二者是两个不同动作，不能互相替代</strong>。</li><li>且 4.1 的整体许可被限定在「<strong>非商业目的</strong>」。</li><li>所以：<strong>"我只是截屏"不构成"我可以录制并商用"的抗辩</strong>；反过来"4.2 禁录制"也不能推出"连截屏都禁止"。<strong>产品设计必须区分"单帧截图"与"连续录屏"两种输入</strong>——这直接影响 V5/V11 的输入层设计。</li></ul>
+<h3>第 4 层：UGC —— 含游戏内容的商业使用须书面授权，但玩家可能有著作人身权</h3>
+<p><code><span class="tag t-blue">事实·平台规则</span></code> 摘录 §1.3 <strong>7.2</strong>：</p>
+<ul><li><strong>(1)</strong> UGC 含腾讯游戏内容的，<strong>商业目的使用需腾讯书面授权</strong>。</li><li><strong>(5)</strong> 若依著作权法玩家对 UGC 享有<strong>发表权、署名权、修改权、保护作品完整权</strong>等著作人身权，在不影响玩家权益前提下，腾讯可合理安排署名。</li></ul>
+<p><code>[推断，须法务确认]</code>：</p>
+<ul><li>这一层是<strong>唯一给玩家留了口子</strong>的：协议承认玩家<strong>可能</strong>有著作人身权。</li><li>但<strong>人身权 ≠ 财产权</strong>：即使玩家对二创有署名权等，<strong>商业利用仍受 7.1/7.2(1) 的书面授权约束</strong>。</li><li>我方若做"玩家高光 → 内容"，<strong>不能只拿玩家同意，还要看腾讯授权</strong>（若涉及腾讯游戏）。</li></ul>
+<hr>
+<h2>三、必须拆开的三个客体（最容易混）</h2>
+<div class="tw"><table><thead><tr><th>客体</th><th>归谁（协议文本）</th><th>依据</th><th>我方能不能用</th></tr></thead><tbody><tr><td><strong>游戏账号</strong></td><td>腾讯所有权，玩家仅使用权</td><td>2.6</td><td>不能转让/出借用于商业</td></tr><tr><td><strong>游戏数据（服务器日志）</strong></td><td>腾讯所有权+知识产权（有法律优先但书）</td><td>1.7 + 7.3</td><td>高风险，须授权</td></tr><tr><td><strong>连续动态画面（录屏/高光）</strong></td><td>腾讯著作权；商业使用/网络传播须书面同意</td><td>7.1 + 4.2</td><td>高风险，须授权</td></tr><tr><td><strong>玩家 UGC 中玩家独创部分</strong></td><td>玩家<strong>可能</strong>有著作人身权</td><td>7.2(5)</td><td>人身权≠可商用；商用仍须授权</td></tr><tr><td><strong>个人信息（如露脸、声纹、ID）</strong></td><td>个人人格权益</td><td>个保法</td><td>须单独同意，敏感信息更严</td></tr></tbody></table></div>
+<p><code>[推断，须法务确认]</code>：把「游戏数据归腾讯」直接等同于「画面也归腾讯」「个人信息也归腾讯」是<strong>三个不同的法律问题</strong>，不能一句话带过。</p>
+<hr>
+<h2>四、「数据二十条」能不能救？—— 不能当依据，只能当方向</h2>
+<p><code>[事实·政策文件]</code> 摘录 §2：</p>
+<ul><li>（三）「探索」数据产权结构性分置，建立<strong>持有权/加工使用权/产品经营权</strong>分置。</li><li>（七）保障数据来源者「获取或复制转移」权益。</li><li>（二十）「<strong>逐步完善</strong>……<strong>推动完善相关法律制度</strong>」。</li></ul>
+<p><code><span class="tag t-purple">推断</span></code> <strong>性质判断（摘录已定性）</strong>：</p>
+<ul><li>它是<strong>中共中央、国务院政策意见</strong>，不是法律/行政法规/部门规章；动词全是"探索/研究/逐步完善"。</li><li>❌ 不能证明"玩家对游戏过程数据享有所有权"；</li><li>❌ 不能对抗协议 7.3 或著作权法；</li><li>✅ 只能作为<strong>政策方向</strong>与产品叙事（数据来源者权益、可携带），<strong>不作法律依据</strong>。</li><li>「数据资产入表」是<strong>会计口径</strong>，≠ 民法所有权。</li></ul>
+<hr>
+<h2>五、个人信息这一层：独立且更硬</h2>
+<p><code><span class="tag t-blue">事实·法规原文</span></code> 摘录 §3：</p>
+<ul><li>第 4 条：个人信息不包括<strong>匿名化</strong>后的信息。</li><li>第 13/14 条：须<strong>充分知情、自愿、明确</strong>同意；目的/方式/种类变更须<strong>重新取得同意</strong>。</li><li>第 23 条：向其他处理者提供须<strong>单独同意</strong>。</li><li>第 28/29 条：<strong>敏感个人信息</strong>（生物识别、不满 14 周岁未成年人信息等）须<strong>单独同意</strong>+特定目的+严格保护。</li><li>第 38/39 条：出境须四选一（安全评估/认证/标准合同/其他）+ <strong>单独同意</strong>。</li><li>第 45 条：查阅复制 + <strong>有限</strong>转移（附"符合网信部门规定条件"）。</li><li>第 69 条：<strong>过错推定</strong>（处理者不能证明无过错即担责）。</li><li>第 72 条：自然人因<strong>个人或家庭事务</strong>处理不适用本法。</li></ul>
+<p><code>[推断，须法务确认]</code>：</p>
+<ul><li><strong>72 条不豁免我方</strong>：它豁免的是"自然人自己因个人/家庭事务"，我方作为工具/服务开发者仍是<strong>个人信息处理者</strong>。</li><li>因此哪怕"用户自用"，<strong>我方只要处理了含个人信息的画面（露脸/声纹/昵称），就落入个保法</strong>。</li><li>这直接支撑项目的「数据不出境」立场（出境须 38/39 条义务）与「不做第三方日志采集」。</li></ul>
+<hr>
+<h2>六、标识义务：谁承担、什么时候生效</h2>
+<p><code><span class="tag t-blue">事实·法规原文</span></code> 摘录 §4：</p>
+<ul><li>第 2 条：适用对象是<strong>网络信息服务提供者</strong>。</li><li>第 4/5 条：显式标识 + 元数据隐式标识；提供下载/复制/导出须确保含显式标识。</li><li>第 10 条：用户发布须主动声明；<strong>任何组织和个人不得恶意删除、篡改、伪造、隐匿</strong>标识。</li></ul>
+<p><code>[推断，须法务确认]</code>：</p>
+<ul><li>我方若<strong>对外提供</strong>生成合成内容（下载/导出），大概率落入"服务提供者"，须显式+隐式标识。</li><li><strong>"参赛/免费/未上线"不豁免</strong>（V10 §7.1 已定）——这是本项目当前最该补的动作。</li><li>但若我方只做<strong>内部研发、不对外提供</strong>，是否适用第 2 条 → <code><span class="tag t-amber">待验证</span></code>，须法务确认赛事是否算"向公众提供"。</li></ul>
+<hr>
+<h2>七、能直接读出 vs 不能读出（承接摘录 §6，补分析层）</h2>
+<p><strong>能读出的（事实层）</strong>：</p>
+<ol><li>账号/游戏数据/连续动态画面，协议文本上都归腾讯（含 7.3 但书）。</li><li>商业使用与网络传播须<strong>事先书面同意</strong>（7.1/7.2(1)/4.4）。</li><li>4.2 禁录制/直播/传播；4.1 仅"非商业+截屏"。</li><li>数据二十条是政策、非法律。</li><li>个保法给我方的是<strong>义务</strong>（同意/单独同意/出境/过错推定），不是"玩家有权导出画面"。</li><li>标识办法把义务压给我方 + 平台 + 发布端。</li></ol>
+<p><strong>不能读出的（须法务确认，禁止自行下结论）</strong>：</p>
+<ol><li>这些格式条款<strong>本身是否有效</strong>（需民法典 497、消法 26 + 司法审查）<code>[未回源]</code>。</li><li>"游戏数据"合同定义 与 "画面著作权" 与 "个人信息" 是否同一客体。</li><li>玩家操作有无独创性、我方衍生物是否构成<strong>演绎作品</strong>。</li><li><strong>一份免责协议能否对抗腾讯（第三人）</strong>——这是 §八 的核心，答案倾向"不能"。</li><li>有无法院已判过"玩家对其录屏/战绩/过程数据权属"——本轮<strong>未回源</strong>。</li></ol>
+<hr>
+<h2>八、免责协议能不能对抗腾讯？—— 结论：不能，只能对抗「玩家 vs 我方」</h2>
+<p><code>[推断，须法务确认]</code>：</p>
+<ul><li>免责协议是<strong>我方与玩家之间的合同</strong>，依<strong>合同相对性</strong>，<strong>不能约束第三人腾讯</strong>。</li><li>所以：即使玩家签字承诺"出了事我担"，<strong>腾讯仍可直接找我方</strong>（若我方构成侵权）。玩家签字只解决"我方 vs 玩家"的内部追偿，<strong>不解决"我方 vs 腾讯"的对外责任</strong>。</li><li><strong>这就是为什么"只做自有/授权游戏"不是保守，是唯一能绕开第三人追责的路</strong>。</li><li>§02 免责协议草案因此定位为：<strong>内部风险分配工具</strong>，不是"对外免责挡箭牌"。</li></ul>
+<hr>
+<h2>九、对项目的直接落点（可执行结论）</h2>
+<ol><li><strong>输入层</strong>：只做<strong>自有/授权游戏</strong>；第三方腾讯游戏<strong>不做</strong>（V1 已判死）。若未来接第三方，必须拿<strong>书面授权</strong>（7.1/7.2(1)/4.4）。</li><li><strong>动作区分</strong>：产品设计上把"<strong>单帧截屏</strong>"（4.1 允许，非商业）与"<strong>连续录屏</strong>"（4.2 禁止）分开处理，不能混。</li><li><strong>个人信息</strong>：任何含露脸/声纹/昵称的画面，按个保法处理；出境走 38/39 条；<strong>"用户自用"不豁免我方</strong>。</li><li><strong>标识</strong>：对外提供生成内容即须显式+隐式标识（第 4/5/10 条）；<strong>参赛不豁免</strong>。</li><li><strong>免责协议</strong>：只能内部追偿，不能对抗腾讯；别当护身符。</li><li><strong>复核触发线</strong>：协议版本变更（10.1）→ 重跑本分析。</li></ol>
+<hr>
+<h2>十、待办与缺口</h2>
+<div class="tw"><table><thead><tr><th>缺口</th><th>状态</th><th>处理</th></tr></thead><tbody><tr><td>《民法典》127/496/497/506 条原文</td><td><code>[未回源]</code></td><td>须回源后再判断格式条款效力</td></tr><tr><td>《著作权法》3/10/15/17/24 条 + 录像制作者权</td><td><code>[未回源]</code></td><td>须回源</td></tr><tr><td>《消法》第 26 条</td><td><code>[未回源]</code></td><td>须回源</td></tr><tr><td>腾讯是否已就同类工具起诉/警告</td><td><code><span class="tag t-red">未查到</span></code></td><td>须检索裁判文书</td></tr><tr><td>赛事是否构成"向公众提供生成式 AI 服务"</td><td><code><span class="tag t-amber">待验证</span></code></td><td>须法务 + 组委会确认</td></tr></tbody></table></div>
+<hr>
+<p>*本文件为草案·非法律意见书·须执业律师确认。所有 <code>[未回源]</code> 条文在拿到原文前不得引用内容，只引条号。*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免责协议草案（玩家侧）</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>免责协议草案（玩家侧）</h1><div class="meta">法律专题 · 内部风险分配工具（草案·须律师审核）</div></div></header>
+<div class="wrap">
+<blockquote><p>⚠️ <strong>本文件是草案，不是法律意见书，未经执业律师审核不得实际签署或对外使用。</strong> <strong>定位（先说清楚，避免误用）</strong>：本协议是<strong>我方与玩家之间的合同</strong>，依<strong>合同相对性</strong>，<strong>不能约束第三人腾讯</strong>。它解决的是"我方 vs 玩家"的内部责任分配与追偿，<strong>不能对抗腾讯对我方的直接主张</strong>。详见 <code>00_权属分析.md</code> §八。 依据：<code>01_一手原文摘录.md</code> 原文 + <code>00_权属分析.md</code> 分析。凡涉及未回源条文（民法典/著作权法/消法），本草案<strong>只设条款框架，不引用条文内容</strong>。</p></blockquote>
+<hr>
+<h2>一、这份协议要解决什么（先定目标，再写条款）</h2>
+<div class="tw"><table><thead><tr><th>要解决的问题</th><th>本协议能不能解决</th><th>说明</th></tr></thead><tbody><tr><td>玩家对自己提供的画面/素材是否有权授权我方使用</td><td>✅ 能（玩家承诺+保证）</td><td>玩家须保证其对素材有合法权利</td></tr><tr><td>出了纠纷时，玩家是否分担内部责任</td><td>✅ 能（追偿条款）</td><td>但不能免除我方对第三人的责任</td></tr><tr><td><strong>腾讯找我方麻烦时，本协议能否挡</strong></td><td>❌ <strong>不能</strong></td><td>合同相对性；腾讯不受本协议约束</td></tr><tr><td>玩家反悔/撤回同意</td><td>✅ 能（约定撤回机制）</td><td>但个保法下撤回权不可排除，只能约定流程</td></tr><tr><td>我方是否因此免除个保法/标识义务</td><td>❌ <strong>不能</strong></td><td>法定义务不能靠合同免除</td></tr></tbody></table></div>
+<p><strong>一句话</strong>：本协议是<strong>风险分配与追偿工具</strong>，不是"免责金牌"。</p>
+<hr>
+<h2>二、协议结构（草案框架）</h2>
+<h3>第 1 条 定义</h3>
+<ul><li><strong>「素材」</strong>：玩家向我方提供的、用于内容生产的原始材料，包括但不限于游戏画面截图/录屏、游戏内数据、文字、语音等。</li><li><strong>「产物」</strong>：我方基于素材生成的内容（剧本/解说/视频/小说等）。</li><li><strong>「我方」</strong>：[待填：主体名称/统一社会信用代码]。</li><li><strong>「玩家」</strong>：[待填：用户标识]。</li></ul>
+<blockquote><p><code>[待填]</code> 主体信息须在正式签署前填入真实主体；若为个人开发者，须说明个人主体身份。</p></blockquote>
+<h3>第 2 条 玩家的权利保证与授权</h3>
+<p>2.1 玩家保证：其对提供的<strong>素材</strong>拥有合法权利，或已取得必要授权；素材<strong>不含</strong>侵犯他人著作权、肖像权、隐私权、个人信息权益的内容。 2.2 玩家授权我方在<strong>约定目的范围内</strong>对素材进行复制、加工、生成产物。目的范围：[待填：如"仅用于本次内容生产/仅用于非商业演示"]。 2.3 若素材涉及<strong>第三人</strong>（如其他玩家、NPC 配音演员、真实人物肖像），玩家保证已取得该第三人的必要同意。</p>
+<blockquote><p><code>[推断，须法务确认]</code> 2.1 的"保证"只能约束玩家，<strong>不能替代腾讯的书面授权</strong>（若素材含腾讯游戏内容，仍须 7.1/7.2(1) 的书面同意）。</p></blockquote>
+<h3>第 3 条 个人信息与单独同意</h3>
+<p>3.1 若素材含<strong>个人信息</strong>（露脸、声纹、昵称、ID 等），玩家确认已充分知情并同意我方处理；涉及<strong>敏感个人信息</strong>（生物识别、不满 14 周岁未成年人信息等）的，须取得<strong>单独同意</strong>（个保法第 28/29 条，原文见摘录 §3）。 3.2 我方处理个人信息的目的、方式、种类发生变更的，须<strong>重新取得同意</strong>（个保法第 14 条）。 3.3 玩家有权<strong>撤回同意</strong>并要求删除（个保法第 47 条）；我方应提供撤回与删除的途径。 3.4 涉及<strong>数据出境</strong>的，须依个保法第 38 条四选一 + 第 39 条单独同意；本项目默认<strong>不出境</strong>（用国产模型）。</p>
+<blockquote><p>⚠️ 本条第 3.3 的撤回权是<strong>法定权利</strong>，不能通过协议排除，只能约定操作流程。</p></blockquote>
+<h3>第 4 条 标识义务（不可通过协议免除）</h3>
+<p>4.1 我方对产物中含 AI 生成合成内容的，按《AI 生成合成内容标识办法》添加<strong>显式标识</strong> + <strong>元数据隐式标识</strong>（第 4/5 条）。 4.2 玩家对外发布产物时，须<strong>主动声明</strong>并保持标识完整，<strong>不得恶意删除、篡改、伪造、隐匿</strong>（第 10 条）。 4.3 玩家申请不含显式标识内容的，须另行约定并<strong>依法留存日志不少于六个月</strong>（第 9 条）。</p>
+<blockquote><p>⚠️ 标识是<strong>法定义务</strong>，不能靠"玩家承诺自己标"就免除我方的服务提供者义务。</p></blockquote>
+<h3>第 5 条 责任分配与追偿（核心）</h3>
+<p>5.1 因玩家违反第 2 条保证（如素材侵权、未取得第三人同意）导致我方遭受索赔/损失的，玩家应<strong>赔偿我方损失</strong>。 5.2 因玩家违反第 3 条（个人信息处理违规）导致我方被处罚/索赔的，玩家承担相应责任。 5.3 <strong>【重要】本条不免除我方对第三人（含腾讯）的法定/约定责任</strong>。我方对外承担责任后，有权向有过错的玩家<strong>追偿</strong>。</p>
+<h3>第 6 条 我方义务</h3>
+<p>6.1 按约定目的使用素材，不超范围。 6.2 采取合理安全措施保护素材与个人信息。 6.3 按第 4 条履行标识义务。</p>
+<h3>第 7 条 协议变更与终止</h3>
+<p>7.1 我方变更协议须提前通知；玩家不同意可终止。 7.2 协议终止后，我方按个保法第 47 条处理素材/个人信息的删除或匿名化。</p>
+<h3>第 8 条 争议解决</h3>
+<p>8.1 适用中华人民共和国法律。 8.2 争议提交 [待填：仲裁机构/法院]。</p>
+<hr>
+<h2>三、必须写进去的"三句实话"（避免协议自欺）</h2>
+<ol><li><strong>"本协议不能约束腾讯"</strong> —— 若素材含第三方游戏内容，玩家与我方均须另行取得该第三方的书面授权；本协议不构成该授权。</li><li><strong>"本协议不能免除法定义务"</strong> —— 个人信息保护、AI 标识等法定义务，不因本协议而免除。</li><li><strong>"本协议只解决内部追偿"</strong> —— 对外（对腾讯、对第三人）的责任，仍按法律与平台协议确定。</li></ol>
+<blockquote><p>把这三句写进协议正文（而非藏在附则），既是合规诚实，也能在纠纷时减少"我以为签了字就没事"的争议。</p></blockquote>
+<hr>
+<h2>四、签署前必做的 6 项检查</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>检查项</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>主体信息（名称/证照）已填真实</td><td><code>[待填]</code></td></tr><tr><td>2</td><td>目的范围已明确（商业/非商业、期限、地域）</td><td><code>[待填]</code></td></tr><tr><td>3</td><td>个人信息处理告知书 + 单独同意流程已就绪</td><td><code><span class="tag t-amber">待验证</span></code></td></tr><tr><td>4</td><td>数据出境评估（默认不出境，须确认模型链路）</td><td><code><span class="tag t-amber">待验证</span></code></td></tr><tr><td>5</td><td>AI 标识方案（显式+隐式）已落地</td><td><code><span class="tag t-amber">待验证</span></code></td></tr><tr><td>6</td><td><strong>执业律师审核</strong></td><td><code>[未完成]</code></td></tr></tbody></table></div>
+<hr>
+<h2>五、明确不做的事（防止协议被滥用）</h2>
+<ul><li>❌ 不把本协议当作"可以采集第三方游戏日志"的依据——<strong>采集第三方日志仍不做</strong>（V1）。</li><li>❌ 不把"玩家签字"当作"腾讯授权"的替代。</li><li>❌ 不用本协议排除玩家的法定撤回权、删除权。</li><li>❌ 不承诺"绝对免责"——那是无效且危险的表述（民法典第 506 条免责条款无效情形 <code>[未回源]</code>，须回源后引用）。</li></ul>
+<hr>
+<p>*本文件为草案·非法律意见书·须执业律师确认。所有条款在律师审核前不得对外使用。*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>
