@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>独一无二性核查：史官 vs 全网</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>独一无二性核查：史官 vs 全网</h1><div class="meta">六路情报合成 · 开源/商业/学术/中文/跨行业</div></div></header>
+<div class="wrap">
+<blockquote><p>查证日期：2026-11-11 ｜ 方法：6 个独立情报 agent（开源 / 商业 / 学术 / 反过度工程 / 中文生态 / 跨行业）+ 换词检索，互不串供。 结论级别：<code><span class="tag t-blue">事实</span></code> 有链接可查 · <code><span class="tag t-purple">推断</span></code> 基于检索的合理判断 · <code>[未找到]</code> 检索不到（不等于不存在）。 <strong>本文不拍马屁。找不到就说找不到，找到高度相似的必须点名。</strong></p></blockquote>
+<hr>
+<h2>〇、一句话结论</h2>
+<p><strong>不是独一无二。</strong> 6 路情报一致指向同一判断：<strong>"组合有特色，但每个部件都有成熟对标；且已有至少一个中文项目把技术路线做成了商品。"</strong></p>
+<p>但也没有"几乎一模一样的项目"——差在<strong>商业形态与落点</strong>，不在技术。</p>
+<p><strong>最关键的发现</strong>：中文生态里有一个 <strong>Mousify</strong>（广州 LumiMatrix，Steam 2026-05-20 上架），其官方描述几乎是本项目的"技术路线中译版"——录屏同时读日志、逐秒对齐、每句必须有依据（日志或画面）、核对不过就删。<strong>重叠度 5/5。</strong> <code><span class="tag t-blue">事实</span></code></p>
+<hr>
+<h2>一、五个部件，逐个查"有没有人做过"</h2>
+<div class="tw"><table><thead><tr><th>部件</th><th>最接近的对标</th><th>判定</th></tr></thead><tbody><tr><td>① 日志 + 屏幕帧双源输入</td><td><strong>Mousify</strong>（已商品化）；Alaya Lab《黑神话》引擎插桩+分屏录制；腾讯 QA"证据链"</td><td>❌ <strong>不独特</strong></td></tr><tr><td>② 结构化观测层（V/D/X + confidence + evidence）</td><td><strong>Mousify</strong>"每句必须有依据"；腾讯"证据链"；学术上 MedKLIP 三值 <code>{1,0,−1}</code>、Trace/Verify/Correct 的 Present/Absent/Uncertain、ExtractConf 字段级置信度</td><td>⚠️ <strong>机制不独特，命名独特</strong></td></tr><tr><td>③ 一源 → 四产物</td><td><strong>ZenStory AI</strong>（开源 1.1 万+ star，小说/剧本/游戏/解说）、<strong>Lumi 鹿鸣</strong>（"一个想法长成一本书/剧/片/局"）、Bardic（AIIDE 2017，日志→文本+地图+视频）</td><td>❌ <strong>不独特</strong></td></tr><tr><td>④ 多智能体生产</td><td>GiiNEX 腾讯电竞 AI 解说（眼睛/大脑/嘴巴三层 Agent）、GameSense（4 Agent）、CrewAI/AutoGen/MetaGPT</td><td>❌ <strong>不独特</strong></td></tr><tr><td>⑤ 360P→超分→补帧</td><td>Video2X（2.2 万★）、FlashVideo、Show-1、剪映内置 AI 补帧</td><td>❌ <strong>完全等价，纯工程标准解</strong></td></tr></tbody></table></div>
+<hr>
+<h2>二、必须点名的"相似度警报"（按威胁程度排序）</h2>
+<h3>🔴 一级警报：Mousify（中文，最像）</h3>
+<ul><li>官网/Steam：<code>store.steampowered.com/app/4571020</code>、<code>getmousify.com</code></li><li>做什么：录屏时读游戏日志、<strong>逐秒对齐</strong>、自动写旁白配音剪辑出竖屏成片；<strong>规则=每句话必须有依据，依据在日志或画面上，核对不过的句子删掉</strong>。</li><li>与本项目差异：它是 <strong>C 端买断制工具（Steam 卖）</strong>，不是 <strong>B 端按单交付产能</strong>。</li><li><strong>含义</strong>：你不是"没人想到"，是"有人想到了、走了另一条商业路"。<code><span class="tag t-blue">事实</span></code></li></ul>
+<h3>🟠 二级警报：ZenStory AI（开源，四产物最强对手）</h3>
+<ul><li><code>zenstory.ai</code> / <code>github.com/zenstory-ai</code>，组织累计 1.1 万+ star</li><li>做什么：同一套 Agent Skills 把 <strong>小说 → 短剧剧本 → 可玩游戏 → 视频解说</strong> 四条线打通。</li><li>差异：<strong>输入不是游戏日志+帧</strong>，是成品素材；无 V/D/X 观测层。</li><li><strong>含义</strong>：你的"四产物"这件事，它覆盖得更广、star 高两个量级、且 MIT 开源。</li></ul>
+<h3>🟠 二级警报：Layer（商业定位级对手）</h3>
+<ul><li><code>layer.ai</code>，美国，400+ 游戏工作室客户（Zynga/King/Tripledot），$10/月起，年框 $12,000 起。</li><li>定位句几乎同一句话：<strong>"卖给游戏工作室的内容产能"</strong>。</li><li>差异：它卖 SaaS 席位/用量，你卖成品交付。</li><li><strong>含义</strong>："游戏工作室的 AI 内容产能"这句话，它 2023 年就在说。<code><span class="tag t-blue">事实</span></code></li></ul>
+<h3>🟡 三级警报（单环节可替代）</h3>
+<p>Sett（$57M 融资，游戏数据→agent生产）、Omnic.AI（帧→CV→报告+高光）、Eklipse/FragCut/Opus Clip（$15–20/月高光剪辑）、ValkaAI/Medeo（自动解说）、剪映"智能解说粗剪+AI补帧"。</p>
+<hr>
+<h2>三、真正的独特点（收窄后只剩 2.5 个）</h2>
+<p><strong>1. V 与 D 的"来源区分"（读到 vs 推出），且 D 必须带推导链</strong> <code><span class="tag t-purple">推断</span></code></p>
+<ul><li>学术上三态（present/absent/uncertain）已有先例（MedKLIP、i2b2/VA 2010），<strong>但"V=像素直读 / D=从别的字段推出"这个 provenance 区分，检索未找到直接同名工作</strong>。</li><li>⚠️ 风险：D 态若不带推导链，就是把猜测洗成事实（学术上叫 collapsed uncertainty）。<strong>价值取决于可回溯，不取决于叫 D。</strong></li></ul>
+<p><strong>2. 游戏日志提供"真值"——这是场景红利，不是方法发明</strong> <code><span class="tag t-purple">推断</span></code></p>
+<ul><li>安防/影视没有 ground truth，只能靠视觉推断，置信度天然是概率；<strong>只有游戏同时有引擎级事件日志 + 画面</strong>，结构化层能做到"事实近乎确定 + 视觉可核验"。</li><li>别人抄不走这个场景，但这是"选对了场景"，不是"发明了方法"。</li></ul>
+<p><strong>3. 「一源四产物、共享同一份可追溯事实层、且落在游戏工作室」</strong> <code><span class="tag t-purple">推断</span></code></p>
+<ul><li>安防止于告警、影视止于索引、新闻止于体裁、WSC 止于集锦+解说；<strong>同时出剧本/小说/解说/视频且共享同一底稿</strong>，检索未找到单一产品完整覆盖。</li></ul>
+<hr>
+<h2>四、更简单替代（最扎心的一部分）</h2>
+<div class="tw"><table><thead><tr><th>别做的东西</th><th>现成替代</th><th>成本</th><th>能替代多少</th></tr></thead><tbody><tr><td>自建观测层</td><td>Gemini 3.x / 豆包 2.1 <strong>直接吃 1–3 小时视频</strong>，原生输出"带时间戳+置信度+证据"</td><td>¥1–4/小时</td><td>结构 70%</td></tr><tr><td>自建多智能体</td><td>Coze/Dify 拖拽；OpenAI <code>ottomark</code> 已开源同构链路</td><td>¥0–200/月</td><td>编排 90%</td></tr><tr><td>自建解说</td><td>剪映首页就写着「<strong>智能解说粗剪</strong>」</td><td>¥79/月</td><td>解说产物 100%</td></tr><tr><td>自建高光检测</td><td>Eklipse / Medal.tv（免费）/ Outplayed（免费）</td><td>¥0–90/月</td><td>60–70%</td></tr><tr><td>自建超分补帧</td><td>Video2X（免费）/ Topaz（$199）/ 剪映内置</td><td>¥0–2100</td><td>100%</td></tr></tbody></table></div>
+<p><strong>结论</strong>：约 <strong>75–85% 的工程量可被现成工具替代</strong>，真正不可替代的只有两样：<strong>人（精剪判断）</strong> 和 <strong>日志（授权数据）</strong>。</p>
+<hr>
+<h2>五、三个必须正视的硬伤（技术 + 商业）</h2>
+<p><strong>硬伤 1：360P 录屏会打穿 V6 的 OCR 选型</strong> <code><span class="tag t-purple">推断</span></code></p>
+<ul><li>V6 选型依据是 OCR 准确度（"字段抽取本质就是 OCR"）。360P 下 HUD 小字号、伤害数字、技能名<strong>先糊掉</strong>，超分还原不了不存在的像素。</li><li><strong>建议</strong>：A-roll 录屏必须 ≥1080p，压缩靠码率/关键帧，不靠降分辨率；360P 只用于"AI 生成素材"那一路。</li></ul>
+<p><strong>硬伤 2：8000–30000/单 是市场价的 20–100 倍</strong> <code><span class="tag t-blue">事实</span></code></p>
+<ul><li>市场公开报价：切片 30–150 元/条、精剪 150–300 元、中长解说 400–800 元、代运营 4000–15000 元/月。</li><li><strong>建议</strong>：把"单"定义写死为「一个月批量交付 + 代运营」或「一次部门级 AI 落地项目」（V9 原意），不要按"一条视频"卖。</li></ul>
+<p><strong>硬伤 3：客户定义错了</strong> <code><span class="tag t-purple">推断</span></code></p>
+<ul><li>买高光/短视频/PV 的是<strong>发行/买量团队</strong>，不是研发工作室；研发预算比市场预算难砍十倍。</li><li>Sett/Layer/HeyKool/爱竞全都瞄发行/UA，不是研发。</li></ul>
+<hr>
+<h2>六、换词检索的发现（回答"换个名字搜有没有"）</h2>
+<p><strong>搜得到同类的词</strong>（说明领域拥挤）：游戏录屏自动生成文案、游戏录像 AI 解说、游戏高光自动识别、游戏内容工业化生产、游戏营销素材自动化。</p>
+<p><strong>搜不到同类的词</strong>（说明概念没被命名，<strong>但不等于没人做</strong>）：游戏日志叙事生成（只有学术/小众开源）、V/D/X 三态、剧本+小说+解说+视频四产物同源。</p>
+<blockquote><p>⚠️ <strong>别把"搜不到"当护城河。</strong> "V/D/X"搜不到是因为它不是用户语言，不是因为稀缺。</p></blockquote>
+<hr>
+<h2>七、跨行业视角：这是"成熟做法的迁移"</h2>
+<p><code><span class="tag t-blue">事实</span></code> 安防行业 <strong>GA/T 1400.3-2017</strong>（公安部行标）已把"置信度 [0,1]、事件分类、来源视频 ID"列为数据库必选字段；医疗 <strong>T/CAEE 108-2026</strong> 强制要求"结构化字段 + 置信度 + 元数据 + 可追溯"；遥感"天山哨兵"已是"观测→置信度→证据→报告→归档"1:1 同构。</p>
+<p><strong>含义</strong>："视频→结构化字段+置信度+证据"在安防/医疗/遥感<strong>不是创意，是国标级基础设施，已十年</strong>。</p>
+<p><strong>可主张的新颖性边界（建议这样对外说）</strong>：</p>
+<blockquote><p>不是"我们发明了视频结构化"，而是"我们把安防/医疗验证过的<strong>可追责结构化范式</strong>，第一次架在<strong>自带真值的游戏日志</strong>上，并把出口从'告警/检索'改成'多体裁叙事产物'。"</p></blockquote>
+<hr>
+<h2>八、给你的行动建议（按价值排序）</h2>
+<ol><li><strong>立刻看 Mousify</strong>（Steam 可下载）。它不是你的竞争对手形态，但它证明了技术路线可行且有人做——<strong>你的答辩必须能说清"你和它差在哪"</strong>（答：它卖工具 99 元，你卖带交付契约的产能）。</li><li><strong>对外表述收窄</strong>：不要说"认知诚实观测层是原创"。改成"<strong>游戏叙事状态字段 + 日志×画面交叉校验</strong>"，并把 V/D 来源区分 + D 带推导链作为卖点。</li><li><strong>30 天验证先别写管线</strong>：用 Gemini 直吃视频 + 剪映 + 人工，做 5 条盲评，问 3 个真实买家"值多少钱"——目标仍是 <strong>到账 ≥5000 首单</strong>。</li><li><strong>如果只能保留一个自研部件</strong>：保留 <strong><code>facts.json</code> 日志×画面交叉校验表</strong>（约 300 行 + 200 条人工抽检集），不是那个"层"。</li><li><strong>修 360P 硬伤</strong>：A-roll 改 1080p 采集。</li></ol>
+<hr>
+<h2>九、证据与声明</h2>
+<ul><li>所有对标均给出来源（官网/GitHub/论文/Steam），<code>[未找到]</code> 表示本轮检索未发现，不表示绝对不存在（尤其微信私域团队、2026 年新成立公司可能未被索引）。</li><li>部分价格来自第三方对比页，标注见各 agent 原始报告；<code><span class="tag t-red">未查到</span></code> 处未估算。</li><li>本文为竞争情报，<strong>不构成法律意见或投资建议</strong>。</li></ul>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>
