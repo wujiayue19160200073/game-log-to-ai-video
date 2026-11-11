@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V12 · 废旧资产二次腾飞（叙事再定位）</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>V12 · 废旧资产二次腾飞（叙事再定位）</h1><div class="meta">叙事版 · 承接 V1–V11，不推翻技术/商业结论</div></div></header>
+<div class="wrap">
+<blockquote><p>日期：2026-11-11 ｜ 性质：<strong>叙事/定位版</strong>，不做新的外部调研，不推翻 V1–V11 的任何技术/商业结论。 起因：机主提出——「应该做好改造和兼容……咱们这属于<strong>废旧资产的再次利用</strong>吧。发掘大家没注意到的<strong>数据资产和硬件资产</strong>，使它们通过<strong>新组件/协议</strong>实现<strong>二次腾飞</strong>。」 ⚠️ 本版为<strong>草案</strong>：涉及机主实际持有的硬件资产处一律 <code>[待填]</code>，<strong>不代为编造</strong>。</p></blockquote>
+<hr>
+<h2>一、承接了上一版哪些结论（不改写历史）</h2>
+<div class="tw"><table><thead><tr><th>承接自</th><th>结论</th><th>本版如何用</th></tr></thead><tbody><tr><td>V1</td><td>第三方游戏日志<strong>不做</strong>（腾讯 7.3、800 万判赔）</td><td>叙事不得碰"采集他人数据"，只讲"自有/授权资产"</td></tr><tr><td>V4</td><td>资产化成立但有临界点 N\*；剧本是唯一快回本出口</td><td>「数据资产」的具体形态 = NAP 资产包 + 四产物</td></tr><tr><td>V5</td><td>屏幕捕捉只当 S0 可选输入层；召回随 UI 密度变化</td><td>「旧设备/旧画面」作为输入层，但要标召回天花板</td></tr><tr><td>V7</td><td>主定位 = 卖产能；成本瓶颈是人工不是 API</td><td>二次腾飞不能吹"零成本"，仍要算人工</td></tr><tr><td>V9</td><td>个人主体唯一成立 = 8000–30000 元部门级小单</td><td>叙事要能落到"谁付这 8000–30000"</td></tr><tr><td>V10</td><td>四条"不做"是条件性暂缓，按解禁条件分类</td><td>「废旧资产」重启同样要过解禁线</td></tr><tr><td>V11</td><td>360P 粗筛+超分+补帧，低成本出好视频</td><td><strong>这是「废旧资产」最实的抓手</strong>：低配设备/旧素材也能出片</td></tr></tbody></table></div>
+<hr>
+<h2>二、本版新增了什么（只有一件事：叙事框架）</h2>
+<p>把机主的三句话，翻译成一个<strong>可检验的框架</strong>，而不是口号：</p>
+<p><strong>原话 → 拆解</strong></p>
+<div class="tw"><table><thead><tr><th>机主原话</th><th>拆成可检验的问题</th><th>当前答案</th></tr></thead><tbody><tr><td>「废旧资产的再次利用」</td><td>哪些是"废旧"？数据资产还是硬件资产？</td><td>数据侧见 §三；硬件侧 <code>[待填]</code></td></tr><tr><td>「发掘大家没注意到的数据资产」</td><td>什么数据是别人没注意、而我们有合法来源的？</td><td>自有/授权游戏的日志、屏幕帧、会话资产</td></tr><tr><td>「发掘……硬件资产」</td><td>我们手上有什么闲置硬件？</td><td><code>[待填]</code>（机主补充）</td></tr><tr><td>「通过新组件/协议实现二次腾飞」</td><td>"新组件/协议"具体指什么？</td><td>模型无关 provider 层 + NAP schema + V/D/X 观测层</td></tr></tbody></table></div>
+<hr>
+<h2>三、数据资产盘点（这一块有实据）</h2>
+<p><code><span class="tag t-blue">事实</span></code> 项目里已经存在的、可被"二次利用"的数据资产：</p>
+<div class="tw"><table><thead><tr><th>资产</th><th>位置</th><th>现状</th><th>二次腾飞潜力</th></tr></thead><tbody><tr><td><strong>NAP 资产包</strong></td><td><code>V4/demo/assets/NAP_v0.1.json</code>（21 局聚合）、<code>V7/demo/assets/NAP_v0.2.json</code></td><td>已跑通 schema</td><td>可复用为"资产→多产物"的中间层</td></tr><tr><td><strong>屏幕帧 + 同源日志</strong></td><td><code>V5/exp/frames.json</code>（11 帧/46 事件）</td><td>已抓取、已做字段矩阵</td><td>可当视觉模型的 ground truth 集</td></tr><tr><td><strong>四产物</strong></td><td><code>V4/demo/outputs/</code>（剧本/小说/解说/分镜）</td><td>已生成</td><td>可当"同一资产多形态"的样板</td></tr><tr><td><strong>成片</strong></td><td><code>V7/demo/outputs/成片_60秒.mp4</code></td><td>真实 60 秒 1080×1920</td><td>可当销售样品</td></tr><tr><td><strong>会话资产</strong></td><td><code>V8/demo/outputs/session_asset.json</code></td><td>已实跑</td><td>可当"边玩边产出"的证据</td></tr><tr><td><strong>提示词分层表</strong></td><td><code>V7/04_prompt_layers.json</code>（A1–A36 断言）</td><td>唯一权威表</td><td>可当"组件"复用</td></tr></tbody></table></div>
+<p><code><span class="tag t-purple">推断</span></code> <strong>这些资产的"废旧"属性</strong>：它们大多是<strong>一次性 demo 的中间产物</strong>，跑完就躺在磁盘上没再用——这正是"废旧"的字面含义。二次腾飞 = 把它们<strong>接成可复用的组件</strong>，而不是每次重跑。</p>
+<hr>
+<h2>四、硬件资产盘点（<code>[待填]</code>，不编造）</h2>
+<blockquote><p>⚠️ 机主提到"硬件资产"，但我<strong>不知道你具体有什么闲置硬件</strong>。以下仅为<strong>待你确认的清单模板</strong>，我不填任何数字。</p></blockquote>
+<div class="tw"><table><thead><tr><th>硬件</th><th>是否有</th><th>型号/数量</th><th>可复用场景</th><th>状态</th></tr></thead><tbody><tr><td>旧显卡（如 3090/4090/更旧）</td><td><code>[待填]</code></td><td><code>[待填]</code></td><td>本地推理/超分/补帧</td><td><code>[待填]</code></td></tr><tr><td>旧笔记本/台式机</td><td><code>[待填]</code></td><td><code>[待填]</code></td><td>录屏端 / 渲染端</td><td><code>[待填]</code></td></tr><tr><td>旧手机/平板</td><td><code>[待填]</code></td><td><code>[待填]</code></td><td>采集端 / 展示端</td><td><code>[待填]</code></td></tr><tr><td>外接采集卡/摄像头</td><td><code>[待填]</code></td><td><code>[待填]</code></td><td>屏幕捕捉</td><td><code>[待填]</code></td></tr><tr><td>存储（NAS/移动硬盘）</td><td><code>[待填]</code></td><td><code>[待填]</code></td><td>素材库</td><td><code>[待填]</code></td></tr></tbody></table></div>
+<p><code><span class="tag t-purple">推断</span></code> 若硬件侧成立，最匹配的落点是 <strong>V11 的"本地录屏 360P → 云端超分补帧"</strong>：旧机器负责采集/粗筛，云端负责增强。但需先确认硬件型号与算力，<code><span class="tag t-amber">待验证</span></code>。</p>
+<hr>
+<h2>五、与既有结论的关系（明确不推翻什么）</h2>
+<ul><li><strong>不推翻 V9 定位</strong>：二次腾飞是<strong>叙事包装</strong>，不改变"个人主体做部门级小单"的商业现实。</li><li><strong>不推翻 V1 红线</strong>：不采第三方日志，这条不因"废旧资产"叙事松动。</li><li><strong>不推翻 V10 解禁条件</strong>：任何"重启"仍要过 §2 解禁线。</li><li><strong>唯一实质推进</strong>：把"废旧"从形容词变成<strong>可盘点的资产清单</strong>（§三/§四）。</li></ul>
+<hr>
+<h2>六、下一步（须机主补的）</h2>
+<ol><li><strong>补硬件清单</strong>（§四），我才能判断"硬件二次腾飞"是否成立。</li><li>确认「新组件/协议」你指的是不是：模型无关 provider 层 + NAP schema + V/D/X 观测层（若是，§三已对上）。</li><li>确认这个叙事是否要<strong>替换</strong>参赛物料里的对外表述——<strong>替换须本人确认</strong>，本版不擅改。</li></ol>
+<hr>
+<p>*本文件为叙事草案，所有 <code>[待填]</code> 须机主补充；不构成对外承诺。*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>
