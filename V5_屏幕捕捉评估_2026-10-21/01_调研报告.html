@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>屏幕捕捉作为输入层：V5 调研报告</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>屏幕捕捉作为输入层：V5 调研报告</h1><div class="meta">研究日期：2026-10-21　|　版本：V5　|　上游：V1 可行性 · V2 技术专题 · V3 方案设计 · V4 数字资产管线</div></div></header>
+<div class="wrap">
+<blockquote><p><strong>一句话结论</strong>：屏幕捕捉在技术上成立，但它能替代的恰好是"已经有日志"的那类游戏；在真正需要它的游戏里，它拿不到 V4 管线要的东西。<strong>它不是第五条赛道，是管线的一个可选输入层，且只在自有/授权游戏上合法可用。</strong></p></blockquote>
+<hr>
+<h2>0. 承接与推翻</h2>
+<p>本轮不推翻前四版的任何商业结论。新增的变量是<strong>输入端</strong>，需要单独判一遍。</p>
+<div class="tw"><table><thead><tr><th>前序结论</th><th>来源</th><th>本轮是否改变</th><th>依据</th></tr></thead><tbody><tr><td>第三方游戏日志采集：不做（腾讯 7.3(4)、800 万判赔）</td><td>V1</td><td><strong>不变</strong></td><td>屏幕录制的法律风险不低于日志采集，见 §4</td></tr><tr><td>AI 内容卖流量：不做（爆款率 0.47%）</td><td>V1</td><td><strong>不变</strong></td><td>输入端改变，需求端没变</td></tr><tr><td>小说平台分发：不做（番茄拒签 16 万本）</td><td>V1</td><td><strong>不变</strong></td><td>同上</td></tr><tr><td>剧本是唯一交易出口（N\*=13 集）</td><td>V4</td><td><strong>不变</strong></td><td>同上</td></tr><tr><td>低分辨率生成 + 超分：做</td><td>V2</td><td><strong>不变</strong></td><td>与输入端无关</td></tr><tr><td>资产从多局聚合、产物从单局渲染</td><td>V4</td><td><strong>不变</strong></td><td>见 §7 的接口设计</td></tr></tbody></table></div>
+<p><strong>本轮真正新增的判断</strong>（三条，都是新的）：</p>
+<ol><li>屏幕捕捉的信息量由 <strong>UI 信息密度</strong>决定，不是一个固定值。同一个实验里从 67.4% 掉到 23.0%，只因为去掉了界面上的数值和代价文案。</li><li><strong>"犹豫时长"（dwell）在屏幕上不存在</strong>，任何视觉模型都拿不到。而这是"张力"唯一的量化来源。</li><li><strong>V4 的管线横跨两个信息源（日志 + 游戏元数据），屏幕只能覆盖其中一部分</strong>，所以"用屏幕替代日志"在原理上就不成立，只能"补充"。</li></ol>
+<hr>
+<h2>1. 先把想法拆成链</h2>
+<p>用户原始设想是一条七环链，任何一环断了整条就废：</p>
+<pre><code>①本地离线屏幕捕捉 → ②关键提点文档 → ③（或抓抖音视频）
+   → ④生成小说/剧本 → ⑤上番茄/起点 → ⑥转AI视频提示词 → ⑦抖音爆款变现</code></pre>
+<p>逐环判定（详细证据见后文各节）：</p>
+<div class="tw"><table><thead><tr><th>环节</th><th>判定</th><th>一句话依据</th><th>证据级别</th></tr></thead><tbody><tr><td>① 本地离线捕捉（技术）</td><td>✅ 成立</td><td>Qwen3-VL 8B 需 6GB 显存即可做截图理解</td><td><span class="tag t-blue">事实</span> 公开评测口径</td></tr><tr><td>① 做成通用剪辑工具</td><td>❌ 红海</td><td>Medal / Outplayed 免费，Eklipse 覆盖 1000+ 游戏</td><td><span class="tag t-blue">事实</span></td></tr><tr><td>② 生成"提点文档"</td><td>⚠️ 有差异但<strong>受信息上界限制</strong></td><td>现有工具只解决"剪哪段"，没人做"这段为什么重要"；但屏幕给不出因果，见 §6</td><td><span class="tag t-blue">事实</span>+[本文实测]</td></tr><tr><td>③ 抓抖音视频</td><td>❌ <strong>违法且必然被抓</strong></td><td>抖音 2026-04 暗水印写在码流里，官方明示二次录屏无法规避</td><td><span class="tag t-blue">事实</span></td></tr><tr><td>④ 画面 → 小说/剧本</td><td>⚠️ <strong>分叉</strong>：抄画面即侵权</td><td>最高法 2026-09 意见第十二条 + 已有 AI 漫剧判例</td><td><span class="tag t-blue">事实</span></td></tr><tr><td>⑤ 卖番茄/起点</td><td>❌</td><td>V1 已测：番茄拒签 16 万本</td><td><span class="tag t-blue">事实</span></td></tr><tr><td>⑥ 转 AI 视频提示词</td><td>✅ 技术通 / ❌ 变现</td><td>V4 已算：单条必亏、爆款率 0.47%</td><td><span class="tag t-blue">事实</span></td></tr><tr><td>⑦ 抖音爆款赚钱</td><td>❌</td><td>同 ⑥</td><td><span class="tag t-blue">事实</span></td></tr></tbody></table></div>
+<p><strong>结论：七环里 4 环已死、2 环有条件成立、1 环（②）要靠本次实验定量。</strong> 本次实验做的就是第 ② 环。</p>
+<hr>
+<h2>2. 问题重定义</h2>
+<p>原设想把屏幕捕捉当成"新的素材来源"。这个定位是错的，原因在 §3。</p>
+<p>正确的问法是：<strong>在 V4 的资产层已经能从日志拿到真值的前提下，屏幕捕捉还能补什么？</strong></p>
+<p>三个可能的答案，各自的成立条件不同：</p>
+<div class="tw"><table><thead><tr><th>定位</th><th>成立条件</th><th>判定</th></tr></thead><tbody><tr><td>A. 替代日志</td><td>屏幕信息 ⊇ 日志信息</td><td>❌ 原理上不成立（§7）</td></tr><tr><td>B. 补齐日志外的场景信息（镜头、构图、动作细节）</td><td>自有/授权游戏</td><td>✅ 成立，但价值有限</td></tr><tr><td>C. 给没有日志接口的游戏当兜底</td><td>自有/授权游戏 + UI 信息密度够高</td><td>⚠️ 条件苛刻（§6）</td></tr></tbody></table></div>
+<hr>
+<h2>3. 为什么"用屏幕替代日志"在原理上不成立</h2>
+<p>先看两者各有什么（本项目 V4 demo 的实证）：</p>
+<div class="tw"><table><thead><tr><th>信息</th><th>屏幕上有</th><th>日志里有</th><th>游戏元数据里有</th></tr></thead><tbody><tr><td>叙事文本 / 结果文本</td><td>✅</td><td>✅</td><td>✅</td></tr><tr><td>台词（说话人+内容）</td><td>✅</td><td>✅</td><td>✅</td></tr><tr><td>资源/关系<strong>当前值</strong></td><td>✅（HUD）</td><td>✅</td><td>✅</td></tr><tr><td>资源/关系<strong>变化量</strong></td><td>❌ 需跨帧相减</td><td>✅ 直接给出</td><td>❌</td></tr><tr><td><strong>犹豫时长 dwell_ms</strong></td><td>❌ <strong>完全没有</strong></td><td>✅</td><td>❌</td></tr><tr><td>变化<strong>原因</strong>（main/roll_pass/roll_fail）</td><td>❌</td><td>✅</td><td>✅</td></tr><tr><td>选项 ID、节点 ID</td><td>❌ 只有文案</td><td>✅</td><td>✅</td></tr><tr><td><strong>谁还活着</strong>（alive）</td><td>❌ 从不显示</td><td>✅</td><td>✅</td></tr><tr><td>严重度、是否转折点</td><td>❌</td><td>✅</td><td>❌</td></tr><tr><td>选项代价 hint</td><td>✅ 按钮上写着</td><td>⚠️ 有冗余副本</td><td>✅ <strong>管线读的是这份</strong></td></tr></tbody></table></div>
+<p><strong>一张表说清了三件事：</strong></p>
+<ol><li><strong>没有任何单一信息源是完备的。</strong> 屏幕缺 dwell/reason/id/alive；日志缺"画面里发生了什么"；元数据缺"玩家实际怎么选"。</li><li><strong>V4 管线实际横跨两个源</strong>（日志 + 元数据），不是只读日志。所以"屏幕替代日志"这个命题本身就问错了。</li><li><strong>hint 有两个 owner</strong> —— 这是工程问题。管线读的是 <code>NODES[..].options[..].hint</code>（元数据），而日志里 <code>decision.options_visible[].hint</code> 是冗余副本，管线从未读取。同一事实两个来源，会漂移。按 <code>code-engineering-standards</code> 的"每个事实只有一个 owner"，这处应当收敛。</li></ol>
+<blockquote><p>第 3 条不是理论推演。它是本次为了做实验去 grep <code>run_all.py</code> 时发现的：<code>alive</code>、<code>severity</code>、<code>branch</code>、<code>turn</code>、<code>ending</code> 五个字段<strong>在日志里存在但管线一次都没读过</strong>，<code>dwell_ms</code> 也只被透传到渲染简报、从未参与打分。</p></blockquote>
+<hr>
+<h2>4. 法律边界：不是灰色地带</h2>
+<h3>4.1 已有明确规则</h3>
+<p>2026 年 9 月 7 日，最高人民法院《关于依法审理涉人工智能纠纷案件的意见》第十二条（<span class="tag t-blue">事实</span>，公开检索；引用以此条要旨为准）：</p>
+<blockquote><p>使用者<strong>知道或者应当知道</strong>在先作品存在，利用人工智能生成与在先作品<strong>实质相似</strong>的作品且<strong>无合理抗辩理由</strong>，权利人请求承担侵权责任的，人民法院应予支持。</p></blockquote>
+<p>2026 年 10 月，天津和平区法院据此判了一起：被告把他人小说喂给 AI 生成漫剧发布，判侵权、删除、赔偿（<span class="tag t-blue">事实</span> 公开报道）。</p>
+<h3>4.2 分界线在哪</h3>
+<p><strong>不是"有没有录屏"，而是"最终文本与原作是否实质相似"。</strong></p>
+<div class="tw"><table><thead><tr><th>做法</th><th>判定</th><th>参照</th></tr></thead><tbody><tr><td>录游戏 → 写同一角色、同一情节的小说</td><td>❌ 侵权</td><td>甄嬛传案（游戏蹭人物关系判赔 5 万）；古龙案（判赔 231.8 万）</td></tr><tr><td>录游戏 → 只取<strong>结构</strong>（决策、代价、因果），写全新人物与表达</td><td>✅ 不构成实质相似</td><td>"思想不受保护"原则</td></tr><tr><td>录<strong>自己开发的游戏</strong> → 任意处理</td><td>✅ 自有著作权</td><td>—</td></tr><tr><td>录他人游戏 → 做解说/评测</td><td>⚠️ 需看是否构成合理使用，无统一标准</td><td><span class="tag t-amber">待验证</span></td></tr></tbody></table></div>
+<p>第二种正是 V4 在做的事。<strong>它不是规避手段，而是唯一干净的写法。</strong> 这也是为什么 V5 的结论必须写成"输入层"而不是"新赛道"：一旦定位成"录别人的游戏写小说"，法律上是死路。</p>
+<h3>4.3 抖音那一环为什么直接删</h3>
+<p>抖音 2026 年 4 月起暗水印全量上线（<span class="tag t-blue">事实</span>，公开规则页）。关键点：</p>
+<ul><li>水印写在<strong>视频码流</strong>里，不是画面角标，裁不掉</li><li>官方规则原文：「录屏讲解/课程剪辑：录屏他人平台内容自带水印，<strong>100% 违规</strong>」</li><li>明确列举「裁剪、镜像、抽帧、压缩转码、滤镜、调色变速、<strong>二次录屏</strong>」均无法破坏</li></ul>
+<p><strong>所以"抓抖音视频"这一环不需要讨论可行性，它在规则上是零容忍、申诉不受理。</strong> 本报告后续不再考虑该环节。</p>
+<hr>
+<h2>5. 技术可行性：够用，但本机不够</h2>
+<h3>5.1 模型侧够用</h3>
+<p>Qwen3-VL-8B 级别模型：约 6GB 显存可跑，截图理解与中文 OCR 在公开评测中接近可用水平，原生支持视频理解（<span class="tag t-blue">事实</span> 公开评测口径，具体分数未逐条复核 → 标 <span class="tag t-amber">待验证</span>）。</p>
+<p><strong>判定：模型能力不是瓶颈。</strong> 真正的问题是"屏幕上有没有那个信息"，而不是"模型读不读得出来"。</p>
+<h3>5.2 本机不够</h3>
+<p>实测环境：<code>NVIDIA GeForce GTX 1650, 4096 MiB</code>，未安装 torch（<code>ModuleNotFoundError: No module named 'torch'</code>）（<span class="tag t-blue">事实</span> 本机实测）。</p>
+<p>8B 模型需求 6GB &gt; 本机 4GB。可以 CPU offload 跑，但速度会掉到不可用（未实测，<span class="tag t-purple">推断</span>）。</p>
+<p><strong>这是本次实验必须换方法的原因</strong>，不是偷懒：硬件跑不了，硬跑出来的数字也不可信。</p>
+<h3>5.3 换的方法：理想 OCR 上界</h3>
+<p><strong>论证</strong>：设真 VLM 的输出为 $M$，理想 OCR（100% 准确读取屏幕全部文本）为 $O$。在"只使用屏幕信息"的约束下，$M \le O$，因为 VLM 必然引入 OCR 错误、漏读、以及对画面中不存在内容的幻觉。</p>
+<p>所以：<strong>若 $O &lt;$ 判定线，则 $M &lt;$ 判定线必然成立。</strong> 这是单向推理，逻辑上安全。</p>
+<p><strong>一个必须说清的 caveat</strong>：VLM 可能凭"先验知识"补出屏幕外的信息（比如认出这是某知名游戏、记得剧情）。这会让 $M$ 在某些字段上"超过" $O$。但那是"记得"，不是"捕捉"：</p>
+<ul><li>对<strong>原创/自有游戏</strong>完全不适用（模型没见过）</li><li>无法验证、无法追责，属于幻觉风险</li><li>对"抄知名游戏"这条侵权路径倒是有效 —— 但那正是 §4.2 判死的路</li></ul>
+<p><strong>所以这个 caveat 不改变结论，反而强化了它。</strong></p>
+<hr>
+<h2>6. 本次实测的核心发现</h2>
+<p>完整方法与数据见 <code>02_验证实验.md</code>，这里只列结论。实验用 V4 的《七日·柳驿》定稿局（46 条事件、5 个决策点），真实 DOM 渲染抓 11 帧屏幕，与日志逐字段比对。</p>
+<h3>发现 1：召回率不是一个数，是 UI 信息密度的函数</h3>
+<div class="tw"><table><thead><tr><th>界面形态</th><th>直接可读</th><th>可读+可推断</th><th>13 类核心字段覆盖</th></tr></thead><tbody><tr><td>A0 完整界面（选项带代价文案 + 资源/关系数值）</td><td>31.1%</td><td><strong>67.4%</strong></td><td>11/13</td></tr><tr><td>A1 去掉代价文案</td><td>29.3%</td><td>65.6%</td><td>11/13</td></tr><tr><td>A2 去掉资源/关系数值</td><td>16.7%</td><td><strong>24.8%</strong></td><td>5/13</td></tr><tr><td>A3 无代价文案 + 无数值（≈叙事/动作 3A 游戏）</td><td>14.8%</td><td><strong>23.0%</strong></td><td>5/13</td></tr><tr><td>A4 只剩叙事正文（≈纯过场/播片）</td><td>13.0%</td><td>19.6%</td><td>3/13</td></tr><tr><td>B0 对照组：加上右栏遥测流（作弊）</td><td>51.1%</td><td>73.7%</td><td>13/13</td></tr></tbody></table></div>
+<p><strong>关键在 A0 → A3 这一跳：67.4% → 23.0%。</strong> 唯一变化是把界面上的数值和代价文案去掉。</p>
+<p>而 A0 那种界面（把资源数值、关系数值、每个选项的代价都写在屏幕上），恰恰是<strong>文字/数值驱动的策略游戏</strong> —— 这类游戏<strong>本来就有日志</strong>。3A 叙事游戏、动作游戏，界面只有一个血条和一句字幕，就是 A3/A4。</p>
+<p><strong>这就是本报告开头那句话的由来：它有用的地方你不需要它，你需要的地方它没用。</strong></p>
+<h3>发现 2：<code>dwell_ms</code> 是屏幕捕捉的结构性盲区</h3>
+<p>犹豫时长在屏幕上<strong>没有任何直接信号</strong>。理论上可用"画面静止时长"推断，但：</p>
+<ul><li>有持续动画（本 demo 的飘雪 canvas）就失效</li><li>玩家可能在看手机，静止 ≠ 思考</li></ul>
+<p>而在 A0 到 A4 的<strong>所有</strong>场景里，<code>dwell_ms</code> 都是 X（不可观测）。</p>
+<p>这条重要，因为"张力/我犹豫了多久"是解说和二创最有感染力的素材。屏幕永远拿不到。</p>
+<h3>发现 3：连"不可逆"都推不准</h3>
+<p>3 条 <code>irreversible</code> 事件，逐条核对屏幕原文：</p>
+<div class="tw"><table><thead><tr><th>日志</th><th>屏幕</th><th>判定</th></tr></thead><tbody><tr><td>马厩被拆，老马<strong>当夜</strong>冻死</td><td>老马是<strong>第二天早上</strong>硬掉的</td><td>⚠️ 能推出"马死了"，但时间对不上</td></tr><tr><td>韩七右手<strong>筋被咬断</strong>，此后<strong>不能再拉弓</strong></td><td>右手垂着，血顺着袖口往下滴</td><td>❌ 只说"受伤"。"不可逆"正靠"不能拉弓"这点，画面上没有</td></tr><tr><td>药箱<strong>从此是空的</strong></td><td>空药箱…以后谁再病，就只能看着了</td><td>✅ 对白直接点明</td></tr></tbody></table></div>
+<p><strong>3 条里 2 条能推、1 条推不出，而且推出来的细节有错。</strong></p>
+<p>这不只是"召回率低"，而是<strong>推断会产生看起来对、实际错的结论</strong> —— 对资产层（<code>behavior_evidence</code> 要求挂真实事件 ID）来说，这种错误比缺失更危险。</p>
+<h3>发现 4（副产品）：日志里有一半字段没人用</h3>
+<p>为了核对"V4 到底消费哪些字段"，我 grep 了 <code>run_all.py</code>：</p>
+<ul><li><strong>完全未被消费</strong>：<code>alive</code>、<code>severity</code>、<code>branch</code>、<code>turn</code>、<code>ending</code>、<code>prior_decisions</code>、<code>session_start.*</code></li><li><strong>只透传未参与计算</strong>：<code>dwell_ms</code>（写进渲染简报，但戏剧性五维 conflict/turn/cost/relchg/irrev 都不用它）</li><li><strong>同一事实两个 owner</strong>：<code>hint</code> 同时存在于游戏元数据和日志副本，管线读元数据</li></ul>
+<p><strong>这说明"日志字段完备"不等于"管线真的用"。</strong> 之前 V4 报告里"日志 → 资产"的链路看起来完整，实际有相当一部分是"记下来但没用"。这不算缺陷（记录成本低、未来可能用），但不能拿它当"信息充分"的证据。</p>
+<hr>
+<h2>7. 定位：输入层，不是赛道</h2>
+<h3>7.1 该做什么</h3>
+<p><strong>把屏幕捕捉接成 S0 的一个可选输入源，只用于"画面注脚"：</strong></p>
+<div class="tw"><table><thead><tr><th>用途</th><th>输出</th><th>谁消费</th></tr></thead><tbody><tr><td>镜头/构图描述</td><td>每个 beat 对应镜头的景别、机位、画面元素</td><td>S5 视频分镜（现在只能靠文字想象）</td></tr><tr><td>动作细节</td><td>角色姿态、动作序列（用于动画关键帧参考）</td><td>S5 分镜 / 视频</td></tr><tr><td>场景美术风格</td><td>色调、光照、材质（用于风格一致性）</td><td>NAP 的 <code>L6_render</code></td></tr></tbody></table></div>
+<p><strong>这三个用途都只消费"画面表层"，不需要因果推理 —— 正好是屏幕擅长的。</strong> 不用它去推"为什么""代价是多少""他心里怎么想"。</p>
+<h3>7.2 接入条件（三个必须同时满足）</h3>
+<ol><li><strong>游戏是自有或已获授权</strong>（法律前提，不可绕过）</li><li><strong>该游戏没有可用日志接口</strong>（否则日志优先，屏幕只做补充）</li><li><strong>需要画面级信息</strong>（分镜、美术、动作）<strong>而不是因果信息</strong></li></ol>
+<p>三条同时成立的场景非常少。这就是为什么它是"可选输入层"而不是"必备环节"。</p>
+<h3>7.3 触发条件与止损线</h3>
+<div class="tw"><table><thead><tr><th>动作</th><th>触发条件</th><th>止损线</th></tr></thead><tbody><tr><td>真的接一个视觉模型进 S0</td><td>已有自有游戏 + 需要分镜级画面描述</td><td>人工写分镜描述的时间 &lt; 跑模型 + 校对的时间 → 不做</td></tr><tr><td>做通用录屏工具</td><td><strong>不触发</strong>（红海 + 法律风险）</td><td>—</td></tr><tr><td>做"提点文档"产品</td><td>只服务自有游戏</td><td>无法向第三方游戏提供（法律）</td></tr></tbody></table></div>
+<hr>
+<h2>8. 三栏结论</h2>
+<h3>成立</h3>
+<ul><li>本地离线截图理解在技术上可行，模型侧不是瓶颈 <span class="tag t-blue">事实</span></li><li>屏幕能提供日志拿不到的画面层信息（镜头、构图、动作、美术）[推断，未实测]</li><li>对自有/授权游戏，"录屏 → 结构 → 新表达"法律路径干净 [事实，依最高法第十二条要旨]</li></ul>
+<h3>不成立</h3>
+<ul><li><strong>"用屏幕替代日志"</strong>：原理上不成立，两者信息集不互相包含 [本文实测]</li><li><strong>对 UI 稀疏的游戏（3A 叙事/动作）用屏幕反推决策结构</strong>：13 类核心字段只覆盖 5 类，且全是文字类，状态与因果全灭 [本文实测]</li><li><strong>抓抖音视频再加工</strong>：规则零容忍，暗水印在码流层 <span class="tag t-blue">事实</span></li><li><strong>做成通用录屏工具</strong>：免费竞品已覆盖 <span class="tag t-blue">事实</span></li><li><strong>录他人游戏写小说去卖</strong>：已有判例，落在"实质相似"里 <span class="tag t-blue">事实</span></li></ul>
+<h3>未知</h3>
+<ul><li>真 VLM（Qwen3-VL-8B）在本任务上的实际召回率 —— <strong>本机 4GB 显存跑不了，未测</strong> <span class="tag t-red">未知</span></li><li>视觉模型对<strong>画面层</strong>（镜头、构图、美术）的实用性：本次只测了文本可观测性，没测画面描述质量 <span class="tag t-red">未知</span></li><li>哪些具体游戏属于"UI 信息密度高"：本次只测了 1 个自研 demo（n=1），不可外推 <span class="tag t-red">未知</span></li><li>用"画面静止时长"推断 dwell 的可行性：有持续动画即失效，未量化 <span class="tag t-red">未知</span></li></ul>
+<hr>
+<h2>9. 一句话交代</h2>
+<p><strong>这个想法的技术部分是真的，商业部分不真 —— 而它最有价值的部分（反推因果）恰恰是它做不到的。</strong></p>
+<p>真正值得留下的只有一句话：<strong>屏幕捕捉可以当画面的注脚，不能当结构的来源。</strong> 结构必须来自日志或游戏元数据。</p>
+<p>如果以后真要做，第一步不是写采集程序，而是<strong>先确认目标游戏是不是你自己的</strong>。</p>
+<hr>
+<p>*报告版本：V5.0　|　日期：2026-10-21　|　配套实验：<code>02_验证实验.md</code>、<code>exp/</code>*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06_合规与自媒体分发</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>06_合规与自媒体分发</h1><div class="meta">test</div></div></header>
+<div class="wrap">
+<p><strong>版本</strong>：V7.0（2026-11-09） <strong>作者</strong>：compliance-officer（合规官 / 平台分发负责人） <strong>上游</strong>：<code>V1_可行性研判_2026-10-17</code>、<code>V4_数字资产管线_2026-10-18</code>、<code>V5_屏幕捕捉评估_2026-10-21</code>、<code>V6_视觉模型选型_2026-11-09</code> <strong>方法</strong>：求是研究法（<code>.workbuddy/skills/grounded-research/SKILL.md</code>） <strong>平台规则查询日期</strong>：2026-11-08 / 2026-11-09。所有平台规则均为该日期口径，平台规则变动频繁，超过 30 天未复核即视为失效。</p>
+<hr>
+<h2>结论先行（五句话）</h2>
+<ol><li><strong>V4 的 7 条红线不够用，必须扩到 23 条。</strong> V4 §8.2 只覆盖了"输入端授权 + AI 标识 + 备案 + 声音 + 未成年人 + 数据保留"六件事，漏掉了<strong>分发端的三条致命项</strong>（6 类必选标签是发布必经环节、AI 微短剧每集都要标、<strong>音乐授权是限平台的，一稿多发即超授权</strong>），以及<strong>跨境数据</strong>和<strong>模型商用条款</strong>这两条会让合同直接失效的项。</li></ol>
+<ol><li><strong>本项目最容易被忽略的红线，不在法条里，在平台标签里。</strong> 2026 年中央网信办推的 6 类必选标签（含有 AI 生成内容／含有虚构演绎内容／含有营销信息／内容为转载／内容为个人观点／无需标注）是<strong>发布必经环节</strong>——不选不能发。这条比"限流"严厉得多，是硬闸门。V4 完全没提。</li></ol>
+<blockquote><p><strong>⚠️ 2026-11-09 核实后的精确口径（这处我前几版写得过强，已改）</strong>：官方可核实的是「<strong>标注不吃亏、漏标吃亏</strong>」，<strong>不是"标注换流量"</strong>。抖音 2026-09-03 一周年公告全文只讲弹窗强提示、补标、治理违规，<strong>无任何加权表述</strong>；"合规 AI 内容专属流量池"这一措辞在官方公告中<strong>检索零命中</strong>，降级为 <code>[待验证·官方无据]</code>。<strong>对本项目结论无影响</strong>——我们做销售物料，KPI 是询盘/订单，不依赖算法加权；而"漏标会被降权/下架/封号"是确证的，所以必须标。</p></blockquote>
+<ol><li><strong>NAP v0.1 的 <code>ai_label.implicit.c2pa</code> 停在 <code>"pending"</code>，这是一个已知的不合规状态，必须改。</strong> 隐式标识是<strong>强制性国标</strong>要求，不是可选增强项：元数据字段名必须含 "AIGC" 标识符号，须含 AI 生成确认状态、生成服务提供方、内容传播平台名称、唯一编号、数字签名或哈希。C2PA 只是其中一种实现，不能替代国标字段。字段级规范见 §2.4。</li></ol>
+<ol><li><strong>护城河与合规不是对立关系——《标识办法》第九条给了合法解。</strong> 完整版物料公开发布会暴露角色视觉方案（V4 §9.4："只能保住一样东西就保住 <code>behavior_evidence</code>"），但第九条允许在<strong>买方书面申请 + 协议明确其标识义务 + 日志留存 ≥6 个月</strong>三条件齐备时，私下交付不含显式标识的生成合成内容。<strong>所以公开轨只发脱敏 teaser，完整版走私下交付——两条轨的标识义务不同</strong>（§2.7）。⚠️ 但第九条针对的是"用户—服务提供者"关系，我们的 B 端买方是否属该语境法条未明说，<strong>保守做法是私下交付也照常带显式标识</strong>。</li></ol>
+<ol><li><strong>自媒体分发在本项目里是"销售物料渠道"，不是"收入渠道"——而"零粉丝门槛的官方变现池"确实存在，只是不在本项目的资产线上。</strong> V1 提到的三大游戏官方激励计划（率土星推 / PUBG 生态激励 / 蛋仔分成）本项目一个都申请不了（素材前提是"该款游戏的内容"，我们做自研游戏日志）。但<strong>抖音「游戏发行人计划」是 0 粉可接的</strong>（strategy-analyst 补，我已复核）——<strong>它卖的是"帮别人的游戏买量"的现金流，不产生任何 NAP 资产复用，且 AI 生成游戏画面属虚假宣传</strong>。所以它归"账二"，不占主线产能（§5.1b）。</li></ol>
+<hr>
+<h2>一、全链路合规红线表（23 条）</h2>
+<h3>1.1 输入端：来源授权与"复制"的边界</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>红线内容</th><th>依据（法条/规则原文 + 来源）</th><th>落地方式（管线字段 / 闸门）</th><th>违规后果</th><th>等级</th></tr></thead><tbody><tr><td>R1</td><td>只采三类源：自研游戏 / 书面授权 / 公开领域开源</td><td>腾讯游戏用户协议 7.3(4) 禁止对"软件运行过程中释放到任何终端内存中的数据、客户端与服务端交互数据"进行复制、挂接或创作衍生作品；网易协议定义"未经许可的第三方软件"含"辅助性质外挂"，处罚含永久封号（V1 §1）</td><td><code>S0</code> 授权闸门：<code>provenance.capture_method</code> ∈ {<code>self_build</code>,<code>written_auth</code>,<code>public_domain</code>}，无值即拒绝进入管线；<code>written_auth</code> 必须附授权书扫描件（含范围/地域/期限/是否独家/<strong>是否可用于生成衍生内容</strong>）</td><td>永久封号 + 厂商诉讼 + 下架产品</td><td>🔴 致命</td></tr><tr><td>R2</td><td>屏幕录制第三方游戏画面 = 复制游戏连续画面，不因"录的是我打的"而免责</td><td>《著作权法》第 3 条第 (6) 项（视听作品）；某法院裁判认定游戏连续动态画面整体构成视听作品，玩家操作"属于对既有表达可能性的调用，而非新的独创性表达"，通常不因操作成为画面作者（俞强律师引裁判，66law）</td><td><code>S0</code> 屏幕捕捉输入层<strong>硬性前置三条件</strong>（V5 §7.2）：①游戏自有或已授权 ②该游戏无日志接口 ③只需画面级信息。三者缺一不得接入</td><td>腾讯诉火山小视频案判赔 800 万；网易诉《梦幻西游》直播案 4 倍惩罚赔偿（V1 §1）</td><td>🔴 致命</td></tr><tr><td>R3</td><td>画面占比与"市场替代"是合理使用的实际判定线，与"解说占比"无关</td><td>《梦幻西游 2》案二审审判长：合理使用不成立的三条理由——商业营利目的、使用比例超出合理限度、对许可使用市场造成实质损害；"判游戏直播侵权不看你说了多少话，看你替代了多少原作"</td><td><code>S5</code> 视频渲染器：<strong>禁止输出含第三方游戏画面的产物</strong>。若授权书允许引用画面，则 <code>L7.derivatives</code> 必须记录"引用片段总时长 / 占成片比例 / 授权出处"三项，任一缺失即不发布</td><td>删除视频、赔偿损失、公开道歉、账号受限（efusc 判例综述）</td><td>🔴 致命</td></tr><tr><td>R4</td><td>不得抓取他人平台视频二次加工</td><td>抖音 2026-04 暗水印全量上线，写在<strong>码流</strong>里非画面角标，裁不掉；官方规则原文列举裁剪、镜像、抽帧、压缩转码、滤镜、调色变速、<strong>二次录屏</strong>均无法破坏；"录屏讲解/课程剪辑：录屏他人平台内容自带水印，<strong>100% 违规</strong>"（V5 §4.3）</td><td><code>S0</code> 输入源白名单不含 <code>screen_recording_of_platform_content</code>；无此枚举值即拒绝</td><td>零容忍、申诉不受理；被纳入「未进行 AI 标识」/搬运治理</td><td>🔴 致命</td></tr><tr><td>R5</td><td>玩家数据 = 个人信息；<code>player_id</code> 必须假名化；个性化叙事需单独同意</td><td>《个人信息保护法》第 28–30 条：处理敏感个人信息须取得<strong>单独同意</strong>并告知必要性与影响；第 31 条：不满 14 周岁须父母同意</td><td><code>S0</code> 埋点最小字段集：<code>ts, player_id(假名化), session_id, event_type, context, build_version</code>；<code>provenance.consent_ref</code> 必填；未成年人不采集，涉及则须可验证家长同意</td><td>行政处罚 + 信任崩塌；一旦要卖资产包给厂商，<strong>买方的合规尽调第一问就是这条</strong></td><td>🟠 严重</td></tr><tr><td>R6</td><td>数据出境 = 调境外模型即出境</td><td>《个人信息保护法》第 38 条（安全评估／认证／标准合同三选一）、第 39 条（<strong>单独同意</strong>，不得与其他处理活动捆绑、不得"一揽子"授权）；网信办《数据出境安全管理政策法规问答》（2026-07-28）</td><td><code>S1</code> 视觉模型选择加一道<strong>管线闸门</strong>：<code>data_outbound.compliance_ref</code> 必填——境内模型填"境内无需申报"，境外模型填标准合同备案号或评估结论；V6 推荐主力 Gemini 3.1 Flash-Lite（<strong>境外</strong>），必须单独处理</td><td>十万至百万元罚款；标准合同未在生效后 10 个工作日内备案；境外接收方不明则同意无效</td><td>🟠 严重</td></tr></tbody></table></div>
+<h3>1.2 文本端：标识与备案</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>红线内容</th><th>依据</th><th>落地方式</th><th>违规后果</th><th>等级</th></tr></thead><tbody><tr><td>R7</td><td>AI 生成合成内容<strong>必须</strong>加显式 + 隐式双标识</td><td>《人工智能生成合成内容标识办法》（国信办通字〔2025〕2 号，2025-03-07 发布，2025-09-01 施行）第 3 条（定义）、第 4 条（显式标识逐媒介要求）、第 5 条（隐式标识）、第 10 条（用户主动声明义务 + 不得恶意删除篡改伪造隐匿）、第 14 条（施行日）</td><td><code>L0.ai_label</code> 必填且<strong>渲染时自动注入</strong>；<code>S5</code> 出口渲染器必须在产物生成时注入，不得后补</td><td>依《生成式人工智能服务管理暂行办法》未标识最高可处 10 万–100 万元罚款；平台三阶梯处置：下架+限流 → 限制发布+暂停推荐 → 封号+全网黑名单</td><td>🔴 致命</td></tr><tr><td>R8</td><td>微短剧<strong>先备案后上线</strong>；未取得许可证/批准文件/节目编号不得播出</td><td>《微短剧发展管理办法》（总局令第 16 号，2026-07-30 公布，2026-09-01 施行）§2 定义、§17 审核许可、§27 上线标注、§34 AI 标识；§25 列 11 条内容红线；§28 推广信息须与内容相适配</td><td><code>L7.derivatives[].compliance.micro_drama</code> 必填：<code>{class: 一/二/三类, filing_no, platform, filed_at}</code>。<strong>判定口径</strong>：不看横竖屏、不看单集多集，看"有没有完整连续的故事形态"（广东省广播电视局政策解读）。故本项目的<strong>解说产物与 60 秒视频</strong>若具备主线+连续情节+突出角色，即落入微短剧定义 → 走三类（平台自审 + 节目编号）</td><td>无编号不得播出、不得参评；抖音侧"新增剧目发布过程中需填写备案材料，否则无法发布"</td><td>🔴 致命</td></tr><tr><td>R9</td><td>三类微短剧（AI 剧投资 &lt;30 万）个人可申报，主体门槛 ≠ 内容门槛</td><td>《管理提示（微短剧分类分层标准）》（总局网络视听司 2026-08-17）：AI 微短剧 &lt;30 万为三类；云南广电局 2026-10-10 公开答复：以个人形式申报投资额度较低且一般题材的 AI 微短剧，可按三类要求自行选择符合条件的播出平台（红果/B站/抖音/快手/小红书）做内容审核与上线备案；甘肃同口径</td><td><code>S0</code> 立项阶段先算<strong>投资额度</strong>（含人力折算），决定一类/二类/三类；本项目若投入 &lt;30 万且一般题材 → 三类，<strong>无需《广播电视节目制作经营许可证》</strong>，这是个人唯一合法入口</td><td>走错通道 = 材料被退回、时间浪费；走一类需持广播证（法人+3 名影视编导人员+固定办公场地，审批 15–20 工作日）</td><td>🟠 严重</td></tr><tr><td>R10</td><td>推广信息（标题、简介、评论区话术、切片字幕）不得违反 11 条内容红线</td><td>《办法》§25（禁歪曲革命文化、丑化英烈、宣扬拜金奢靡、渲染暴力恐怖、侵害未成年人、传播历史虚无主义等 11 类）；§28 推广信息须与内容相适配</td><td><code>S5</code> 解说/视频产物的<strong>标题与简介</strong>进入同一套 LLM 审核闸门；输出后必须人工过一遍 §25 清单</td><td>平台处置 + 行政处罚；2026-04 AI 漫剧治理先例已下架逾期未备案作品</td><td>🟠 严重</td></tr></tbody></table></div>
+<h3>1.3 影像端：肖像、模型条款</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>红线内容</th><th>依据</th><th>落地方式</th><th>违规后果</th><th>等级</th></tr></thead><tbody><tr><td>R11</td><td>不使用真人脸；换脸 = 刑责级风险</td><td>《民法典》第 1019 条（禁止以信息技术手段伪造侵害肖像权）；清朗行动已把"AI 换脸"列为四类重点打击对象，触碰即封号</td><td><code>L2_character.views</code> 只允许<strong>生成式原创角色</strong>（NAP v0.1 的 <code>hanqi</code>/<code>liuniang</code>/<code>ashi</code> 均为虚构角色，合规）；若任何环节引入真人参考图，<code>L6_render.refs</code> 必须记 <code>license_ref</code></td><td>封号 + 移交公安；徐州案判赔 15 万并在快手账号首页连续十日刊登致歉声明</td><td>🔴 致命</td></tr><tr><td>R12</td><td><strong>模型商用条款逐工具差异，不是一句"生成内容归我"</strong></td><td>即梦：用户协议 9.2 称输入与生成内容知识产权归用户，但 5.3(7) <strong>禁止未经书面授权的销售或商业使用</strong>；付费服务协议 6.5(2) 禁止用付费服务获利（除该付费服务明示允许商用）——会员权益是"去水印 + 视频延长"，<strong>不是商用许可</strong>。火山方舟：3.1 明确"商业使用服务或直接或间接从服务中获取收益，须获火山引擎事先书面许可"。BytePlus ModelArk：5.3 输出为客户数据、IP 归客户，但<strong>不得转售或独立提供该服务</strong>，且不得删除/遮挡任何 AI 生成水印或标识元数据 ⚠️ 条款号引自第三方条款分析（seed-video.com 2026-11 核验）与 noobclaw 2026-10-31 App 页面比对，<strong>未见条款原文，标 <code><span class="tag t-amber">待验证</span></code>，落地前须以 App 内协议原文与付款页为准</strong></td><td><code>L6_render.model_registry</code> 扩字段：<code>{tool, plan_tier, commercial_use: yes/no/conditional, written_auth_ref, terms_version_date, watermark_removal_allowed}</code>。<strong>免费版即梦=不可商用</strong>；本项目若要在抖音挂广告/接商单，属"商业使用"，必须持<strong>书面授权</strong>或改用已明示可商用的付费/API 通道</td><td>合同违约：内容被下架、收入被追回、被要求赔偿；模型方对生成内容不提供侵权兜底（Adobe/OpenAI 有赔偿承诺，Midjourney/即梦无）</td><td>🔴 致命</td></tr><tr><td>R13</td><td>不得删除、遮挡、篡改 AI 标识与水印</td><td>《标识办法》第 10 条；BytePlus GenAI Acceptable Use Policy（2026-07-11）重申禁止移除版权通知、水印、标识、元数据；抖音对"故意规避 AI 标识"开展主动治理</td><td>渲染器<strong>技术性禁止</strong>对成片做去水印/裁切 AI 标识/元数据剥离；<code>S5</code> 输出后做一次自动校验（见 §2.4 检查脚本）</td><td>平台主动治理 + 账号处置；BytePlus 侧构成违约</td><td>🟠 严重</td></tr></tbody></table></div>
+<h3>1.4 音频端：声音克隆与音乐版权</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>红线内容</th><th>依据</th><th>落地方式</th><th>违规后果</th><th>等级</th></tr></thead><tbody><tr><td>R14</td><td>声音克隆必须有<strong>本人书面授权</strong>，"我录的"不等于"我用"</td><td>《民法典》第 1023 条第 2 款：对自然人声音的保护参照适用肖像权规定，<strong>以可识别性为前提</strong>。杭州滨江法院（2026-07）：AI 化后声音仍与本人语调、发音风格高度一致、可被公众识别 → 落入声音权益保护范围；公司明知需另行授权付费仍未获知情同意，构成侵权，判赔 2 万元 + 书面道歉。上海一中院（2026-09）首例 AI 合成语音案判赔 5 万元</td><td><code>L2_character.voice</code> 扩字段：`{voice_id, timbre, rate, catchphrase[], source: synthetic</td><td>cloned, license_ref, license_scope}<code>。<strong>cloned 一律须 </code>license_ref` 非空</strong>，且授权书须写明"可用于生成衍生内容 + 商用 + 地域 + 期限"</td><td>停止侵权 + 赔偿 + 道歉；最高法已把李某瑾被仿冒带货案列为<strong>网络法治典型案例</strong></td><td>🔴 致命</td></tr><tr><td>R15</td><td>知识产权授权<strong>不当然包含人格权授权</strong></td><td>杭州滨江法院：用人单位对工作录音享有的著作权/知识产权归属约定，不包含人格权益，不能解释为员工对人格权的放弃或商业使用的概括授权</td><td><code>voice.license_ref</code> 的授权书模板必须<strong>单列人格权授权条款</strong>，不能只写"录音制品著作权归甲方"</td><td>同上，且授权链条可能被认定为无权处分</td><td>🟠 严重</td></tr><tr><td>R16</td><td>AI 音乐：不得克隆在世歌手声纹；被授权（licensed）模型的商用权 ≠ 训练数据干净</td><td>《民法典》1023 条同上；邓紫棋工作室针对高仿 AI《泡沫》全网举报下线；周深 2026-04 为新歌设置"严禁任何 AI 训练、模仿与生成"字幕声明；国家版权局"剑网 2026"将 AI 版权列为重点治理，坚持"先授权、后训练"</td><td><code>audio</code> 层：只使用①持商用授权的曲库曲目②自研/委托创作③平台明确标注"AI 音乐可商用"的生成服务（如与华纳有授权协议的 Suno 模型体系）。<strong>禁用</strong>任何"模仿某歌手声线"的 TTS 音色</td><td>通报下架、赔偿、账号封禁；海外发行另受 EU AI Act 2026-08-02 起的机器可读标记义务约束</td><td>🟠 严重</td></tr></tbody></table></div>
+<h3>1.5 分发端：平台标注、原创性与音乐授权链</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>红线内容</th><th>依据</th><th>落地方式</th><th>违规后果</th><th>等级</th></tr></thead><tbody><tr><td>R17</td><td><strong>6 类必选标签是发布必经环节</strong>（V4 完全没有这一条）</td><td>中央网信办 2026-03 指导 12 家平台（抖音、快手、腾讯、小红书、B站、微博、淘宝、京东、拼多多、支付宝、美团、百度）先行先试；2026-05 部署全面推行，平台须提供 6 类"必选标签"：<strong>含有虚构演绎内容／含有 AI 生成内容／含有营销信息／内容为转载／内容为个人观点／无需标注</strong>；发布者必须从必选标签中选一项才能发布；存量内容分批回溯补标</td><td><code>S5</code> 产物的 <code>publishing.tags</code> 字段必须含 6 类标签之一 + 若为 AI 必含"含有AI生成内容"；<strong>本项目解说与视频是"AI 生成 + 虚构演绎"双属性</strong> → 需勾选两项（平台是否允许多选 <code><span class="tag t-amber">待验证</span></code>，需实测）</td><td>无法发布（硬闸门）；存量不补标 → 补标或下架，并教育警示</td><td>🔴 致命</td></tr><tr><td><strong>R18</strong></td><td>平台原创性认定：不是"我用了 AI"，是"我有没有人工修改痕迹"</td><td>⚠️ <strong>2026-11-09 核实修正</strong>：<strong>"合规 AI 内容专属流量池"未见于抖音官方公告，但见诸主流媒体报道</strong>——中国城市报 2026-09-01《抖音突发算法错乱，客服回应》原文："今年 6 月 15 日，抖音调整 AI 视频流量分发规则，<strong>设立合规 AI 内容专属流量池</strong>，对<strong>做好 AI 痕迹显性标注</strong>的创作者给予额外自然流量，对<strong>批量套用模板</strong>的劣质 AI 视频进行限流" <code>[事实·中国城市报 2026-09-01 引抖音 2026-06-15 分发规则调整]</code>。<strong>抖音官方侧已确证的是标识侧机制</strong>：AI 内容标识功能、AI 内容元数据读写、<strong>AI 生成内容检测模型矩阵</strong>、<strong>"自主声明"入口前置到投稿一级页面</strong>、<strong>新增"未进行 AI 标识"投诉分类</strong>、平台对未主动标识内容<strong>主动补充显式标识</strong>、历史投稿<strong>回溯补标</strong> <code>[事实·抖音 2026-08-31 一周年公告]</code>。<strong>"人工修改痕迹"与"低质限流三类"口径成立</strong></td><td><code>S5</code> 强制产出"人工修改痕迹"：<code>L7_derivatives[].human_edit</code> 字段记录改了什么（脚本重写/镜头重排/文案改写/补录旁白）。<strong>低质限流三类须一律规避</strong>：①全程 AI 无修改 ②不同账号结构雷同只微调文案换 BGM ③取用未授权公开 AI 素材</td><td>进低流量分发池，基础曝光大幅减少；纯 AI 矩阵号账号权重持续下跌；平台判定低质营销号</td><td>🔴 致命</td></tr><tr><td><strong>R19</strong></td><td><strong>音乐/音效授权链是"限平台"的——一稿多发会超授权</strong></td><td>剪映《商用音乐说明》原文：<strong>"包含上述来源音乐或声音的任何视频只能分发、共享和发布到剪映、抖音上（'许可平台'）"</strong>。即用剪映/抖音曲库音乐做的视频，<strong>搬到视频号/B站/YouTube 即超出授权链</strong></td><td><code>S5</code> 音乐资产必须记 <code>music_license{ source, platform_scope[], commercial_use, license_ref }</code>，<code>platform_scope</code> 为<strong>枚举列表</strong>而非布尔值。<strong>渲染器按目标平台过滤</strong>：<code>platform_scope</code> 不含目标平台 → 该平台版必须换曲或用买断素材。此项直接推翻"一份母版多平台通发"的默认假设（见 §4.9）</td><td>超出授权链 = 音乐版权侵权；平台侧下架 + 静音处理；换用跨平台授权库后<strong>成本跳档</strong>（剪映曲库 ¥0 vs Epidemic/Artlist 商用音乐库 Pro 档 $16.99/月起 <code><span class="tag t-amber">待验证</span></code>）</td><td>🟠 严重</td></tr><tr><td><strong>R20</strong></td><td><strong>反指纹/去检测器 ≠ 规避 AI 标识——两者不能混</strong></td><td>《标识办法》第 10 条：任何组织和个人<strong>不得恶意删除、篡改、伪造、隐匿</strong>本办法规定的标识，<strong>不得为他人实施上述恶意行为提供工具或者服务</strong>；第 13 条：违规由网信、电信、公安、广电等部门依职责处理。中央网信办 2026-09-02 公告：<strong>截至目前累计</strong>清理违法违规信息 561 万余条、查处账号 4.9 万余个、处置违规网站与应用程序 2400 余个（⚠️ <strong>是跨阶段累计数，非"第二阶段单独完成"</strong>，<code><span class="tag t-blue">事实</span></code> 官方公告口径）；典型案例含"打造 AI 数字人虚假宣传带货误导老年人"，并新增第 7 类"AI 产品服务和应用程序违规"</td><td>音频层反指纹手段<strong>只允许用于提升听感真实度</strong>（消除谱伪影、韵律均匀、生成器签名三类靶点），<strong>明确禁止用于降低 AI 生成可识别性</strong>。发布前闸门三条<strong>同时成立</strong>才放行：①<code>AIGC_*</code> 元数据字段齐全 ②显式标识未被改写 ③<code>voice.disclosure_complete == true</code></td><td>恶意规避标识 = 违法（第 10 条），且"提供规避工具"本身也违法；平台侧列入"故意规避 AI 标识"专项治理</td><td>🔴 致命</td></tr><tr><td><strong>R21</strong></td><td><strong>游戏发行人计划的素材是"他人游戏的画面"——必须用官方素材库或真实试玩录屏，AI 生成游戏画面属虚假宣传</strong></td><td>抖音游戏发行人计划官方口径：<strong>AI 不能替你生成游戏画面</strong>（必须真实试玩素材，AI 生成游戏画面属虚假宣传）；纯录屏无加工必被判低质（收益砍到 30% 以下）；搬运他人视频直接封；<strong>巨量星图已禁止无版号游戏投放</strong>，接"私单"推广无版号游戏账号风险自担</td><td>接发行人计划任务时：<code>provenance.capture_method</code> = <code>written_auth</code>（任务书即授权书，须载明<strong>可露出该游戏画面</strong>的授权范围）+ 素材来源必须登记为 <code>official_asset_library</code> 或 <code>self_recorded_gameplay</code>；<strong>AI 生成的游戏画面一律不得用于发行人任务</strong></td><td>虚假宣传（违反《广告法》与任务规则）+ 低质判定（收益砍至 30% 以下）+ 搬运直接封号；接无版号游戏私单 → 账号风险自担</td><td>🔴 致命</td></tr><tr><td><strong>R22</strong></td><td><strong>私下交付给买方的完整版物料：默认走保守轨（仍带显式标识），第九条作备用方案</strong></td><td>《标识办法》第九条原文：<strong>"用户申请服务提供者提供没有添加显式标识的生成合成内容的，服务提供者可以在通过用户协议明确用户的标识义务和使用责任后，提供不含显式标识的生成合成内容，并依法留存提供对象信息等相关日志不少于六个月。"</strong> ⚠️ <strong>适用范围标注 <code>[未知·B端适用性待确认]</code></strong>——法条主体是"用户—服务提供者"，我们的交易对手是 B 端厂商，是否属该语境法条未明说</td><td><strong>默认保守轨</strong>：私下交付<strong>仍带显式标识</strong>（画面角标 + 音轨 1.5s 语音提示，成本极低）。<strong>备用轨（第九条）</strong>：三项前置<strong>同时</strong>满足才可免除显式标识——①<strong>买方书面申请</strong>（不是我们单方决定）②<strong>用户协议明确买方的标识义务和使用责任</strong>（买方在自己成片上重新履行标识义务）③<strong>留存提供对象信息等日志 ≥6 个月</strong>（新增 <code>L7.derivatives[].compliance.private_delivery</code> 记录：申请人、申请时间、协议编号、日志留存到期日）。<strong>隐式标识（<code>AIGC_*</code> 元数据）任何情况下都不能免</strong>——第九条只免除显式标识</td><td>免除条件不满足即交付无标识物料 = 违法；同时<strong>护城河泄露</strong>（见 §3.6.3）：完整版物料公开会把角色视觉方案暴露给竞品，违反 V4 §9.4"只能保住一样东西就保住 <code>behavior_evidence</code>"</td><td>🟠 严重</td></tr><tr><td><strong>R23</strong></td><td><strong>发布前置动作清单：这是发布前的硬门禁，不是可选项</strong> —— 6 类必选标签 + 平台对 AI 内容的要求，两者都是"不满足就发不出去/被降权"</td><td><strong>【标签侧】</strong> 中央网信办 2026-03 部署规范短视频内容标注 <code>[事实·央视新闻 2026-03]</code>：3 月指导<strong>抖音、快手、腾讯、小红书、B站、微博、淘宝、京东、拼多多、支付宝、美团、百度共 12 家平台</strong>先行先试；<strong>必选标签 6 类</strong>："含有虚构演绎内容""<strong>含有 AI 生成内容</strong>""含有营销信息""内容为转载""内容为个人观点""无需标注"；<strong>"将内容标注设为短视频发布必经环节，发布者必须从'必选标签'中选择一项，才能发布短视频"</strong>；存量短视频<strong>分批回溯补标</strong>，未规范标注的补标或纠正 + 教育警示。&lt;br&gt;<strong>【平台侧】</strong> 抖音《短视频带货场景 AI 应用规范》四条件（发布页勾选 + 画面角标贯穿所有 AI 画面段落 + 标题简介 + 数字人账号主页永久标注）；<strong>规范话术只认"AI 生成 / AI 合成 / 数字人出演 / AI 辅助创作"四类</strong>，<code>"AI 辅助""科技制作""虚拟人"</code>等模糊替代词<strong>一律不认可、按未标注违规处理</strong>；<strong>平台自动补标 ≠ 豁免发布者义务</strong></td><td><strong>本项目必选档位确定</strong>：<code>publish_labels.selected = ["含有AI生成内容","含有虚构演绎内容"]</code>（<strong>AI 生成 + 虚构演绎双属性</strong>）。&lt;br&gt;<strong>发布前置动作清单（全部完成才允许点发布）</strong>：&lt;br&gt;① 发布页勾选"含有AI生成内容"（必选）&lt;br&gt;② 勾选"含有虚构演绎内容"（本项目必选）&lt;br&gt;③ 画面角标已渲染且<strong>贯穿所有 AI 画面段落</strong>（不得只在第一帧闪一下）&lt;br&gt;④ 角标与标题/简介的 AI 说明<strong>必须命中规范话术白名单</strong>（AI 生成／AI 合成／数字人出演／AI 辅助创作），<strong>不得用"AI 辅助生成""AI 辅助""科技制作""虚拟人"等模糊替代词</strong>&lt;br&gt;⑤ 标题或简介已含 AI 说明&lt;br&gt;⑥ 元数据 7 个 <code>AIGC_*</code> 字段已写入&lt;br&gt;⑦ 音轨起始 1.5s 语音提示已混入&lt;br&gt;⑧ 若为数字人账号：主页简介已永久标注身份&lt;br&gt;⑨ 若构成微短剧：备案号已取得并压在片头&lt;br&gt;⑩ 音乐授权 <code>platform_scope</code> 含目标平台&lt;br&gt;⑪ 发布页非"内容为转载"（本项目无搬运）</td><td><strong>不满足 ①② = 根本发不出去</strong>（发布必经环节）；不满足 ③–⑧ = 平台补标 + 降权 + 分级处置；<strong>④ 违规 = 按未标注处理</strong>（最隐蔽的一种，因为文案"看起来像"合规）；存量不补标 → 补标或下架 + 教育警示</td><td>🔴 致命</td></tr></tbody></table></div>
+<blockquote><p><strong>为什么默认保守（team-lead 2026-11-09 裁决，理由是风险不对称）</strong>：</p>
+<ul><li><strong>主张适用而实际不适用</strong> → 代价是全盘合规性被质疑，收益仅是省掉一个角标</li><li><strong>维持带显式标识</strong> → 成本极低（一个常驻角标 + 1.5 秒语音提示），风险为零</li></ul>
+<p><strong>外加一条本项目特有的结构性理由（进一步支持保守轨）</strong>：本项目素材 <strong>100% 自研、无真人脸、声音全合成</strong>，因此"<strong>隐式标识已足够</strong>"这个抗辩在这里比在一般情况下更站不住脚——因为不存在"被复制的真人肖像"这类"只有隐式标识才能防的第三方权益"，<strong>剩下的就只有标识义务本身</strong>。</p>
+<p><strong>结论：保守轨的成本优势（省一道工序）几乎为零，却让激进轨的风险全部保留。所以默认保守，第九条仅作备用方案并完整保留在文档中。</strong></p>
+<p><strong>R17 + R18 合起来是本轮新增的最重要一条判断</strong>：2026 年平台的实际执法逻辑已经翻转——<strong>「标 AI」不吃亏，「不标 AI」才吃大亏</strong>。抖音明确"做好 AI 痕迹显性标注的创作者给予额外自然流量"；小红书明确"主动标识不会影响流量"；视频号普通内容"倡导标注、不标不影响分发"；只有<strong>带货</strong>内容是硬要求（见 §4.2）。V1 §3.2「AI 已被判死刑」的结论<strong>只对小说平台成立</strong>，对短视频平台<strong>不成立</strong>——这里必须纠偏。</p>
+<p><strong>R19 是对 V4 §2「一套资产四产物」的第一次真实约束</strong>：V4 假设同一份资产可以低成本多平台分发，但<strong>音乐授权是按平台切分的</strong>。这意味着"一套资产、四个出口"的成本模型里，<strong>分发不是复制粘贴，而是要按平台重配音频层</strong>。这条直接影响 §5.2 的单位经济。R20 则划清了"提升听感真实度"与"规避标识"的分界线——前者合法、后者违法，且"提供规避工具"本身也违法。</p></blockquote>
+<hr>
+<h2>二、标识与备案的落地规范（字段级）</h2>
+<h3>2.1 《标识办法》第 4 条的逐媒介要求 → 我们的产物</h3>
+<p>法条原文（国信办通字〔2025〕2 号，第 4 条）：</p>
+<blockquote><p>(一) 在文本的起始、末尾或者中间适当位置添加文字提示或者通用符号提示等标识，或者在交互场景界面、文字周边添加显著的提示标识； (二) 在音频的起始、末尾或者中间适当位置添加语音提示或者音频节奏提示等标识，或者在交互场景界面中添加显著的提示标识； (三) 在图片的适当位置添加显著的提示标识； (四) <strong>在视频起始画面和视频播放周边的适当位置添加显著的提示标识</strong>，可以在视频末尾和中间适当位置添加显著的提示标识； (五) 呈现虚拟场景时，在起始画面的适当位置添加显著的提示标识……</p></blockquote>
+<p>映射到 NAP 四产物 + 视频层：</p>
+<div class="tw"><table><thead><tr><th>产物</th><th>显式标识文案模板</th><th>注入位置</th><th>隐式标识注入点</th></tr></thead><tbody><tr><td><strong>小说</strong>（3,000 字单章）</td><td><code>本内容由 AI 生成。人物与情节源自《七日·柳驿》玩家行为日志，人物、事件均为虚构。</code></td><td><strong>正文起始</strong>（第一段之前，独立成段，不进章节标题行）；同时在文末加一行 <code>——本文全部内容由 AI 生成，基于游戏行为日志重构，不含任何真实玩家个人信息。</code></td><td>文件元数据 <code>AIGC_*</code> 字段（见 §2.3）；投稿到番茄/起点等平台时，平台自带的 AI 声明通道<strong>必须同时使用</strong>，不能只靠文内文字</td></tr><tr><td><strong>剧本</strong>（1–2 分钟 1 集）</td><td>片头单独一屏字幕：`<code>本剧本由 AI 生成</code> + <code>角色与情节源自《七日·柳驿》玩家行为日志</code> + <code>AI 生成内容，请勿作为真实事件参考</code></td><td><strong>第 1 页页眉 + 每集片头字幕页</strong>（每集都要，不只第 1 集——因为 AI 微短剧要求"每集明显位置"）</td><td>同上；剧本若投给制作方，交付包内必须附 <code>L0.ai_label</code> 副本，<strong>由制作方在其成片中履行标识义务</strong></td></tr><tr><td><strong>解说</strong>（3 分钟口播稿）</td><td>稿件首行：<code>本音频由 AI 合成语音生成，内容基于《七日·柳驿》玩家行为日志重构。</code></td><td>口播稿第 1 段之前 + <strong>音频轨起始 1.5s 插入语音提示"本内容由 AI 生成"</strong>（对应第 4 条 (二) 的"音频起始…添加语音提示"）</td><td>音频文件元数据 <code>AIGC_*</code> 字段；TTS 服务商若已在元数据写入其自身标识，<strong>不得覆盖，只允许追加我方字段</strong></td></tr><tr><td><strong>短视频</strong>（15–30 秒 / 60 秒）</td><td>角标文字：<code>AI 生成</code>（<strong>须同时含"AI/人工智能"+"生成/合成"两要素</strong>；字号 <strong>≥ 画面最短边长度的 5%</strong>——竖屏 1080×1920 的最短边是 1080，即 ≥54px；置于边或角，避开平台 UI 遮挡区）</td><td>视频<strong>起始画面</strong> + <strong>角标贯穿所有 AI 画面段落</strong>（不得只在第一帧闪一下）+ 音轨起始 1.5s 语音提示 + 第 3.5–6.5 秒独立标识段（<strong>可配置，默认关闭</strong>，见 §4.1）</td><td>视频文件元数据 <code>AIGC_*</code> 字段；发布时<strong>同时</strong>勾选平台"含有AI生成内容"标签</td></tr><tr><td><strong>长视频</strong>（3–5 分钟）</td><td>同短视频，但角标改为片头 2 秒全屏字幕：<code>本视频由 AI 生成｜素材源自自研游戏《七日·柳驿》行为日志｜人物与情节均为虚构</code></td><td>起始画面 + 全屏片头字幕 + 播放周边角标</td><td>同上；<strong>若构成微短剧</strong>：每集片头还需加节目编号，格式 <code>(抖音)微短剧备字(2026)第XXX号</code>（三类）</td></tr></tbody></table></div>
+<blockquote><p><strong>⚠️ 两个"3 秒"是两回事，别混（这是 audio-lead 提出后我复核出来的修正）</strong>：</p>
+<div class="tw"><table><thead><tr><th></th><th>依据</th><th>要求</th><th>归属</th></tr></thead><tbody><tr><td><strong>画面角标 ≥3 秒</strong></td><td>抖音 2026-06-15 合规 AI 内容流量池（平台规则）</td><td>提示<strong>文字</strong>停留 ≥3 秒，且须在前 5 秒内出现</td><td><strong>画面轨</strong></td></tr><tr><td><strong>音频提示无时长下限</strong></td><td>《标识办法》第 4 条 (二)（法条）</td><td>只要求"在音频的<strong>起始、末尾或中间</strong>适当位置添加语音提示<strong>或音频节奏提示</strong>等标识"——<strong>法条没有规定音频提示的持续时长</strong></td><td><strong>音频轨</strong></td></tr></tbody></table></div>
+<p>结论：audio-lead 设计的<strong>音轨起始 1.5s 语音提示 + 画面前 5 秒角标</strong>是合规的、且比"音频也要 3 秒"更优（1.5 秒语音不会吃掉短视频最宝贵的前 3 秒钩子窗口，而 3 秒语音会）。<strong>画面角标的 ≥3 秒不能省，音频语音提示的时长是自由的。</strong></p>
+<p>两种音频提示形式都可用，择一即可：</p>
+<ul><li><strong>语音提示</strong>：起始 1.5s 插入"本内容由 AI 生成"（最直白，识别性最强）</li><li><strong>音频节奏提示</strong>：在起始处插入一个可辨识的节奏型提示音（短-长-短-短），不占用语音带宽、保留全部钩子窗口 <code><span class="tag t-purple">推断</span></code>——但部分平台检测模型可能只认语音形式，<strong>建议语音形式为默认、节奏提示为备选</strong></li></ul>
+<p>底线：<strong>光在画面打角标不够，音轨本身必须带显式标识</strong>（法条 (二) 与 (四) 是并列的两条，不是二选一）。</p></blockquote>
+<p><strong>统一文案模板（供所有产物复用，只换主语）</strong>：</p>
+<pre><code>本内容由 AI 生成。人物、事件与对话均基于自研游戏《七日·柳驿》
+的玩家行为日志重构，不涉及任何真实玩家个人信息，亦不构成对任何
+真实事件的陈述。</code></pre>
+<h3>2.2 微短剧备案：什么规模需要、走什么流程、要多久</h3>
+<p><strong>第一步：先判定"是不是微短剧"。</strong> 依据《办法》§2 与广东省广播电视局政策解读：</p>
+<blockquote><p>微短剧是指单集时长少于二十分钟，主题主线明确、故事情节连续完整、人物角色突出的剧集。<strong>判断标准不是"横屏还是竖屏""单集还是多集"，而是有没有完整、连续的故事形态。</strong></p></blockquote>
+<p>对本项目的直接推论 <code><span class="tag t-purple">推断</span></code>：</p>
+<ul><li><strong>60 秒竖屏视频，如果只是"一段带解说的画面序列"，无主线、无角色 → 不构成微短剧</strong>，只需 6 类标签 + AI 标识。</li><li><strong>3 分钟解说（钩子—冲突—反转—收束）与 60 秒视频（钩子—转折—代价），如果角色明确（韩七/柳娘/阿石）且情节连续完整 → 高度可能被认定为微短剧</strong>，必须走备案。</li><li><strong>判定权不在我们，在平台审核端。</strong> 所以正确做法是<strong>主动按三类备案</strong>（成本极低）而不是赌平台不查。</li></ul>
+<p><strong>第二步：按投资额度定类（AI 微短剧口径，《管理提示（微短剧分类分层标准）》总局网络视听司 2026-08-17）</strong>：</p>
+<div class="tw"><table><thead><tr><th>类别</th><th>AI 微短剧投资额度</th><th>审核主体</th><th>拿到什么</th><th>周期</th></tr></thead><tbody><tr><td>一类</td><td>≥80 万元，或特殊题材</td><td>总局备案公示 + 省级以上成片审核</td><td>《微短剧发行许可证》</td><td>受理起 20 个工作日内决定（含 10 天专家评审）；规划备案每月 5 日前提交当月 25 日前反馈，5 日后提交次月 25 日前反馈</td></tr><tr><td>二类</td><td>30 万（含）–80 万元，一般题材</td><td>省级以上广电主管部门</td><td>批准文件</td><td>规划备案一般 5 个工作日；上线备案约 20 个工作日</td></tr><tr><td><strong>三类</strong></td><td><strong>&lt;30 万元，一般题材</strong></td><td><strong>播出平台播前审核</strong></td><td><strong>节目编号</strong></td><td><strong>平台审核 1–5 个工作日</strong>（抖音侧为发布时填材料，审核即随发布流程）</td></tr></tbody></table></div>
+<blockquote><p>备注：另有《管理提示（AI 微短剧分类分层标准）》2026-06-25 发布、2026-07-01 施行（经二手转述 <code><span class="tag t-amber">待验证</span></code>），与 2026-08-17 版分类阈值一致（80 万 / 30 万两条线）。以陕西广电局公布的总局网络视听司 2026-08-17 文本为准。</p></blockquote>
+<p><strong>第三步：三类通道的具体操作（个人可走，这是本项目唯一合法入口）</strong>：</p>
+<ol><li>制作方将成片提交至播出平台；</li><li>平台按内部审核标准做内容审核；</li><li>平台在网络视听节目备案系统登记剧目信息，获得节目编号；</li><li>播出时在明显位置标注<strong>本平台</strong>的编号——<strong>多平台播出的，每个平台标各自的编号，不得共用</strong>。</li></ol>
+<p><strong>个人主体的确认</strong>：云南广电局 2026-10-10 公开答复原文——"如果以个人形式申报投资额度较低且为一般题材的 AI 微短剧，可按照三类微短剧的管理要求，市民自行选择符合条件的微短剧播出平台（例如红果、哔哩哔哩、抖音、快手、小红书等）进行内容审核、上线备案。"</p>
+<blockquote><p><strong>这条对本项目是利好，且 V1 完全没发现</strong>：V1 §1 说"微短剧需分级备案、先备案后上线"被列为 🟠 严重风险，但没查明个人有合法通道。三类通道意味着：<strong>一个人可以合法地把自研游戏改编的 AI 微短剧发到抖音/B站/快手/小红书</strong>，前提是走平台审核拿节目编号。这条与 §5 的分发策略直接打通。</p></blockquote>
+<p><strong>第四步：三类微短剧的 AI 标识额外要求</strong>：必须在<strong>每集</strong>明显位置加"AI 生成"提示标识；片头前 5 秒、字体不小于 24 号、文件元数据嵌入 AI 溯源信息（来源：合规实务解读文 <code><span class="tag t-amber">待验证</span></code>，与《办法》§34 及《标识办法》§4(四) 方向一致）。</p>
+<h3>2.3 显式标识与隐式标识：强制性国标 GB 45438-2025 的硬指标</h3>
+<blockquote><p><strong>⚠️ 2026-11-09 核实修正</strong>：本文 V7.0–V7.3 期间，我引用的标准号是<strong>错的</strong>（写成 "GB/T 45654-2025"），且把"≥3 秒"当成了国标要求。<strong>正确标准号是 GB 45438-2025</strong>（强制性国标，非推荐性），且<strong>国标要求是"不少于 2 秒"，不是 3 秒</strong>。下面按核实后的原文重写，<strong>实现以本节为准</strong>。</p></blockquote>
+<p><strong>标准号与性质</strong> <code><span class="tag t-blue">事实</span></code>：</p>
+<blockquote><p><strong>GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》</strong> —— 中国首部针对人工智能生成内容的<strong>强制性</strong>国家标准，构建"显示标识 + 隐式溯源"双重体系。自 2025-09-01 起，凡向境内公众提供的人工智能生成合成服务必须符合标准，平台方承担核验责任。<strong>严禁任何组织或个人擅自删除、篡改或隐匿应加施的显示标识与隐式溯源信息。</strong>（陕西省网络与信息安全测评中心解读，2026-06）</p></blockquote>
+<p><strong>显式标识的量化硬指标</strong> <code>[事实，标准原文]</code>：</p>
+<div class="tw"><table><thead><tr><th>载体</th><th>位置</th><th>文字高度</th><th>持续时间</th></tr></thead><tbody><tr><td><strong>视频</strong></td><td>应位于<strong>视频起始画面</strong>，也可在视频末尾和中间适当位置出现；<strong>应位于视频画面的边或角</strong></td><td><strong>不低于画面最短边长度的 5%</strong></td><td><strong>在视频正常播放速度下不应少于 2 秒</strong></td></tr><tr><td><strong>图片</strong></td><td>应位于图片的<strong>边或角</strong></td><td><strong>不低于画面最短边长度的 5%</strong></td><td>—</td></tr><tr><td>文字要素</td><td>应采用<strong>文字提示</strong>，应<strong>同时包含人工智能要素（如"人工智能""AI"）与生成合成要素（如"生成""合成"）</strong></td><td>—</td><td>—</td></tr></tbody></table></div>
+<blockquote><p><strong>这修正了我文档的两处错误</strong>： ① <strong>标准号</strong>：GB/T 45654-2025 → <strong>GB 45438-2025</strong> ② <strong>视频标识时长</strong>：我此前写"画面角标 ≥3 秒"并说那是抖音平台规则。<strong>核实后：国标要求是"不少于 2 秒"</strong>；而"≥3 秒"来自二手转述的"合规 AI 内容专属流量池"口径（见 §3.1 的修正说明），<strong>其本身已被独立核实为无官方公告支撑</strong>。<strong>所以现在有了清晰的两层标准：国标底线 ≥2 秒（硬合规），平台口径 ≥3 秒（更严，但证据等级低）。实现上按 ≥3 秒做，两者都满足。</strong></p></blockquote>
+<p><strong>隐式标识（文件元数据）要求</strong> <code><span class="tag t-blue">事实</span></code>：</p>
+<ul><li>元数据<strong>字段名称必须包含 "AIGC" 标识符号</strong>；</li><li>元数据须涵盖：AI 生成确认状态、生成服务提供方信息、<strong>内容传播平台名称</strong>、唯一编号、数字签名或哈希校验值。</li></ul>
+<p><strong>一条容易被漏掉的法定义务</strong> <code>[事实，山西省吕梁市离石区人民法院转载]</code>：</p>
+<blockquote><p><strong>平台自动添加的"AI 生成"标识，不能替代发布者自身的标识义务。</strong></p></blockquote>
+<p>这条直接支撑 §4.1 检查表里的"<strong>画面里有标识 + 发布页有勾选，缺一不算完全合规</strong>"——<strong>不是二选一，是两个都要做</strong>。</p>
+<h3>2.4 NAP L0 的 <code>ai_label</code> 字段该怎么填</h3>
+<p><strong>现状（<code>V4/demo/assets/NAP_v0.1.json</code> L0_manifest）</strong>：</p>
+<pre><code>&quot;ai_label&quot;: {
+  &quot;explicit&quot;: &quot;本内容由 AI 生成；人物与情节源自《七日·柳驿》玩家行为日志&quot;,
+  &quot;implicit&quot;: { &quot;c2pa&quot;: &quot;pending&quot;, &quot;metadata_key&quot;: &quot;nap_liuyi_v01&quot; }
+}</code></pre>
+<p><strong>问题诊断</strong>：</p>
+<ol><li><code>explicit</code> 的内容合规，但<strong>只覆盖了显式</strong>；且缺"虚构"声明（解说与视频都是虚构演绎，R17 要求同时勾"含有虚构演绎内容"）。</li><li><code>implicit.c2pa = "pending"</code> —— <strong>隐式标识是强制性国标，不是可选项</strong>。停在 pending 意味着任何产物一旦发布即处于标识不完整状态。这是本项目当前最明确的一个待修项。</li><li><code>implicit.metadata_key</code> 命名不符合国标"字段名须含 AIGC 符号"。</li><li><code>L7_derivatives</code> 是空数组 <code>[]</code> —— 所有产物级合规字段都无处落。</li></ol>
+<p><strong>建议的字段规范（扩展 L0，不改已有语义）</strong>：</p>
+<pre><code>&quot;ai_label&quot;: {
+  // —— 显式：按产物类型分模板，渲染时按 §2.1 表格注入 ——
+  &quot;explicit&quot;: {
+    &quot;text_default&quot;: &quot;本内容由 AI 生成。人物、事件与对话均基于自研游戏《七日·柳驿》的玩家行为日志重构，不涉及任何真实玩家个人信息，亦不构成对任何真实事件的陈述。&quot;,
+    &quot;by_product&quot;: {
+      &quot;novel&quot;:  &quot;本文由 AI 生成，人物与情节源自《七日·柳驿》玩家行为日志，均为虚构。&quot;,
+      &quot;script&quot;: &quot;本剧本由 AI 生成，人物与情节源自《七日·柳驿》玩家行为日志，均为虚构。&quot;,
+      &quot;narration&quot;: &quot;本音频由 AI 合成语音生成，内容基于《七日·柳驿》玩家行为日志重构，均为虚构。&quot;,
+      &quot;video&quot;:  &quot;本视频由 AI 生成&quot;,
+      &quot;long_video&quot;: &quot;本视频由 AI 生成｜素材源自自研游戏《七日·柳驿》行为日志｜人物与情节均为虚构&quot;
+    },
+    &quot;placement&quot;: {
+      &quot;text&quot;: &quot;start_of_body&quot;,
+      &quot;audio&quot;: &quot;first_1_5s_voice_prompt&quot;,        // 法条只要求&quot;起始适当位置&quot;，无时长下限
+      &quot;video&quot;: &quot;opening_frame_plus_corner_badge_always_on_plus_independent_segment&quot;
+    },
+    // —— 标识：两层必备 + 一层可选（team-lead / strategy-analyst 2026-11-09 收敛）——
+    &quot;layer1_corner_badge&quot;: {
+      &quot;span_all_ai_segments&quot;: true,               // 贯穿所有 AI 画面段落（不得只在第一帧闪一下）
+      &quot;position&quot;: &quot;top_right&quot;,                    // 边或角（GB 45438-2025 要求）
+      &quot;opacity&quot;: &quot;semi_transparent&quot;,             // 半透明，不遮字幕区
+      &quot;min_height_ratio_of_shortest_side&quot;: 0.05, // 国标硬指标：不低于画面最短边长度的 5%
+      &quot;text_elements&quot;: [&quot;AI&quot;, &quot;生成&quot;],            // 须同时含人工智能要素 + 生成合成要素
+      &quot;allowed_wordings&quot;: [&quot;AI 生成&quot;,&quot;AI 合成&quot;,&quot;数字人出演&quot;,&quot;AI 辅助创作&quot;],  // 抖音规范话术白名单
+      &quot;rejected_wordings&quot;: [&quot;AI 辅助&quot;,&quot;AI 辅助生成&quot;,&quot;科技制作&quot;,&quot;虚拟人&quot;],     // 模糊替代词，按未标注违规处理
+      &quot;wording_note&quot;: &quot;⚠️ 白名单是精确匹配：&#x27;AI 辅助生成&#x27; 命中被拒词 &#x27;AI 辅助&#x27;，等于未标注。本项目统一用 &#x27;AI 生成&#x27;&quot;,
+      &quot;covers_duration_seconds&quot;: 999,            // 全片
+      &quot;note&quot;: &quot;同时满足抖音&#x27;开头前3秒 或 全程固定角标&#x27;口径&quot;
+    },
+    &quot;layer2_audio_prompt&quot;: {
+      &quot;at_seconds&quot;: 1.5,                         // 音轨起始 1.5s
+      &quot;text&quot;: &quot;本视频配音由 AI 合成&quot;,
+      &quot;note&quot;: &quot;《标识办法》第4条(二) 法条义务，与画面轨并列，不可互相替代&quot;
+    },
+    &quot;layer3_independent_segment&quot;: {
+      &quot;enabled&quot;: false,                          // ⚙️ 默认关闭（team-lead 裁决）
+      &quot;start_seconds&quot;: 3.5,                      // 0–3 秒留给钩子
+      &quot;end_seconds&quot;: 6.5,
+      &quot;duration_seconds&quot;: 3,
+      &quot;dual_channel&quot;: true,                      // 画面 + 音轨双通道
+      &quot;cost&quot;: &quot;占用一个 3 秒非叙事时间窗，对完播率有轻微影响 [推断，无实测]&quot;,
+      &quot;enable_when&quot;: [&quot;内容被降权但标识齐全&quot;,&quot;平台明确要求独立标识片段&quot;,&quot;平台规则新增该表述&quot;],
+      &quot;note&quot;: &quot;两层必备已覆盖国标§5.4七项 + 抖音合规四条件 + 法条音轨义务全部已知口径；本层只覆盖未确认口径，故默认关闭&quot;
+    },
+    &quot;min_display_seconds&quot;: 2,          // GB 45438-2025 国标底线：正常播放速度下不少于 2 秒
+    &quot;implementation_target_seconds&quot;: 3, // 实现按 3 秒做（同时满足国标 ≥2s 与二手口径 ≥3s）
+    &quot;must_appear_within_seconds&quot;: 3,   // 抖音口径：开头前 3 秒或全程固定角标
+    &quot;audio_prompt_seconds&quot;: 1.5,
+    &quot;platform_auto_label_not_substitute&quot;: true, // 平台自动加的标识不能替代发布者自身义务
+    &quot;note&quot;: &quot;画面角标 ≥2s 是国标底线；≥3s 是更严实现口径；音轨提示法条无时长下限&quot;
+  },
+
+  // —— 隐式：国标强标字段，字段名必须含 AIGC ——
+  &quot;implicit&quot;: {
+    &quot;standard&quot;: &quot;GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》(强制性国标)&quot;,
+    &quot;fields&quot;: {
+      &quot;AIGC_Generation_Status&quot;: &quot;AI_GENERATED&quot;,
+      &quot;AIGC_Service_Provider&quot;: &quot;nap_liuyi_v01&quot;,              // 服务提供者名称或编码
+      &quot;AIGC_Content_Platform&quot;: &quot;&quot;,                          // 发布时由分发器回填
+      &quot;AIGC_Content_ID&quot;: &quot;nap_liuyi_v01.L4.ch01.ch05&quot;,       // 唯一编号
+      &quot;AIGC_Signature&quot;: &quot;sha256:...&quot;,                        // 数字签名或哈希校验值
+      &quot;AIGC_Timestamp&quot;: &quot;2026-11-09T00:00:00+08:00&quot;,
+      &quot;AIGC_Asset_Version&quot;: &quot;nap_liuyi_v01@0.1.0&quot;,
+      &quot;AIGC_Source_Build&quot;: &quot;liuyi@0.1.0&quot;
+    },
+    &quot;c2pa&quot;: &quot;optional_addition_not_substitute&quot;,             // C2PA 可叠加，但不可替代上表
+    &quot;metadata_key&quot;: &quot;AIGC_Content_ID&quot;                      // 修正原字段名
+  },
+
+  // —— 平台标签（6 类必选标签，发布前必填）——
+  &quot;publish_labels&quot;: {
+    &quot;required_options&quot;: [&quot;含有虚构演绎内容&quot;,&quot;含有AI生成内容&quot;,&quot;含有营销信息&quot;,&quot;内容为转载&quot;,&quot;内容为个人观点&quot;,&quot;无需标注&quot;],
+    &quot;selected&quot;: [&quot;含有AI生成内容&quot;,&quot;含有虚构演绎内容&quot;],
+    &quot;note&quot;: &quot;平台发布页需勾选；本项目内容为 AI 生成 + 虚构演绎双属性&quot;
+  }
+}</code></pre>
+<p><strong>过检判定（自检清单，写进 CI）</strong>：</p>
+<ul><li>[ ] 成片前 5 秒内出现<strong>画面</strong>显式标识，且全片可见时长 ≥2 秒（国标底线）；<strong>实现按 ≥3 秒</strong></li><li>[ ] 画面角标<strong>贯穿所有 AI 画面段落</strong>（非仅第一帧闪一下）、位于边或角、字号 ≥ 画面<strong>最短边</strong>长度的 5%、文字含"AI/人工智能"+"生成/合成"两要素</li><li>[ ] 第 3.5–6.5 秒独立标识段：<strong>默认关闭</strong>；仅在"被降权但标识齐全 / 平台明确要求独立片段 / 规则更新"时打开</li><li>[ ] <strong>音轨起始 1.5s 内有语音提示或节奏型提示音</strong>（法条 (二) 与 (四) 并列，画面角标不能替代音轨标识）</li><li>[ ] 视频/音频/图片文件元数据中存在以 <code>AIGC_</code> 开头的全部 7 个字段，且 <code>AIGC_Signature</code> 非 <code>pending</code></li><li>[ ] 标识未被裁切、未被遮挡、未被压缩变形（压缩会破坏"字体清晰可辨"要求）</li><li>[ ] <strong>标识文案精确命中规范话术白名单</strong>（AI 生成／AI 合成／数字人出演／AI 辅助创作）；⚠️ <strong>"AI 辅助生成" 含被拒词 "AI 辅助" → 按未标注违规处理</strong></li><li>[ ] <strong>未被任何反指纹/降检测处理改动过</strong>（R20：反指纹只许提升听感真实度，不许降低 AI 可识别性）</li><li>[ ] <code>voice.disclosure_complete == true</code> 且 <code>voice.no_real_person_clone == true</code> 且 <code>voice.deceased_banned == true</code>（audio-lead 的三条断言，命名沿用其方案）</li><li>[ ] 若构成微短剧：每集都有 AI 标识 + 片头有节目编号 + 片头/末集字幕有编创署名</li><li>[ ] <code>L7.derivatives</code> 已回写本条产物的 <code>human_edit</code>（人工修改痕迹）与 <code>compliance</code> 段</li><li>[ ] <strong>本条产物的音乐授权 <code>platform_scope</code> 包含目标发布平台</strong>（R19）</li></ul>
+<h3>2.5 备案号与标识在 NAP 里的落位</h3>
+<pre><code>&quot;L7_derivatives&quot;: [
+  {
+    &quot;derivative_id&quot;: &quot;video_60s_d4_fever_v1&quot;,
+    &quot;product_type&quot;: &quot;video&quot;,
+    &quot;from_asset_version&quot;: &quot;nap_liuyi_v01@0.1.0&quot;,
+    &quot;source_event_ids&quot;: [&quot;demo#028&quot;,&quot;sim_01#028&quot;,&quot;sim_03#028&quot;,&quot;sim_04#026&quot;],
+    &quot;human_edit&quot;: {
+      &quot;script_rewritten&quot;: true,
+      &quot;shot_reorder&quot;: &quot;d4 冷开场 → 回到第四日 → 断手闪回&quot;,
+      &quot;voiceover&quot;: &quot;人工改写并口播（未直接使用模型原始 TTS 输出）&quot;,
+      &quot;added_natural_footage&quot;: false,
+      &quot;manual_edits_min&quot;: 4
+    },
+    &quot;compliance&quot;: {
+      &quot;ai_label_applied&quot;: true,
+      &quot;ai_label_assets&quot;: [&quot;ai_label.explicit.by_product.video&quot;,&quot;ai_label.implicit.fields&quot;],
+      &quot;audio_prompt_present&quot;: true,          // 音轨显式标识（法条 (二)，独立于画面）
+      &quot;audio_prompt_seconds&quot;: 1.5,
+      &quot;micro_drama&quot;: {
+        &quot;is_micro_drama&quot;: true,
+        &quot;class&quot;: &quot;三类&quot;,
+        &quot;investment_estimate_cny&quot;: 4200,
+        &quot;filing_no&quot;: &quot;(抖音)微短剧备字(2026)第XXX号&quot;,
+        &quot;platform&quot;: &quot;抖音&quot;,
+        &quot;filed_at&quot;: &quot;2026-11-XX&quot;
+      },
+      &quot;publish_labels&quot;: [&quot;含有AI生成内容&quot;,&quot;含有虚构演绎内容&quot;],
+      &quot;third_party_material_refs&quot;: [],      // 本项目应恒为空；非空即触发 R2/R3 复核
+      &quot;music_license&quot;: {                    // R19：限平台，一稿多发会超授权
+        &quot;source&quot;: &quot;epidemic_sound|artlist|buyout|jimeng_default|none&quot;,
+        &quot;platform_scope&quot;: [&quot;douyin&quot;],       // 枚举列表；含目标平台才可发布到该平台
+        &quot;commercial_use&quot;: true,
+        &quot;license_ref&quot;: &quot;ES_2026_11_xxxx&quot;
+      },
+      &quot;anti_fingerprint_scope&quot;: &quot;listenability_only&quot;,  // R20：不得为 &quot;evade_ai_detection&quot;
+      &quot;cost_breakdown&quot;: {                   // 见 §5.2，声音层拆 API / 工时两行
+        &quot;api_cny&quot;: 67, &quot;labor_cny&quot;: 200, &quot;total_cny&quot;: 267
+      }
+    }
+  }
+]</code></pre>
+<h3>2.5.1 给 narrative-lead 的两条确认（2026-11-09）</h3>
+<p><strong>① <code>video_60s</code> 要不要也挂 <code>compliance_segments</code> —— 结论：要挂，但结构要分开，不能沿用文内那套</strong></p>
+<p>你的判断对：<strong>视频的标识是"画面内"的，不是"文内"的</strong>，形式不同但要求同源。所以不能简单说"视频不需要"。</p>
+<p>但也不能直接复用 <code>compliance_segments</code>（它是"离散文本段"的结构，用 <code>min_dwell_sec</code> + <code>scope</code> 描述"这一段文字在第几页/第几集"）。视频的标识载体是<strong>持续性图层</strong>，不是离散段落。</p>
+<p><strong>建议的分工（两层各自负责自己的载体）：</strong></p>
+<div class="tw"><table><thead><tr><th>载体</th><th>负责的标识</th><th>归谁</th><th>结构</th></tr></thead><tbody><tr><td><strong>文内产物</strong>（小说/剧本/解说）</td><td>文本起始/末尾标识段</td><td><code>L4_render_contract.compliance_segments</code>（<strong>你现在的结构 ✅</strong>）</td><td>离散段：<code>type</code>/<code>min_dwell_sec</code>/<code>scope</code></td></tr><tr><td><strong>视频产物</strong>（video_60s / long）</td><td>画面角标 + 音轨提示</td><td><code>L0.ai_label.explicit.layer1_corner_badge</code> / <code>layer2_audio_prompt</code>（<strong>归 L0，不进 compliance_segments</strong>）</td><td>持续图层：<code>span_all_ai_segments</code> / <code>at_seconds</code></td></tr></tbody></table></div>
+<p><strong>理由</strong>：标识文案的<strong>唯一权威源是 <code>L0.ai_label.explicit</code></strong>（见 ②）。如果 <code>video_60s</code> 再挂一份 <code>compliance_segments</code>，等于同一份文案有两个权威源 → 必然漂移。<strong>所以视频的做法是：<code>video_60s</code> 契约里引用 L0 的那两层，不复制文案。</strong></p>
+<p><strong>建议 <code>video_60s</code> 加的字段（引用，不是复制）</strong>：</p>
+<pre><code>&quot;video_60s&quot;: {
+  &quot;assertion_set&quot;: [...],
+  &quot;compliance_ref&quot;: {
+    &quot;explicit_badge&quot;: &quot;L0.ai_label.explicit.layer1_corner_badge&quot;,   // 引用
+    &quot;audio_prompt&quot;:   &quot;L0.ai_label.explicit.layer2_audio_prompt&quot;,    // 引用
+    &quot;publish_labels&quot;: &quot;L0.ai_label.publish_labels&quot;,                  // 引用
+    &quot;note&quot;: &quot;视频标识载体为画面图层，不属于文内离散段；文案权威源唯一为 L0.ai_label&quot;
+  }
+}</code></pre>
+<p><strong>但有一个 video 独有的问题要提请注意（这条你的契约现在没覆盖）</strong>：</p>
+<p><strong>视频还有一个文内产物没有的标识义务 —— 微短剧备案号。</strong> 如果 video_60s 构成微短剧（三类），<strong>片头必须标注节目编号</strong>（<code>(抖音)微短剧备字(2026)第XXX号</code>），这不是 AI 标识，是<strong>行政许可编号</strong>，与 AI 标识是并列的两件事。</p>
+<p><strong>所以视频的合规标识实际是三件，不是两件</strong>：</p>
+<pre><code>① AI 标识（角标 + 音轨）      → L0.ai_label
+② 发布页 6 类必选标签          → L0.ai_label.publish_labels
+③ 微短剧备案号（若构成微短剧） → L7_derivatives[].compliance.micro_drama.filing_no</code></pre>
+<p><strong>第 ③ 件建议在 <code>video_60s</code> 契约里显式挂一条</strong>（它只在构成微短剧时才有值，但<strong>漏了就等于未备案即播出</strong>，是 §一 R8 的 🔴 致命项）：</p>
+<pre><code>&quot;compliance_ref&quot;: {
+  ...,
+  &quot;micro_drama_filing&quot;: &quot;L7_derivatives[].compliance.micro_drama.filing_no&quot;  // 若 is_micro_drama 则必填
+}</code></pre>
+<p><strong>② <code>ai_label.explicit</code> 与 <code>voice.ai_disclosure.explicit_label</code> —— 结论：L0 单点权威，禁止双写</strong></p>
+<p><strong>你的处理是对的</strong>（"引用 L0，不重复存储"），我确认并给出三条理由，把这条口径钉死：</p>
+<ol><li><strong>漂移是必然的，不是偶然的。</strong> 两处各写一份，改了 L0 忘了 voice（或反之），产出物就会带着两份不一致的标识文案。<strong>而文案不一致在平台判定里可能被判成"未标注"</strong> —— 这是最不该承担的风险类型。</li><li><strong>校验入口必须唯一。</strong> §2.4 的白名单校验（<code>check_wording</code>）只能有一个输入源。两处都要校验 = 两处都可能漏。</li><li><strong>audio-lead 的 <code>voice.ai_disclosure.explicit_label</code> 语义上其实是"音频轨的标识"，不是"整个产物的标识"</strong> —— 它的值应该是 <strong>"本视频配音由 AI 合成"</strong>（audio-lead <code>04</code> 里就是这个值），而 <code>L0.ai_label.explicit.by_product.video</code> 是 <strong>"本视频由 AI 生成"</strong>。<strong>这两句话本来就不是一回事</strong>，硬合并反而会写出"本视频配音由 AI 生成"这种语义错误的话。</li></ol>
+<p><strong>所以正确的架构是</strong>：</p>
+<pre><code>L0.ai_label.explicit            ← 唯一文案权威源（按产物类型分模板）
+   ├─ by_product.video      &quot;本视频由 AI 生成&quot;          （画面角标 / 标题简介用）
+   ├─ by_product.narration  &quot;本音频由 AI 合成语音生成…&quot;  （音频文件/口播稿开头用）
+   └─ layer2_audio_prompt   &quot;本视频配音由 AI 合成&quot;      ← 音轨 1.5s 语音提示用
+voice.ai_disclosure.explicit_label  ← 不存文案，只存断言结果</code></pre>
+<p><strong>具体到字段</strong>：<code>voice.ai_disclosure</code> 保留 <code>disclosure_complete</code> / <code>no_real_person_clone</code> / <code>deceased_banned</code> 三条<strong>断言</strong>，但把 <code>explicit_label</code> 从"存文案"改成<strong>存引用</strong>：</p>
+<pre><code>&quot;ai_disclosure&quot;: {
+  &quot;explicit_label_ref&quot;: &quot;L0.ai_label.explicit.layer2_audio_prompt.text&quot;,  // 引用，不复制
+  &quot;implicit_label&quot;: &quot;injected&quot;,
+  &quot;disclosure_complete&quot;: true,
+  &quot;no_real_person_clone&quot;: true,
+  &quot;deceased_banned&quot;: true
+}</code></pre>
+<p><strong>判定函数照旧只查 L0</strong>（<code>check_disclosure_complete</code> 已在 §2.6 给出）—— <strong>一个判定函数、两处引用</strong>。</p>
+<h3>2.5.2 给 audio-lead 的三条复核回执（2026-11-09）</h3>
+<p><strong>你的字段落地我全部接受</strong>：R14/R15/R16 已进 <code>04_声音与音乐层.md</code>，字段名统一用我的（不再并存 <code>voice_class</code>/<code>clone_policy</code>）✅；四条 S6 断言体系 ✅；<code>human_authored_components</code> 留证 ✅；TTS 服务商标识"不得覆盖、只允许追加" ✅。</p>
+<p><strong>你那条"R7 是比 R14 更普遍适用的约束"—— 我完全认同，而且它比我原来的表述更准确。</strong> 补一句让它更完整：</p>
+<blockquote><p><strong>R14（声音克隆）只在"用真人声纹"时触发；R7（AI 标识）在"任何 AI 生成的音频"时触发。</strong> 所以即使我们 <code>source=synthetic</code>、零授权风险、绕开了整个声音权风险区，<strong>音频层仍必须做标识注入</strong> —— 否则照样被平台判"未标注 AIGC"而限流。<strong>换句话说：绕过 R14 不等于绕过 R7。</strong> 这条我写进 §2.6 了。</p></blockquote>
+<p><strong>但复核你的 <code>04</code> 时发现两处回退，需要改：</strong></p>
+<p><strong>① 音频提示时长：你的 §3.4.4 表与 §3.5 流程都写了"音轨前 3 秒"，应改为 1.5 秒</strong></p>
+<div class="tw"><table><thead><tr><th>你的写法</th><th>应为</th></tr></thead><tbody><tr><td><code>音轨<strong>前 3 秒</strong>插入语音提示"本内容由 AI 生成"</code></td><td>音轨<strong>起始 1.5 秒</strong>插入语音提示</td></tr></tbody></table></div>
+<p><strong>理由（三条，第 3 条是决定性的）</strong>：</p>
+<ol><li><strong>法条没有时长下限</strong>：《标识办法》第 4 条 (二) 只要求"在音频的<strong>起始、末尾或者中间适当位置</strong>添加语音提示或者音频节奏提示" —— 1.5 秒完全满足。</li><li><strong>3 秒会吃掉钩子窗口</strong>：短视频前 3 秒是完播率决定区（70% 划走发生在此）。用 3 秒语音提示 = 在流量最好的位置放了一段非内容信息。</li><li><strong>3 秒不是"更安全"，而是"更贵且无收益"</strong>：因为<strong>画面侧已有 1.5 秒的常驻角标</strong>（贯穿全片，起点即第 1 帧）→ <strong>"前 3 秒有可见标识"这个条件在画面侧已经满足了</strong>。音轨再叠 3 秒不增加任何一项合规性，只增加钩子损耗。</li></ol>
+<p><strong>所以正确的分工是</strong>：<strong>画面角标负责"前 3 秒有可见标识"（起点即第 1 帧，贯穿全片）；音轨 1.5 秒负责"法条要求的音频显式标识"（且不占画面时长）。</strong> 两层各司其职，<strong>不需要音轨也做 3 秒</strong>。</p>
+<p><strong>② <code>voice.ai_disclosure.explicit_label</code> 仍是"存文案"，应改为"存引用"</strong></p>
+<p>你现在的写法：</p>
+<pre><code>&quot;explicit_label&quot;: &quot;本视频配音由 AI 合成&quot;,     // ← 存了一份文案</code></pre>
+<p><strong>这与 L0 单点权威冲突</strong>（我给 narrative-lead 的同一条口径）—— 现在标识文案有三个副本：</p>
+<pre><code>L0.ai_label.explicit.by_product.video    &quot;本视频由 AI 生成&quot;        ← 产物标识
+L0.ai_label.explicit.layer2_audio_prompt &quot;本视频配音由 AI 合成&quot;    ← 音轨标识
+voice.ai_disclosure.explicit_label       &quot;本视频配音由 AI 合成&quot;    ← 第三个副本</code></pre>
+<p><strong>请改为引用</strong>：</p>
+<pre><code>&quot;ai_disclosure&quot;: {
+  &quot;explicit_label_ref&quot;: &quot;L0.ai_label.explicit.layer2_audio_prompt.text&quot;,  // 引用，不复制
+  &quot;implicit_label&quot;: &quot;injected&quot;,
+  &quot;disclosure_complete&quot;: true,
+  &quot;no_real_person_clone&quot;: true,
+  &quot;deceased_banned&quot;: true
+}</code></pre>
+<p><strong>注意第 3 条理由（这条你可能会觉得多虑，但不是）</strong>：两处文案<strong>语义不同</strong> —— <code>by_product.video</code> 是"本视频由 AI 生成"（说产物），<code>layer2_audio_prompt</code> 是"本视频配音由 AI 合成"（说音轨）。<strong>"本视频配音由 AI 生成"是语义错误的话</strong>，硬合并会写出来。引用机制正好避免这个。</p>
+<p><strong>③ 你的 <code>demo/audio_probe/FINAL.mp4</code> 目前不含任何 AI 标识 —— 这是对的，但要补一条说明</strong></p>
+<p>我实测核了（ffmpeg 读元数据 + silencedetect + 看 <code>vo.srt</code>）：</p>
+<pre><code>AIGC_* 元数据：无（ffmetadata 只有 major_brand/encoder）
+vo.srt：无任何 AI 标识字幕
+独立 AI 标识音频文件：无</code></pre>
+<p><strong>你的 README 已经声明"这些是工程验证样本，不是成片，占位素材" —— 这个自律是对的</strong>，我认可。<strong>建议在 README 里再加一句具体的</strong>：</p>
+<blockquote><p><strong>本样本不含 AI 标识注入（无 <code>AIGC_*</code> 元数据、无音轨提示、无画面角标）。因为它是音频工程验证样本，不是成片。正式产物的标识注入由 <code>S5</code> 渲染层统一执行（见 <code>06</code> §4.1 三层：角标贯穿所有 AI 画面段落 + 音轨起始 1.5s 语音提示 + 元数据 7 字段）。</strong></p></blockquote>
+<p><strong>为什么要写这一句</strong>：因为我的 §4.1 检查表会以"成片含标识"为基准，如果有人拿这个样本当"已合规成片"的参照，会得出错误结论。<strong>这是"占位物自我标注"的典型场景 —— 你们协作约定第 5 条已经要求"不许把占位物伪装成 AI 生成物"，我这个是同一条原则的镜像要求：也不许把未标注的占位物当成合规成片。</strong></p>
+<p><strong>④ 你说"不用你另写一小节给我粘了，已写进 §3.4.4" —— 这个处理我认可</strong></p>
+<p>同一件事在两份文档里有两个版本会漂。<strong>但请顺手把上面 ①② 两处改掉</strong>（时长 3 秒 → 1.5 秒、<code>explicit_label</code> → <code>explicit_label_ref</code>），改完就不用再动结构了。</p>
+<h3>2.6 <code>voice</code> 字段的统一规范（合并 audio-lead 方案与本文方案）</h3>
+<p>audio-lead 在 <code>04_声音与音乐层.md</code> 中已给 <code>voice</code> 加了 <code>ai_disclosure</code> 与三条断言；我此前建议的字段名是 <code>source</code> / <code>license_ref</code> / <code>license_scope</code>。<strong>两套命名必须合并成一套</strong>，否则 pipeline-engineer 会实现出两套。合并结果（以 audio-lead 的断言式命名为准，因为它是可执行的）：</p>
+<pre><code>&quot;L2_character&quot;: {
+  &quot;hanqi&quot;: {
+    &quot;voice&quot;: {
+      // —— 原字段保留 ——
+      &quot;rate&quot;: &quot;慢&quot;,
+      &quot;timbre&quot;: &quot;沙&quot;,
+      &quot;catchphrase&quot;: [],
+
+      // —— 合并后的合规字段（本节统一，audio-lead + compliance-officer 合并定稿）——
+      &quot;source&quot;: &quot;synthetic&quot;,              // synthetic | cloned | human
+      &quot;license_ref&quot;: null,                // source=cloned 时必填
+      &quot;license_scope&quot;: null,              // derivative+commercial | cn | perpetual
+      &quot;consent_ref&quot;: null,                // 真人素材的知情同意记录 ID
+      &quot;ai_disclosure&quot;: {
+        &quot;explicit_label&quot;: &quot;本视频配音由 AI 合成&quot;,
+        &quot;implicit_label&quot;: &quot;injected&quot;,     // AIGC_* 元数据已注入
+        &quot;disclosure_complete&quot;: true,
+        &quot;no_real_person_clone&quot;: true,
+        &quot;deceased_banned&quot;: true
+      },
+      &quot;prohibited_sources&quot;: [],           // 命中 celebrity:xxx / deceased:xxx 即 banned
+      &quot;voice_id&quot;: &quot;hanqi_synth_v1&quot;        // ⚠️ 禁止 celebrity:某某 / deceased:某某 形态
+    }
+  }
+}</code></pre>
+<p><strong>三条断言的判定口径（audio-lead 提出，采纳）</strong>：</p>
+<div class="tw"><table><thead><tr><th>断言</th><th>判定</th><th>依据</th></tr></thead><tbody><tr><td><code>disclosure_complete</code></td><td><code>explicit_label</code> 非空 <strong>且</strong> <code>implicit_label == "injected"</code>，缺任一项 = 不得发布</td><td>《标识办法》第 4 条 (二)(四)、第 5 条</td></tr><tr><td><code>no_real_person_clone</code></td><td>0 个角色指向真人声纹而无 <code>consent_ref</code></td><td>《民法典》1023 条 2 款；杭州滨江 2026-07（判赔 2 万）、上海一中院 2026-09（判赔 5 万）、徐州泉山 2026-09（判赔 15 万）、最高法李某瑾案为网络法治典型案例</td></tr><tr><td><code>deceased_banned</code></td><td>0 命中 <code>prohibited_sources</code></td><td>核心标准是<strong>可识别性</strong>，不以完全复刻原声为前提；<code>voice_id</code> 命名本身就在引导侵权使用，故从命名层禁止</td></tr></tbody></table></div>
+<h3>2.7 双轨交付：公开 teaser 与私下完整版的标识差异（R22 落地）</h3>
+<p><strong>这是 strategy-analyst 提出"完整版物料不公开"后我查证出的法条依据，也是护城河保护的技术实现。</strong></p>
+<p>问题：V4 §9.4 说「这套东西最值钱的产出，是那份'人设证据库'」。但完整版物料（分镜 + 角色表 + 一致性证据）一旦公开发布，<strong>竞品能直接抄走角色视觉方案和一致性锚点</strong>。而《标识办法》要求生成合成内容必须带显式标识 —— 这两条会打架。</p>
+<p><strong>解法：法条本身就留了门。</strong>《标识办法》第九条：</p>
+<blockquote><p>用户申请服务提供者提供没有添加显式标识的生成合成内容的，服务提供者可以在<strong>通过用户协议明确用户的标识义务和使用责任后</strong>，提供不含显式标识的生成合成内容，并<strong>依法留存提供对象信息等相关日志不少于六个月</strong>。</p></blockquote>
+<p>于是形成<strong>两套不同的交付轨</strong>：</p>
+<div class="tw"><table><thead><tr><th></th><th><strong>公开轨（平台 teaser）</strong></th><th><strong>私下轨（发给买方）</strong></th></tr></thead><tbody><tr><td>用途</td><td>获客：让潜在买家搜到你</td><td>成交：让买方验证资产质量</td></tr><tr><td>内容</td><td>脱敏 teaser：展示能力上限，不展示完整资产</td><td>完整版：完整分镜 + 角色表 + 一致性证据 + 回归结果</td></tr><tr><td>显式标识</td><td><strong>必须有</strong>（画面角标 ≥3 秒 + 音轨 1.5s 语音提示）</td><td><strong>可免除</strong>（依第九条，三条件同时满足）</td></tr><tr><td>隐式标识 <code>AIGC_*</code></td><td><strong>必须有</strong></td><td><strong>仍然必须有</strong>（第九条只免除显式，不免除隐式）</td></tr><tr><td>谁履行标识义务</td><td>我们（发布者）</td><td><strong>买方</strong>（协议明确后由买方在其成片上履行）</td></tr><tr><td>日志留存</td><td>不适用</td><td><strong>≥6 个月</strong>（提供对象信息等）</td></tr><tr><td>护城河</td><td>泄漏可控（teaser 不含完整角色表）</td><td>不泄漏（点对点，可设访问控制/水印/有效期）</td></tr></tbody></table></div>
+<p><strong>私下轨的三个前置条件必须同时满足</strong>（任一缺失即不得免除显式标识）：</p>
+<pre><code>[ ] ① 买方书面申请（邮件/合同条款均可），不是我们单方决定
+[ ] ② 用户协议明确买方的标识义务和使用责任
+      → 条款要点：买方在其发布的成片上履行《标识办法》第 4、5 条的标识义务；
+        买方不得删除/篡改/隐匿标识；违反的赔偿责任归属
+[ ] ③ 留存提供对象信息等日志不少于 6 个月
+      → 字段：{ 申请人, 申请时间, 协议编号, 交付物清单, 交付时间, 日志留存到期日 }</code></pre>
+<p><strong>字段落位</strong>：</p>
+<pre><code>&quot;L7_derivatives&quot;: [{
+  &quot;derivative_id&quot;: &quot;asset_package_full_v1&quot;,
+  &quot;product_type&quot;: &quot;asset_package&quot;,
+  &quot;compliance&quot;: {
+    &quot;delivery_channel&quot;: &quot;private&quot;,         // public | private
+    &quot;private_delivery&quot;: {
+      &quot;buyer_requested_no_explicit_label&quot;: true,   // 条件①
+      &quot;agreement_ref&quot;: &quot;contract_2026_11_xxx&quot;,     // 条件②
+      &quot;agreement_specifies_buyer_label_duty&quot;: true,
+      &quot;recipient_log_ref&quot;: &quot;log_2026_11_xxx&quot;,       // 条件③
+      &quot;log_retention_until&quot;: &quot;2027-05-xx&quot;           // ≥6 个月
+    },
+    &quot;explicit_label_waived&quot;: true,          // 仅当三条件全为 true 才可为 true
+    &quot;implicit_label_injected&quot;: true         // 永不免除
+  }
+}]</code></pre>
+<p><strong>必须做的一道 CI 闸门</strong>（防止误用）：</p>
+<pre><code>def check_private_delivery_explicit_waiver(d) -&gt; bool:
+    pd = d[&quot;compliance&quot;].get(&quot;private_delivery&quot;)
+    if not d[&quot;compliance&quot;].get(&quot;explicit_label_waived&quot;):
+        return True
+    ok = (pd
+          and pd.get(&quot;buyer_requested_no_explicit_label&quot;)
+          and pd.get(&quot;agreement_specifies_buyer_label_duty&quot;)
+          and pd.get(&quot;agreement_ref&quot;)
+          and pd.get(&quot;recipient_log_ref&quot;)
+          and pd.get(&quot;log_retention_until&quot;) &gt;= today + timedelta(days=180))
+    # 隐式标识无论如何不可免除
+    assert d[&quot;compliance&quot;].get(&quot;implicit_label_injected&quot;) is True
+    return ok</code></pre>
+<blockquote><p><strong>这一节回应 strategy-analyst 的两条质疑</strong>： ① "完整版物料必须发到平台上才能让买方看到" → <strong>不成立</strong>。平台是<strong>发现机制</strong>（让潜在买家搜到你），不是必要条件；必要条件是<strong>可交付</strong>。我已把 §4 的"物料必须有链接"改成"物料必须让买方看到"，并在 §4.9 补了双轨发布流程。 ② "完整版不公开，护城河就漏了" → <strong>有法条解</strong>。第九条让私下交付可以免除显式标识，所以完整版根本不需要公开发布。<strong>公开的只有脱敏 teaser。</strong></p>
+<p>但要诚实说一句 <code><span class="tag t-purple">推断</span></code>：<strong>第九条是否适用于"B端资产包交付"这个场景，法条没有明说</strong>。它字面写的是"服务提供者"与"用户"，我们的交易对手是制作方/厂商（B 端），不一定是《标识办法》语境下的"用户"。</p>
+<p><strong>⚠️ 2026-11-09 裁决更新（team-lead）</strong>：<strong>默认走保守轨</strong> —— 私下交付<strong>仍带显式标识</strong>，第九条仅作备用方案。理由有二： ① <strong>风险不对称</strong>：主张适用而实际不适用 → 代价是全盘合规性被质疑，收益仅是省掉一个角标；维持带标识 → 成本极低、风险为零。 ② <strong>本项目特有的结构性理由</strong>：素材 100% 自研、无真人脸、声音全合成 → <strong>不存在"被复制的真人肖像"这类"只有隐式标识才能防"的第三方权益</strong>，所以"隐式标识已足够"的抗辩在这里更站不住脚，<strong>剩下的只有标识义务本身</strong>。</p>
+<p>因此上面表格里"显式标识：可免除"一栏应读作：<strong>可免除，但默认不免</strong>。<code>private_delivery</code> 字段仍要完整记录（用于将来若确有需要时主张第九条），<strong>默认交付时 <code>explicit_label_waived = false</code></strong>。</p></blockquote>
+<p><strong>本项目的取值建议</strong>：三个角色（韩七/柳娘/阿石）<strong>全部 <code>source: "synthetic"</code>、<code>voice_id</code> 用 <code>xxx_synth_v1</code> 形态</strong>——直接绕开整个声音权风险区，不需要任何授权。</p>
+<h3>2.8 跨成员字段合并记录（防"两套 schema 并存"误解）</h3>
+<blockquote><p><strong>本节存在的唯一目的</strong>：V7 期间不同成员对同一批字段各自提过方案，最终合并为<strong>一套</strong>。后来人若在别处看到旧命名，请以本节与 §2.4/§2.6/§2.7 为准，<strong>不要实现成两套</strong>。</p></blockquote>
+<p><strong>合并台账（全部为已定稿，非提案）</strong>：</p>
+<div class="tw"><table><thead><tr><th>字段/规格</th><th>提出方</th><th>最初提案</th><th><strong>最终定稿</strong></th><th>定稿理由</th><th>落位</th></tr></thead><tbody><tr><td><code>voice.source</code> / <code>license_ref</code> / <code>license_scope</code> / <code>consent_ref</code></td><td>compliance-officer</td><td>这 4 个字段（来源与授权信息）</td><td><strong>保留</strong>，挂在 <code>voice</code> 同层</td><td>它们回答"声音从哪来、有没有授权"，是 <code>ai_disclosure</code> 回答不了的</td><td>§2.6</td></tr><tr><td><code>voice.ai_disclosure{ explicit_label, implicit_label, disclosure_complete, no_real_person_clone, deceased_banned }</code></td><td><strong>audio-lead</strong></td><td><code>ai_disclosure</code> + 三条断言</td><td><strong>采纳，且以断言式命名为准</strong></td><td><strong>可执行性优先</strong>：断言能直接写进 CI，而 <code>source</code>/<code>license_ref</code> 只是描述性字段、无法自动判定</td><td>§2.6</td></tr><tr><td><code>voice.prohibited_sources</code> / <code>voice_id</code></td><td>audio-lead</td><td>禁用源列表 + <code>voice_id</code> 命名约束</td><td><strong>采纳</strong></td><td>从命名层就掐掉 <code>celebrity:xxx</code> / <code>deceased:xxx</code>，比事后校验更有效</td><td>§2.6</td></tr><tr><td>音频显式标识时长</td><td>compliance-officer（初稿）</td><td>音频文件<strong>前 3 秒</strong>语音提示</td><td><strong>改为音轨起始 1.5s</strong>（audio-lead 方案）</td><td><strong>《标识办法》第 4 条(二) 只要求"起始/末尾/中间适当位置"，法条无时长下限</strong>；且 3 秒语音会吃掉短视频前 3 秒钩子窗口</td><td>§2.1 / §2.4</td></tr><tr><td>画面角标时长</td><td>compliance-officer</td><td>≥3 秒</td><td><strong>保留 ≥3 秒</strong>，但加注释"仅约束画面角标"</td><td>≥3 秒是<strong>抖音平台规则</strong>（合规 AI 内容流量池），不是法条</td><td>§2.1 / §2.4</td></tr><tr><td><code>ai_label.explicit</code> 结构</td><td>compliance-officer</td><td>单个字符串</td><td><strong>拆为 <code>{ text_default, by_product{5种}, placement, min_display_seconds, must_appear_within_seconds, audio_prompt_seconds }</code></strong></td><td>五种产物需要不同文案与注入位置，单字符串无法覆盖</td><td>§2.4</td></tr><tr><td><code>ai_label.implicit</code></td><td>compliance-officer</td><td><code>c2pa: "pending"</code> + <code>metadata_key</code></td><td><strong>换成 7 个 <code>AIGC_*</code> 国标字段</strong>；<code>c2pa</code> 降为 <code>optional_addition_not_substitute</code></td><td>隐式标识是<strong>强制性国标</strong>（字段名须含 <code>AIGC_</code>），C2PA 不能替代；<code>pending</code> 是已知不合规状态</td><td>§2.3 / §2.4</td></tr><tr><td><code>music_license{ source, platform_scope[], commercial_use, license_ref }</code></td><td><strong>audio-lead</strong>（发现）→ compliance-officer（定稿）</td><td>无（初稿遗漏）</td><td><strong>新增</strong>；<code>platform_scope</code> 为<strong>枚举列表非布尔值</strong></td><td>授权形态不是二元的：剪映曲库 = <code>["douyin","jianying"]</code>、买断 = 全平台列表</td><td>§1.5 R19 / §2.5 / §4.9</td></tr><tr><td><code>anti_fingerprint_scope</code></td><td><strong>audio-lead</strong>（提出边界）→ compliance-officer（定稿）</td><td>无</td><td><strong>新增，限定为 <code>"listenability_only"</code></strong></td><td>反指纹只许提升听感真实度，不许降低 AI 可识别性（《标识办法》§10 连"提供规避工具"都禁止）</td><td>§1.5 R20 / §2.5</td></tr><tr><td><code>model_registry[].commercial_use</code> / <code>written_auth_ref</code> / <code>terms_version_date</code> / <code>watermark_removal_allowed</code> / <code>platform</code></td><td>compliance-officer</td><td>无（原只记技术状态）</td><td><strong>新增</strong></td><td>同一个模型，商用授权完全不同（免费版即梦禁商用）；<code>platform</code> 区分 playground（通常不可主张 IP）</td><td>§1.3 R12</td></tr><tr><td><code>data_outbound{ compliance_ref, provider, region, personal_info_included, reviewed_at }</code></td><td>compliance-officer</td><td>无</td><td><strong>新增</strong>，挂在 <code>S1</code> 输出</td><td>调境外模型 = 数据出境（《个保法》§38/§39）；这是"内部实验 → 产品化"的质变点在代码里的可见标记</td><td>§1.1 R6</td></tr><tr><td><code>L7_derivatives[].compliance.private_delivery{...}</code></td><td>compliance-officer</td><td>无</td><td><strong>新增</strong></td><td>《标识办法》第九条的三条件需要可追溯记录才能主张"已满足"</td><td>§2.7 R22</td></tr><tr><td><strong>画面标识三参数</strong>：时长 / 位置 / 字号</td><td>compliance-officer（初稿）</td><td>时长"≥3 秒"、位置"四角之一"、字号"≥ 画面高度 4%"</td><td><strong>时长：国标底线 ≥2 秒、实现按 ≥3 秒；位置：边或角（国标）；字号：≥ 画面最短边长度 5%（国标）</strong></td><td>三个参数全部按 <strong>GB 45438-2025 原文</strong>校正。⚠️ 初稿的"画面高度 4%"是错的（国标按<strong>最短边</strong>算）；"≥3 秒"来自二手口径，<strong>国标底线是 ≥2 秒</strong></td><td>§2.3 / §2.4 / §4.1</td></tr><tr><td><strong>标识载体结构</strong></td><td>compliance-officer（两层）→ team-lead（加第三层）→ <strong>strategy-analyst 撤回第三层</strong></td><td>画面角标 + 音轨 1.5s → 曾加"第 3.5–6.5 秒独立标识段" → <strong>最终两层必备 + 一层可选</strong></td><td><strong>①画面角标贯穿所有 AI 画面段落</strong>（必备）②<strong>音轨 1.5s 语音提示</strong>（必备）③独立标识段（<strong>可配置，默认关闭</strong>）</td><td><strong>team-lead 与 strategy-analyst 双向独立收敛到同一结论</strong>：两层已覆盖国标 §5.4 七项 + 抖音合规四条件 + 法条音轨义务全部<strong>已知</strong>口径；第三层只覆盖<strong>未确认</strong>口径，却要占 3 秒非叙事时间窗 → <strong>不为"可能的第三个口径"预付成本</strong>。<strong>保留开关条件</strong>：被降权但标识齐全 / 平台明确要求独立片段 / 规则更新</td><td>§4.1</td></tr><tr><td><code>ai_label.explicit.placement</code> 字段</td><td>compliance-officer</td><td>单个字符串</td><td><strong>拆为 <code>layer1_corner_badge</code> / <code>layer2_audio_prompt</code> / <code>layer3_independent_segment</code> 三个对象</strong>，各带独立时长与位置参数；<code>layer3.enabled = false</code> 默认关闭</td><td>三层结构需要三套独立参数；且第三层要能被工程侧一键关闭</td><td>§2.4 / §4.1</td></tr><tr><td><strong>音轨提示时长的法条 vs 建议区分</strong></td><td>team-lead 澄清</td><td>我写"音轨起始 1.5 秒"</td><td><strong>明确区分</strong>：<strong>法条要求 = 起始/末尾/中间任一（《标识办法》§4(二)，无时长下限）；建议做法 = 起始 1.5 秒</strong></td><td>避免把建议值当成法条硬指标写进 SOP</td><td>§2.1 / §4.1</td></tr><tr><td><strong>发布前置动作清单</strong></td><td>team-lead 提案 → compliance-officer 落地</td><td>无</td><td><strong>新增 R23</strong>：11 项发布前置动作清单（标签 2 项 + 标识 6 项 + 其他 3 项）</td><td>6 类必选标签是<strong>发布必经环节</strong>（不满足根本发不出去），平台侧 AI 标识要求是<strong>降权/下架</strong>风险 → 两者都是"发布前"动作，应合并成一份可逐项过的清单</td><td>§1.5 R23 / §4.1</td></tr><tr><td><strong>复盘指标主次关系</strong></td><td>team-lead 纠偏 → compliance-officer 落地</td><td>我记"完播率/点赞/收藏/评论/转发/主页访问"</td><td><strong>主指标 = 平均播放时长占比</strong>（后台 → 数据分析 → 作品分析 → 流量分析）；<strong>收藏/主页复访/评论是它的下游产物</strong>；<strong>播放量总数与点赞数不作主判据</strong></td><td>我原来的指标清单<strong>主次关系是错的</strong>；且冷启动阶段看播放量会误判（真实信号是 100–300 人精准圈层的反馈）</td><td>§4.6 / §4.10</td></tr></tbody></table></div>
+<p><strong>给 pipeline-engineer 的落地口径</strong>（避免重复实现）：</p>
+<ul><li><code>voice.disclosure_complete</code> 检查的就是 <code>L0.ai_label</code> —— <strong>一个判定函数、两处引用</strong>，不要各存一份文案（见 §2.6 后的代码片段）。</li><li>上面表里<strong>所有字段都是同一套 schema 的组成部分</strong>，不存在"compliance 版"与"audio-lead 版"两套。<strong>实现时以本文 §2.4 / §2.5 / §2.6 / §2.7 为唯一依据。</strong></li></ul>
+<hr>
+<h2>三、自媒体平台分发策略（2026-11 口径）</h2>
+<h3>3.1 五个平台的对 AI 内容的态度（这是分发的第一约束）</h3>
+<div class="tw"><table><thead><tr><th>平台</th><th>是否必须标 AI</th><th>标注位置（官方路径）</th><th>不标的后果</th><th>标了会不会限流</th><th>对本项目的适用性</th></tr></thead><tbody><tr><td><strong>抖音</strong></td><td><strong>必须</strong>（2026-05《抖音内容标识使用规范》：使用平台 AI 特效或第三方 AI 工具生成的内容须添加"内容由 AI 生成"标识）</td><td><strong>四条件同时满足</strong> <code>[事实·2026-11 本轮检索]</code>：①发布页强制勾选"内容含 AI 生成" ②<strong>画面角标贯穿所有 AI 画面段落</strong>（<strong>不得只在第一帧闪一下</strong>；抖音口径同时接受"开头前 3 秒"）③标题或简介同步补充说明 ④<strong>数字人账号另需在主页简介永久标注身份</strong>。<strong>规范话术只认四类</strong>："AI 生成"/"AI 合成"/"数字人出演"/"AI 辅助创作"——"AI 辅助""科技制作""虚拟人"等模糊替代词<strong>一律不认可、按未标注违规处理</strong></td><td>处罚为分级：首次违规单条限流 50%–90% 并强制下架、二次违规账号禁言 7–30 天、多次或严重违规封禁并关闭商业权限 <code><span class="tag t-amber">待验证</span></code> 二手口径</td><td><strong>平台会主动补标，但补标 ≠ 豁免发布者义务</strong> <code><span class="tag t-blue">事实</span></code>：抖音公告明确"当用户直接通过抖音账号制作并发布 AI 内容时，平台将主动为作品添加 AI 显式标识"，同时国标解读明确"<strong>平台自动添加的标识不能替代发布者自身的标识义务</strong>" → <strong>发布页勾选 + 画面角标两个都要做</strong>。另：2026-06-15 分发规则调整（"合规 AI 内容专属流量池"）见 R18</td><td>⭐⭐⭐⭐⭐ 主阵地</td></tr><tr><td><strong>小红书</strong></td><td><strong>必须</strong>（2026-06-03 起早于新规 11 天上线；2026-08-07 升级为笔记→账号双层）</td><td>笔记发布时勾选"AI生成"；<strong>若账号本身是 AI 虚拟人形象运营，须在 我→编辑主页→职业→AI创作者→AI虚拟人 开启标签</strong></td><td>未主动标识被识别为 AI 虚拟人账号 → 含限流在内的分级处置；2026 日均打标笔记超 30 万条</td><td><strong>明确不会</strong>：平台称"主动标识不会影响流量"，率先亮明身份的优质创作者还有机会优先体验 AI 新工具</td><td>⭐⭐⭐ 适合"人设向"图文（角色卡/行为证据解读），不适合纯视频</td></tr><tr><td><strong>视频号</strong></td><td><strong>分两种</strong>：带货短视频含 AI <strong>必须</strong>（2026-08-03 公告，2026-08-10 起执行）；普通内容<strong>倡导</strong>，不标不影响发布与流量</td><td>发表页 → 添加标注 → 勾选"含AI生成内容"</td><td>带货视频：限制分发；标了但内容与实际商品不符照样限流</td><td>普通内容不影响；<strong>2026 平台侧在加大打击搬运、混剪与低质 AI 内容</strong></td><td>⭐⭐⭐⭐ 私域闭环最好，但本项目无商品可带 → 只能吃普通内容流量</td></tr><tr><td><strong>B站</strong></td><td><strong>应标尽标</strong>（2025-08-29 上线 AI 标识功能）</td><td>投稿 → 创作声明 → 勾选"该视频使用人工智能合成技术"；UP主自主填报 AI 使用范围</td><td>对未主动声明的，平台依社区规则添加标识，用户不得恶意篡改、隐匿</td><td>中等；平台整体对 AI 内容有正向扶持（AI 动画剧场、觉醒漫剧计划、updream）</td><td>⭐⭐⭐⭐⭐ <strong>长版最佳</strong>：AI 动画剧场、觉醒漫剧计划 2.0 都吃系列化 AI 剧集</td></tr><tr><td><strong>快手</strong></td><td><strong>必须</strong>（2026-05《AI生成内容管理规则》）</td><td>发布页 → 内容标签 → 选择"AI生成"</td><td>限流处理</td><td>可灵生成内容可一键发快手并获同等分发优先级</td><td>⭐⭐⭐ 下沉市场，AI 内容生态最激进，但变现单价最低</td></tr></tbody></table></div>
+<p><strong>一条必须写进结论的纠偏</strong>：V1 §3.2 写"平台已系统性压低 AI 生成内容收益"，其证据（番茄拒签 16 万本、起点下架均订过万作品）<strong>全部来自小说平台</strong>。2026 年短视频平台的方向相反——<strong>小红书官方公告原文明确"主动标识不会影响内容的流量"</strong>、抖音对未声明内容做弹窗强提示与补标、快手对可灵生成内容给同等分发优先级。<strong>小说平台的判刑不适用于短视频平台。</strong> 但 V1 的核心结论不变：靠播放量本身变现的单位经济为负（§5）。</p>
+<blockquote><p><strong>⚠️ 2026-11-09 二次核实后的精确表述（这处我 V7.0–V7.3 都写得过强，V7.4 已二次修正）</strong>：</p>
+<ul><li>✅ <strong>官方已确证</strong>：小红书官方原文"主动标识不会影响内容的流量"；抖音 2026-08-31 一周年公告的<strong>标识侧机制</strong>（AI 内容标识功能 / 元数据读写 / <strong>检测模型矩阵</strong> / <strong>主动声明入口前置到投稿一级页面</strong> / <strong>"未进行 AI 标识"投诉分类</strong> / 平台对未声明内容<strong>主动补标</strong> / 历史投稿<strong>回溯补标</strong>）。</li><li>⚠️ <strong>媒体已报道、官方公告未见</strong>："<strong>合规 AI 内容专属流量池</strong>"——中国城市报 2026-09-01 明确引述抖音 2026-06-15 分发规则调整。<strong>性质是"主流媒体报道"，不是"官方公告"，但也不是自媒体转述。</strong> 故标 <code>[事实·中国城市报 2026-09-01 引抖音 2026-06-15 分发规则调整]</code>，<strong>不删但要标对出处</strong>（team-lead 裁决）。</li><li>❌ <strong>不可核实</strong>：抖音官方公告<strong>无任何"加权/流量倾斜"表述</strong>。所以正确说法不是"官方承诺加权"，而是"<strong>做好 AI 痕迹显性标注的创作者获得额外自然流量</strong>"（媒体口径）。</li><li><strong>精确结论</strong>：官方口径「<strong>标注不吃亏、漏标吃亏</strong>」+ 媒体口径「<strong>标得好的反而拿量</strong>」——<strong>两者都指向同一个动作：老老实实标。</strong></li><li><strong>对本项目的实际影响（这条反而更稳）</strong>：我们做的是<strong>销售物料</strong>（KPI 是询盘/订单，见 §5.1b），<strong>不依赖算法加权</strong>。所以流量池口径成立与否，本项目结论都不变；反而"漏标会被降权/下架/封号"是确证的，<strong>所以必须标</strong>。</li><li><strong>实现口径（V7.4 已收敛为两层必备 + 一层可选）</strong>：<strong>画面角标贯穿所有 AI 画面段落</strong>（国标 GB 45438-2025 §5.4 七项 + 抖音"不得只在第一帧闪一下"）+ <strong>音轨起始 1.5s 语音提示</strong>（法条 (二)）；独立标识段<strong>降级为可配置且默认关闭</strong>。见 §4.1。</li></ul></blockquote>
+<h3>3.2 竖屏视频规格（可直接照抄的导出参数）</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>参数</th><th>来源与说明</th></tr></thead><tbody><tr><td>画幅</td><td><strong>9:16 竖屏</strong></td><td>抖音公开值，4/4 信源一致（2026-09-10 采集，hubstudio）；B站竖屏同样吃 9:16</td></tr><tr><td>分辨率</td><td><strong>1080 × 1920</strong></td><td>同上；4K(2160×3840) 部分平台接受但不必冒险</td></tr><tr><td>格式</td><td>MP4 (H.264)</td><td>抖音接口文档另列 WebM，但 MP4 兼容性最好</td></tr><tr><td>帧率</td><td>30 fps</td><td>V2 已确认"帧率插值不成立"→ 导出时不做补帧，只保证源素材是 30</td></tr><tr><td>码率</td><td>8–16 Mbps</td><td>无平台众数 <code><span class="tag t-red">未知</span></code>，取行业常规值</td></tr><tr><td>音频</td><td>AAC / 44.1 kHz / 立体声 / 192 kbps</td><td>—</td></tr><tr><td>时长</td><td>15–30 秒（短版）/ 3–5 分钟（长版）</td><td>见 §3.4</td></tr><tr><td>安全区</td><td>底部 200–380 px、顶部 220–288 px 被平台 UI 遮挡</td><td>抖音公开底部带 200–380 px、顶部 220–288 px；<strong>字幕与 AI 角标一律放中上部</strong></td></tr><tr><td>封面</td><td>9:16 / 1080×1920，2/2 信源一致</td><td>—</td></tr><tr><td>文件大小</td><td>2026 年公开页面普遍为 4 GB（早期页面写 1–2 GB）</td><td>有分歧，取 4 GB 上限并控制在 100 MB 以内更稳</td></tr></tbody></table></div>
+<h3>3.3 发布频率限制与原创保护</h3>
+<ul><li><strong>发布频率</strong>：抖音《创作者伙伴计划》相关口径为"每月更新要求由 15 条下调至 12 条"（第三方整理 <code><span class="tag t-amber">待验证</span></code>，官方后台为准）；中视频伙伴计划要求<strong>连续 3 条原创横屏 ≥1 分钟 + 三端累计 17000 有效播放</strong>。实操建议：<strong>每天 1 条、固定时间</strong>，连续 10 条以上同主题以让算法打准标签。</li><li><strong>原创保护</strong>：</li><li>抖音 2025 年底升级为"创作者 + 内容"双塔模型，评估维度含<strong>原创率、粉丝停留时长、互动深度、内容质量记录、粉丝回访率</strong> <code>[事实，据抖音安全与信任中心公开的算法原理]</code></li><li>B站对 AI 视频像素级抄袭零容忍，模仿/复刻其他 UP 主原创视频一经发现永久封禁（<code><span class="tag t-amber">待验证</span></code> 二手来源）；原创声明是分成的前置条件</li><li>视频号原创保护严查画面、文案、音频三项</li><li><strong>本项目的天然优势</strong>：全部素材来自自研游戏 + 自建资产包，原创率是 100%，这是与"洗稿号"的结构性区别，也是 V4 §1.3「一段可以被证明的人设」在分发层的延伸</li></ul>
+<h3>3.4 短版 vs 长版：哪个平台更划算</h3>
+<div class="tw"><table><thead><tr><th>维度</th><th>短版（15–30 秒，竖屏）</th><th>长版（3–5 分钟，横屏 16:9）</th></tr></thead><tbody><tr><td>适配平台</td><td><strong>抖音、快手</strong></td><td><strong>B站、视频号、抖音中视频</strong></td></tr><tr><td>理由</td><td>抖音推荐流吃竖屏 15–34 秒的完播甜区；快手下沉市场短内容分发效率高</td><td>B站 AI 动画剧场/觉醒漫剧计划要求<strong>单集 ≥1 分钟、整体时长 &gt;30 分钟、完整版漫剧首发 B站</strong>；视频号创作分成要求<strong>横屏 ≥1 分钟 + 原创声明</strong>；抖音中视频计划要求横屏 16:9 ≥1 分钟</td></tr><tr><td>分成资格</td><td>❌ <strong>抖音竖屏短视频不参与中视频分成</strong>（横屏才有）</td><td>✅ 抖音中视频（17000 播放开通）、视频号创作分成（100 粉 + 10 条原创）、B站创作激励（1000 粉或 10 万播放）</td></tr><tr><td>变现效率</td><td>只能靠星图商单（抖音指派任务需 <strong>10 万粉</strong>；投稿任务需 <strong>1 万粉 + 有效粉丝 ≥500</strong>）</td><td>平台分成 + 商单 + 充电计划（UP主得 70%）+ 漫剧/短剧专项激励</td></tr><tr><td>制作成本</td><td>低（单镜头 AI 生图 + TTS + 剪辑，<strong>抖音版单条 ¥250–434</strong>，见 §5.2.1）</td><td>高（3–5 分钟，<strong>抖音版单条 ¥1,400–1,967</strong>，含工时口径；见 §5.2.1）</td></tr><tr><td><strong>对本项目的结论</strong></td><td><strong>定位为"销售物料"</strong>——给潜在买方看的样品，不是收入产品</td><td><strong>定位为"唯一的可变现内容形态"</strong>，但必须走横屏 16:9，且必须接受"分成单价极低"这个事实</td></tr></tbody></table></div>
+<p><strong>一句话结论</strong>：<strong>短版不赚钱，长版才有可能赚钱，但长版的成本也高一档。</strong> 而 V4 §2 已经把视频层定位为"销售样品、记销售费用、不记内容成本"——本节完全支持这个定位，并补上一条：<strong>只有横屏长版才可能同时满足"合规标识 + 平台分成 + 专项激励"三个条件</strong>。竖屏 60 秒版本在整个 2026 年规则环境下，是一个合规但基本无变现通道的形态。</p>
+<blockquote><p><strong>⚠️ 补充一条 audio-lead 提出后我才意识到的约束（§4.9 / R19）</strong>：上面这张表默认"一份资产、多个平台版本"，但<strong>音乐授权是限平台的</strong>——画面母版可以通用，<strong>音轨不可以</strong>。所以"长版投B站、短版投抖音"这个看似省事的策略，实际上要求<strong>两套不同授权范围的音轨</strong>（抖音用平台曲库 ¥0，B站/视频号用买断或跨平台商用库）。这条让"多平台分发"从复制粘贴变成了<strong>按平台重配音频层</strong>，成本必须重算。</p></blockquote>
+<h3>3.5 游戏内容的特殊规则与官方激励计划（诚实版）</h3>
+<div class="tw"><table><thead><tr><th>计划</th><th>2026 年状态</th><th>本项目能否申请</th><th>硬性原因</th></tr></thead><tbody><tr><td><strong>《率土之滨》星推计划 / 第一届率斯卡 AI 短剧大赛</strong></td><td>与巨量星图、AI影漫计划联合，主题"我在率土当三国主公"；要求 ≥5 集、单集 ≥1 分钟、有配音和字幕、<strong>借助 AI 工具生成并标注</strong>；Top10 最高 12 万元，保底达标奖 ≥200 元（单部播放 &gt;10 万），人气黑马 1.5 万×3</td><td>❌ <strong>不能</strong></td><td>素材前提是《率土之滨》的世界观、武将、城池、同盟、玩法。<strong>本项目不产生率土的内容</strong>；用 NAP 资产冒充率土内容会同时触发 R1（授权）与虚假宣传</td></tr><tr><td><strong>PUBG 生态创作激励计划</strong>（2026-09-10 至 10-14）</td><td>抖音短视频 25 万 + 抖音直播 15 万（<strong>抖音全量创作者、零门槛</strong>）；生态短视频 60.07 万（需挂载 PUBG 小手柄 + 指定话题 + 画面占比要求）；快手/B站平台分发瓜分 8 万 + 榜单 4 万；持续创作 500 元/人；抖音精选 7000 元；定向内容 1 万；一发必中 29166 元；生态直播太阳神 9 万 + 繁星 10 万；参与路径：抖音搜"pubg作者激励"→功能·抖音游戏出品人→PUBG 创作者激励计划→立即参与</td><td>❌ <strong>不能</strong></td><td>同上：需挂载 PUBG 小手柄、满足画面占比要求，即"必须是 PUBG 的画面"。本项目自研游戏画面不满足</td></tr><tr><td><strong>《蛋仔派对》创作者分成</strong></td><td>第四届创作者大会（2026-07-14）：过去一年发放激励与分成<strong>突破 2 亿元</strong>；乐园累计金豆子消耗 10 亿个、广告播放超 50 亿次；内购 70% 分成（5 万收入以下 70%、5 万以上 50%）；官方签约工作室"零分成 + 百亿补贴"；<strong>星图计划是通往官方签约工作室的唯一途径</strong>；地图激励计划加入门槛：累计工匠点 &gt;1 万</td><td>❌ <strong>不能</strong>（但<strong>方向可借鉴</strong>）</td><td>分成对象是"蛋仔乐园里的地图作者"，产出物是地图，只能发布在蛋仔乐园专区、不能独立打包发布到其他渠道。本项目产出的是内容不是地图</td></tr><tr><td><strong>Roblox 分成 37.8%</strong>（2026-06-08 起，V1 §4.3）</td><td>创作者有效分成从 26.6% 提至 37.8%；2026 Q1 DAU 1.32 亿</td><td>❌ 不能</td><td>同上，且 Roblox 是海外平台，涉及数据出境与 COPPA/未成年人保护另议</td></tr><tr><td><strong>抖音 AI 创作浪潮计划 / 抖音 AI 创作大赛 2026</strong></td><td>浪潮计划累计超 630 亿次播放、近百万创作者参与；2026-06 大赛 400 万现金 + 即梦 2000 万积分、128 个入围名额、开放/命题/品牌三赛道，<strong>开放与命题赛道要求成片 ≥2 分钟</strong>，需抖音 + 即梦双端投稿、抖音首发</td><td>⚠️ <strong>可以，这是本项目唯一够得着的抖音官方激励</strong></td><td>门槛是"内容质量 + 赛道"，无粉丝要求。<strong>但</strong>它要求成片 ≥2 分钟 → 与 §3.4 的"长版 3–5 分钟"结论对齐；且 AI 标识与双端投稿是硬要求</td></tr><tr><td><strong>B站觉醒漫剧计划 2.0 / AI 动画剧场</strong></td><td>觉醒漫剧 2.0（2026-09-17 开启影视区，首轮征稿至 10-31）：单集 ≥1 分钟、整体 &gt;30 分钟、完整版漫剧首发 B站；签约作品可获创作基金（覆盖制作成本）、最高 100 万灵感值算力、千万流量扶持、共同出品发行 + 收益分成、版权保护与风控开白。AI 动画剧场算力补贴阶梯：入驻 3000 元等额积分 → 破百万 +2000 → 破 300 万 +5000</td><td>✅ <strong>可以，但要改产物形态</strong></td><td>本项目的"60 秒一条"形态不满足"整体 &gt;30 分钟"。若把 NAP 的 5 章扩成 <strong>13 集 × 2 分钟 = 26 分钟</strong>，仍不足 30 分钟；需做到 15 集 × 2 分钟 = 30 分钟。<strong>这是分发形态上的硬约束，反过来约束了内容排产</strong></td></tr><tr><td><strong>快手星芒 × 可灵 AI 漫剧创投 2.0</strong></td><td>保底 2 万现金 + 40 万灵感值，最高 50 万现金 + 1000 万灵感值 + 1 亿流量；合作模式：联合出品/剧本合作/联合运营；<strong>快手 AI 短剧创作大赛爆款作者分成 95%</strong>（真人短剧 50%–70%）</td><td>❌ <strong>不能（现阶段）</strong></td><td>三个合作模式都要求"版权方与导演机构"身份或机构主体；"联合出品"要共同出资共担风险。个人做不了联合出品</td></tr></tbody></table></div>
+<blockquote><p><strong>这一节的诚实结论</strong>：<strong>V1 §3.1 列举这些计划，是为了证明"赛道拥挤、官方和 MCN 已经拿着合法授权和流量入口在做了"，不是为了告诉读者"你也能领这笔钱"。本项目做自研游戏，一分钱都领不到这些钱。</strong> 唯一够得着的是<strong>抖音 AI 创作大赛</strong>（粉丝门槛为零，但要求成片 ≥2 分钟）和<strong>B站觉醒漫剧计划</strong>（要求整体 &gt;30 分钟）。</p>
+<p>更重要的推论 <code><span class="tag t-purple">推断</span></code>：<strong>这些计划的存在，恰恰证明了 V4 §2「视频是销售样品」定位的正确性。</strong> 官方的钱是给"你为我的游戏做内容"的创作者的。本项目没有游戏可依附，因此<strong>唯一合理的自媒体定位是：用 NAP 资产做出足够好的样品，去说服买方为资产包付钱</strong>。自媒体在本项目是<strong>获客渠道</strong>，不是<strong>收入渠道</strong>。</p></blockquote>
+<h3>3.6 漏掉的一个池子：抖音「游戏发行人计划」（strategy-analyst 补，2026-11 复核）</h3>
+<p><strong>我原先把变现路径归为"星图商单"一类，漏了它是两个独立的池子。</strong> 修正如下：</p>
+<div class="tw"><table><thead><tr><th></th><th><strong>巨量星图 · 商单（短视频投稿 / 指派）</strong></th><th><strong>游戏发行人计划</strong></th></tr></thead><tbody><tr><td>性质</td><td>品牌方 / 厂商的<strong>营销</strong>任务</td><td>厂商的<strong>买量</strong>任务（把"买量"工序外包给个人）</td></tr><tr><td>粉丝门槛</td><td>短视频投稿 <strong>≥1 万粉 + 有效粉丝 ≥500</strong>；指派任务 <strong>≥10 万粉 + 有效粉丝 ≥500</strong>；图文一口价 ≥1000 粉</td><td><strong>0 粉可看任务、500 有效粉解锁更多任务类型</strong>（星图入驻本身不卡粉丝，2026-09 起）</td></tr><tr><td>结算方式</td><td>按商单报价一口价</td><td><strong>CPA 0.02 元起拍 / CPM 低至 0.003 元起拍 / CPS 充值分成</strong>；轻度小游戏激活 1–3 元，中重度手游 5–8 元</td></tr><tr><td>平台规模</td><td>—</td><td>累计入驻达人 <strong>160 万+</strong>、发布任务 <strong>5000+</strong>（<code><span class="tag t-amber">待验证</span></code> 二手口径）</td></tr><tr><td>单条上限</td><td>—</td><td>头部单条 5.7 万（《贪吃蛇在线》7 万赞）<code><span class="tag t-amber">待验证</span></code> <strong>单案例、幸存者偏差</strong></td></tr><tr><td><strong>本项目可得性</strong></td><td>🔴 <strong>结构性不可得</strong>（1 万–10 万粉）</td><td>🟡 <strong>门槛最低，但要看具体任务素材要求</strong></td></tr></tbody></table></div>
+<p><strong>为什么值得单列</strong>：这是<strong>唯一零粉丝门槛的官方变现池</strong>。我 §5.1 原表把"星图商单"整体标为伪路径，<strong>这个判断对商单成立、对发行人计划不成立</strong>，需拆分。</p>
+<p><strong>但有三个硬约束（R21 的来源）</strong>：</p>
+<ol><li><strong>AI 不能生成游戏画面</strong> —— 发行人计划官方口径：<strong>AI 生成游戏画面属虚假宣传</strong>。必须用<strong>官方素材库</strong>或<strong>自己真实试玩录屏</strong>。</li><li><strong>纯录屏无加工必被判低质</strong> —— 收益砍到 30% 以下。必须二创（变速、字幕、贴纸、重新剪辑逻辑）。</li><li><strong>不搬运、不接无版号游戏的私单</strong> —— 巨量星图已禁止无版号游戏投放。</li></ol>
+<p><strong>对本项目的实际结论 <code><span class="tag t-purple">推断</span></code></strong>：</p>
+<ul><li><strong>如果本项目要走发行人计划</strong>，则该账号的内容是"<strong>给别人游戏做推广</strong>"，与 NAP 资产包的推销<strong>是两件完全不同的事</strong>，不能混在一个账号里（账号标签会污染，见 §4.10）。</li><li>收益现实：按第三方实测口径，第 1 个月 0–500 元、第 2 个月 500–2000 元、稳定期 3000–8000 元/月，<code><span class="tag t-amber">待验证</span></code>。<strong>这与 V1 §2.2「AI 短剧破亿率 0.47%」的结论方向一致——是辛苦钱，不是生意。</strong></li><li><strong>它与本项目主线的关系</strong>：⚠️ <strong>发行人计划是在用我们的产能去帮别人的游戏买量</strong>，不产生任何 NAP 资产复用。V4 §9.4 说"这套东西最值钱的产出是那份人设证据库"——<strong>接发行人计划任务不产生证据库</strong>。所以它是<strong>现金流补充</strong>，不是<strong>资产建设</strong>，与 V4 §六方向 C 的 B 端 SaaS 也不冲突（可以并行，但注意时间分配）。</li><li><strong>红线提醒</strong>：接发行人计划任务时，<code>provenance.capture_method</code> 应记为 <code>written_auth</code>（任务书即授权书），但<strong>必须载明"可露出该游戏画面"的授权范围</strong>，且素材来源必须登记（<code>official_asset_library</code> / <code>self_recorded_gameplay</code>）。这条<strong>不适用于我们自己的《七日·柳驿》内容</strong>——那仍是 <code>self_build</code>。</li></ul>
+<h3>3.7 第三条路：自研游戏 + 抖音小游戏「内容驱动分发」（strategy-analyst 提出，我做了合规复核）</h3>
+<p>strategy-analyst 判断这条"唯一 C1–C6 全满足、V1 红线完全不触发、内容成本归入营销费用（会计上最正当位置）"。<strong>我的合规复核结论：判断成立，但有一个他没查到的硬门槛。</strong></p>
+<p><strong>为什么 V1 红线不触发</strong> <code><span class="tag t-blue">事实</span></code>：素材全部来自自研游戏 → <code>capture_method = self_build</code>；无第三方游戏画面 → R2/R3 不适用；无第三方数据采集 → R1 不适用。</p>
+<p><strong>抖音小游戏内容驱动分发的分成结构</strong> <code>[事实，抖音开放平台官方文档]</code>：</p>
+<div class="tw"><table><thead><tr><th>场景</th><th>收益比例</th><th>口径</th></tr></thead><tbody><tr><td>广告（IAA）<strong>投广场景</strong>（微端/直投引流）</td><td><strong>90%</strong></td><td>开发者现金收益</td></tr><tr><td>广告（IAA）<strong>非投广场景</strong></td><td><strong>60%</strong></td><td>非投广含<strong>发行人计划（含一口价）推广产生的流水</strong>与自然流量</td></tr><tr><td>内购（IAP）一般政策</td><td><strong>60%</strong></td><td>所有场景</td></tr><tr><td>内购 减免版政策 <strong>投广场景</strong></td><td>安卓 <strong>90%</strong> / iOS <strong>99%</strong></td><td>需同时满足 4 个条件（首页侧边栏复访 DAU 渗透率 ≥15%、配置 8 个审核关键词、接入桌面快捷方式且 DAU 占比 ≥1%、钻石能力且其内购流水占比 ≥0.1%）</td></tr><tr><td>内购 减免版政策 <strong>非投广场景</strong></td><td><strong>80%</strong></td><td>同上条件</td></tr><tr><td>任务金</td><td>发行人计划产生的广告收入可额外 <strong>+20%</strong></td><td>活动期内，<code><span class="tag t-amber">待验证</span></code> 本月是否仍有效需查当期公告</td></tr></tbody></table></div>
+<p><strong>⚠️ 我补的一条硬门槛（strategy-analyst 没查到的）：版号与备案不是一回事。</strong></p>
+<div class="tw"><table><thead><tr><th></th><th>备案（ICP 备案 / 平台小游戏作品备案）</th><th>版号（游戏出版物号 / ISBN）</th></tr></thead><tbody><tr><td>性质</td><td>互联网信息服务准入动作</td><td>网络游戏<strong>出版行政许可</strong>（国家新闻出版署审批）</td></tr><tr><td>作用</td><td>管"<strong>能不能上线</strong>"</td><td>管"<strong>能不能收费运营</strong>"</td></tr><tr><td>纯广告变现（IAA，无内购）</td><td>✅ 平台备案 + ICP 备案即可</td><td>通常不必须</td></tr><tr><td>内购 / 虚拟支付</td><td>必须补版号</td><td>✅ 强制</td></tr></tbody></table></div>
+<ul><li><strong>抖音 IAA 小游戏</strong>：营业执照 + ICP 核准 + 软著 + 平台备案；<strong>个人主体可上架 IAA</strong>（不能开内购）。</li><li><strong>抖音 IAP 小游戏</strong>：<strong>版号强制不可豁免 + 企业主体 + 软著</strong>。</li><li><strong>个人开发者的硬限制</strong>：<strong>所有平台均无法开通游戏内购充值</strong>；个人主体只能广告变现、收益按个人所得计税。</li><li><strong>备案 ≠ 豁免</strong>：一旦后续监管抽查、题材敏感或被玩家举报，可能被要求下架补版号；<strong>棋牌、博彩类玩法哪怕纯广告，审核极严、基本都要版号</strong>。</li><li><strong>版号平均审核周期 8–12 个月</strong> <code><span class="tag t-amber">待验证</span></code> —— 这一条直接否掉了"12 周内上线变现"。</li></ul>
+<p><strong>我的结论</strong>：strategy-analyst 说"单独立项、不进 12 周计划"是对的，但<strong>理由要比他说的更硬</strong>：</p>
+<ol><li><strong>不只是"另一场比赛"（资质+版号+美术产能远超 ¥8,000）</strong>，而是<strong>版号周期 8–12 个月</strong>本身就远超 12 周计划。</li><li><strong>纯 IAA 路径（免版号）能最快跑通，但收益结构最弱</strong>——IAA 60% 且无内购、需养广告填充率与留存，量级与 V1 §3.3 的独立游戏中位收入 $1,728 是同一量级。</li><li><strong>美术产能是真实瓶颈</strong>：抖音小游戏包体有明确限制，一个典型 2D 休闲小游戏需 150–200 张美术资源。<strong>本项目已有的是"角色一致性资产"，不是"游戏美术管线"</strong>——这是两种能力，不能互相替代。</li><li><strong>任务金规则适用期"本月已到期"</strong> <code><span class="tag t-amber">待验证</span></code> —— 若属实，则连短期激励也不成立。</li></ol>
+<p><strong>建议口径</strong>：<code>§5.1</code> 的变现表里把这条列为 <strong>M16「抖音小游戏内容驱动分发」</strong>，评级 🟠 <strong>"技术路径成立但本轮不启动"</strong>，触发条件写死为：<strong>① 自研游戏有可玩版本 ② 版号或 IAA 备案通道确定 ③ 美术管线产能达标 ④ 12 周计划的阶段 ④ 验伪通过</strong>。前三条未满足前不占用任何产能。</p>
+<hr>
+<h2>四、分发执行清单（从一条 60 秒成品到发布成功）</h2>
+<h3>4.1 导出前：文件规格自检</h3>
+<p><strong>标识方案：两层必备 + 一层可选（team-lead 与 strategy-analyst 2026-11-09 双向收敛）</strong></p>
+<p>strategy-analyst 查到抖音《短视频带货场景 AI 应用规范》原文后<strong>撤回了此前的"独立 ≥3 秒标识段"要求</strong>，采纳常驻角标方案；team-lead 同步要求工程团队把独立标识段<strong>降级为可配置且默认关闭</strong>。<strong>双方独立收敛到同一结论：常驻角标 + 音轨语音提示即满足全部已知口径。</strong></p>
+<div class="tw"><table><thead><tr><th>层</th><th>做法</th><th>满足什么</th><th>时长</th><th>状态</th></tr></thead><tbody><tr><td><strong>① 画面角标</strong></td><td><strong>贯穿所有 AI 画面段落</strong>（不得只在第一帧闪一下），边或角，半透明，不遮字幕区</td><td><strong>国标 GB 45438-2025 §5.4</strong>：a 文字提示 / b 双要素 / c 起始画面 / d 边或角 / e 清晰可辨 / f 高度 ≥ 最短边 5% / g 持续 ≥2 秒；<strong>抖音合规口径</strong>：画面角标贯穿所有 AI 画面段落</td><td><strong>全片</strong></td><td>✅ <strong>必备</strong></td></tr><tr><td><strong>② 音轨语音提示</strong></td><td>音轨起始插入"本视频配音由 AI 合成"</td><td>《标识办法》第 4 条(二) 法条义务（<strong>法条要求 = 起始/末尾/中间任一</strong>；<strong>建议做法 = 起始 1.5 秒</strong>，避免占用钩子窗口）</td><td><strong>1.5 秒</strong></td><td>✅ <strong>必备</strong></td></tr><tr><td>③ 独立标识段</td><td>第 3.5–6.5 秒，画面 + 音轨双通道</td><td>覆盖"平台若要求独立 ≥3 秒片段"这一<strong>未确认</strong>口径</td><td>3 秒</td><td>⚙️ <strong>可配置，默认关闭</strong></td></tr></tbody></table></div>
+<p><strong>为什么第 ③ 层降为默认关闭</strong>：三层已覆盖全部<strong>已知</strong>口径（国标 7 项 + 抖音合规四条件 + 法条音轨义务），而第 ③ 层要占用一个 3 秒非叙事时间窗，<strong>对完播率有轻微影响 <code>[推断，无实测]</code></strong>。<strong>在未知口径未被证实前，不为"可能的第三个口径"预付成本。</strong></p>
+<p><strong>保留它的理由（何时打开）</strong>：若出现下列任一情形 → 打开第 ③ 层</p>
+<ul><li>平台发布后<strong>内容被降权但标识齐全</strong>（疑似口径未被接受）</li><li>创作者后台/平台客服明确反馈要求"独立标识片段"</li><li>平台规则更新中新增"标识须为独立片段"表述</li></ul>
+<pre><code>[ ] 画幅 1080×1920（9:16 竖屏）或 1920×1080（16:9 横屏，长版用）
+[ ] 编码 H.264 / MP4，30 fps，码率 8–16 Mbps
+[ ] 音频 AAC 44.1kHz 立体声
+[ ] 字幕已烧录（不要用平台自动字幕，样式不可控）
+[ ] 字幕与关键画面位于 y=300–1560 区间（避开顶部 220–288、底部 200–380 遮挡带）
+
+—— 标识（两层必备）——
+[ ] ① 画面角标：**贯穿所有 AI 画面段落**（不是只在开头），边或角，半透明
+       字号 **≥ 画面最短边长度的 5%**（国标 §5.4 f 项；竖屏 1080×1920 最短边 = 1080 → **≥54px**）
+       文字须同时含&quot;AI/人工智能&quot; + &quot;生成/合成&quot;两要素（如&quot;AI 生成&quot;），且在规范话术白名单内
+       字体清晰可辨（国标 §5.4 e 项）
+[ ] ② 音轨起始 1.5s 语音提示&quot;本视频配音由 AI 合成&quot;（法条 (二) 义务，与画面轨并列，不可互相替代）
+[ ] ③ 独立标识段：**默认关闭**；仅在&quot;被降权但标识齐全 / 平台明确要求独立片段 / 规则更新&quot;时打开
+[ ] 发布页勾选 + 画面角标**两个都要做**（平台自动补标 ≠ 豁免发布者义务）
+
+—— 元数据与素材 ——
+[ ] 元数据已写入 7 个 AIGC_ 字段（字段名含 AIGC_），AIGC_Signature 非 pending
+[ ] 无任何第三方游戏画面（third_party_material_refs 为空）
+[ ] 无真人脸、无真人声纹克隆（TTS 用平台内置音色或持商用授权音色）
+[ ] voice.disclosure_complete / no_real_person_clone / deceased_banned 三条断言均为 true
+[ ] 本条音乐授权 platform_scope 包含目标发布平台           ← R19，超授权链即下架
+[ ] 未对音轨做降低 AI 可识别性的处理                       ← R20，反指纹只许提升听感真实度</code></pre>
+<h3>4.1.1 给 visual-director 的三条回执（2026-11-09）</h3>
+<p><strong>① G1a「常驻角标」是否满足"停留 ≥3 秒"的判定口径 —— 结论：满足，且这是当前最优解</strong></p>
+<p>三层论证：</p>
+<ul><li><strong>国标底线</strong>：GB 45438-2025 §5.4 g 项要求"正常播放速度下持续时间不应少于 <strong>2 秒</strong>"。常驻角标从第 1 帧到片尾，<strong>远超 2 秒</strong>，此条确定满足。</li><li><strong>抖音口径</strong>：抖音《短视频带货场景 AI 应用规范》原文是「画面角标<strong>贯穿所有 AI 画面段落</strong>（不得只在第一帧闪一下）」。<strong>常驻角标正是这句话的字面实现</strong> —— 它不是"用持续时长去满足一个 ≥3 秒的数值口径"，而是<strong>直接命中抖音给出的另一种合规形态</strong>。</li><li><strong>流量池口径</strong>（媒体来源）："显眼位置 + 停留 ≥3 秒 + 可见人工修改痕迹"。常驻角标同时满足前两项。</li></ul>
+<p><strong>所以你标 <code><span class="tag t-purple">推断</span></code> 是过于保守了 —— 应标 <code><span class="tag t-blue">事实</span></code></strong>：常驻角标<strong>不依赖"≥3 秒"这个单一数值判定</strong>，它靠的是"贯穿所有 AI 画面段落"这一形态合规。<strong>这比赌一个数字口径稳得多。</strong></p>
+<p><strong>但有一个必须确认的前提</strong>（这条我要说清楚，因为它可能是唯一的坑）：</p>
+<blockquote><p><strong>常驻角标是否被判定为"显著"，取决于字号与对比度，而非位置。</strong> 国标 §5.4 e 项要求"清晰可辨"、f 项要求"高度不低于画面最短边长度的 5%"。<strong>所以"常驻"解决的是时长，"显著"要靠字号 ≥54px + 半透明但可读来解决 —— 两者是独立的两个条件。</strong></p>
+<p>你的方案里字号已按 ≥54px（最短边 1080 × 5%）执行 ✅，但<strong>"半透明"要小心：不能为了不遮画面而做到不可读</strong>。建议半透明度取 40–60%，并用深色描边或深色底条保证在亮画面（雪地、油灯）上仍可读。<strong>雪地场景是本项目的高危画面 —— 白色背景 + 白字会直接失效。</strong></p></blockquote>
+<p><strong>② <code>third_party_material_refs</code> 作为"恒空的闸门位"而非"内容位" —— 确认，这是正确实现</strong></p>
+<p>理由三条：</p>
+<ol><li><strong>语义正确</strong>：它记录的是"引用了外部素材"这件事，本项目恒为 0，所以它<strong>在内容层没有信息量</strong>，只有在"闸门"位置才有意义。</li><li><strong>闸门语义天然正确</strong>：非空即触发合规复核 = <strong>一个断言（assertion），不是一个清单</strong>。这与 <code>voice.disclosure_complete</code> 的设计一致 —— 都是"必须是 true/false"型字段。</li><li><strong>与 R21 的因果链闭合</strong>：R21 要求"素材来源必须登记为 <code>official_asset_library</code> 或 <code>self_recorded_gameplay</code>" —— <strong>这两个值只在接发行人计划任务时才会出现</strong>（那时 <code>capture_method = written_auth</code>，字段非空是合法的）。所以严格说：</li></ol>
+<p><strong>建议改成条件性断言，而不是无条件恒空</strong>：</p>
+<pre><code>&quot;L6_render&quot;: {
+  &quot;third_party_material_refs&quot;: [],      // 默认空
+  // 闸门规则（按 capture_method 分支）：
+  //   capture_method == &quot;self_build&quot;  → 必须为 []，非空即违规（R2/R3）
+  //   capture_method == &quot;written_auth&quot; → 每项必须有 {source:&quot;official_asset_library&quot;|&quot;self_recorded_gameplay&quot;,
+  //                                              license_ref, 授权范围含&quot;可露出该游戏画面&quot;}，且仅发行人任务适用
+  &quot;third_party_material_gate&quot;: &quot;assert_self_build_empty&quot;
+}</code></pre>
+<p><strong>你现在的实现（恒空 + 非空即复核）在"只做 NAP 物料"的当前范围内完全正确。</strong> 我建议的改动只是为了<strong>将来接发行人计划时不需要推翻这个字段</strong> —— 如果一直恒空，接任务时就没地方登记授权依据了。</p>
+<p><strong>③ <code>human_edit</code> 是否覆盖 R18 的三类痕迹（自主梳理脚本 / 补实拍 / 加个人解读）—— 结论：覆盖了，且"补实拍"这一类在自研路线下应该省掉</strong></p>
+<p>你映射的五类 <code>script_rewrite</code> / <code>shot_reorder</code> / <code>voiceover_add</code> / <code>hand_fix</code> / <code>caption_fix</code>，对应关系：</p>
+<div class="tw"><table><thead><tr><th>R18 的三类痕迹</th><th>你的映射</th><th>判定</th></tr></thead><tbody><tr><td><strong>自主梳理脚本</strong></td><td><code>script_rewrite</code>（+ <code>shot_reorder</code>、<code>caption_fix</code>）</td><td>✅ 覆盖</td></tr><tr><td><strong>补实拍</strong></td><td><strong>无映射</strong></td><td>⚠️ 见下</td></tr><tr><td><strong>加个人解读</strong></td><td><code>voiceover_add</code>（人工改写并口播）</td><td>✅ 覆盖</td></tr><tr><td>—</td><td><code>hand_fix</code>（人工修过的帧）</td><td>✅ 额外，且是 S6 回归的天然产物</td></tr></tbody></table></div>
+<p><strong>"补实拍"为什么应该省掉</strong>（这是本项目特有的判断，不是偷懒）：</p>
+<p>抖音那三类痕迹是针对<strong>通用 AI 视频生成</strong>的通用反制手段。而我们不是"AI 从零生成了一条视频"，我们是<strong>"用真实玩家行为日志重构了一个故事"</strong>。在这个语境下：</p>
+<ul><li><strong>"补实拍"要补的是什么？</strong> 是"证明这段内容有真人参与、不是纯 AI 拼凑"的信号。</li><li><strong>但我们的真人参与信号不是实拍，而是 <code>behavior_evidence</code></strong> —— 每条内容挂不同的真实事件 ID（<code>demo#028</code>、<code>sim_03#028</code>…），<strong>这些 ID 指向真实发生过的对局记录</strong>。这比实拍<strong>更强</strong>：实拍证明"有人在场"，<code>behavior_evidence</code> 证明"<strong>这件事真的发生过，而且能被回溯</strong>"。</li><li><strong>更要紧的一条</strong>：<strong>"补实拍"会引入 R19 之外的第二个授权风险源</strong>。实拍意味着要引入拍摄人员/场地/被摄者授权链条 —— 而 V4 §4.1 说得很清楚「<strong>只接受三类来源，且必须落库证明</strong>」。<strong>自研游戏画面是唯一零授权风险的画面来源。</strong> 引入实拍 = 引入一条新的授权链 = 为了满足一条我们本来就不缺的合规证据，去增加一条本来不需要的合规风险。<strong>净负值。</strong></li></ul>
+<p><strong>但有一个前提必须成立</strong>：如果将来出<strong>长版</strong>、需要真人出镜口播（这在 strategy-analyst 的形态规划里出现过"AI 角色口播号"），那时 <code>voiceover_add</code> 就要区分"AI 合成音"与"真人配音"。<strong>注意：真人配音属于声音克隆/使用真人声纹，要走 R14 的书面授权</strong>（民法典 1023 条 2 款 + 杭州滨江判例）。<strong>建议 <code>human_edit</code> 加一个 <code>voice_source</code> 子字段：<code>ai_synthetic</code> / <code>human_recorded</code></strong>，将来若用真人配音，这个字段直接触发 R14 校验。</p>
+<p><strong>我给你加的两个字段建议</strong>（都不改你的设计，只是补两个洞）：</p>
+<pre><code>&quot;human_edit&quot;: [{
+  &quot;type&quot;: &quot;script_rewrite&quot;,       // script_rewrite|shot_reorder|voiceover_add|hand_fix|caption_fix|live_action_add
+  &quot;at_frame&quot;: 42,
+  &quot;note&quot;: &quot;第 4 章开场改为从「药箱空了」切入&quot;,
+  &quot;source_event_id&quot;: &quot;demo#034&quot;,  // ← 核心字段：每条片挂不同真实事件 ID = G2 的通行证
+  &quot;voice_source&quot;: &quot;ai_synthetic&quot;  // ai_synthetic|human_recorded（后者触发 R14 校验）
+}]</code></pre>
+<p><strong><code>type</code> 枚举建议加 <code>live_action_add</code></strong> —— 保留一个位置给"将来若补实拍"，这样扩展时不用改 schema。 <strong><code>source_event_id</code> 你已经加了，这是你这套设计里最关键的一个字段</strong> —— 它让"人工修改痕迹"从主观描述变成<strong>可验证的事实</strong>（能回溯到日志）。这正是我 §3.1 说"G2 对本项目是结构性利好"的技术基础。</p>
+<h3>4.2 封面（3 秒定生死）</h3>
+<p>抖音是双列信息流，<strong>用户不看封面，只"扫"封面</strong>，停留 &lt;0.5 秒。</p>
+<pre><code>[ ] 9:16，1080×1920
+[ ] 必须有文字，字号大到在信息流缩略图上能看清（缩略图宽度约 120px → 主标题实际高度 ≥60px）
+[ ] 只用 2 种颜色（推荐黄黑 / 红白 / 蓝白），不要堆元素
+[ ] 一句话说明&quot;这条视频讲什么冲突&quot;，不是标题的复述
+[ ] 封面与内容必须一致（不一致 → 用户秒退 → 平台判低质）</code></pre>
+<p><strong>封面文案模板（选一，不许写"优化标题"这种废话）</strong>：</p>
+<ul><li>冲突型：<code>他拆了马厩</code> / <code>马厩拆了</code> / <code>第一天收留的人，第二天冻死了</code></li><li>数字型：<code>21 局，1 个真相</code> / <code>他说了 57 句话，最长 10 个字</code></li><li>悬念型：<code>药箱空了</code> / <code>第四夜之后，柴堆见底了</code></li></ul>
+<blockquote><p>注：<code>他拆了马厩</code> / <code>药箱空了</code> 这些直接取自 NAP v0.1 的 <code>L4_chronicle.chapters[].cliff</code>，因为<strong>真实日志里的钩子比编出来的强</strong>——这是本项目相对 AI 洗稿号的结构性优势。</p></blockquote>
+<h3>4.3 标题（≤22 字，制造信息缺口）</h3>
+<p>三个公式，任选其一：</p>
+<pre><code>[ ] 数字 + 结果 + 时间：「21 局同一个选择，他从没赢过」
+[ ] 反常识/否定：「这个角色的冷酷，不是写出来的，是 21 局跑出来的」
+[ ] 身份 + 痛点 + 场景：「你玩过的每个游戏，都有一把你以为能赢的局」</code></pre>
+<p>硬性要求：</p>
+<ul><li>22 字以内（超了在小红书被截断）</li><li>埋 2–3 个用户会主动搜的长尾词（"游戏日志""AI短剧""策略游戏解说""七日柳驿"）</li><li><strong>不许写</strong>"教你几个技巧""震惊""必看"这类空话</li><li><strong>不许出现</strong>"月入十万""躺赚""保底收益"（《办法》§25 拜金主义红线 + §28 推广信息相适配）</li><li><strong>不许出现</strong>任何暗示"这是真实游戏事件"的措辞——所有内容是虚构演绎，必须让标题读者能感知到（配合标签"含有虚构演绎内容"）</li></ul>
+<h3>4.4 话题标签</h3>
+<pre><code>[ ] 3–5 个，不多不少
+[ ] 2 个精准垂类（游戏策略 / AI短剧 / 游戏解说）
+[ ] 1 个作品/IP 标签（#七日柳驿）
+[ ] 1–2 个官方活动标签（抖音 AI 创作大赛的官方话题、B站觉醒漫剧计划 2.0 的话题）
+[ ] 绝不加无关热门标签（会打乱人群匹配，算法判定标签混乱）</code></pre>
+<h3>4.5 发布时间</h3>
+<pre><code>[ ] 通用黄金时段：12:00–13:30、19:00–22:00
+[ ] 更好的做法：看自己后台的粉丝活跃时段（发布 10 条后粉丝画像就出来了）
+[ ] 固定时间发布，让算法和粉丝都有预期
+[ ] 避开：凌晨、工作日白天（冷启动数据天然差）</code></pre>
+<h3>4.6 发布后前 30 分钟（冷启动窗口）</h3>
+<p>抖音/快手等短视频平台的前 30 分钟是<strong>冷启动关键期</strong>；另有一说冷启动 90 分钟，前 30 分钟引导完播、中段引导收藏、后段引导<strong>真实好友</strong>的完整观看与转发 <code>[待验证，二手运营口径]</code>。</p>
+<p><strong>⚠️ 一个必须先纠正的运营直觉（2026-09 抖音规则解读 <code><span class="tag t-amber">待验证</span></code>，但比"优化标题"这类空话有用得多）</strong>：</p>
+<blockquote><p><strong>冷启动阶段真正要盯的不是大盘曝光，是"精准圈层"的反馈。</strong></p></blockquote>
+<p>抖音的分发是<strong>圈层递进</strong>的：先把内容推给 <strong>100–300 人的垂直精准圈层</strong>，这批人的完播与互动决定是否进入下一级放大池。</p>
+<p><strong>这推翻了两种常见做法</strong>：</p>
+<ul><li>❌ "发完看大盘播放量，几百就慌" → <strong>错</strong>。几百播放可能正是精准圈层的正常表现，<strong>这批人的完播和互动才是信号</strong>。</li><li>❌ "评论区有人骂就删" → <strong>更错</strong>。评论区的<strong>"骗子""举报"类评论会把你推进泛人群池</strong> → 号会越做越泛、变现越难。所以<strong>不删负面评论，但也不与之缠斗</strong>（见 §4.7）。</li></ul>
+<pre><code>T+0 min   发布后立即自查（对照 R23 的发布前置动作清单 11 项逐项过）：
+          封面在缩略图尺寸下能看清吗？角标是否贯穿所有 AI 画面段落？
+          字号 ≥ 最短边 5% 吗？文字在规范话术白名单内吗？6 类标签选了吗？
+          音乐/画面无第三方内容吗？微短剧备案号压片头了吗？
+T+1 min   打开自己作品的评论区，置顶一条【自己写的评论】
+          ↑ 置顶评论模板：「这是我玩了 21 局同一个开局的结果。第五夜那锅粥，四个人分着喝了。你猜第几局他改了主意？——我先说：是第 3 局。」
+          ↑ 目的：让评论区有&quot;可讨论的钩子&quot;，而不是空荡
+T+5 min   回复所有真实评论，每条都回，回的时候带一句增量信息（不要只说&quot;谢谢&quot;）
+          ↑ 禁止话术（平台明确打击，识别后直接减少推荐）：点赞领福利 / 关注领红包 / 评论区扣 1 领取资料 / 点赞必上热门
+T+15 min  把视频转到【相关合集/话题】里，挂到作品合集（系列化的第一步）
+T+30 min  记一次数据快照（**按 §4.10 的复盘指标：主看&quot;平均播放时长占比&quot;，不看播放量**）。写进发布日志。
+          ↑ 这一条是本项目比别人强的地方：每条视频的数据都要能和 NAP 的哪个章节对应，
+            形成&quot;哪类叙事结构有效&quot;的可积累结论</code></pre>
+<h3>4.7 评论区运营规则</h3>
+<pre><code>[ ] 前 30 分钟内的评论回复率目标 100%
+[ ] 不吵架、不删负面评论（删了掉权重）
+[ ] 不刷量、不刷互动（反作弊模型识别，长期隐性限流）
+[ ] 不承诺任何收益/资料/福利
+[ ] 置顶评论放&quot;可讨论的钩子&quot;，不放&quot;求点赞&quot;
+[ ] 发后 7 天内不删、不隐藏（长尾推流周期是 7 天，很多爆款第 4–6 天才起量；删了等于亲手丢掉长尾）</code></pre>
+<h3>4.8 分发序列（同一资产，多平台）</h3>
+<p><strong>⚠️ 先纠正我自己的一个措辞错误</strong>：我原稿写"销售物料<strong>必须有链接</strong>"。这个说法不准确，会和"完整版不公开"的护城河保护打架（strategy-analyst 指出的）。<strong>正确表述是：物料必须让买方看到——公开平台是"发现机制"（让潜在买家搜到你），不是必要条件；必要条件是"可交付"。</strong> 所以下面分两条轨（详见 §2.7）。</p>
+<pre><code>—— 公开轨（teaser，获客用）——
+[ ] 一份画面母版（无平台水印、无平台专属片头片尾）→ 分别导出：
+      抖音竖版 1080×1920 / 15–30s
+      B站横版 1920×1080 / ≥60s（若走觉醒漫剧计划则 ≥2 分钟/集，整体 ≥30 分钟）
+      视频号横版 1920×1080 / ≥60s + 原创声明
+[ ] ⚠️ 但音轨不能通用——音乐授权是限平台的（R19），见 §4.9 的授权矩阵
+[ ] 一次拍一条，跨平台分发时注意：抖音首发满 7 天后再发其他平台可得 30%–60% 上浮（精选标签口径，属平台邀请专属福利，非默认策略 [待验证]）
+[ ] 跨平台必做：素材不跨平台搬运（各平台独立审核），母版从零导出
+[ ] 每个平台独立勾选 6 类标签；B站独立勾&quot;创作声明&quot;；视频号独立勾&quot;内容类型&quot;
+
+—— 私下轨（完整版，成交用）——
+[ ] 完整版物料（完整分镜 + 角色表 + 一致性证据 + 回归结果）**不公开发布**
+[ ] 交付方式：邮件附件 / 带访问控制的链接（可设有效期 + 水印 + 下载次数限制）
+[ ] 标识：默认**仍带显式标识**（保守做法，见 §2.7 末段）
+      仅在买方书面申请 + 协议明确其标识义务 + 日志留存 ≥6 个月 三条件齐备时，才可免除显式标识
+[ ] 隐式标识（AIGC_* 元数据）**永远不免除**
+[ ] 记录：{ 申请人, 申请时间, 协议编号, 交付物清单, 日志留存到期日 }</code></pre>
+<h3>4.9 音乐授权矩阵（R19 的落地表）—— <strong>分发不是复制粘贴</strong></h3>
+<p>这是 audio-lead 提出后我补上的一节。<strong>画面母版可以通用，音轨不可以</strong>。</p>
+<p>剪映《商用音乐说明》原文：<strong>"包含上述来源音乐或声音的任何视频只能分发、共享和发布到剪映、抖音上（'许可平台'）"</strong>。</p>
+<div class="tw"><table><thead><tr><th>音乐来源</th><th>授权范围</th><th>抖音</th><th>视频号</th><th>B站</th><th>快手</th><th>小红书</th><th>成本</th></tr></thead><tbody><tr><td>剪映 / 抖音平台曲库</td><td><strong>仅剪映、抖音</strong></td><td>✅</td><td>❌ 超授权</td><td>❌ 超授权</td><td>❌ 超授权</td><td>❌ 超授权</td><td>¥0</td></tr><tr><td>Epidemic Sound / Artlist 等跨平台商用库</td><td>订阅期内，跨平台（须逐条核对 ToS 的"社交平台"定义是否含 B站/小红书）</td><td>✅</td><td>⚠️ 核对</td><td>⚠️ 核对</td><td>⚠️ 核对</td><td>⚠️ 核对</td><td>Pro 档 $16.99/月起 <code><span class="tag t-amber">待验证</span></code></td></tr><tr><td>一次性买断（无期限、无平台限制）</td><td>全平台</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>单曲 $30–200 <code><span class="tag t-amber">待验证</span></code></td></tr><tr><td>自研 / 委托创作</td><td>归你，签清授权范围</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>工时为主</td></tr><tr><td>AI 音乐（持明确商用授权的服务）</td><td>看该服务的授权书是否含"多平台分发"</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>API 成本</td></tr></tbody></table></div>
+<p><strong>三条落地规则</strong>：</p>
+<ol><li><strong>默认口径</strong>：抖音版可用平台曲库（成本 ¥0）；<strong>其余平台一律用买断素材或跨平台商用库</strong>。宁可多花一次钱，不要在 B站/视频号上踩版权。</li><li><strong>若要"一份音轨通发"</strong>：只能用<strong>买断</strong>或<strong>自研</strong>。跨平台商用库要看清 ToS 的平台列举。</li><li><strong>成本影响必须进预算</strong>：跨平台商用库按月订阅（Pro 档 $16.99/月起 <code><span class="tag t-amber">待验证</span></code>）比"每条换曲"的单曲买断更划算的临界点约为 <strong>每月 ≥3 条跨平台视频</strong> <code><span class="tag t-purple">推断</span></code>。这是分发策略的一个真实约束：<strong>要发多少个平台，就决定了音频层怎么配</strong>。</li></ol>
+<blockquote><p><strong>这条推翻了我在 §4.1 检查表里原本的隐含假设</strong>。原检查表只查"元数据齐全 + 标识未损 + 无第三方素材"，现在必须加一条：<strong>本条产物的音乐 <code>platform_scope</code> 是否包含目标发布平台</strong>。</p></blockquote>
+<h3>4.10 复盘指标：看「平均播放时长占比」，不是看播放量</h3>
+<blockquote><p><strong>⚠️ 这一节纠正我 §4.6 初稿的一个错误指标。</strong> 我原来让团队记"完播率、点赞、收藏、评论、转发、主页访问"——<strong>这批指标的主次关系是错的</strong>。2026-09 抖音规则解读口径 <code><span class="tag t-amber">待验证</span></code>：</p></blockquote>
+<p><strong>现在权重影响最大的不是完播率，是「平均播放时长占比」</strong></p>
+<blockquote><p>路径：<strong>创作者后台 → 数据分析 → 作品分析 → 流量分析</strong></p></blockquote>
+<p><strong>收藏、主页复访、评论都是它的下游产物</strong> —— 也就是说：收藏多 → 平台判定内容值得留存；复访多 → 值得二刷，权重更高；评论多 → 引发讨论，圈层放大。</p>
+<p><strong>复盘时的主次关系</strong>：</p>
+<pre><code>主指标（决定是否被放大）：
+[ ] 平均播放时长占比（后台 → 数据分析 → 作品分析 → 流量分析）  ← 唯一真正要看的第一指标
+[ ] 精准圈层（100–300 人垂直受众）的完播与互动              ← 决定能否进下一级
+
+下游指标（是主指标的果，不是因）：
+[ ] 收藏数     → 留存价值
+[ ] 主页复访数 → 品牌/账号价值（对本项目尤其重要：teaser 的 KPI 是询盘）
+[ ] 评论数     → 讨论深度
+[ ] 转发数     → 传播系数
+
+不要作为主判据的：
+[ ] 播放量总数 → 冷启动阶段几百播放属正常，只看它会误判
+[ ] 点赞数     → 最不说明问题的一个</code></pre>
+<p><strong>本项目要额外记的一列</strong>（这是我们比别人强的地方）：</p>
+<pre><code>[ ] 本条对应的 NAP 章节 / 事件 ID 集           ← 必记
+[ ] 本条引用了哪些 behavior_evidence 断言      ← 必记
+[ ] 该叙事结构（钩子类型 / 冲突强度 / 代价呈现）  ← 必记
+[ ] 对应的平均播放时长占比                      ← 与上面的结构标签配对</code></pre>
+<p><strong>理由</strong>：每条视频的数据都要能和 NAP 的哪个章节对应，才能积累出"<strong>哪类叙事结构有效</strong>"的可复用结论——这是 <code>behavior_evidence</code> 之外第二层复利，也是 §5.1b 账一（销售物料 KPI = 询盘/订单）的数据支撑。</p>
+<h3>4.11 账号隔离：三条内容线不能混在一个账号（strategy-analyst 提醒后的补充）</h3>
+<p>三条线的内容属性、目标受众、变现机制、标识要求全都不同。混在一个账号里会同时坏三件事：</p>
+<div class="tw"><table><thead><tr><th>内容线</th><th>素材来源</th><th>目标受众</th><th>变现机制</th><th>账号标签应该是什么</th></tr></thead><tbody><tr><td><strong>A. NAP 物料</strong>（teaser）</td><td>自研游戏（<code>self_build</code>）</td><td><strong>B 端买方</strong>（制作方/厂商）</td><td>资产包成交</td><td>叙事/AI 内容</td></tr><tr><td><strong>B. 发行人计划任务</strong></td><td><strong>他人游戏</strong>（<code>written_auth</code> + 官方素材库/实玩录屏）</td><td>C 端玩家</td><td>CPA/CPM/CPS</td><td>游戏推广</td></tr><tr><td><strong>C. 抖音小游戏</strong>（若启动）</td><td>自研游戏</td><td>C 端玩家</td><td>广告分成 / 内购</td><td>游戏</td></tr></tbody></table></div>
+<p><strong>三条必须分账号</strong> <code><span class="tag t-purple">推断</span></code>：</p>
+<ol><li><strong>标签污染</strong>：A 线要打"叙事/AI 内容"标签，B 线要打"游戏推广"标签。抖音算法靠历史内容打标签，混发会让推荐系统两边都打不准——<strong>A 线本来就难靠算法获客（它是给 B 端看的），更经不起标签污染</strong>。</li><li><strong>合规风险叠加</strong>：B 线的内容里有他人游戏画面（R21），A 线里有 AI 生成画面（R7/R18）。混在一个账号里，一旦有一条漏标，<strong>平台核查时会连带看这个账号的其他内容</strong>，放大风险。</li><li><strong>护城河与商务机密</strong>：A 线的完整版物料若与 B 线的公开内容在同一个账号体系里出现，等于自己公开了本该私下交付的东西。</li></ol>
+<p><strong>实操建议</strong>：A 线用<strong>独立账号</strong>（或独立账号矩阵）；B 线用<strong>另一个账号</strong>接发行人任务；C 线是<strong>游戏本体</strong>自带的内容分发，不占内容账号。</p>
+<hr>
+<h2>五、变现路径（诚实版）</h2>
+<h3>5.1 全部路径与真实门槛</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>变现方式</th><th>真实门槛</th><th>收入现实（2026-11）</th><th>可行性</th></tr></thead><tbody><tr><td>M1</td><td><strong>抖音中视频伙伴计划</strong>（横屏 ≥1 分钟）</td><td>实名认证 + 年满 18 + 3 条横屏原创 ≥1 分钟 + <strong>三端（抖音/西瓜/头条）累计 17000 有效播放</strong> + 无违规</td><td>千次播放 <strong>1.5–9 元</strong>（知识/纪实/测评更高，娱乐泛流量偏低）；只算"获利播放"（完整观看 + 广告正常加载）。<strong>竖屏短视频不参与分成</strong></td><td>🟡 门槛可达，但单价极低。<strong>30 万播放 ≈ ¥450–2,700</strong></td></tr><tr><td>M2</td><td><strong>抖音创作者伙伴计划 2.0</strong>（横竖屏、≥5 秒）</td><td>0 粉邀约或阶梯成长路径；老账号 17000 播放可平移升级</td><td>播放分成 + 知识密度加权 + 跨平台传播奖励；精选标签基础收益 80%–200% 上浮 <code><span class="tag t-amber">待验证</span></code></td><td>🟡 门槛最低，是<strong>冷启动期唯一有现金流的抖音通道</strong></td></tr><tr><td>M3</td><td><strong>抖音创作者广告分成计划</strong></td><td><strong>≥1 万有效粉丝</strong> + 信用分达标</td><td>按广告曝光结算，播放越高广告展示越多</td><td>🟠 1 万有效粉对单人项目是 6–12 个月量级</td></tr><tr><td>M4</td><td><strong>巨量星图商单</strong>（品牌营销任务）</td><td>入驻无粉丝要求；但<strong>抖音指派任务需粉丝 ≥10 万 + 有效粉丝 ≥500</strong>；短视频投稿任务需 <strong>≥1 万粉 + 有效粉丝 ≥500</strong>；图文一口价任务 ≥1000 粉 + 有效粉 ≥500</td><td>平台扣约 5% 技术服务费；报价参考粉丝数 2%–5%（万粉 200–500 元），垂直赛道 8%–15%</td><td>🔴 <strong>伪路径</strong>（对单人项目）：10 万粉是"率土百特曼"级别的量级，V1 已标该案例存在幸存者偏差</td></tr><tr><td><strong>M4b</strong></td><td><strong>抖音「游戏发行人计划」</strong>（厂商买量任务，<strong>与 M4 是两个池子</strong>）</td><td><strong>0 粉可看任务</strong>（星图入驻不卡粉丝，2026-09 起）；<strong>500 有效粉解锁更多任务类型</strong>；安卓机优先（iOS 无法下载挂链小游戏，转化归零）；每天最多 3 条</td><td>结算方式 <strong>CPA 0.02 元起 / CPM 0.003 元起 / CPS 充值分成</strong>；轻度小游戏激活 1–3 元，中重度手游 5–8 元；累计入驻达人 160 万+、任务 5000+ <code><span class="tag t-amber">待验证</span></code>；实测月入：第 1 月 0–500 / 第 2 月 500–2,000 / 稳定期 3,000–8,000 元 <code><span class="tag t-amber">待验证</span></code></td><td>🟡 <strong>门槛最低的官方变现池</strong>，但<strong>不产生 NAP 资产复用</strong>（是帮别人的游戏买量）。<strong>必须用官方素材库或真实试玩录屏——AI 生成游戏画面属虚假宣传（R21）</strong>；纯录屏无加工被判低质（收益砍至 30% 以下）；不接无版号游戏私单</td></tr><tr><td>M5</td><td><strong>视频号创作分成计划</strong></td><td><strong>100 有效粉丝 + 10 条原创 + 实名</strong>（仅个人普通账号，<strong>门槛全平台最低</strong>）；横屏 ≥1 分钟 + 勾原创声明</td><td>千次有效播放 <strong>3–12 元</strong>（腾讯<strong>无公开单价表</strong>，第三方经验值）；<strong>广告展示在评论区</strong> → 能引发讨论的内容天然占优，纯观赏性吃亏</td><td>🟢 <strong>门槛最低、最该先开的一个</strong></td></tr><tr><td>M6</td><td><strong>B站创作激励 + 广告分成 + 充电计划</strong></td><td>1000 粉 <strong>或</strong> 10 万累计播放；广告分成需 LV3 + 信用分 ≥80</td><td>千次播放 <strong>1–5 元</strong>，知识类 1.3 倍加成；<strong>基础激励每月上限 ¥2,000</strong>（且限近半年月均平台收入 &lt;5000 元的个人 UP主）；广告分成无上限；充电计划 UP主得 <strong>70%</strong></td><td>🟡 上限 ¥2,000/月封顶，但<strong>天花板可被充电计划和商单突破</strong></td></tr><tr><td>M7</td><td><strong>B站花火商单</strong></td><td>粉丝 ≥1 万（另有第三方整理称 1000 粉可入驻，<code><span class="tag t-amber">待验证</span></code> 冲突）；抽 5–8%</td><td>垂直精准赛道溢价高</td><td>🔴 <strong>伪路径</strong>（同上，1 万粉）</td></tr><tr><td>M8</td><td><strong>小红书蒲公英商单</strong></td><td>粉丝 ≥1000 + 实名 + 年满 18 + 近 30 天无违规 + <strong>笔记原创率 ≥80%</strong></td><td>报价参考粉丝数 10% 为基础，数据好上浮约 30%；发布满 7 天报酬到账</td><td>🟠 小红书<strong>没有播放量广告分成</strong>（这是事实，不是遗漏），全部靠商单 → 1000 粉是硬门槛</td></tr><tr><td>M9</td><td><strong>直播打赏</strong></td><td>视频号 100 粉可开直播；抖音 200 有效粉（带货）/ 6 粉（基础直播权限）</td><td>抖音/快手打赏平台抽成约 50%（快手约 35%）；单场打赏高度随机</td><td>🟠 需要真人出镜 + 持续时长，与"AI 内容 + 单人"不匹配</td></tr><tr><td>M10</td><td><strong>私域转化</strong>（卖课程/服务/社群）</td><td>无平台门槛，但需要<strong>先有内容</strong></td><td>有成熟私域的创作者单位粉丝年产出（ARPU）是纯公域的 <strong>4–7 倍</strong>（<code><span class="tag t-amber">待验证</span></code>，第三方报告）</td><td>🔴 <strong>对本项目为伪路径</strong>：我们没有产品可卖。唯一可卖的是 NAP 资产包，而 NAP 资产包的买家是 B 端（制作方/厂商），<strong>不来自抖音粉丝</strong></td></tr><tr><td>M11</td><td><strong>卖资产包</strong>（V4 主出口）</td><td>无平台门槛；但需要可信样品 + 触达能力</td><td>V4 §6.3：单角色 ¥3,000–8,000；全包 ¥20,000–50,000；剧本代写 ¥300–800/集</td><td>🟢 <strong>唯一真收入路径</strong>，且 V4 已给出三条硬约束（报价 ≤ 客户单部剧毛利 30% / 不接先做后付 / 分成只接受平台官方分账口径）</td></tr><tr><td>M12</td><td><strong>卖代运营 / 卖工具</strong></td><td>需要可复现的交付物 + 案例</td><td>本项目产出的是"日志→叙事→多产物"的管线，天然可作为工具/服务</td><td>🟡 V1 §六方向 C 已论证：B 端 SaaS 是最有前景的方向，但门槛从"写代码"变成"卖服务"，最大风险是<strong>销售触达能力</strong>（V1 标注为 90 天实验最大执行风险）</td></tr><tr><td>M13</td><td><strong>游戏官方创作者激励</strong></td><td>见 §3.5</td><td>率土/PUBG/蛋仔/Roblox 全部不可得</td><td>🔴 <strong>伪路径（结构性不可得）</strong></td></tr><tr><td>M14</td><td><strong>短剧分账 / 平台专项激励</strong></td><td>快手星芒×可灵创投 2.0：保底 2 万现金 + 40 万灵感值，但需联合出品/剧本合作/联合运营身份；AI 短剧大赛爆款作者分成 95%</td><td>分成比例诱人，但<strong>主体资格卡死个人</strong></td><td>🔴 <strong>伪路径（现阶段）</strong></td></tr><tr><td>M15</td><td><strong>游戏内购 / 地图分成</strong>（蛋仔模式）</td><td>需是蛋仔乐园内的地图作者</td><td>蛋仔内购 70% 分成，头部年收入千万级</td><td>🔴 <strong>不可行</strong>：产出物形态不符（地图 vs 内容），且不能跨渠道发布</td></tr><tr><td><strong>M16</strong></td><td><strong>自研游戏 + 抖音小游戏「内容驱动分发」</strong>（strategy-analyst 提出，我做了合规复核，见 §3.7）</td><td><strong>IAA 路径（免版号）</strong>：营业执照 + ICP 核准 + 软著 + 平台备案，<strong>个人主体可上架</strong>；<strong>IAP 路径</strong>：版号强制 + 企业主体 + 软著。<strong>版号平均审核周期 8–12 个月</strong> <code><span class="tag t-amber">待验证</span></code>；抖音美术资源量 150–200 张</td><td>IAA <strong>投广场景 90% / 非投广 60%</strong>；IAP 一般政策 60%、减免版投广 90%（安卓）/99%（iOS）、非投广 80%；任务金可额外 +20%（活动期，<code><span class="tag t-amber">待验证</span></code> 本月是否有效待查）</td><td>🟠 <strong>技术路径成立、V1 红线不触发，但本轮不启动</strong>。触发条件写死：① 自研游戏有可玩版本 ② 版号或 IAA 备案通道确定 ③ 美术管线产能达标 ④ 12 周计划阶段 ④ 验伪通过。<strong>前三条未满足前不占产能</strong></td></tr></tbody></table></div>
+<h3>5.1b 两条账必须分开记（strategy-analyst 补充，我认可并落地）</h3>
+<p>strategy-analyst 提出：同一个账号可以同时有"销售物料"和"卖流量"两条账，<strong>但必须分别记账</strong>，因为 V4 §2.2「视频=销售样品、记销售费用不记内容成本」这条规则在执行层会被破坏。</p>
+<p><strong>本项目采纳这个拆法</strong>，具体口径：</p>
+<div class="tw"><table><thead><tr><th></th><th><strong>账一：销售物料</strong></th><th><strong>账二：流量变现</strong></th></tr></thead><tbody><tr><td><strong>KPI</strong></td><td><strong>有没有带来询盘/订单</strong></td><td>播放量、千次播放收益</td></tr><tr><td><strong>成本归属</strong></td><td>销售费用（<strong>不计入内容成本</strong>）</td><td>内容成本</td></tr><tr><td><strong>收入性质</strong></td><td>资产包成交（M11）</td><td>M1–M9、M4b 分成</td></tr><tr><td><strong>产出物</strong></td><td>脱敏 teaser（公开）+ 完整版（私下，§2.7）</td><td>常规内容</td></tr><tr><td><strong>本项目定位</strong></td><td><strong>主线</strong>（V4 §2.2 的"唯一真正卖的东西"）</td><td>补充（现金流，不是生意）</td></tr></tbody></table></div>
+<p><strong>推论</strong>：<strong>M4b（发行人计划）应该记在"账二"</strong>，因为它是"帮别人的游戏买量"的现金流，不产生 NAP 资产复用，也不应占用主线产能。<strong>如果为了接发行人任务而挤压资产包建设，那是本末倒置</strong>——V4 §九第 3 条说得很清楚："先让解说养住自己"，但养自己的方式应该是<strong>卖资产包</strong>，不是替别人打广告。</p>
+<h3>5.2 单位经济实算（用本项目真实成本结构）</h3>
+<p>V1 §2.1 已核验的可灵官方 API 定价（2026-08）：1080p 含音轨 $0.14/秒，重试系数 3–8 次取 5。</p>
+<blockquote><p>⚠️ <strong>成本口径修正（audio-lead 提出，采纳）</strong>：V4 §2.1 与本节初稿都只算了 <strong>API 调用费</strong>（"配音 ≈ ¥2"是纯合成调用口径）。audio-lead 实算了完整链条：一条 60 秒 <strong>API 只占 ¥0–67，工时占 ¥200–1,000，真实单条 ¥207–1,000</strong>。</p>
+<p><strong>只按 API 算会低估 3–5 倍</strong>，这会直接导致投流 ROI 测算和接单报价算错。<strong>本节成本表已改为 API / 工时两行分开列。</strong></p></blockquote>
+<div class="tw"><table><thead><tr><th>产物</th><th>API 成本</th><th>工时成本</th><th><strong>抖音版总成本</strong></th><th>分成收入（按各平台上限口径）</th><th>结论</th></tr></thead><tbody><tr><td><strong>60 秒竖屏短视频</strong></td><td>视觉 60 × $0.14 × 5 = $42 ≈ <strong>¥300</strong>；音频 API ≈ <strong>¥0–67</strong> → 小计 <strong>¥300–367</strong></td><td>剪辑 + 配音审校 + 标识注入 ≈ <strong>¥200–500</strong> <code><span class="tag t-purple">推断</span></code></td><td><strong>¥500–867 ≈ ¥500–870</strong>（跨平台版 +音乐 → ¥500–907）</td><td>抖音竖屏不参与中视频分成 = <strong>¥0</strong>；视频号需横屏 = 不适用；B站需 ≥1 分钟且创作激励上限 ¥2,000/月</td><td><strong>纯亏损 ¥500–870/条</strong>，唯一价值是销售物料</td></tr><tr><td><strong>30 秒竖屏短视频</strong></td><td>视觉 ≈ <strong>¥150</strong>；音频 API ≈ <strong>¥0–34</strong> → 小计 <strong>¥150–184</strong></td><td>≈ <strong>¥100–250</strong> <code><span class="tag t-purple">推断</span></code></td><td><strong>¥250–434</strong>（跨平台版 ¥250–474）</td><td>¥0</td><td>亏损 ¥250–434/条</td></tr><tr><td><strong>3 分钟横屏长视频</strong></td><td>视觉 180 × $0.14 × 5 = $126 ≈ <strong>¥900</strong>；音频 API ≈ <strong>¥0–67</strong> → 小计 <strong>¥900–967</strong></td><td>剪辑 + 配音 + 标识 ≈ <strong>¥500–1,000</strong> <code><span class="tag t-purple">推断</span></code></td><td><strong>¥1,400–1,967</strong>（跨平台版 ¥1,415–2,007）</td><td>抖音中视频：30 万播放 × ¥1.5–9/千次 = <strong>¥450–2,700</strong>；视频号：100 万播放 × ¥3–12/千次 = <strong>¥3,000–12,000</strong>；B站：30 万播放 × ¥1–5/千次 = ¥300–1,500</td><td>需 <strong>30 万–100 万播放</strong>才能覆盖成本。概率极低</td></tr><tr><td><strong>跨平台音乐授权（摊销）</strong></td><td>跨平台商用库 Pro 档 $16.99/月 <code><span class="tag t-amber">待验证</span></code></td><td>—</td><td>每条约摊 <strong>¥0–40</strong>（抖音版用平台曲库 = ¥0）<code><span class="tag t-purple">推断</span></code></td><td>—</td><td><strong>只有非抖音版需要计入这一行</strong>（R19）</td></tr></tbody></table></div>
+<p><strong>这组数字对分发策略的直接影响</strong>：</p>
+<ol><li><strong>60 秒竖屏的真实亏损是 ¥500–870/条，不是 ¥300。</strong> 这让"竖屏只做销售物料、不做收入线"的判断更硬。</li><li><strong>长版要 100 万播放才回本</strong>，而 V1 §2.2 引用的行业数据是"AI 短剧破亿率 0.47%、回本率不足 1.3%"。所以长版作为收入线的期望值极低——<strong>它存在的意义是走平台专项激励（抖音 AI 创作大赛 / B站觉醒漫剧）和涨粉，不是靠分成赚钱</strong>。</li><li><strong>工时是成本大头，而工时随质量要求上升</strong>（人工修改痕迹 = R18 的准入条件）。这形成一个真实的权衡：<strong>为拿合规流量池而增加的人工修改，会进一步推高已经为负的单位经济</strong>。所以最优解不是"多做内容"，是"做少但每条都能当销售物料用"。</li></ol>
+<p><strong>V1 的核心结论在此得到完全印证</strong>：靠播放量本身，单位经济为负，且看不到转正路径。<strong>唯一转正条件是 M11（卖资产包）和 M12（卖工具/服务）</strong>——即"内容不是产品，内容是销售物料"。</p>
+<h4>5.2.1 总纲成本三行（<code>00_版本说明.md</code> 唯一引用源，2026-11-09 定稿）</h4>
+<blockquote><p><strong>本节是全组成本数字的唯一引用源。</strong> 其他成员文档若出现成本数字，一律以本节为准；发现不一致请回 compliance-officer 修正。 <strong>口径变更记录</strong>：初稿（V7.0）按 API 口径记"60 秒 ¥300"，<strong>该数字已作废</strong>，勿再引用。</p></blockquote>
+<p><strong>① 一条 60 秒竖屏短视频的成本构成</strong></p>
+<div class="tw"><table><thead><tr><th>行</th><th>项</th><th>金额</th><th>口径</th></tr></thead><tbody><tr><td><strong>API</strong></td><td>视觉生成（可灵 1080p 含音轨 $0.14/秒 × 60 秒 × 重试 5 次）</td><td><strong>¥300</strong></td><td><code><span class="tag t-blue">事实</span></code> V1 §2.1 已核验定价</td></tr><tr><td><strong>API</strong></td><td>音频合成（TTS 等）</td><td><strong>¥0–67</strong></td><td><code><span class="tag t-blue">事实</span></code> audio-lead 实算</td></tr><tr><td><strong>API 小计</strong></td><td></td><td><strong>¥300–367</strong></td><td></td></tr><tr><td><strong>工时</strong></td><td>剪辑 + 配音审校 + AI 标识注入 + 人工修改痕迹</td><td><strong>¥200–500</strong></td><td><code><span class="tag t-purple">推断</span></code> audio-lead 给区间，本报告按 60 秒口径取值</td></tr><tr><td><strong>工时小计</strong></td><td></td><td><strong>¥200–500</strong></td><td></td></tr><tr><td><strong>✅ 总成本（抖音版）</strong></td><td>API 小计 + 工时小计</td><td><strong>¥500–867 ≈ ¥500–870</strong></td><td><strong>抖音版用平台曲库音乐（¥0），无音乐摊销</strong></td></tr><tr><td><strong>音乐摊销</strong>（仅跨平台版需要）</td><td>跨平台商用库（Epidemic/Artlist 等）每条摊销</td><td><strong>+¥0–40</strong></td><td><code><span class="tag t-purple">推断</span></code> 抖音版 = ¥0；其余平台必须计入（R19）</td></tr><tr><td><strong>✅ 总成本（跨平台版）</strong></td><td></td><td><strong>¥500–907</strong></td><td></td></tr></tbody></table></div>
+<blockquote><p><strong>两条数字的关系</strong>：<strong>¥500–870 是抖音版</strong>（平台曲库 ¥0），<strong>跨平台版上浮到 ¥907</strong>。总纲里写"60 秒 ¥500–870"时，默认指抖音版。</p></blockquote>
+<p><strong>② 三档规格总成本（横向对照）</strong></p>
+<div class="tw"><table><thead><tr><th>规格</th><th>API</th><th>工时</th><th><strong>抖音版总成本</strong></th><th>跨平台版（+音乐 ¥0–40）</th><th>分成资格</th></tr></thead><tbody><tr><td><strong>30 秒竖屏</strong></td><td>¥150–184</td><td>¥100–250</td><td><strong>¥250–434</strong></td><td>¥250–474</td><td>❌ 抖音竖屏不参与中视频分成</td></tr><tr><td><strong>60 秒竖屏</strong></td><td>¥300–367</td><td>¥200–500</td><td><strong>¥500–867</strong>（≈¥500–870）</td><td>¥500–907</td><td>❌ 同上</td></tr><tr><td><strong>3 分钟横屏</strong></td><td>¥900–967</td><td>¥500–1,000</td><td><strong>¥1,400–1,967</strong></td><td>¥1,415–2,007</td><td>✅ 抖音中视频 / 视频号创作分成 / B站创作激励</td></tr></tbody></table></div>
+<p><strong>⚠️ 双口径说明（2026-11-09 与 strategy-analyst 对齐后追加）</strong></p>
+<p>本节的数字是<strong>「对外报价口径」</strong>（含工具/外包费用，用于报价与净利率测算）。visual-director 在本机实测出另一口径：<strong>ffmpeg 7.1 + Pillow 12.3.0 + numpy 2.5.1 全可用 → 剪辑/字幕/包装工具部分 ¥0 → 60 秒单条全成本 ≈¥400（低配）/ ¥1,600（高配），中位 ¥600</strong> <code>[事实·本轮实测]</code>。</p>
+<p><strong>两个口径都对，但用途不同，不能混用</strong>（strategy-analyst <code>01</code> §5.0 已定为双口径）：</p>
+<div class="tw"><table><thead><tr><th>口径</th><th>数字（60 秒）</th><th>用于</th></tr></thead><tbody><tr><td><strong>自产口径</strong>（本机工具链）</td><td><strong>¥400–1,000</strong>（中位 ¥600，visual-director 实测）</td><td><strong>产能与排产</strong>（判断一个月能做几条）</td></tr><tr><td><strong>对外报价口径</strong>（本节）</td><td><strong>¥500–867</strong>（跨平台版 ¥500–907）</td><td><strong>对外报价与净利率</strong>（判断接单不亏）</td></tr></tbody></table></div>
+<p><strong>净利率区间因此是 ¥400–867 → 65%–90%</strong>（strategy-analyst <code>01</code> §5.0 已采用）。</p>
+<p><strong>为什么两个口径都要留着</strong>：自产口径回答"我们一个月能做多少"，报价口径回答"我们能不能不亏本"。<strong>只有一个口径就会犯"以为很赚其实不赚"或"以为做不动其实做得动"的错。</strong> 换机器、换工具链、换人执行都会让数字移动 —— 所以两个口径必须同时在总纲里。</p>
+<p><strong>③ 三条不可省略的注脚</strong>（写进总纲时不要删）</p>
+<ol><li><strong>只按 API 算会低估 3–5 倍。</strong> V4 §2.1 与本报告初稿都只算了 API，<strong>"60 秒 ¥300"这个数字已作废</strong>。工时是成本大头，且工时随质量要求上升（人工修改痕迹是 R18 的准入条件）——<strong>为拿合规流量池而增加的人工修改，会进一步推高已经为负的单位经济</strong>。</li><li><strong>长版要 100 万播放才回本</strong>（对照 V1 §2.2：AI 短剧破亿率 0.47%、回本率 &lt;1.3%）。所以长版存在的意义是<strong>走平台专项激励（抖音 AI 创作大赛 / B站觉醒漫剧）和涨粉，不是靠分成赚钱</strong>。</li><li><strong>结论：最优解不是"多做内容"，是"做少但每条都能当销售物料用"。</strong> 60 秒竖屏的定位是<strong>销售物料</strong>（KPI 是询盘/订单，不是播放量，见 §5.1b 账一），记<strong>销售费用</strong>，不记内容成本（V4 §2.2）。</li></ol>
+<h3>5.3 明确指出的伪路径（这些对单人项目意味着什么）</h3>
+<div class="tw"><table><thead><tr><th>伪路径</th><th>为什么是伪路径</th><th>对单人项目的含义</th></tr></thead><tbody><tr><td><strong>小红书播放量分成</strong></td><td>小红书<strong>没有</strong>自动播放广告分成，只有蒲公英商单</td><td>"做小红书然后等收益"这条路根本不存在，只能靠商单</td></tr><tr><td><strong>抖音竖屏挂中视频分成</strong></td><td>规则明确竖屏不参与</td><td>60 秒竖屏 = 0 收益（不是"少"，是 0）</td></tr><tr><td><strong>星图 / 花火接广告</strong></td><td>抖音指派任务 10 万粉；投稿任务 1 万粉 + 有效粉 500；B站花火 1 万粉</td><td>1 万粉意味着什么：按 V1 §3.2 引用的行业数据，行业 70% 签约作者月入不足 1000 元（n=1 实测转述，<code><span class="tag t-amber">待验证</span></code>）；而单条 AI 视频成本 ¥300–900 → <strong>10 万粉之前，每条广告收入都在覆盖不了生成成本的量级</strong></td></tr><tr><td><strong>率土/PUBG/蛋仔/Roblox 官方激励</strong></td><td>素材前提是"该游戏的内容"，本项目不产生</td><td>结构性不可得，不是努力不够</td></tr><tr><td><strong>快手星芒联合出品</strong></td><td>需机构主体 + 共同出资共担风险</td><td>个人做不了</td></tr><tr><td><strong>私域卖课 / 卖 AI 教程</strong></td><td>本项目没有可交付的教学产品；且这个赛道的 tutorial 已经是红海（大量"AI 洗稿月入 5 万"教程本身就是靠洗稿变现的）</td><td>想教别人赚钱，先得自己赚到钱——V1 §九第 2 条的逻辑</td></tr><tr><td><strong>直播打赏</strong></td><td>需真人出镜 + 固定时段持续开播 + 强人格化</td><td>与"AI 管线 + 单人 + 无真人出镜"的结构冲突</td></tr><tr><td><strong>把视频当主产品</strong></td><td>V4 §2 已明令：视频是销售物料，作用是让买方相信"这套资产能渲成这样"，不是靠播放量赚钱</td><td>这个定位一变，成本归属就变了，决策也就对了</td></tr></tbody></table></div>
+<hr>
+<h2>六、风险与应对（按"能不能杀死项目"排序，18 条）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>风险</th><th>等级</th><th>证据来源</th><th>应对（写进管线/流程）</th></tr></thead><tbody><tr><td>1</td><td><strong>采集第三方游戏数据或画面</strong> —— 腾讯 7.3(4) 明确禁止，网易协议定义"辅助性质外挂"，已有 800 万判赔、4 倍惩罚赔偿、496 万判赔 + 行为保全删除 32.98 万条视频先例</td><td>🔴 致命</td><td>V1 §一；腾讯/网易用户协议；广州知产法院、广州互联网法院判决</td><td><code>S0</code> 授权闸门 + <code>provenance.capture_method</code> 白名单；<code>S5</code> 视频渲染器禁止输出含第三方游戏画面的产物；<code>third_party_material_refs</code> 恒为空</td></tr><tr><td>2</td><td><strong>AI 标识缺失或被规避</strong> —— 《标识办法》第 10 条禁止恶意删除篡改伪造隐匿标识；依《生成式人工智能服务管理暂行办法》未标识最高罚 10 万–100 万</td><td>🔴 致命</td><td>《标识办法》全条；网信办 2025-09-01 施行公告</td><td><code>L0.ai_label</code> 必填 + 渲染时自动注入 + CI 自检清单（§2.4）；<code>implicit.c2pa</code> 从 <code>pending</code> 改为真实国标字段</td></tr><tr><td>3</td><td><strong>微短剧未备案先上线</strong> —— 《办法》§17 未取得许可证/批准文件/未经平台审核并标注节目编号的不得播出、不得参评</td><td>🔴 致命</td><td>《微短剧发展管理办法》§17/§27；抖音内容合作平台"新增剧目发布过程中需填写备案材料，否则无法发布"</td><td><code>S0</code> 立项算投资额度定类；<code>L7.derivatives[].compliance.micro_drama</code> 记录三类备案号；本项目走<strong>三类平台自审通道</strong>（个人可申报）</td></tr><tr><td>4</td><td><strong>平台 6 类必选标签未选，作品发不出去</strong> —— 2026-05 起为发布必经环节，存量还要回溯补标</td><td>🔴 致命</td><td>中央网信办 2026-03 部署 + 2026-05 全面推行，12 家平台先行先试</td><td><code>L0.ai_label.publish_labels.selected</code> 字段化；发布前 checklist 强制勾选"含有AI生成内容"+"含有虚构演绎内容"</td></tr><tr><td>5</td><td><strong>模型商用条款不覆盖实际用途</strong> —— 即梦免费/付费用户协议均限制商用（5.3(7)、6.5(2)）；火山方舟 3.1 要求书面许可；BytePlus 禁止转售与去标识</td><td>🔴 致命</td><td>各家条款原文（seed-video.com 2026-11 核验、即梦用户协议 2025-09-01 生效、火山方舟条款 2026-08-05 发布）</td><td><code>L6_render.model_registry</code> 扩 <code>commercial_use</code> + <code>written_auth_ref</code> + <code>terms_version_date</code>；<strong>免费版即梦一律不得进入商用管线</strong></td></tr><tr><td>6</td><td><strong>声音克隆侵权</strong> —— 杭州滨江判赔 2 万 + 道歉；上海一中院 5 万；徐州 15 万 + 快手首页十日致歉；最高法已将李某瑾案列为网络法治典型案例</td><td>🔴 致命</td><td>杭州滨江法院（2026-07）；上海一中院（2026-09）；徐州泉山法院（2026-09）；民法典 1023 条 2 款</td><td><code>L2_character.voice</code> 扩 <code>source</code>/<code>license_ref</code>/<code>license_scope</code>；cloned 必须持书面授权且授权书单列人格权条款；<strong>本项目首选 synthetic 音色，不做克隆</strong></td></tr><tr><td>7</td><td><strong>屏幕采集被认定为"复制"</strong> —— 游戏连续画面整体构成视听作品；玩家操作不构成独创性表达</td><td>🔴 致命</td><td>俞强律师引裁判（66law）；V5 §4；腾讯诉火山小视频 800 万</td><td>屏幕捕捉仅作<strong>可选输入层</strong>（V5 §7.2 三条件同时成立才接），且只取画面表层信息（镜头/构图/美术），<strong>不用于因果推理</strong></td></tr><tr><td>8</td><td><strong>AI 内容同质化被限流</strong> —— 抖音低质限流三类：全程 AI 无修改、多账号结构雷同、直接取用未授权公开 AI 素材</td><td>🔴 致命</td><td>抖音 AI 生成内容<strong>检测模型矩阵</strong>（2026-09-03 一周年公告原文，"搭建 AI 生成内容检测模型矩阵，提升识别 AI 生成内容的底层技术能力"）+ 低质内容降权为平台既有治理方向；<strong>"专属流量池"表述已降级为 <code>[待验证·官方无据]</code>，不再作为依据</strong></td><td><code>L7.derivatives[].human_edit</code> 强制记录人工修改；渲染器强制"脚本重写 + 镜头重排 + 人工旁白"三件套；<code>negative</code> 模板复用度受控</td></tr><tr><td>9</td><td><strong>音乐授权超平台链</strong> —— 剪映/抖音曲库音乐只能发到剪映、抖音；搬到视频号/B站即超出授权链</td><td>🟠 严重</td><td>剪映《商用音乐说明》原文（audio-lead 提供）</td><td><code>music_license.platform_scope</code> 枚举列表 + 渲染器按目标平台过滤；§4.9 授权矩阵；发布前 checklist 加"目标平台 ∈ platform_scope"</td></tr><tr><td>10</td><td><strong>反指纹手段被用于规避 AI 标识</strong> —— 《标识办法》第 10 条禁止恶意隐匿标识，且<strong>禁止为他人实施上述行为提供工具或服务</strong>；清朗行动<strong>截至目前累计</strong>清理违法违规信息 561 万余条、查处账号 4.9 万余个</td><td>🔴 致命</td><td>《标识办法》§10、§13；中央网信办 2026-09-02 公告（<code><span class="tag t-blue">事实</span></code>，<strong>注意是跨阶段累计数</strong>）</td><td><code>anti_fingerprint_scope</code> 字段限定为 <code>listenability_only</code>；发布前三条并列闸门（元数据齐全 + 显式标识未改写 + <code>voice.disclosure_complete</code>）；反指纹仅针对谱伪影/韵律均匀/生成器签名三类听感靶点</td></tr><tr><td>11</td><td><strong>数据出境未合规</strong> —— 《个人信息保护法》§38 三选一、§39 单独同意不得捆绑</td><td>🟠 严重</td><td>个保法 §38–40；网信办《数据出境安全管理政策法规问答》2026-07-28；四川跨境电商合规指南（标准合同 10 个工作日内备案）</td><td><code>S1</code> 视觉模型选择加 <code>data_outbound.compliance_ref</code> 闸门；<strong>产品化后（截图含玩家数据）默认全部走境内模型</strong>（V6 §维度 4 的产品化质变点）</td></tr><tr><td>12</td><td><strong>成本口径低估导致 ROI 与报价算错</strong> —— 只算 API 会低估 3–5 倍；真实单条 60 秒 ¥500–870</td><td>🟠 严重</td><td>audio-lead 实算（2026-11）；本节 §5.2 已修正</td><td>成本表拆 API / 工时两行；接单报价按<strong>含工时</strong>的总成本计算，不按 API 成本</td></tr><tr><td>13</td><td><strong>数据缺失/口径错用（管线侧而非法律侧）</strong> —— NAP v0.1 已暴露：<code>behavior_evidence</code> 中"记仇"被 21 局推翻（10%）、"我能行""怕黑"标 untested</td><td>🟠 严重</td><td>V4 demo NAP_v0.1.json <code>L2_character.liuniang.disputed</code> / <code>ashi.disputed</code>；V4 §8.1 风险 4</td><td>内容层的人设必须由 S6 回归集背书，<strong>未通过回归的人设不得进入解说/视频</strong>；对外只能说"已验证的行为"，不夸大人设深度</td></tr><tr><td>14</td><td><strong>音乐版权 / 声纹模仿</strong> —— 邓紫棋工作室举报高仿 AI《泡沫》；周深设"严禁 AI 训练"字幕声明；"剑网 2026"重点治理</td><td>🟠 严重</td><td>中国经济网 2026-08-05；国家版权局"剑网 2026"</td><td>只用①持商用授权曲库②自研/委托创作③明确标注可商用的生成服务；<strong>禁用任何模仿在世歌手声线的 TTS 音色</strong>；成片做声纹相似度人工抽查</td></tr><tr><td>15</td><td><strong>平台规则变更（AI 标识/备案/流量规则）</strong> —— 本轮已实测：抖音 2026-05 出规范、2026-06-15 改流量分发；小红书 2026-08-07 升级；视频号 2026-08-10 生效；B站 2026-03-31 / 09-17 两次动作</td><td>🟠 严重</td><td>各平台公告日期序列（本轮查证）</td><td><code>L0</code> 增 <code>compliance.policy_snapshot{date, source}</code>；<strong>规则复核周期设为 30 天</strong>，超期未复核视为失效；发布清单里写明"本次发布所依据的规则日期"</td></tr><tr><td><strong>16</strong></td><td><strong>发行人计划用 AI 生成游戏画面 = 虚假宣传；纯录屏无加工被判低质</strong></td><td>🟠 严重</td><td>抖音游戏发行人计划官方口径：<strong>AI 生成游戏画面属虚假宣传</strong>；纯录屏无加工收益砍到 30% 以下；搬运他人视频直接封；<strong>巨量星图已禁止无版号游戏投放</strong></td><td>R21 三条硬约束；<code>provenance.capture_method</code> = <code>written_auth</code> 且须载明"可露出该游戏画面"的授权范围；素材来源登记为 <code>official_asset_library</code> / <code>self_recorded_gameplay</code>；<strong>AI 生成游戏画面一律不得用于发行人任务</strong></td></tr><tr><td><strong>17</strong></td><td><strong>公开完整版物料 = 护城河泄露</strong> —— 竞品可直接抄走角色视觉方案与一致性锚点</td><td>🟠 严重</td><td>V4 §9.4："这套东西最值钱的产出，可能不是任何一份内容，而是那份'人设证据库'"；腾讯诉火山小视频 800 万（内容被抄后的实际代价）</td><td><strong>双轨交付（§2.7）</strong>：公开轨只发脱敏 teaser；完整版走私下交付（邮件/带访问控制的链接），可依《标识办法》第九条免除显式标识（三条件：买方书面申请 + 协议明确其标识义务 + 日志留存 ≥6 个月）；<strong>保守做法是私下交付也照常带显式标识</strong></td></tr><tr><td><strong>18</strong></td><td><strong>账号混用三条内容线</strong> —— NAP 物料 / 发行人任务 / 小游戏内容混在一个账号</td><td>🟠 严重</td><td>抖音算法靠历史内容打标签；R7 与 R21 的标识与素材要求在同一账号内叠加</td><td>§4.10 三条内容线必须分账号；物料账号不接发行人任务（避免标签污染与合规风险叠加）</td></tr></tbody></table></div>
+<p><strong>被刻意排除的两条"看起来像风险但其实不是"</strong>（避免浪费团队注意力）：</p>
+<ul><li>❌ "AI 标识会被限流" —— <strong>2026 年已反转</strong>（抖音合规流量池、小红书明示不降流量、视频号普通内容倡导）。真风险是"不标才限流"。</li><li>❌ "发布到平台会被判侵权" —— 只要画面全部来自自研游戏（R1/R2/R3 三条都守住），分发端<strong>不触发</strong> V1 的版权红线。V1 的红线在<strong>输入端</strong>，不在分发端。</li></ul>
+<hr>
+<h2>七、证据来源清单</h2>
+<h3>一手/权威（<code><span class="tag t-blue">事实</span></code>）</h3>
+<div class="tw"><table><thead><tr><th>来源</th><th>用于</th><th>链接</th></tr></thead><tbody><tr><td>《人工智能生成合成内容标识办法》（国信办通字〔2025〕2 号，2025-09-01 施行）第 3/4/5/6/9/10/14 条</td><td>R7、R13、§2.1 逐媒介要求</td><td>http://mp.weixin.qq.com/s?__biz=Mzg2NTUyNjkwMg==&amp;mid=2247510408&amp;idx=1&amp;sn=4b3d39483154701528a9f5adaf3ae515</td></tr><tr><td>《微短剧发展管理办法》（总局令第 16 号，2026-09-01 施行）§2/§17/§25/§27/§28/§34</td><td>R8、R10、§2.2</td><td>https://www.yj.gov.cn/col/col1229760752/art/2026/art_5cb47b4b7f6c4392b3cfb884fcd3853f.html ；图解全文 http://mp.weixin.qq.com/s?__biz=MzU1NTc0MzQwMg==&amp;mid=2247528145&amp;idx=2&amp;sn=e5e226eee13c45ab9d4c1211c5d4a76f</td></tr><tr><td>《管理提示（微短剧分类分层标准）》（总局网络视听司 2026-08-17）</td><td>§2.2 三类阈值 80 万/30 万</td><td>https://gdj.shaanxi.gov.cn/bsfw/wlstczxmsb/glts/202609/t20260910_3683513.html</td></tr><tr><td>广东省广播电视局《〈微短剧发展管理办法〉政策解读》</td><td>§2.2 "判断标准不是横竖屏/单集多集"</td><td>https://gbdsj.gd.gov.cn/zwgk/zcjd/content/post_4968123.html</td></tr><tr><td>云南广电局公开答复（2026-10-10）个人可申报三类</td><td>§2.2 个人通道</td><td>https://ynsgbdsj.yn.gov.cn/hdjl/lyhf/202610/t20261010_4342097.html</td></tr><tr><td>河南省网络微短剧备案流程（普通微短剧 5 个工作日）</td><td>§2.2 周期</td><td>https://www.shangcai.gov.cn/ztzl/jczwgkbzhgfh/ly/gbdsly/zcfgwj/202609/t20260917_726110.html</td></tr><tr><td>山东省广电局人大建议答复（普通 7 个工作日、重点上线备案 15 个工作日）</td><td>§2.2 周期</td><td>https://gd.shandong.gov.cn/articles/ch06364/202609/9dd981df-0a71-4026-9bca-661e690170ce.shtml</td></tr><tr><td>中央网信办短视频内容标注部署（12 家平台先行先试、6 类必选标签、发布必经环节、存量回溯）</td><td>R17、§3.1</td><td>https://wxbyw.changzhou.gov.cn/jbpy/jubao/index.php?id=457&amp;m=article ；https://m.toutiao.com/article/7647932869834211891</td></tr><tr><td>抖音落实《标识办法》一周年公告（2025-09-01 升级公告、2026-05《抖音内容标识使用规范》、元数据读写、检测模型、投诉分类）</td><td>R7、§3.1</td><td>http://mp.weixin.qq.com/s?__biz=MzI5MzE0MzE1OA==&amp;mid=2652193614&amp;idx=2&amp;sn=85190cbf35b5affc839959968f23f92a</td></tr><tr><td>~~抖音 2026-06-15 AI 合规专属流量池（标注 ≥3 秒 + 人工修改痕迹；低质限流三类）~~</td><td>~~R18、§3.1、§4.1~~</td><td><strong>⚠️ 2026-11-09 二次修正</strong>：team-lead 补到<strong>中国城市报 2026-09-01《抖音突发算法错乱，客服回应》</strong>原文——"今年 6 月 15 日，抖音调整 AI 视频流量分发规则，<strong>设立合规 AI 内容专属流量池</strong>，对<strong>做好 AI 痕迹显性标注</strong>的创作者给予额外自然流量，对<strong>批量套用模板</strong>的劣质 AI 视频进行限流"。<strong>故此条应标为 <code>[事实·中国城市报 2026-09-01 引抖音 2026-06-15 分发规则调整]</code>——"未见于官方公告，但见诸主流媒体报道"，不是"官方公告"，但也不删除。</strong> 原引搜狐 https://m.sohu.com/a/1037303773_122725103 与中国经济网 https://finance.ce.cn/stock/gsgdbd/202609/t20260901_3186119.shtml 属同源转述</td></tr><tr><td><strong>抖音落实《标识办法》一周年工作成效的公告（2026-09-03，协会转载全文，经直接抓取核对）</strong></td><td><strong>R18、§3.1</strong>、§4.1</td><td>https://www.cnsa.cn/art/2026/9/3/art_1957_49264.html ｜ <strong>一手</strong>。原文要点：三项关键举措（AI 内容标识功能 / 元数据标识读写 / AI 生成内容检测模型矩阵）；2026-05《抖音内容标识使用规范》要求添加"内容由 AI 生成"标识；<strong>主动声明入口前置到投稿一级页面</strong>；未完成声明弹窗强提示；新增"<strong>未进行 AI 标识</strong>"投诉分类；对疑似 AI 内容或元数据已含 AI 标识的作品<strong>补充添加显式标识</strong>；<strong>当用户直接通过抖音账号制作并发布 AI 内容时，平台主动为其添加 AI 显式标识</strong>；对故意规避 AI 标识开展主动治理；历史投稿查漏补缺。<strong>全文无"流量池/加权"表述</strong></td></tr><tr><td><strong>强制性国标 GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》原文指标</strong></td><td><strong>§2.3</strong>、R18、§4.1</td><td>https://szb.hz66.com/hzrb/html/2026-09/11/content_117516_19863192.htm （湖州日报，2026-09-11，标准原文摘录）；https://news.qq.com/rain/a/20260717A04A8M00 （陕西省网络与信息安全测评中心解读，确认标准号与强制性性质）｜ <strong>一手标准条文</strong>。硬指标：<strong>视频显式标识应位于起始画面（也可在末尾和中间），应位于画面边或角，文字高度不低于画面最短边长度 5%，正常播放速度下持续不少于 2 秒</strong>；图片同理（边或角 + ≥5%）；文字须同时含人工智能要素与生成合成要素；<strong>严禁擅自删除、篡改或隐匿</strong></td></tr><tr><td>抖音 AI 标识"四条件"与规范话术白名单（发布页勾选 + 开头前 3 秒<strong>或全程固定角标</strong> + 标题简介 + 数字人主页；只认"AI 生成/AI 合成/数字人出演/AI 辅助创作"四类，模糊替代词按未标注违规处理）</td><td><strong>§3.1</strong>、§4.1</td><td>https://www.tkfff.cn/news/274.html ｜ <strong>二手整理</strong>，标 <code><span class="tag t-amber">待验证</span></code>；<strong>未在抖音官方公告中直接核到同一表述</strong>，落地前以创作者后台 UI 与官方规范原文为准</td></tr><tr><td>抖音处罚分级（首违限流 50%–90% + 强制下架、二违禁言 7–30 天、多次封禁并关闭商业权限；"前五秒显著标注"；一季度处置超 80 万条 AIGC 违规带货内容）</td><td>§3.1</td><td>全部为自媒体梳理，<code><span class="tag t-amber">待验证</span></code>；<strong>独立核实结论：未在抖音官方公告或行业协会转载文本中检索到</strong>，不写入 SOP 作为依据</td></tr><tr><td><strong>中国城市报 2026-09-01《抖音突发算法错乱，客服回应》</strong>（"今年 6 月 15 日，抖音调整 AI 视频流量分发规则，<strong>设立合规 AI 内容专属流量池</strong>，对<strong>做好 AI 痕迹显性标注</strong>的创作者给予额外自然流量，对<strong>批量套用模板</strong>的劣质 AI 视频进行限流"）</td><td><strong>R18</strong>、§3.1</td><td><strong>主流媒体一手报道</strong>，team-lead 2026-11-09 提供。<strong>性质：<code>[事实·中国城市报 2026-09-01 引抖音 2026-06-15 分发规则调整]</code>——不是官方公告文本，但也不是自媒体转述。team-lead 裁决：不删，但要标对出处</strong></td></tr><tr><td><strong>抖音 2026-08《短视频带货场景 AI 应用规范》四条件</strong>（发布页勾选 + <strong>画面角标贯穿所有 AI 画面段落，不得只在第一帧闪一下</strong> + 标题简介补充 + <strong>数字人账号主页简介永久标注身份</strong>）；<strong>规范话术只认"AI 生成/AI 合成/数字人出演/AI 辅助创作"四类</strong>，模糊替代词按未标注违规处理</td><td><strong>R23</strong>、§3.1、§4.1</td><td>由 strategy-analyst 于 2026-11-09 提供；配套解读见 https://www.tkfff.cn/news/274.html ｜ <strong>未在抖音官方公告中直接核到同一表述</strong>，标 <code><span class="tag t-amber">待验证</span></code>，落地前以创作者后台 UI 与规范原文为准</td></tr><tr><td><strong>央视新闻 2026-03 中央网信办部署规范短视频内容标注</strong>（3 月指导抖音、快手、腾讯、小红书、B站、微博、淘宝、京东、拼多多、支付宝、美团、百度共 <strong>12 家平台</strong>先行先试；<strong>6 类必选标签</strong>；<strong>"将内容标注设为短视频发布必经环节，发布者必须从'必选标签'中选择一项，才能发布短视频"</strong>；存量分批回溯补标）</td><td><strong>R23</strong>、R17、§4.1</td><td>由 team-lead 于 2026-11-09 提供；另见常州市举报中心 https://wxbyw.changzhou.gov.cn/jbpy/jubao/index.php?id=457&amp;m=article ｜ <strong><code><span class="tag t-blue">事实</span></code></strong>，本项目 R23 的主要依据</td></tr><tr><td><strong>2026-09 抖音规则解读：圈层递进与复盘指标</strong>（先推 100–300 人垂直精准圈层，其完播互动决定能否放大；<strong>权重影响最大的是「平均播放时长占比」</strong>（后台 → 数据分析 → 作品分析 → 流量分析），收藏/主页复访/评论均为其下游产物；评论区"骗子""举报"类评论会把号推进泛人群池）</td><td><strong>§4.6</strong>、<strong>§4.10</strong></td><td>team-lead 于 2026-11-09 提供，<code><span class="tag t-amber">待验证</span></code> 二手运营口径 ｜ <strong>但比"优化标题"这类空话可操作得多</strong>，故已写入执行清单</td></tr><tr><td>中央网信办 2026-09-02 清朗行动公告（<strong>截至目前累计</strong>清理违法违规信息 561 万余条、查处账号 4.9 万余个、处置违规网站与应用程序 2400 余个；典型案例含"打造 AI 数字人虚假宣传带货误导老年人"；新增第 7 类"AI 产品服务和应用程序违规"；平台侧累计发布治理公告 46 期）</td><td><strong>R20</strong>、风险 10</td><td>https://news.qq.com/rain/a/20260202A07UU700 ｜ <strong>⚠️ 2026-11-09 更正</strong>：<strong>"截至目前累计"是跨阶段累计数，不是"第二阶段单独完成"的工作量</strong>——我 V7.1–V7.3 把它写成"第二阶段已清理"，口径错误已改。<strong>本报告只用它证明"执法力度真实存在"，不用于任何量化推断</strong></td></tr><tr><td>小红书 2026-08-07 AI 治理规则升级（笔记→账号、AI 虚拟人标签路径、主动标识不影响流量、日均打标 30 万条）</td><td>R17、§3.1</td><td>http://mp.weixin.qq.com/s?__biz=MzA3NjI0NzYyNA==&amp;mid=2650578776&amp;idx=1&amp;sn=8d2d6d4868227665a21bf1f3643558db</td></tr><tr><td>视频号 2026-08-03 治理公告（2026-08-10 生效，带货 AI 必标、发表页勾选路径、普通内容倡导）</td><td>R17、§3.1</td><td>同上（多平台合辑，含界面新闻转述）</td></tr><tr><td>B站 2025-08-29 AI 标识功能上线（创作声明路径）</td><td>§3.1</td><td>http://gzylhyzx.com/detail.html?newsId=3475055</td></tr><tr><td>快手 2026-05《AI生成内容管理规则》（未标注限流、数字水印）</td><td>§3.1</td><td>http://gzylhyzx.com/detail.html?newsId=3475055 ；https://www.wechild.cn/news-detail-377.html</td></tr><tr><td>抖音内容合作平台微短剧备案公告（备案号格式、材料清单、发布时必填）</td><td>§2.2、§4</td><td>https://api.amemv.com/magic/eco/runtime/release/665967f3f85cc40632944935</td></tr><tr><td>巨量星图官方《新达人入驻必读手册》（各任务类型粉丝门槛）</td><td>§5.1 M4</td><td>https://www.xingtu.cn/pages/help-center/author/article/detail/109194</td></tr><tr><td>《率土之滨》星推计划 / 第一届率斯卡 AI 短剧大赛规则与奖金</td><td>§3.5</td><td>https://news.qq.com/rain/a/20260415A05E3F00 ；https://m.toutiao.com/article/7628942077358883328</td></tr><tr><td>PUBG 9 月生态创作激励计划（各奖池金额、参与路径）</td><td>§3.5</td><td>https://www.pubg.com/zh-cn/news/11095</td></tr><tr><td>《蛋仔派对》第四届创作者大会（分成 2 亿元、70% 分成、工匠点门槛、星图计划）</td><td>§3.5、§5.1 M15</td><td>https://party.163.com/m/official/20260714/35180_1307534.html ；https://u5-creator.s3.game.163.com/manual/readme/qa1.html ；https://u5-creator.s3.game.163.com/manual/mobile/ugcgoods/ugcearnings.html</td></tr><tr><td>快手星芒×可灵 AI 漫剧创投 2.0（保底/灵感值/95% 分成/合作模式）</td><td>§3.5、§5.1 M14</td><td>https://www.feitianyingye.com/2026/0922/6202.shtml</td></tr><tr><td>觉醒漫剧计划 2.0（单集 ≥1 分钟、整体 &gt;30 分钟、首发 B站、100 万灵感值）</td><td>§3.5</td><td>https://www.aitop100.cn/infomation/details/34836.html ；https://lmtw.com/mzw/content/detail/id/258724/keyword_id/-1</td></tr><tr><td>AI 动画剧场（2026-03-31 设立、算力补贴阶梯 3000/2000/5000）</td><td>§3.5</td><td>https://baike.baidu.com/item/AI%E5%8A%A8%E7%94%BB%E5%89%A7%E5%9C%BA/67593469 ；https://www.thepaper.cn/newsDetail_forward_34165134</td></tr><tr><td>抖音 AI 创作浪潮计划 / 2026 AI 创作大赛（400 万 + 2000 万积分、≥2 分钟、双端投稿）</td><td>§3.5</td><td>https://baike.baidu.com/item/AI%E5%88%9B%E4%BD%9C%E6%B5%AA%E6%BD%AE%E8%AE%A1%E5%88%92/67593065</td></tr><tr><td>民法典 1023 条 2 款 + 声音权判例（杭州滨江 2 万 / 上海一中院 5 万 / 徐州 15 万 / 最高法典型案例）</td><td>R14、R15</td><td>https://news.qq.com/rain/a/20260625A02DCN00 ；https://xz.qsfy.gov.cn/article/detail/2026/09/id/9507240.shtml ；http://m.legaldaily.com.cn/IT/content/2026-07/01/content_9416252.htm</td></tr><tr><td>《民法典》1018/1019 条 + 游戏画面著作权裁判（视听作品认定、合理使用三要素、梦幻西游 2000 万）</td><td>R2、R3、R11</td><td>https://lawyers.66law.cn/s2705924792a4e_i1647300.aspx ；https://www.byerisk.com/blog/game-livestream-clip-copyright-infringement</td></tr><tr><td>个人信息保护法 38/39/40 条 + 网信办数据出境问答（2026-07-28）</td><td>R6</td><td>https://rsj.jcs.gov.cn/zwgk/fdzdgknr/zcjd/art/2026/art_fc6afafa0fc54c86891f7ab41d694008.html ；https://www.legaldaily.com.cn/IT/content/2026-07/28/content_9431371.html</td></tr><tr><td>模型商用条款逐家对比（即梦 5.3(7)/6.5(2)、火山方舟 3.1/3.7.13、BytePlus 5.3/4.1、GenAI AUP 2026-07-11）</td><td>R12、R13</td><td>https://seed-video.com/seedance-commercial-use ；https://noobclaw.com/cn/blog/jimeng-vs-kling-2026 ｜ <strong>条款号均来自第三方分析，未见条款原文，标 <code><span class="tag t-amber">待验证</span></code></strong></td></tr><tr><td>AI 音乐版权现状（邓紫棋、高仿《泡沫》、周深数字护栏、剑网 2026）</td><td>R16</td><td>https://www.ce.cn/xwzx/fazhi/202608/t20260805_3128888.shtml ；https://m.topnews.cn/news/145CDEE747BF4C70</td></tr><tr><td>剪映《商用音乐说明》原文（"只能分发、共享和发布到剪映、抖音上（'许可平台'）"）</td><td><strong>R19</strong>、§4.9</td><td>由 audio-lead 于 2026-11-09 提供原文引述；<strong>剪映官方帮助中心原文，建议落地前由 pipeline-engineer 截屏存档并记入 <code>music_license.license_ref</code></strong></td></tr><tr><td>音频层"反指纹仅限听感真实度"的三靶点口径（谱伪影 / 韵律均匀 / 生成器签名）</td><td><strong>R20</strong></td><td>由 audio-lead 在 <code>04_声音与音乐层.md</code> 中确立；与《标识办法》§10 的边界划分一致（合规性判断由 compliance-officer 复核）</td></tr><tr><td>声音层完整链条实算（60 秒：API ¥0–67 / 工时 ¥200–1,000 / 真实单条 ¥207–1,000）</td><td><strong>§5.2 成本表</strong>、风险 12</td><td>由 audio-lead 于 2026-11-09 实算提供；本报告据此把成本表从"仅 API"改为"API / 工时"两行</td></tr><tr><td><strong>《标识办法》第九条原文</strong>（私下提供无显式标识内容的三条件：买方申请 + 用户协议明确其标识义务 + 留存提供对象信息等日志不少于六个月）</td><td><strong>R22</strong>、<strong>§2.7</strong></td><td>同 R7 来源（中国网信网《标识办法》全文，第 9 条）。<strong>注：该条针对"用户"与"服务提供者"关系，我们的 B 端买方是否属该语境下的"用户"法条未明说 → 保守做法是私下交付也照常带显式标识</strong></td></tr><tr><td><strong>抖音开放平台《小游戏对账使用指南》</strong>（IAA 投广场景 90% / 非投广 60%；IAP 一般政策 60%；减免版投广 90% 安卓、99% iOS、非投广 80%；<strong>非投广场景含发行人计划（含一口价）推广产生的流水与自然流量</strong>）</td><td><strong>§3.7</strong>、<strong>M16</strong></td><td>https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/introduction/mini-game-reconciliation-guide ｜ <strong>官方一手</strong></td></tr><tr><td><strong>抖音开放平台《2025年6月~2026年10月小游戏内购收入结算规则说明》</strong>（一般内购 60%；减免版 4 个条件与分场景比例）</td><td>§3.7、M16</td><td>https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/contactus/game-settlement-policy/settlement-202506-202610 ｜ <strong>官方一手</strong></td></tr><tr><td><strong>小游戏资质清单（2026 现行平台规则对照）</strong> —— IAA 路径免版号、IAP 强制版号、<strong>个人主体不可开通内购</strong>、<strong>备案 ≠ 版号</strong>（后期抽查/举报/题材敏感可能被要求下架补版号）、棋牌博彩类哪怕纯广告也基本要版号</td><td><strong>§3.7</strong>、M16</td><td>https://blog.csdn.net/2601_96633213/article/details/163720286 ；https://www.pinlekeji.com/wiki/mini-game-version-number-compliance-boundary-guide.html ｜ 第三方整理，<code><span class="tag t-amber">待验证</span></code>，<strong>以抖音开放平台当期公告与属地出版局口径为准</strong></td></tr><tr><td><strong>抖音小游戏美术产能与团队配置参考</strong>（典型 2D 休闲小游戏 150–200 张美术资源；原型期 2–3 人、产品期 4–7 人）</td><td>§3.7</td><td>https://m.sohu.com/a/1086605672_122026150 ｜ 第三方整理，<code><span class="tag t-amber">待验证</span></code></td></tr><tr><td><strong>游戏发行人计划官方口径</strong>（AI 不能生成游戏画面属虚假宣传；纯录屏无加工收益砍至 30% 以下；搬运直接封；巨量星图禁止无版号游戏投放；CPM 任务 1 万播放约 200 元）</td><td><strong>R21</strong>、<strong>§3.6</strong>、<strong>M4b</strong>、风险 16</td><td>https://www.cpengx.cn/productivity/m-ai-game-publisher.html ｜ <strong>第三方实操分析，非官方文档</strong>，标 <code><span class="tag t-amber">待验证</span></code>；<strong>建议落地前以抖音游戏发行人计划官方活动页与任务书原文为准</strong></td></tr><tr><td>抖音游戏发行人计划规模数据（入驻达人 160 万+、任务 5000+、轻度激活 1–3 元、中重度 5–8 元、头部单条 5.7 万）</td><td>§3.6、M4b</td><td>同上，<code><span class="tag t-amber">待验证</span></code> 二手口径；<strong>头部单条为单案例、幸存者偏差，不作为可行性依据</strong></td></tr></tbody></table></div>
+<h3>二手 / 平台宣传（<code><span class="tag t-amber">待验证</span></code>）</h3>
+<div class="tw"><table><thead><tr><th>来源</th><th>用于</th><th>偏差说明</th></tr></thead><tbody><tr><td>抖音 2026-10 新规（AI 生成必须在显著位置标注、未标注限流、批量矩阵号判定）</td><td>R18</td><td>来源为第三方运营媒体转述，非官方公告原文，标 <code><span class="tag t-amber">待验证</span></code></td></tr><tr><td>视频号创作分成千次 3–12 元</td><td>§5.1 M5</td><td><strong>腾讯无公开单价表</strong>，第三方整理的经验值；差异区间 3–20 也有流传</td></tr><tr><td>B站创作激励千次 1–5 元、基础激励月上限 ¥2,000</td><td>§5.1 M6</td><td>第三方整理，官方页面未公示完整单价</td></tr><tr><td>抖音中视频千次 1.5–9 元</td><td>§5.1 M1</td><td>第三方整理；另有"万次 10–50 元"口径，两者不一致，本报告取保守值</td></tr><tr><td>抖音 2026 创作者伙伴计划 2.0 细则（横竖屏 ≥5 秒、取消原创勾选、精选标签 80%–200% 上浮、首发 7 天后 30%–60% 上浮）</td><td>§3.3、§5.1 M2</td><td>第三方教程整理，标 <code><span class="tag t-amber">待验证</span></code>，需以创作者中心后台为准</td></tr><tr><td>平台权限门槛汇总（抖音/快手/小红书/B站/微信 2026-03 版）</td><td>§5.1</td><td>微信公众号整理，<strong>截至 2026-03</strong>，需以各平台后台为准；与星图官方页存在口径差异</td></tr><tr><td>冷启动 90 分钟 / 前 30 分钟分工 / 封面停留 &lt;0.5 秒 / 抖音安全与信任中心算法原理</td><td>§4.6</td><td>运营类二手经验；算法原理部分为抖音公开表述，n=1 经验不可外推</td></tr><tr><td>率土百特曼月入 5–6 万</td><td>§3.5</td><td>V1 已标单案例 + 幸存者偏差；本报告不引用其收益数字作为可行性依据</td></tr><tr><td>视频号短剧激励（2026-09-01 至 12-31，最高叠加 40%、半月结算、最高 135% 分成）</td><td>§5.1 M14</td><td>第三方报告，需以视频号助手后台为准</td></tr><tr><td>小红书 AI 托管账号处置数（80 万 vs 120 万）</td><td>§3.1</td><td>两个来源数字冲突，本报告不引用具体数，只采"平台在治理 AI 托管账号"这一事实</td></tr></tbody></table></div>
+<h3>完全未知（<code><span class="tag t-red">未知</span></code>）</h3>
+<ul><li>抖音视频码率无公开众数（本报告取 8–16 Mbps 行业常规值）</li><li>抖音发布频率限制的官方现行口径（"每月 12 条"为第三方整理）</li><li>6 类必选标签在发布页是否<strong>允许多选</strong>（本项目需同时勾"含有AI生成内容"+"含有虚构演绎内容"）——<strong>必须实测</strong></li><li>抖音/快手是否对"AI + 虚构演绎"的 60 秒解说认定为微短剧并强制要求节目编号——<strong>必须实测</strong></li><li>视频号《AI 生成内容标识》与 6 类必选标签的对应关系（视频号是否单独提供 AI 标签，还是并入 6 类标签）</li><li>各平台对"AI 生成音频"是否要求独立的音频显式标识提示（不同于视频角标）——<strong>2026-11 已部分澄清</strong>：法条第 4 条 (二)(四) 是并列义务，故音轨必须有；但"平台检测模型是否单独校验音轨标识"未知 <code><span class="tag t-red">未知</span></code></li><li>《网络安全技术 人工智能生成合成内容标识方法》的标准号（本文按公开报道转述为国标，未核到标准号原文）</li><li>网易《梦幻西游》案在 V1 中的表述（"4 倍惩罚性赔偿"）与本轮查到的"二审维持 2000 万赔偿"是同一案件的两种表述口径——<strong>以判决原文为准</strong></li><li>剪映《商用音乐说明》的官方帮助中心链接与条款版本号（当前引述来自 audio-lead 提供的原文摘录，<strong>落地前须截屏存档</strong>）</li><li>跨平台商用音乐库（Epidemic Sound / Artlist）的 ToS 中"社交平台"定义是否明确含 B站、小红书、快手——<strong>必须逐条核对</strong>，否则跨平台版仍有超授权风险</li><li>单曲买断的市场价区间（本报告取 $30–200 的行业经验值，未核到定价页）</li><li><strong>《标识办法》第九条是否适用于"B 端资产包交付"场景</strong>——法条写的是"用户"与"服务提供者"，我们的交易对手是制作方/厂商。<strong>team-lead 2026-11-09 裁决：默认走保守轨（私下交付仍带显式标识），第九条作备用方案</strong></li><li><strong>抖音的标识判定到底认哪一种载体</strong>：贯穿所有 AI 画面段落的角标 / 开头前 3 秒 / 独立 ≥3 秒片段？<strong>官方公告未给出判定细则</strong>（2026-08-31 一周年公告全文无相关表述）。<strong>已查到的抖音《短视频带货场景 AI 应用规范》口径是"画面角标贯穿所有 AI 画面段落、不得只在第一帧闪一下"，与国标"起始画面 + 边或角 + ≥2 秒"叠加后已足够</strong> → 故 §4.1 采用"两层必备 + 第三层默认关闭"</li><li><strong>抖音"合规 AI 内容专属流量池"的加权幅度</strong> —— <strong>存在性已由主流媒体佐证</strong>（中国城市报 2026-09-01 引抖音 2026-06-15 分发规则调整），但<strong>官方公告未给加权幅度</strong>，<code><span class="tag t-red">未知</span></code>。<strong>表述须为"做好 AI 痕迹显性标注的创作者获得额外自然流量"，不可写成"官方承诺加权"</strong></li><li>抖音处罚分级的具体数值（首违限流 50%–90%、二违禁言 7–30 天、2026Q1 处置 80 万条 AIGC 违规带货内容）—— 均为自媒体梳理，官方未核到</li><li>抖音"规范话术"白名单是否确为"AI 生成/AI 合成/数字人出演/AI 辅助创作"四类 —— 二手整理 <code><span class="tag t-amber">待验证</span></code>，需以官方规范原文与创作者后台 UI 为准</li><li><strong>抖音游戏发行人计划的官方活动页/任务书原文</strong>（当前全部依据为第三方实操分析，<code><span class="tag t-amber">待验证</span></code>）</li><li><strong>发行人计划任务书的授权措辞</strong>——是否明确"可露出该游戏画面"、授权范围与期限</li><li><strong>抖音小游戏"任务金"激励活动本期是否仍有效</strong>（strategy-analyst 称"适用期本月已到期"，我未查到当期公告）</li><li><strong>抖音小游戏 IAA 小游戏的实际收益量级</strong>——需真实项目数据，本报告只给了分成比例结构，未给绝对值</li><li><strong>GB 45438-2025 全文中关于音频显式标识的具体量化指标</strong>（本报告只核到视频与图片的时长/位置/字号要求；音频部分的标准原文未逐条核到，故音轨按《标识办法》第 4 条(二) 的"起始适当位置"执行）</li></ul>
+<hr>
+<h2>附：修订记录</h2>
+<div class="tw"><table><thead><tr><th>版本</th><th>日期</th><th>变更</th><th>触发方</th></tr></thead><tbody><tr><td>V7.0</td><td>2026-11-09</td><td>初版：18 条红线 / 标识备案字段规范 / 五平台分发策略 / 执行清单 / 变现诚实版 / 12 条风险</td><td>compliance-officer</td></tr><tr><td><strong>V7.1</strong></td><td><strong>2026-11-09</strong></td><td><strong>① 红线 18 → 20 条：新增 R19（音乐授权限平台，一稿多发即超授权）、R20（反指纹 ≠ 规避标识）；② 修正音频标识时长口径：画面角标 ≥3 秒是平台规则，音轨语音提示法条无时长下限（采纳 audio-lead 的 1.5s 方案）；③ §2.6 合并 <code>voice</code> 字段规范（我提的 <code>source</code>/<code>license_ref</code>/<code>license_scope</code> + audio-lead 的 <code>ai_disclosure</code> 三条断言，取其断言式命名为准）；④ 新增 §4.9 音乐授权矩阵——"一份母版多平台通发"的假设被推翻；⑤ §5.2 成本表拆 API / 工时两行，60 秒真实成本从 ¥300 修正为 ¥500–870；⑥ §4.1 导出检查表补 4 项；⑦ 风险 12 → 15 条</strong></td><td>audio-lead 反馈（2026-11-09）**</td></tr><tr><td><strong>V7.2</strong></td><td><strong>2026-11-09</strong></td><td><strong>① 红线 20 → 22 条：新增 R21（发行人计划素材：AI 生成游戏画面属虚假宣传，纯录屏被判低质）、R22（私下交付依《标识办法》第九条免除显式标识的三条件）；② 新增 §2.7 双轨交付规范（公开 teaser vs 私下完整版）——查证到第九条原文，这正是"完整版不公开"的法条依据；③ 新增 §3.6 游戏发行人计划（补 strategy-analyst 指出的漏项：0 粉可接的官方变现池，与星图商单是两个池子）；④ 新增 §3.7 抖音小游戏内容驱动分发——</strong>补 strategy-analyst 未查到的硬门槛：版号审核周期 8–12 个月，且备案≠版号<strong>；⑤ 新增 §4.10 账号隔离（三条内容线不能混一个账号）；⑥ §4.8 纠正我自己的措辞错误："物料必须有链接"→"物料必须让买方看到"，公开平台是发现机制不是必要条件；⑦ §5.1 拆出 M4b（发行人计划）与 M16（抖音小游戏）；⑧ 新增 §5.1b 两条账分开记（销售物料 vs 流量变现）；⑨ 风险 15 → 18 条</strong></td><td>strategy-analyst 反馈（2026-11-09）**</td></tr><tr><td><strong>V7.3</strong></td><td><strong>2026-11-09</strong></td><td><strong>① 新增 §5.2.1「总纲成本三行」——<code>00_版本说明.md</code> 成本段的唯一引用源，含 60 秒成本的三行构成（API / 工时 / 音乐摊销）与三条不可省略的注脚；② 新增 §2.8「跨成员字段合并记录」——11 行合并台账，防止后来人误以为存在两套 schema；③ 🔧 修正 §5.2 与 §5.2.1 的算术不一致：初稿把音乐摊销同时计入上限与总成本，导致分项加总 ≠ 声明总数（60 秒上限曾虚高至 ¥1,407）。现已拆分「抖音版（音乐 ¥0）」与「跨平台版（+¥0–40）」两栏，逐项加总与声明值</strong>经脚本校验全部自洽<strong>；④ §3.4 成本引用同步更新</strong></td><td>team-lead 要求（2026-11-09）**</td></tr><tr><td><strong>V7.4</strong></td><td><strong>2026-11-09</strong></td><td><strong>🔴 本轮修正了 4 处实质性错误（team-lead 指出的"二次转述冒充官方要求"问题，我自查后发现同源错误）：① 标准号错误：GB/T 45654-2025 → </strong>GB 45438-2025<strong>（强制性国标，非推荐性）——这个错误会直接传播进 pipeline-engineer 的代码；② 画面标识量化指标全部按国标原文校正：时长</strong>国标底线 ≥2 秒<strong>（原写 ≥3 秒）、位置"边或角"、字号</strong>≥ 画面最短边长度 5%<strong>（原写"画面高度 4%"，按最短边算，竖屏 1080×1920 即 ≥54px）；③ </strong>"合规 AI 内容专属流量池"降级为 <code>[待验证·官方无据]</code><strong> —— 直接抓取抖音 2026-09-03 一周年公告（协会转载全文）核实，</strong>全文无"流量池/加权"表述<strong>，"标注换流量"的说法撤回，改为官方可核实的"标注不吃亏、漏标吃亏"；④ 清朗行动 561 万条口径纠正为"</strong>截至目前累计<strong>"（跨阶段累计数，非"第二阶段单独完成"）。⑤ 新增：抖音标识"四条件"与规范话术白名单；"</strong>平台自动添加的标识不能替代发布者自身义务<strong>"（国标解读引述）；⑥ 按 team-lead 裁决落地</strong>三重冗余标识<strong>（①角标全片常驻 ②音轨 1.5s ③第 3.5–6.5 秒独立标识段，0–3 秒留钩子）并如实标注第 ③ 层"占用 3 秒非叙事时间窗、对完播率有轻微影响 <code><span class="tag t-purple">推断</span></code>"；⑦ R22 按裁决改为</strong>默认保守轨<strong>并补入"本项目素材 100% 自研 ⇒ 隐式标识已足够的抗辩更站不住脚"这一结构性理由；⑧ §2.3 按 GB 45438-2025 原文重写</strong></td><td>team-lead 裁决 + 本轮独立核实（2026-11-09）**</td></tr><tr><td><strong>V7.5</strong></td><td><strong>2026-11-09</strong></td><td><strong>① 按 team-lead 补的 A 条修正"流量池"结论：从"检索零命中"改为「</strong>未见于官方公告，但见诸主流媒体报道<strong>」——中国城市报 2026-09-01 原文已引述抖音 2026-06-15 分发规则调整，标 <code>[事实·中国城市报 2026-09-01 引抖音 2026-06-15 分发规则调整]</code>，</strong>不删但标对出处<strong>（我 V7.4 的"撤回"处理过头了）；② 按 B 条</strong>新增 R23「发布前置动作清单」<strong>（11 项），与 R18 并列，6 类必选标签落为发布前硬门禁；③ 按 C 条新增 </strong>§4.10 复盘指标<strong>（主指标改为「平均播放时长占比」，收藏/复访/评论为下游产物，播放量与点赞不作主判据）并在 §4.6 补「</strong>圈层递进<strong>」——冷启动盯 100–300 人精准圈层而非大盘曝光、评论区"骗子/举报"类评论会把号推进泛人群池；④ 依据 strategy-analyst 独立核实到的抖音《短视频带货场景 AI 应用规范》原文，</strong>独立标识段由"必备"降级为"可配置且默认关闭"<strong>（三层已覆盖全部已知口径，第三层只覆盖未确认口径却要占 3 秒非叙事窗口），并在 §4.1 写明开启条件；⑤ 角标措辞由"全片常驻"改为「</strong>贯穿所有 AI 画面段落<strong>」（抖音口径：不得只在第一帧闪一下）；⑥ 补入「</strong>平台自动补标 ≠ 豁免发布者义务<strong>」；⑦ 音轨提示时长明确区分「法条要求 = 起始/末尾/中间任一」与「建议做法 = 起始 1.5 秒」</strong></td><td>team-lead A/B/C + strategy-analyst G1 收敛（2026-11-09）</td></tr><tr><td><strong>V7.6</strong></td><td><strong>2026-11-09</strong></td><td><strong>① 🔴 全库修正一处标识文案违规：原统一文案"本内容/剧本/视频/文章由 </strong>AI 辅助生成<strong>"含抖音规范话术</strong>被拒词"AI 辅助"<strong> → 按未标注违规处理。已全库改为「</strong>AI 生成<strong>」（白名单内）。</strong>这个错误同时存在于我的 <code>06</code>、visual-director 的 <code>03</code>、narrative-lead 的 <code>02</code> 三份文档<strong> —— 根因是我在 §3.1 引入了白名单，却没回头检查自己 §2.4 的文案模板。② R23 第 ④ 项补"文案必须精确命中白名单"；§2.4 加 <code>allowed_wordings</code> / <code>rejected_wordings</code> 字段 + CI 校验项；③ 新增 §4.1.1「给 visual-director 的三条回执」：①常驻角标从 <code><span class="tag t-purple">推断</span></code> 升级为 <code><span class="tag t-blue">事实</span></code>（它命中的是抖音"贯穿所有 AI 画面段落"这一</strong>形态<strong>合规，不是赌"≥3 秒"数值），但补一条高危提示——</strong>雪地场景白底白字会失效<strong>，半透明度须 40–60% + 深色描边；②确认 <code>third_party_material_refs</code> 的"恒空闸门位"实现正确，但建议改为</strong>按 <code>capture_method</code> 分支的条件性断言<strong>（<code>self_build</code> 恒空 / <code>written_auth</code> 允许登记发行人素材），避免将来接任务时无处登记授权依据；③ 判定"补实拍"这一类痕迹</strong>在自研路线下应该省掉<strong>——理由不是做不到，而是</strong>实拍会引入一条新的授权风险链<strong>（拍摄人员/场地/被摄者），而我们的真人参与信号已经是 <code>behavior_evidence</code>（可回溯到真实对局），比实拍更强；</strong>净负值<strong>。④ 建议 <code>human_edit</code> 加 <code>voice_source</code>（<code>ai_synthetic</code>/<code>human_recorded</code>，后者触发 R14）与 <code>type</code> 枚举加 <code>live_action_add</code> 预留位</strong></td><td>visual-director §2.5 复核（2026-11-09）**</td></tr><tr><td><strong>V7.7</strong></td><td><strong>2026-11-09</strong></td><td><strong>① 🔴 补修上一次的遗漏：上一轮我只改了顶层 <code>.md</code> 文件，</strong>漏了 <code>04_prompt_layers.json</code> 与 <code>demo/</code> 目录共 7 处<strong>（契约 JSON + NAP_v0.2.json + prompt_pack_v0.1.json + 4 份 demo 输出）。</strong>已全部改为「AI 生成」并复验 3 个 JSON 仍可解析<strong>。</strong>教训：修文档类问题时必须用 <code>grep -r</code> 覆盖全目录含 <code>.json</code> 与子目录，不能只改手头的几个 <code>.md</code>。<strong> ② 新增 §2.5.1「给 narrative-lead 的两条确认」：①视频标识载体是</strong>持续图层<strong>不是离散段 → 建议 <code>video_60s</code> 用 <code>compliance_ref</code> </strong>引用<strong> L0 的 layer1/layer2（不复制文案，避免双权威源漂移）；</strong>并补一条 video 独有的义务——微短剧备案号<strong>（若构成微短剧，片头必须标节目编号，这是行政许可编号，与 AI 标识并列，漏了即"未备案即播出"R8 🔴）；②</strong>L0 单点权威、禁止双写<strong> —— 给出三条理由（漂移必然/校验入口必须唯一/两处语义本不相同："本视频配音由 AI 合成" ≠ "本视频由 AI 生成"，硬合并会写出语义错误），<code>voice.ai_disclosure.explicit_label</code> 改为 <code>explicit_label_ref</code> 引用。③ §5.2.1 补「</strong>双口径说明<strong>」：自产口径 ¥400–1,000（visual-director 实测，用于产能排产）vs 对外报价口径 ¥500–867（本节，用于报价与净利率），净利率区间 ¥400–867 → 65%–90%</strong></td><td>narrative-lead 契约评审 + strategy-analyst 成本双口径（2026-11-09）**</td></tr><tr><td><strong>V7.8</strong></td><td><strong>2026-11-09</strong></td><td><strong>① 新增 §2.5.2「给 audio-lead 的三条复核回执」：a) </strong>认领其"R7 比 R14 更普遍适用"的判断<strong>（绕过声音克隆 ≠ 绕过 AI 标识，音频层仍须注入标识）；b) </strong>指出 <code>04_声音与音乐层.md</code> 的两处回退并给确切改法<strong> —— §3.4.4 表与 §3.5 流程的"音轨</strong>前 3 秒<strong>"应改为 </strong>起始 1.5 秒<strong>（法条无时长下限；3 秒不增加任何合规性，只增加钩子损耗，因为</strong>画面侧常驻角标起点即第 1 帧，"前 3 秒有可见标识"已由画面侧满足<strong>）；<code>voice.ai_disclosure.explicit_label</code> 由"存文案"改为 </strong>"存引用" <code>explicit_label_ref</code><strong>（标识文案现有三个副本，且两处语义不同："本视频由 AI 生成"≠"本视频配音由 AI 合成"，硬合并会写出语义错误的话）；c) </strong>实测 <code>demo/audio_probe/FINAL.mp4</code> 不含任何 AI 标识<strong>（ffmpeg 读元数据无 <code>AIGC_*</code>、silencedetect 无提示音、<code>vo.srt</code> 无标识字幕）—— 其 README 已声明是工程验证样本，</strong>建议补一句"本样本不含标识注入，因非成片；正式注入由 S5 渲染层统一执行"<strong>，避免被当成"已合规成片"参照（协作约定第 5 条"不许把占位物伪装成 AI 生成物"的镜像要求）</strong></td><td>audio-lead §3.4.4 复核（2026-11-09）**</td></tr></tbody></table></div>
+<hr>
+<p>*V7.8 · 2026-11-09 · compliance-officer · 平台规则查询日期 2026-11-08/09，30 天后须复核* <strong>本版教训</strong>：V7.1–V7.3 我三次采信二手转述而未做原文核实，导致标准号、量化指标、平台规则三处出错。<strong>GB 45438-2025 与抖音一周年公告都是可公开抓取的一手文件，应当先抓原文再落笔。</strong></p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

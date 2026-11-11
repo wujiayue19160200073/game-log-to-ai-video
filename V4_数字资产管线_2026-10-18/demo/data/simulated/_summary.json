@@ -1,0 +1,162 @@
+[
+  {
+    "session": "s_sim_01",
+    "policy": "kind",
+    "seed": 9000,
+    "events": 46,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_02",
+    "policy": "hard",
+    "seed": 9137,
+    "events": 43,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_03",
+    "policy": "safe",
+    "seed": 9274,
+    "events": 41,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_04",
+    "policy": "random",
+    "seed": 9411,
+    "events": 41,
+    "ending": "survive",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_05",
+    "policy": "kind",
+    "seed": 9548,
+    "events": 46,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_06",
+    "policy": "hard",
+    "seed": 9685,
+    "events": 43,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_07",
+    "policy": "safe",
+    "seed": 9822,
+    "events": 44,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_08",
+    "policy": "random",
+    "seed": 9959,
+    "events": 42,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_09",
+    "policy": "kind",
+    "seed": 10096,
+    "events": 43,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_10",
+    "policy": "hard",
+    "seed": 10233,
+    "events": 43,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_11",
+    "policy": "safe",
+    "seed": 10370,
+    "events": 45,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_12",
+    "policy": "random",
+    "seed": 10507,
+    "events": 41,
+    "ending": "leave",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_13",
+    "policy": "kind",
+    "seed": 10644,
+    "events": 43,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_14",
+    "policy": "hard",
+    "seed": 10781,
+    "events": 43,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_15",
+    "policy": "safe",
+    "seed": 10918,
+    "events": 44,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_16",
+    "policy": "random",
+    "seed": 11055,
+    "events": 39,
+    "ending": "leave",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_17",
+    "policy": "kind",
+    "seed": 11192,
+    "events": 46,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_18",
+    "policy": "hard",
+    "seed": 11329,
+    "events": 43,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_19",
+    "policy": "safe",
+    "seed": 11466,
+    "events": 41,
+    "ending": "warm",
+    "dead": 0
+  },
+  {
+    "session": "s_sim_20",
+    "policy": "random",
+    "seed": 11603,
+    "events": 39,
+    "ending": "survive",
+    "dead": 0
+  }
+]

@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: D,Microsoft YaHei,52,&H00FFFFFF,&H00FFFFFF,&H00202020,&H90000000,0,0,0,0,100,100,0,0,1,3,1,2,60,60,220,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.00,D,,0,0,0,,药箱空了。
+Dialogue: 0,0:00:05.00,0:00:10.00,D,,0,0,0,,柳娘把最后一副药下了。她擦了半夜药箱。
+Dialogue: 0,0:00:10.00,0:00:15.00,D,,0,0,0,,阿石烧到骨头里。柳娘的手背贴上他的额头。
+Dialogue: 0,0:00:15.00,0:00:20.00,D,,0,0,0,,雪把马厩埋了。柴堆见底，撑不到雪停。
+Dialogue: 0,0:00:20.00,0:00:25.00,D,,0,0,0,,那根横梁是韩七亲手搭的。他自己动的手。
+Dialogue: 0,0:00:25.00,0:00:30.00,D,,0,0,0,,斧刃有缺口。他一斧一斧劈开自己的梁。
+Dialogue: 0,0:00:30.00,0:00:35.00,D,,0,0,0,,十几对绿眼在雪里，不远，也不近。
+Dialogue: 0,0:00:35.00,0:00:40.00,D,,0,0,0,,他出去四十分钟。回来时右手垂着，血往下滴。
+Dialogue: 0,0:00:40.00,0:00:45.00,D,,0,0,0,,他蹲在雪地抽烟。手抖得点不着第二根。
+Dialogue: 0,0:00:45.00,0:00:50.00,D,,0,0,0,,药汁翻滚，浮一层薄沫，深褐近黑。
+Dialogue: 0,0:00:50.00,0:00:55.00,D,,0,0,0,,一锅稀得能照见人影的粥。四个人分着喝。
+Dialogue: 0,0:00:55.00,0:01:00.00,D,,0,0,0,,韩七把碗里稠的拨给阿石。柳娘看见了，把自己碗里的也拨过去。

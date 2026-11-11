@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>评委问答预案（史官 · 虹桥黑客松）</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>评委问答预案（史官 · 虹桥黑客松）</h1><div class="meta">AI+Agent 赛道 · 现场答辩逐题口径</div></div></header>
+<div class="wrap">
+<blockquote><p>用途：现场路演 + 游园会答辩的<strong>逐题应对口径</strong>。原则：不吹牛、不回避、不编数据；答不上来的就明说「这是我们标了 <code><span class="tag t-amber">待验证</span></code> 的地方」——诚实本身就是本项目最硬的差异化。 证据级别同项目惯例：<code><span class="tag t-blue">事实</span></code> 已核实 · <code><span class="tag t-purple">推断</span></code> 合理推测 · <code><span class="tag t-amber">待验证</span></code> 需实测/律师/官方确认。 <strong>念稿提示</strong>：加粗句是「一句话核心答案」，可单独用；其余为展开。</p></blockquote>
+<hr>
+<h2>A. 组一：为什么会问、怎么归类</h2>
+<p>评委/观众的刁难分四类，先识别类别再决定姿态：</p>
+<div class="tw"><table><thead><tr><th>类别</th><th>典型问法</th><th>应对姿态</th></tr></thead><tbody><tr><td>① 捷径质疑</td><td>「为什么不直接录好视频一股脑扔给 AI？」</td><td><strong>正面接住</strong>，把「不走捷径」讲成设计立场</td></tr><tr><td>② 套壳质疑</td><td>「你这不就是套个 prompt / 套壳吗？」</td><td>亮代码与观测层，用 X 态现场自证</td></tr><tr><td>③ 完成度质疑</td><td>「现场能跑吗？接真模型了吗？」</td><td>诚实分两情形答，给可验证路径</td></tr><tr><td>④ 合规/商业质疑</td><td>「数据合规吗？谁买单？」</td><td>守红线、给临界点数字，不夸大</td></tr></tbody></table></div>
+<hr>
+<h2>B. 组二：捷径类（最高频，务必背熟）</h2>
+<h3>Q1 「为什么不事先录好视频，再一股脑扔给 AI 处理？」</h3>
+<p><strong>一句话核心</strong>：<strong>录视频我们都录——史官的 S0 输入层本来就用本地录屏；我们改的不是「录不录」，而是「让 AI 对事实负责」。</strong></p>
+<p>展开：</p>
+<ol><li><strong>先澄清误读</strong>：本项目不是实时抓游戏运行，工作对象就是录下来的素材（V11 S0 输入层=本地录屏）。所以「先录后处理」我们 100% 兼容，这也是设计前提。</li><li><strong>区别在处理哲学</strong>：一股脑把整段 session 丢给一个多模态大模型，等于把一长串<strong>高密度、强事实</strong>的内容交给一个在长视频上被证明会幻觉的黑箱。</li><li><strong>给外部证据</strong>：2025–2026 视频大模型幻觉基准显示，SOTA 在最好的视频幻觉基准上也仅约 <strong>80%</strong>；长视频「语义聚合幻觉」（ELV-Halluc）上 Gemini-2.5-Flash 仅 <strong>53.1%</strong>——它会把不同片段的信息混在一起（A 事件的主角配 B 事件的数值）。<strong>视频越长、事实越密，幻觉越重。</strong><span class="tag t-blue">事实</span></li><li><strong>为什么游戏 session 最吃这一套</strong>：结局统计（决策点/日志条数/不可逆数/生还数）、资源数值、三人关系——错了观众一眼发现，且你事后几乎无法察觉。</li><li><strong>我们的做法</strong>：录完之后<strong>逐帧把屏幕上真实存在的信号抽成结构化字段</strong>，每字段标 V（直读）/ D（推断）/ X（这帧不存在）+ confidence + evidence；模型看不准的让它明说 X，而不是编。最后人工精修只动表达、不动事实。</li><li><strong>收口</strong>：这正是视频幻觉研究里的 *Distorted vs Fabricated* 二分——我们冲着最危险的「Fabricated（无证据但先验补脑）」去的。</li></ol>
+<p><strong>现场加分动作</strong>：当场点出一条 <strong>X 态字段</strong>——「这一帧屏幕上根本没有『结局统计』，我们标了 X 并写了原因；一股脑丢给大模型，它会编一组数字，你永远发现不了。」</p>
+<h3>Q2 「用现成的多模态大模型整段视频理解不就行了？何必自己搭？」</h3>
+<p><strong>核心</strong>：<strong>因为我们要的不是「看完视频讲个故事」，而是「每个数字可核对、每个缺失可追溯」。</strong></p>
+<ul><li>通用视频理解输出的是自由文本（summary），无字段级 provenance；我们要的是资产包（NAP）级别的可追溯结构。</li><li>学术侧背书：HAVEN 论文证明<strong>帧级结构化推理</strong>比「整段视频一次过」显著更准（Qwen2.5-VL-7B 提升 10.16%）——正是我们逐帧抽字段路线的方向。<span class="tag t-blue">事实</span></li><li>兼容说法：现成大模型我们<strong>照用</strong>，只是把它放在「单帧字段抽取」这一最窄的岗位上，且用 V/D/X + confidence 门控它的输出，不让它自由发挥。</li></ul>
+<hr>
+<h2>C. 组三：套壳 / 技术深度类</h2>
+<h3>Q3 「你这不就是在 prompt 上套了个壳？六人智囊是不是命名大于实体？」</h3>
+<p><strong>核心</strong>：<strong>诚意承认边界，再亮真东西——但别嘴硬。</strong></p>
+<p>诚实答法（推荐）：</p>
+<ul><li>「您说得对一半。」当前 demo 若在 <strong>fixture（离线）</strong> 下，四个产物是确定性模板、画面是真实抓帧+本地渲染、配音是 edge-tts，<strong>确实没有 agent 在真推理</strong>——这点我们在产物里主动打了 <code>FIXTURE</code> 标记，不装。<span class="tag t-blue">事实</span></li><li>但「命名大于实体」不成立的地方：<strong>provider 抽象层与观测层是真实代码</strong>，V/D/X 三态 + 低置信升级路由是把「看起来对但错」显式建模，不是 prompt 堆叠。<span class="tag t-blue">事实</span></li><li>一句话：<strong>我们的护城河不在「六个角色名」，而在「模型无关的观测层 + 认知诚实的三态判定」。</strong></li></ul>
+<h3>Q4 「为什么不用现成的 agent 框架（LangGraph/AutoGen…）？」</h3>
+<p><strong>核心</strong>：<strong>因为我们的难点不在编排，在「观测与诚实」——框架解决不了幻觉，只解决通信。</strong></p>
+<ul><li>框架给的是「多体怎么对话/调度」；我们要的是「每个字段从哪来、可不可信、看不到要明说」。</li><li>自研的代价我们认（工程量），换来的是<strong>模型无关</strong>（live/fixture 切同一套下游，换模型不改管线）与<strong>合规可控</strong>（数据不出境可整体切国产）。<span class="tag t-blue">事实</span></li><li>参见评估报告：这一点在技术评委处是加分，在「只看场面」的观众处可能失分——所以我们两条都准备。</li></ul>
+<hr>
+<h2>D. 组四：完成度 / 能不能跑</h2>
+<h3>Q5 「现场能跑吗？接真模型了吗？」</h3>
+<p><strong>核心</strong>：<strong>能跑；接真模型是切开关，不是重构——且我们准备了两种形态。</strong></p>
+<ul><li><code><span class="tag t-blue">事实</span></code> 读 <code>V7/demo/pipeline/providers.py</code> 确认：<code>build('live')</code> 已内置真模型通道，<strong>视频/语音已是国产</strong>（豆包 Seedance、豆包 TTS，走火山方舟 <code>ark.cn-beijing.volces.com</code>，<strong>数据不出境</strong>）。</li><li>唯一缺口：live 视觉原用 Gemini（截图会出镜），按 V6 既定方案换国产视觉（豆包 Seed-2.0-Mini）即补上。</li><li><strong>两情形口径</strong>：</li><li>「接真模型」：现场 live 生成剧本/解说/视频，说服力最强；残留风险=API 时延/抖动 <code><span class="tag t-amber">待验证</span></code>。</li><li>「离线 fixture」：稳定不翻车、合规零风险；代价=观众可能觉得「没真跑 AI」。[评估共识：离线在游园会=「隐身」，建议切 live]</li><li><strong>不撒谎</strong>：若当天用 fixture，就明说「这是可重复的确定性演示，真模型通道就在旁边，可现场切」。</li></ul>
+<h3>Q6 「你这链路这么长，现场会不会崩？」</h3>
+<p><strong>核心</strong>：<strong>会，所以我们给了降级路径。</strong></p>
+<ul><li>承认多体端到端 live 有翻车风险 <code><span class="tag t-purple">推断</span></code>（链路越长越脆）。</li><li>预案：① 预跑一份 live 产物做兜底（标注生成时间）；② fixture 作为「可切的安全基线」；③ 关键环节录屏备份。<strong>合规与稳定都不靠临时豪赌。</strong></li></ul>
+<hr>
+<h2>E. 组五：合规 / 数据</h2>
+<h3>Q7 「数据合规吗？接大模型是不是要备案？」</h3>
+<p><strong>核心</strong>：<strong>我们把「数据不出境」写进了技术选型，不是事后补的。</strong></p>
+<ul><li>视频/语音已用国产（火山方舟/火山引擎），视觉换国产即全链路不出境。<span class="tag t-blue">事实</span></li><li>若现场接真模型并允许观众触发生成，可能构成「向公众提供生成式 AI 服务」而触发备案/标识义务 <code><span class="tag t-purple">推断</span><span class="tag t-amber">待验证</span></code>——缓解：明确标注 AI 生成（V10 §7.1，<strong>剪辑不豁免</strong>），限定为研发演示。</li><li>诚实边界：正式定性须执业律师确认（草案·非法律意见书）。</li></ul>
+<h3>Q8 「为什么不用第三方游戏日志？（游戏日志不是最现成的数据吗）」</h3>
+<p><strong>核心</strong>：<strong>能用，但代价我们已经算过——所以只做自有/授权游戏。</strong></p>
+<ul><li><code><span class="tag t-blue">事实</span></code> 采集第三方游戏日志：<strong>不做</strong>（腾讯 7.3 判赔先例、800 万判赔、不适用技术中立抗辩）。</li><li>这不是能力问题，是风控选择；合规安全 ≠ 商业最大化，我们选了前者，并明说这是自我设限。</li><li>屏幕捕捉：不做独立赛道，只当「自有/授权游戏 + 无日志接口 + 只需画面级信息」时的可选输入层，且召回随 UI 密度变化（完整界面 67.4%、3A 型 23.0%）——<strong>我们连自己的天花板都标了数字</strong>。<span class="tag t-blue">事实</span></li></ul>
+<hr>
+<h2>F. 组六：赛道 / 商业 / 竞争</h2>
+<h3>Q9 「你还有另一个产品 a2alink，两个都报吗？哪个更该拿奖？」</h3>
+<p><strong>核心</strong>：<strong>两个是不同层——a2alink 是 agent 协作基础设施，史官是 agent 内容生产链路；我们按赛道错位报，不打架。</strong></p>
+<ul><li>a2alink = 跨机器 agent 协作中继（开发者工具）；史官 = 多智能体内容生产（应用链路）。同属一个开发者，但<strong>回答的是 Agent 赛道的不同子命题</strong>。</li><li>双报合规性须查章程 <code><span class="tag t-amber">待验证</span></code>；若只能报一个，按 venue 属性选：技术场选 a2alink，合规/内容场选史官（详见 <code>04_获奖评估</code>）。</li></ul>
+<h3>Q10 「谁为你买单？现金流在哪？」</h3>
+<p><strong>核心</strong>：<strong>主出口是剧本，现金流靠解说，视频当销售样品，小说当质检——不靠「很有前景」这种话。</strong></p>
+<ul><li>给临界点而非愿景：<code><span class="tag t-purple">推断</span></code> 到账 ≥5000 元首单 + 写出付款方签字人职务，才算过关（V9/V10 口径）。</li><li>诚实风险：TAM 被「不采第三方日志」自压；「废旧资产二次腾飞」可能需求侧偏弱 <code><span class="tag t-purple">推断</span></code>——我们把它标成风险，不包装成结论。</li><li>定位澄清：<code><span class="tag t-purple">推断</span></code> 更适合表述为「卖给游戏工作室的创意工作流授权」（合规自保），而非「内容工作室自己产内容卖钱」（毛利看渠道）。</li></ul>
+<hr>
+<h2>G. 组七：一页速查（现场夹带）</h2>
+<div class="tw"><table><thead><tr><th>若被问</th><th>一句话核心</th></tr></thead><tbody><tr><td>为什么不录好一股脑给 AI</td><td>录照录，AI 照用；我们改的是让 AI 对事实负责，逐帧 V/D/X，编不出来就标 X</td></tr><tr><td>是不是套壳</td><td>命名可以质疑，观测层与三态判定是真实代码；demo 是否接真模型我们主动标 FIXTURE</td></tr><tr><td>为什么不用现成框架</td><td>框架管通信，我们管诚实；框架解决不了幻觉</td></tr><tr><td>现场能跑吗</td><td>能；live 是切开关+加国产 key，视觉换国产即全链路不出境</td></tr><tr><td>数据合规</td><td>数据不出境写进选型；接真模型须标 AI 生成，定性须律师确认</td></tr><tr><td>谁买单</td><td>剧本是主出口、解说给现金流；过线标准=到账≥5000 首单+签字人职务</td></tr><tr><td>为什么不抓第三方日志</td><td>腾讯判赔先例，风控优先；自我设限，已标数字天花板</td></tr></tbody></table></div>
+<hr>
+<h2>H. 三条铁律（答任何题都别破）</h2>
+<ol><li><strong>不编数据</strong>：不确定就说「这是我们标 <code><span class="tag t-amber">待验证</span></code> 的」，绝不现编一个数字。</li><li><strong>不甩锅、不嘴硬</strong>：承认 fixture 就是 fixture，承认链路会崩、有降级。</li><li><strong>把「诚实」当卖点</strong>：本项目最硬的差异化就是「模型看不准会明说」——这是产品，也是话术。</li></ol>
+<hr>
+<h2>证据与声明</h2>
+<ul><li>外部基准数据来自 2025–2026 视频幻觉研究（HAVEN / ELV-Halluc / EGOILLUSION / ARGUS / VideoHallucer 等），标 <code><span class="tag t-blue">事实</span></code>，但均为通用数据集，<strong>游戏 UI 上可能更难</strong> <code><span class="tag t-amber">待验证</span></code>。</li><li>项目内部数据来自 V5（召回率）、V6（OCR/选型）、V9（人工成本）、V10（合规/标识）、V11（混合管线）。</li><li>所有商业概率/区间为情景估计，非承诺；合规结论为草案·非法律意见书·须执业律师确认。</li></ul>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

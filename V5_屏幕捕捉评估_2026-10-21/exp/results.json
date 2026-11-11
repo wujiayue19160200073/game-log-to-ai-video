@@ -1,0 +1,721 @@
+{
+ "generated_from": "exp/frames.json",
+ "log_events": 46,
+ "content_units": 270,
+ "envelope_units": 184,
+ "scenarios": [
+  {
+   "label": "A0 完整界面（本 demo）",
+   "sources": [
+    "ending_stats",
+    "hud_rel",
+    "hud_res",
+    "options_hint",
+    "options_label",
+    "stage_prose",
+    "stage_title"
+   ],
+   "content_units": 270,
+   "V": 84,
+   "D": 98,
+   "X": 88,
+   "envelope_X": 0,
+   "recall_loose": 0.674,
+   "recall_strict": 0.311,
+   "critical_covered": 11,
+   "critical_total": 13,
+   "critical_rate": 0.846,
+   "critical_detail": [
+    [
+     "relation_change.delta",
+     "D",
+     "S3 conflict / relchg 打分"
+    ],
+    [
+     "relation_change.flipped",
+     "D",
+     "S3 转折点加权（×2）"
+    ],
+    [
+     "relation_change.a",
+     "D",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "relation_change.b",
+     "D",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "state_change.delta",
+     "D",
+     "S3 cost 维度"
+    ],
+    [
+     "state_change.after",
+     "V",
+     "S3 归零判定（代价）"
+    ],
+    [
+     "irreversible.what",
+     "D",
+     "S4 canon_events 正史禁区"
+    ],
+    [
+     "dialogue.character",
+     "V",
+     "S4 behavior_evidence 取证"
+    ],
+    [
+     "dialogue.line",
+     "V",
+     "S4 取证 / S5 台词素材"
+    ],
+    [
+     "decision.option",
+     "X",
+     "S2 beat 归属 / S5 选材"
+    ],
+    [
+     "decision.option_label",
+     "V",
+     "S5 渲染简报"
+    ],
+    [
+     "outcome.text",
+     "V",
+     "S5 渲染素材"
+    ],
+    [
+     "decision.dwell_ms",
+     "X",
+     "★只透传到简报，未参与任何打分"
+    ]
+   ],
+   "hint_visible": true
+  },
+  {
+   "label": "A1 去掉代价文案 hint",
+   "sources": [
+    "ending_stats",
+    "hud_rel",
+    "hud_res",
+    "options_label",
+    "stage_prose",
+    "stage_title"
+   ],
+   "content_units": 270,
+   "V": 79,
+   "D": 98,
+   "X": 93,
+   "envelope_X": 0,
+   "recall_loose": 0.656,
+   "recall_strict": 0.293,
+   "critical_covered": 11,
+   "critical_total": 13,
+   "critical_rate": 0.846,
+   "critical_detail": [
+    [
+     "relation_change.delta",
+     "D",
+     "S3 conflict / relchg 打分"
+    ],
+    [
+     "relation_change.flipped",
+     "D",
+     "S3 转折点加权（×2）"
+    ],
+    [
+     "relation_change.a",
+     "D",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "relation_change.b",
+     "D",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "state_change.delta",
+     "D",
+     "S3 cost 维度"
+    ],
+    [
+     "state_change.after",
+     "V",
+     "S3 归零判定（代价）"
+    ],
+    [
+     "irreversible.what",
+     "D",
+     "S4 canon_events 正史禁区"
+    ],
+    [
+     "dialogue.character",
+     "V",
+     "S4 behavior_evidence 取证"
+    ],
+    [
+     "dialogue.line",
+     "V",
+     "S4 取证 / S5 台词素材"
+    ],
+    [
+     "decision.option",
+     "X",
+     "S2 beat 归属 / S5 选材"
+    ],
+    [
+     "decision.option_label",
+     "V",
+     "S5 渲染简报"
+    ],
+    [
+     "outcome.text",
+     "V",
+     "S5 渲染素材"
+    ],
+    [
+     "decision.dwell_ms",
+     "X",
+     "★只透传到简报，未参与任何打分"
+    ]
+   ],
+   "hint_visible": false
+  },
+  {
+   "label": "A2 去掉资源/关系数值",
+   "sources": [
+    "ending_stats",
+    "options_hint",
+    "options_label",
+    "stage_prose",
+    "stage_title"
+   ],
+   "content_units": 270,
+   "V": 45,
+   "D": 22,
+   "X": 203,
+   "envelope_X": 0,
+   "recall_loose": 0.248,
+   "recall_strict": 0.167,
+   "critical_covered": 5,
+   "critical_total": 13,
+   "critical_rate": 0.385,
+   "critical_detail": [
+    [
+     "relation_change.delta",
+     "X",
+     "S3 conflict / relchg 打分"
+    ],
+    [
+     "relation_change.flipped",
+     "X",
+     "S3 转折点加权（×2）"
+    ],
+    [
+     "relation_change.a",
+     "X",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "relation_change.b",
+     "X",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "state_change.delta",
+     "X",
+     "S3 cost 维度"
+    ],
+    [
+     "state_change.after",
+     "X",
+     "S3 归零判定（代价）"
+    ],
+    [
+     "irreversible.what",
+     "D",
+     "S4 canon_events 正史禁区"
+    ],
+    [
+     "dialogue.character",
+     "V",
+     "S4 behavior_evidence 取证"
+    ],
+    [
+     "dialogue.line",
+     "V",
+     "S4 取证 / S5 台词素材"
+    ],
+    [
+     "decision.option",
+     "X",
+     "S2 beat 归属 / S5 选材"
+    ],
+    [
+     "decision.option_label",
+     "V",
+     "S5 渲染简报"
+    ],
+    [
+     "outcome.text",
+     "V",
+     "S5 渲染素材"
+    ],
+    [
+     "decision.dwell_ms",
+     "X",
+     "★只透传到简报，未参与任何打分"
+    ]
+   ],
+   "hint_visible": true
+  },
+  {
+   "label": "A3 无 hint 无数值（≈叙事/动作 3A）",
+   "sources": [
+    "ending_stats",
+    "options_label",
+    "stage_prose",
+    "stage_title"
+   ],
+   "content_units": 270,
+   "V": 40,
+   "D": 22,
+   "X": 208,
+   "envelope_X": 0,
+   "recall_loose": 0.23,
+   "recall_strict": 0.148,
+   "critical_covered": 5,
+   "critical_total": 13,
+   "critical_rate": 0.385,
+   "critical_detail": [
+    [
+     "relation_change.delta",
+     "X",
+     "S3 conflict / relchg 打分"
+    ],
+    [
+     "relation_change.flipped",
+     "X",
+     "S3 转折点加权（×2）"
+    ],
+    [
+     "relation_change.a",
+     "X",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "relation_change.b",
+     "X",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "state_change.delta",
+     "X",
+     "S3 cost 维度"
+    ],
+    [
+     "state_change.after",
+     "X",
+     "S3 归零判定（代价）"
+    ],
+    [
+     "irreversible.what",
+     "D",
+     "S4 canon_events 正史禁区"
+    ],
+    [
+     "dialogue.character",
+     "V",
+     "S4 behavior_evidence 取证"
+    ],
+    [
+     "dialogue.line",
+     "V",
+     "S4 取证 / S5 台词素材"
+    ],
+    [
+     "decision.option",
+     "X",
+     "S2 beat 归属 / S5 选材"
+    ],
+    [
+     "decision.option_label",
+     "V",
+     "S5 渲染简报"
+    ],
+    [
+     "outcome.text",
+     "V",
+     "S5 渲染素材"
+    ],
+    [
+     "decision.dwell_ms",
+     "X",
+     "★只透传到简报，未参与任何打分"
+    ]
+   ],
+   "hint_visible": false
+  },
+  {
+   "label": "A4 只剩叙事正文（≈纯过场/播片）",
+   "sources": [
+    "stage_prose",
+    "stage_title"
+   ],
+   "content_units": 270,
+   "V": 35,
+   "D": 18,
+   "X": 217,
+   "envelope_X": 0,
+   "recall_loose": 0.196,
+   "recall_strict": 0.13,
+   "critical_covered": 3,
+   "critical_total": 13,
+   "critical_rate": 0.231,
+   "critical_detail": [
+    [
+     "relation_change.delta",
+     "X",
+     "S3 conflict / relchg 打分"
+    ],
+    [
+     "relation_change.flipped",
+     "X",
+     "S3 转折点加权（×2）"
+    ],
+    [
+     "relation_change.a",
+     "X",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "relation_change.b",
+     "X",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "state_change.delta",
+     "X",
+     "S3 cost 维度"
+    ],
+    [
+     "state_change.after",
+     "X",
+     "S3 归零判定（代价）"
+    ],
+    [
+     "irreversible.what",
+     "X",
+     "S4 canon_events 正史禁区"
+    ],
+    [
+     "dialogue.character",
+     "V",
+     "S4 behavior_evidence 取证"
+    ],
+    [
+     "dialogue.line",
+     "V",
+     "S4 取证 / S5 台词素材"
+    ],
+    [
+     "decision.option",
+     "X",
+     "S2 beat 归属 / S5 选材"
+    ],
+    [
+     "decision.option_label",
+     "X",
+     "S5 渲染简报"
+    ],
+    [
+     "outcome.text",
+     "V",
+     "S5 渲染素材"
+    ],
+    [
+     "decision.dwell_ms",
+     "X",
+     "★只透传到简报，未参与任何打分"
+    ]
+   ],
+   "hint_visible": false
+  },
+  {
+   "label": "B0 A0 + 遥测流（作弊对照）",
+   "sources": [
+    "ending_stats",
+    "hud_rel",
+    "hud_res",
+    "options_hint",
+    "options_label",
+    "stage_prose",
+    "stage_title",
+    "telemetry"
+   ],
+   "content_units": 270,
+   "V": 138,
+   "D": 61,
+   "X": 71,
+   "envelope_X": 0,
+   "recall_loose": 0.737,
+   "recall_strict": 0.511,
+   "critical_covered": 13,
+   "critical_total": 13,
+   "critical_rate": 1.0,
+   "critical_detail": [
+    [
+     "relation_change.delta",
+     "V",
+     "S3 conflict / relchg 打分"
+    ],
+    [
+     "relation_change.flipped",
+     "V",
+     "S3 转折点加权（×2）"
+    ],
+    [
+     "relation_change.a",
+     "D",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "relation_change.b",
+     "D",
+     "S3 按角色累计关系净值"
+    ],
+    [
+     "state_change.delta",
+     "V",
+     "S3 cost 维度"
+    ],
+    [
+     "state_change.after",
+     "V",
+     "S3 归零判定（代价）"
+    ],
+    [
+     "irreversible.what",
+     "V",
+     "S4 canon_events 正史禁区"
+    ],
+    [
+     "dialogue.character",
+     "V",
+     "S4 behavior_evidence 取证"
+    ],
+    [
+     "dialogue.line",
+     "V",
+     "S4 取证 / S5 台词素材"
+    ],
+    [
+     "decision.option",
+     "V",
+     "S2 beat 归属 / S5 选材"
+    ],
+    [
+     "decision.option_label",
+     "V",
+     "S5 渲染简报"
+    ],
+    [
+     "outcome.text",
+     "V",
+     "S5 渲染素材"
+    ],
+    [
+     "decision.dwell_ms",
+     "V",
+     "★只透传到简报，未参与任何打分"
+    ]
+   ],
+   "hint_visible": true
+  }
+ ],
+ "blind_spots_in_A0": [
+  {
+   "field": "session_start.seed",
+   "count": 1,
+   "desc": "随机种子"
+  },
+  {
+   "field": "session_start.policy",
+   "count": 1,
+   "desc": "策略标签"
+  },
+  {
+   "field": "scene_enter.node",
+   "count": 5,
+   "desc": "节点 ID d1_knock"
+  },
+  {
+   "field": "scene_enter.alive",
+   "count": 5,
+   "desc": "存活名单（屏幕从不显示谁还活着）"
+  },
+  {
+   "field": "decision.node",
+   "count": 5,
+   "desc": "节点 ID"
+  },
+  {
+   "field": "decision.option",
+   "count": 5,
+   "desc": "选项 ID（屏幕只有文案，没有 id）"
+  },
+  {
+   "field": "decision.dwell_ms",
+   "count": 5,
+   "desc": "犹豫时长 ★ 屏幕上完全没有"
+  },
+  {
+   "field": "decision.alive",
+   "count": 5,
+   "desc": "决策时存活名单"
+  },
+  {
+   "field": "decision.opt.id",
+   "count": 5,
+   "desc": "三个选项的 ID 列表"
+  },
+  {
+   "field": "state_change.reason",
+   "count": 7,
+   "desc": "变化原因标签 main/roll_pass/roll_fail ★"
+  },
+  {
+   "field": "relation_change.reason",
+   "count": 11,
+   "desc": "变化原因标签 ★"
+  },
+  {
+   "field": "outcome.node",
+   "count": 5,
+   "desc": "节点"
+  },
+  {
+   "field": "outcome.option",
+   "count": 5,
+   "desc": "选项 ID"
+  },
+  {
+   "field": "outcome.severity",
+   "count": 5,
+   "desc": "严重度标签 ★"
+  },
+  {
+   "field": "outcome.turn",
+   "count": 5,
+   "desc": "是否转折点 ★"
+  },
+  {
+   "field": "dialogue.node",
+   "count": 8,
+   "desc": "所属节点"
+  },
+  {
+   "field": "irreversible.node",
+   "count": 3,
+   "desc": "节点"
+  },
+  {
+   "field": "session_end.ending",
+   "count": 1,
+   "desc": "结局 ID（屏幕只有标题，没有 ID）"
+  }
+ ],
+ "event_level": {
+  "scene_enter": {
+   "count": 5,
+   "A0": "complete",
+   "A3": "complete",
+   "note": "章节标题「第 三 日 · 狼」直接写着"
+  },
+  "decision": {
+   "count": 5,
+   "A0": "complete",
+   "A3": "partial",
+   "note": "A0 有代价文案；A3 只知道\"选了哪个\"，不知道代价"
+  },
+  "dialogue": {
+   "count": 8,
+   "A0": "complete",
+   "A3": "complete",
+   "note": "台词原样打在画面上"
+  },
+  "outcome": {
+   "count": 5,
+   "A0": "complete",
+   "A3": "complete",
+   "note": "结果叙述即屏幕正文"
+  },
+  "state_change": {
+   "count": 7,
+   "A0": "complete",
+   "A3": "none",
+   "note": "A0 靠 HUD 跨帧相减；A3 无 HUD"
+  },
+  "relation_change": {
+   "count": 11,
+   "A0": "complete",
+   "A3": "none",
+   "note": "A0 靠关系条跨帧相减；A3 无关系条"
+  },
+  "irreversible": {
+   "count": 3,
+   "A0": "partial",
+   "A3": "partial",
+   "note": "3 条里 2 条能从画面推出、1 条（手部筋断）推不出"
+  },
+  "session_start": {
+   "count": 1,
+   "A0": "partial",
+   "A3": "none",
+   "note": "初始值可见，但 seed/policy 不可见"
+  },
+  "session_end": {
+   "count": 1,
+   "A0": "complete",
+   "A3": "complete",
+   "note": "结局标题 + 生还数 + 不可逆计数都在结局页"
+  }
+ },
+ "event_level_summary": {
+  "A0": {
+   "complete": 7,
+   "partial": 2,
+   "none": 0
+  },
+  "A3": {
+   "complete": 4,
+   "partial": 2,
+   "none": 3
+  },
+  "event_kinds": 9
+ },
+ "manual_audit": {
+  "irreversible.what": [
+   {
+    "what": "马厩被拆，老马当夜冻死",
+    "screen": "老马是第二天早上硬掉的",
+    "verdict": "D",
+    "note": "能推出\"马死了\"，但日志说\"当夜\"、屏幕说\"第二天早上\"，时间细节不一致"
+   },
+   {
+    "what": "韩七右手筋被咬断，此后不能再拉弓",
+    "screen": "右手垂着，血顺着袖口往下滴",
+    "verdict": "X",
+    "note": "只写出\"手受伤\"，\"筋断\"\"不能拉弓\"画面上没有 —— 而\"不可逆\"正靠这两点"
+   },
+   {
+    "what": "药箱从此是空的",
+    "screen": "空药箱…以后谁再病，就只能看着了",
+    "verdict": "D",
+    "note": "对白直接点明\"以后再也没有\"，可推出不可逆"
+   }
+  ]
+ }
+}

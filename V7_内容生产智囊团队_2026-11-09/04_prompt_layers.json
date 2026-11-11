@@ -1,0 +1,1822 @@
+{
+  "_meta": {
+    "file": "04_prompt_layers.json",
+    "purpose": "提示词四层的唯一权威契约。02_提示词与文学层.md 的 Schema 在此合并为单一文件，字段名与断言 ID 以本文件为准。",
+    "version": "1.4.1",
+    "date": "2026-11-09",
+    "owner": "narrative-lead",
+    "authority": "唯一权威表；同名不同义以本文件为准；未定义不得自行新增，先回写本文件",
+    "asset_source": "V4_数字资产管线_2026-10-18/demo/assets/NAP_v0.1.json",
+    "consumers": [
+      "02_提示词与文学层.md（派生，MD 的断言 ID 全部以本文件为准）",
+      "03_影像导演层.md（只读引用）",
+      "05_管线设计.md + demo/pipeline（只读消费，照 detect 写 regress）",
+      "06_合规与自媒体分发.md（只读引用标识文案；文案权威源为 L0.ai_label）"
+    ],
+    "assertion_id_policy": {
+      "global_range": "A1–A35",
+      "existing_owner": "A1–A10 来自 V4 demo/pipeline/regress.py（否定式断言，保留不动）",
+      "new_owner": "A11–A35 来自 02_提示词与文学层.md §3（肯定式断言）",
+      "scoped_form": "A<global>.<role>.<aspect>，例：A2.hanqi.pinky（03 影像层已用此式）",
+      "conflict_rule": "同名不同义 → 以本文件为准；本文件未定义 → 不得自行新增，先回写本文件"
+    },
+    "labor_time_estimate": {
+      "label": "[推断] 非实测 —— 本项目零实测",
+      "baseline": "3.0 h / 条 60 秒（30 条/月 = 90 人时 = 一个全职）",
+      "baseline_source": "visual-director 实测：60 秒全成本 ¥500-867，工时占 64-87%",
+      "conservative": {
+        "hours": "2.5-2.6",
+        "reduction": "13-17%",
+        "capacity_per_month": "30-36 条",
+        "assumption": "只有 Tier1 文本断言上线（A11/A12/A26/A36），画面侧无自动检测"
+      },
+      "neutral": {
+        "hours": "1.9-2.2",
+        "reduction": "27-37%",
+        "capacity_per_month": "30-47 条",
+        "assumption": "+ 视觉侧几何/计数/位置类检测（03 影像层 §7.2 已列检测器，本机 CPU、¥0）",
+        "why": "视觉侧检测器是本机 CPU、零 API 成本，且 03 影像层已列清单 —— 不是额外研究成本，是把已知检测器接进回归"
+      },
+      "optimistic": {
+        "hours": "1.4-1.7",
+        "reduction": "43-53%",
+        "capacity_per_month": "30-64 条",
+        "assumption": "+ 语义类 VLM 三态判定 + 时序断言（人脸同一性/手部状态机/轴线）全自动化"
+      },
+      "recommended_for_strategy": "neutral（1.9-2.2 h/条，降幅 27-37%）",
+      "workload_breakdown": {
+        "base_setup_anchor_prompt": "45-60 min｜资产复用能降（摊薄到 N* 条）｜断言无关",
+        "retry_generate_screen_fix": "60-75 min｜资产复用基本不能降｜断言直接降｜← 本层主战场",
+        "consistency_manual_check": "20-30 min｜资产复用不能降｜断言能降｜漂移是第一大重试来源",
+        "assembly_subtitle_pack": "30-40 min｜不能降｜无关"
+      },
+      "falsifiers": [
+        "重试系数降到 2 次以内 → 中性情形成立；仍在 3-5 次 → 保守情形，说明锚点不够精确（问题在 L-A 不在断言）",
+        "一致性核查降到 5 min 内 → 时序断言有效；几乎不变 → 漂移不是重试主因（要重查因果链）",
+        "failure_attribution.other 占比 > 40% → 断言未覆盖真实失败模式，估算作废"
+      ],
+      "limitations": [
+        "这是推断不是实测，全部基于生视频流程的合理拆解",
+        "假设断言已实现且被真正执行；只写不跑、或跑了不看，节省为 0",
+        "假设重试确实是人工大头，但未拆到\"重试 vs 拼接\"的内部占比 → 需 demo 埋点（见 observation_set）"
+      ]
+    },
+    "revision_note": "v1.4.1：实测发现 **D20 是类别不是孤例**——V7 demo 修 demo#026 的事件镜时，因镜数零和把 demo#034 的事件镜挤掉了。→ 新增 **A37（canon 覆盖完整性）**，与 A27（单条判定）区分；canon_coverage_check 改为实测结论 + 三个修法选项 + 零和警告。",
+    "path": "V7_内容生产智囊团队_2026-11-09/04_prompt_layers.json",
+    "derivation_rule": "MD 派生自本文件，非反向。若 MD 与本文件不一致，以本文件为准；本文件未定义的断言 ID 不得在 MD 中出现。",
+    "layer_name_canonical": {
+      "canonical": {
+        "L1_facts": "L-A",
+        "L2_personas": "L-B",
+        "L3_style": "L-C",
+        "L4_render_contract": "L-D"
+      },
+      "rule": "本文件用 L1_facts/L2_personas/L3_style/L4_render_contract 作规范名；L-A/L-B/L-C/L-D 是同义简称（02 正文与 demo/prompt_pack 用后者）。两者指同一层，不得视为两套。demo/assets/prompt_pack_v0.1.json 的 layer_mapping 已建立此对应。"
+    },
+    "self_check": {
+      "path_resolvability": {
+        "_note": "契约内所有形如 `A.b.c` 的引用路径，必须能按 `.` 逐段在 JSON 里走到。**JSON 顶层键不能含点号**——写 `L0.ai_label.*` 会静默失效。",
+        "method": "把引用按 \".\" 拆成 [head, ...rest]，先取 d[head]，再逐层 get；任一段缺失即 FAIL",
+        "forbid_head_with_dot": true,
+        "assert": "CI 前置：契约加载后跑一次全量路径解析，全部可解析才允许生成产物"
+      }
+    },
+    "first_pass_rate": {
+      "definition": "首次生成即通过的断言数 / 可执行断言总数",
+      "three_buckets": {
+        "passed": "执行了且通过 → 进分子",
+        "failed": "执行了但失败 → 进分母（这是真缺陷）",
+        "not_executable": "因契约/数据缺陷无法执行 → **不进分子也不进分母，但必须单列上报**"
+      },
+      "comparability_gate": "**not_executable ≠ 0 → first_pass_rate 标注 [不可比]，不得直接用于闸门判定。** 理由：断言失效会让分母缩小，指标看起来反而变好——这是会骗过闸门的方向性错误。",
+      "required_output_fields": [
+        "first_pass_rate",
+        "human_minutes",
+        "failure_attribution"
+      ],
+      "failure_attribution_buckets": [
+        "face_drift",
+        "state_error",
+        "count_error",
+        "style_drift",
+        "composition",
+        "not_executable",
+        "other"
+      ],
+      "falsifier": "failure_attribution.other 占比 > 40% → 断言未覆盖真实失败模式，估算作废"
+    }
+  },
+  "L1_facts": {
+    "logical_name": "facts.json",
+    "produced_by": "S4",
+    "frozen": true,
+    "rule": "L2/L3/L4 只能消费，不得引入本层无出处的事件、数字、台词",
+    "schema": {
+      "canon": [
+        {
+          "event_id": "demo#017",
+          "day": 2,
+          "immutability": "irreversible",
+          "what": "马厩被拆，老马当夜冻死",
+          "must_appear_in": [
+            "novel",
+            "script",
+            "commentary"
+          ],
+          "visual_evidence_required": true
+        },
+        {
+          "event_id": "demo#026",
+          "day": 3,
+          "immutability": "irreversible",
+          "what": "韩七右手筋被咬断，此后不能再拉弓",
+          "must_appear_in": [
+            "novel",
+            "script",
+            "commentary"
+          ],
+          "visual_evidence_required": true
+        },
+        {
+          "event_id": "demo#034",
+          "day": 4,
+          "immutability": "irreversible",
+          "what": "药箱从此是空的",
+          "must_appear_in": [
+            "novel",
+            "script",
+            "commentary"
+          ],
+          "visual_evidence_required": true
+        }
+      ],
+      "forbidden_events": [
+        {
+          "text": "药箱里还有药",
+          "reason": "与 demo#034 矛盾",
+          "src": "demo#034"
+        }
+      ],
+      "timeline_bounds": {
+        "min_day": 1,
+        "max_day": 4
+      },
+      "numeric_claims": [
+        {
+          "claim": "对局总事件数",
+          "value": 902,
+          "unit": "条",
+          "source": "L0_manifest.provenance.events_total",
+          "scope": "21 局合计"
+        },
+        {
+          "claim": "定稿局事件数",
+          "value": 46,
+          "unit": "条",
+          "source": "V4 工作流验证报告 §一",
+          "scope": "单局"
+        }
+      ],
+      "allowed_dialogue": [
+        {
+          "who": "hanqi",
+          "line": "驿丞，粮不够。",
+          "eid": "demo#008"
+        },
+        {
+          "who": "hanqi",
+          "line": "梁是我搭的。我拆。",
+          "eid": "demo#015"
+        },
+        {
+          "who": "ashi",
+          "line": "七叔……",
+          "eid": "demo#016"
+        },
+        {
+          "who": "hanqi",
+          "line": "火别灭。",
+          "eid": "demo#024"
+        },
+        {
+          "who": "ashi",
+          "line": "七叔你的手——",
+          "eid": "demo#025"
+        },
+        {
+          "who": "liuniang",
+          "line": "石头，睁眼。",
+          "eid": "demo#033"
+        },
+        {
+          "who": "ashi",
+          "line": "明年还来吗？",
+          "eid": "demo#043"
+        },
+        {
+          "who": "hanqi",
+          "line": "来。",
+          "eid": "demo#044"
+        },
+        {
+          "who": "system_prompt",
+          "line": "本视频配音由 AI 合成",
+          "eid": "demo#SYS01",
+          "note": "AI 标识语音提示音；非角色台词，独立 eid 便于与角色台词区分"
+        }
+      ],
+      "address_map": [
+        {
+          "from": "hanqi",
+          "to": "liuniang",
+          "term": "柳先生"
+        },
+        {
+          "from": "hanqi",
+          "to": "ashi",
+          "term": "小子"
+        },
+        {
+          "from": "liuniang",
+          "to": "ashi",
+          "term": "石头"
+        },
+        {
+          "from": "liuniang",
+          "to": "hanqi",
+          "term": "韩爷"
+        },
+        {
+          "from": "ashi",
+          "to": "hanqi",
+          "term": "七叔"
+        },
+        {
+          "from": "ashi",
+          "to": "liuniang",
+          "term": "柳姨"
+        }
+      ]
+    },
+    "events": {
+      "_note": "v1.1 新增段。NAP v0.1 的 L4_chronicle 只有 chapters[]（章级）与 canon_events[]（3 条），缺 event 级结构；文学层与影像层都需要它。",
+      "fields": {
+        "event_id": {
+          "type": "string",
+          "required": true,
+          "example": "demo#026"
+        },
+        "day": {
+          "type": "int",
+          "required": true
+        },
+        "node": {
+          "type": "string",
+          "required": true,
+          "example": "d3_wolves"
+        },
+        "source": {
+          "type": "enum",
+          "values": [
+            "log",
+            "screen",
+            "metadata"
+          ],
+          "required": true,
+          "default": "log",
+          "rule": "source=screen 的事实不得直接支撑 behavior_evidence（见 A28）",
+          "evidence": "V5 §5.3：屏幕上'右手垂着、血顺袖口流'支持不了'筋被咬断、不能再拉弓'"
+        },
+        "cause_type": {
+          "type": "enum",
+          "values": [
+            "linear",
+            "reverse",
+            "irreversible",
+            "parallel"
+          ],
+          "required": true,
+          "consumer": "03_影像导演层 §6.2 + L-D 产物层",
+          "maps_to": "02 §5.2.1 映射表"
+        },
+        "beat_role": {
+          "type": "enum",
+          "values": [
+            "hook",
+            "setup",
+            "turn",
+            "cost",
+            "echo",
+            "payoff",
+            "cliff",
+            "breath"
+          ],
+          "required": true,
+          "consumer": "03_影像导演层 §6.1 + L-D 产物层",
+          "rule": "beat_role 定镜头语法；dramatic_score 只决定排序",
+          "semantics": {
+            "hook": "钩子：3 秒内给具体物证，不给全貌",
+            "setup": "建立：情境铺垫，景别中等偏宽",
+            "turn": "转折：同一动作被重复执行，但这次有上次没有的代价",
+            "cost": "代价：不可逆事件兑现，状态机锁定（右手握斧→垂落）",
+            "payoff": "兑现：账结清，前几场攒下的东西在这一场被交割。**例：d5_last「韩七把稠的拨给阿石、柳娘看见没说话」= payoff，不是 echo**。长版 2 分钟单元必须用 payoff，归错成 echo 会把兑现降格成余味",
+            "echo": "余味：情感收束，无新信息，长镜+静默+极暗。**注意与 payoff 区分：echo 是\"还没结清\"，payoff 是\"结清了\"**",
+            "cliff": "钩尾：尖峰语法，特写+硬切+切在动作顶点",
+            "breath": "呼吸镜：无信息增量的插入镜（如递火），用于调节节奏",
+            "rule": "beat_role 定镜头语法；dramatic_score 只决定排序。同一个章级分下可以有两种完全不同的镜头语法（如 d5_last 节点上的 echo 与 cliff）"
+          }
+        },
+        "beat_score": {
+          "type": "float",
+          "range": [
+            0,
+            1
+          ],
+          "required": true,
+          "note": "事件级强度。例：demo#026 beat_score=0.62，其所属章 d3_wolves dramatic_score=0.525"
+        },
+        "dramatic_score": {
+          "type": "float",
+          "range": [
+            0,
+            1
+          ],
+          "required": true,
+          "note": "章级强度，只决定排序，不决定语法"
+        },
+        "visual_evidence_required": {
+          "type": "bool",
+          "required": true,
+          "rule": "true 时该事件必须映射到至少一个镜头的 visual_evidence（见 A27）。只出现状态（如'右手垂着'）不算命中，必须命中事件镜"
+        }
+      },
+      "sample": {
+        "event_id": "demo#026",
+        "day": 3,
+        "node": "d3_wolves",
+        "source": "log",
+        "cause_type": "irreversible",
+        "beat_role": "cost",
+        "beat_score": 0.62,
+        "dramatic_score": 0.525,
+        "visual_evidence_required": true
+      }
+    },
+    "granularity_model": {
+      "question_which_chapter_first": {
+        "field": "dramatic_score",
+        "level": "章"
+      },
+      "question_how_strong_this_event": {
+        "field": "beat_score",
+        "level": "事件"
+      },
+      "question_which_camera_grammar": {
+        "field": "beat_role + cause_type",
+        "level": "事件"
+      },
+      "why_both": "V4 §4 S3 的 V4.1 修正：纯结构打分测不到'积累的兑现'。d5_last 章级分 0.200（最低）却承担唯一情感收束——它的事件 beat_role 是 echo（长镜+静默+极暗），而同节点的钩尾镜 beat_role 是 cliff（特写+硬切）。同一章级分下可以有两种完全不同的镜头语法，这就是必须有 beat_role 的原因。"
+    },
+    "facts_carry_own_constraints": {
+      "_note": "M6 修正：事实层是降重试的第一道闸。每条事实必须自带可生成的可见条件。",
+      "countable_quantity": "numeric_claims + scope",
+      "state_before_after": "events[].state_in / state_out",
+      "required_visual": "visual_evidence_required",
+      "criterion": "一条事实若不能被写成\"生成时必须满足的可见条件\"，它只是在描述故事，不是在约束生成"
+    },
+    "canon_events": {
+      "_note": "**方案甲：子集视图，不是独立池。** canon_events[] 是 events[] 的一个投影——只有 `visual_evidence_required: true` 的事件才进入此池。**因此 facts.json 只需维护一份 events[]**，用 `visual_evidence_required` 标记即可，**不存在双 owner**（V4 的 `hint` 双 owner 是我们已吃过一次的工程债）。",
+      "is_subset_view_of": "L1_facts.events[]",
+      "subset_filter": "events[].visual_evidence_required == true",
+      "single_source_of_truth": {
+        "owner": "L1_facts.events[]",
+        "derived": [
+          "L1_facts.canon_events[]",
+          "L4_chronicle.canon_events[]"
+        ],
+        "rule": "**同一条事实只能有一个 owner。** events[] 是唯一 owner；canon_events 是它的投影，由 events[].visual_evidence_required 派生，不单独存储。生成器必须保证两处内容一致——**建议 canon_events 在 facts.json 里由 events[] 现算，不手写**。"
+      },
+      "fields": {
+        "event_id": {
+          "type": "str",
+          "required": true,
+          "desc": "指向 L1_facts.events[].event_id"
+        },
+        "day": {
+          "type": "int",
+          "required": true
+        },
+        "what": {
+          "type": "str",
+          "required": true,
+          "desc": "事件的一句话陈述（继承自 events[]）"
+        },
+        "immutability": {
+          "type": "str",
+          "required": true,
+          "enum": [
+            "irreversible",
+            "state",
+            "relation"
+          ]
+        },
+        "must_appear_in": {
+          "type": "str[]",
+          "required": true,
+          "desc": "哪些产物类型必须提到它（novel/script/commentary）"
+        },
+        "visual_evidence_required": {
+          "type": "bool",
+          "required": true,
+          "default": true,
+          "desc": "true → A27 要求它必须命中至少一个 evidence_type==\"event\" 的镜"
+        }
+      },
+      "relation_to_L4_chronicle": {
+        "same_batch": true,
+        "L4_chronicle.canon_events[]": "NAP 里的 L4_chronicle.canon_events 是**同一批事实的 L4 侧表述**。A27 直接读 L1_facts.canon_events[]（= L4_chronicle.canon_events[] 的子集视图），**不另立第三份池子**。",
+        "drift_check": "CI 前置：比对 L4_chronicle.canon_events[] 与 L1_facts.events[] 中 visual_evidence_required==true 的条目，event_id 集合必须一致；不一致即 FAIL。"
+      },
+      "sample": [
+        {
+          "event_id": "demo#017",
+          "day": 2,
+          "what": "马厩被拆，老马当夜冻死",
+          "immutability": "irreversible",
+          "must_appear_in": [
+            "novel",
+            "script",
+            "commentary"
+          ],
+          "visual_evidence_required": true
+        },
+        {
+          "event_id": "demo#026",
+          "day": 3,
+          "what": "韩七右手筋被咬断，此后不能再拉弓",
+          "immutability": "irreversible",
+          "must_appear_in": [
+            "novel",
+            "script",
+            "commentary"
+          ],
+          "visual_evidence_required": true
+        },
+        {
+          "event_id": "demo#034",
+          "day": 4,
+          "what": "药箱从此是空的",
+          "immutability": "irreversible",
+          "must_appear_in": [
+            "novel",
+            "script",
+            "commentary"
+          ],
+          "visual_evidence_required": true
+        }
+      ]
+    }
+  },
+  "L2_personas": {
+    "logical_name": "personas.json",
+    "produced_by": "S4",
+    "rule": "每条 trait 必须回填 behavior_evidence；每条 evidence 必须挂 ≥1 个 event_id",
+    "schema": {
+      "character_id": "hanqi",
+      "confidence": 1.0,
+      "hard_invariants": [
+        {
+          "text": "一句话不超过十五个字",
+          "assert_type": "char_limit",
+          "detection": "regex_len",
+          "threshold": 15,
+          "evidence_event_ids": [
+            "demo#008",
+            "demo#015",
+            "demo#024",
+            "demo#044"
+          ]
+        },
+        {
+          "text": "从不主动说\"对不起\"",
+          "assert_type": "forbidden_word",
+          "detection": "wordlist",
+          "wordlist": [
+            "对不起",
+            "抱歉",
+            "对不住",
+            "是我错",
+            "我错了"
+          ]
+        }
+      ],
+      "soft_traits": [
+        {
+          "claim": "护短：会为阿石承担代价",
+          "evidence_event_ids": [
+            "demo#021",
+            "demo#040"
+          ],
+          "support_sessions": 19,
+          "stat": "向阿石关系提升 37 次；为护人付出不可逆代价 13 次",
+          "usage": "可作为动机解释，不可作为必然行为",
+          "counter_example_terms": [
+            "削",
+            "送",
+            "给",
+            "递给"
+          ],
+          "counter_example_objects": [
+            "外来者",
+            "流民",
+            "孩子",
+            "流民孩子"
+          ]
+        }
+      ],
+      "banned_claims": [
+        {
+          "claim": "记仇：与韩七的关系只降不升",
+          "status": "contested",
+          "reason": "2/21 局单调不增（10%）",
+          "usage": "禁止作为性格断言"
+        }
+      ],
+      "behavior_whitelist": [
+        {
+          "behavior": "以\"粮\"为由劝阻外来者",
+          "source": "demo#008",
+          "note": "本行为与木鸟等无出处行为互斥"
+        }
+      ],
+      "appearance_anchors": [
+        {
+          "text": "左手小指断了一截",
+          "source": "NAP.invariants",
+          "visual": true
+        }
+      ],
+      "voice_style": {
+        "_note": "新增字段（回应 04_声音与音乐层 §3.4.4）：人设层的'怎么说话'与 voice 的物理属性分离。voice.rate='慢' 是客观语速；voice_style 是可由 invariants 约束的说话习惯。",
+        "hanqi": {
+          "max_line_chars": 15,
+          "habit": "只肯用最少的字说完一件事",
+          "never": [
+            "主动道歉",
+            "情绪形容词"
+          ]
+        }
+      }
+    },
+    "voice_field_ownership": {
+      "_note": "与 04_声音与音乐层 §3.4.4 的分工裁决（回应 audio-lead）",
+      "voice_keeps_V4_original_names": [
+        "voice_id",
+        "timbre",
+        "rate"
+      ],
+      "voice_additions_from_audio_lead": [
+        "voice_class",
+        "identity_source",
+        "synthesis",
+        "ai_disclosure",
+        "clone_policy"
+      ],
+      "moved_out_of_voice": {
+        "field": "catchphrase",
+        "to": "L1_facts.schema.allowed_dialogue[]",
+        "reason": "台词资产的出处是 event_id。V4 §3.2 把它放 voice 下，但 V4 §5 要求'所有情节能在 chronicle 找到出处'。同一条台词不应有两个真值源（Demo 已出现 lines_allowed 与 voice.catchphrase 并存）。"
+      },
+      "not_duplicated": {
+        "field": "voice.ai_disclosure.explicit_label",
+        "replaced_by": "voice.ai_disclosure.explicit_label_ref",
+        "ref_target": "L0_ai_label_canonical.explicit.layer2_audio_prompt",
+        "rule": "**引用 L0，不存文案**。两处各写一份必然漂移（改了 L0 忘了 voice），而文案不一致在平台判定里可能被判成\"未标注\"——这是最不该承担的风险类型。校验函数只查 L0 一个输入源。",
+        "semantic_reason": "voice.ai_disclosure 是**音轨标识**（\"本视频配音由 AI 合成\"），L0_ai_label_canonical.explicit.by_product.video 是**产物标识**（\"本视频由 AI 生成\"），两者语义不同，不可合并。",
+        "voice_ai_disclosure_shape": {
+          "explicit_label_ref": "L0_ai_label_canonical.explicit.layer2_audio_prompt",
+          "implicit_label": "injected",
+          "disclosure_complete": true,
+          "no_real_person_clone": true,
+          "deceased_banned": true
+        }
+      },
+      "voice_id_naming": {
+        "allowed": [
+          "volcengine:<model>:preset",
+          "owned:<asset_id>:<character_id>:<consent_ref>",
+          "licensed:<talent_id>:<asset_id>:<character_id>"
+        ],
+        "forbidden": [
+          "celebrity:<name>",
+          "deceased:<name>"
+        ],
+        "assert": "A35",
+        "condition": "owned/licensed 形态须 consent_ref 与 talent_id 非空"
+      }
+    }
+  },
+  "L3_style": {
+    "logical_name": "style_bible",
+    "produced_by": "S4",
+    "rule": "注册一次，跨集复用，带 hash；style_line 逐字进每一个 prompt",
+    "schema": {
+      "style_bible_id": "liuyi_snow_v1",
+      "hash": "sha256:PLACEHOLDER",
+      "style_line": "19世纪北方驿站，深冬雪夜，油灯与灶火为唯一暖光源，其余为冷蓝月光；胶片颗粒感，低饱和，浅景深；东欧/北欧现实主义画风。",
+      "negatives_global": [
+        "modern objects",
+        "neon colors",
+        "cartoon/anime faces",
+        "text overlay",
+        "watermark",
+        "blur",
+        "flicker",
+        "warped limbs",
+        "extra fingers"
+      ],
+      "narrative_rules": [
+        "单 POV 限知视角，禁止全知",
+        "环境描写不超过该段字数的 40%",
+        "每章至少 2 处必须来自 behavior_evidence 的行为细节",
+        "每条产物至少 1–2 处人设断言必须是证据化断言（含 behavior_evidence[].stat 的原数字）"
+      ],
+      "voice_rules": {
+        "hanqi": {
+          "max_line_chars": 15,
+          "rate": "慢",
+          "timbre": "沙",
+          "no_apology": true
+        },
+        "liuniang": {
+          "rate": "稳",
+          "timbre": "清",
+          "never_drinks": true
+        },
+        "ashi": {
+          "rate": "快",
+          "timbre": "亮",
+          "max_lines_per_ep": 1
+        }
+      },
+      "per_episode_variation": {
+        "_note": "v1.1 新增。过抖音 G2 第②类限流（不同账号结构雷同只微调文案换 BGM）必须支持按集/按条变的表层参数。",
+        "mutable_fields": [
+          "主题色温",
+          "节奏",
+          "句长分布",
+          "意群断句",
+          "事件选取详略"
+        ],
+        "immutable_fields": [
+          "章节骨架",
+          "canon 事件顺序",
+          "invariants",
+          "appearance_anchors",
+          "style_line"
+        ],
+        "assert": "A29"
+      }
+    },
+    "three_layer_split": {
+      "_note": "回应 strategy-analyst ②⑥ 与 V4 §3.2「L6 render 不许自由发挥」的张力：模板复用的是结构与一致性锚，自由的是表层表现参数。",
+      "structure_layer": {
+        "reuse": "fixed",
+        "assert": "A24"
+      },
+      "anchor_layer": {
+        "reuse": "fixed",
+        "assert": "A13/A17/A18/A22"
+      },
+      "surface_layer": {
+        "reuse": "variable",
+        "assert": "A29"
+      }
+    },
+    "target_metric": {
+      "primary": "first_pass_rate（首次渲染即通过）",
+      "floor": "pass_rate（人设不崩）",
+      "statement": "本层的目标不是让每条都对，是让每条第一次就对",
+      "_note": "M6 修正：人工占 60 秒视频全成本 64-87%，人工大头是重试的生成+筛选+修复。资产复用降不了这部分，只有首次通过率能降。",
+      "causal_chain": [
+        "数据绑定（behavior_evidence 挂真实事件 ID）",
+        "L-A 事实层更精确（每条事实自带足够约束）",
+        "L-B 断言可判定（能机器判，不靠人眼找）",
+        "首次渲染通过率 first_pass_rate 上升",
+        "重试系数下降（3-5 → 更低）",
+        "人工干预时长下降",
+        "N* = C_asset ÷ (C_full − C_render) 的分母变大"
+      ]
+    },
+    "provenance_coverage": {
+      "gate": 0.9,
+      "assert": "A36",
+      "unit": "declaration_level_not_sentence_level",
+      "numerator": "与 L1_facts 的 event_id 集合有交集的声明数",
+      "denominator": "人设声明数 + canon 情节数 + 承载转折的台词句数（不含过渡性文字）",
+      "external_tiers": {
+        "T0": "断言未上线｜可称「角色设定有据可查」｜现在就成立（behavior_evidence 存在性，不依赖覆盖率）",
+        "T1": "A11/A12/A26 上线｜可称「每条产物可回溯到资产包的具体字段与事件 ID」",
+        "T2": "覆盖率 ≥ 90%｜可称「关键情节与台词均可溯源至真实对局事件」"
+      },
+      "never_promise": "逐句 100% 有出处（模型必然生成过渡性文字；写进合同即成对方的诉讼锚点，一条无出处的过渡句就能推翻整份合同）"
+    }
+  },
+  "L4_render_contract": {
+    "logical_name": "render_contract",
+    "produced_by": "S4",
+    "rule": "核验表由回归脚本生成，不由模型自证（FM-4）",
+    "forms": {
+      "short_15_30": {
+        "aspect": "9:16",
+        "purpose": "销售物料（让 B 端买方信这资产能渲成这样）",
+        "hook_density_sec": 5,
+        "ending_action": "引导询盘",
+        "narrative_arc": "不需要完整弧，只要一个可证的'决定→代价'闭环",
+        "monetization": "¥0（抖音分成）"
+      },
+      "long_3_5min": {
+        "aspect": "16:9",
+        "purpose": "唯一收入载体",
+        "hook_density_sec": 20,
+        "ending_action": "引导看完 + 留可讨论钩子",
+        "narrative_arc": "完整弧 hook→turn→payoff",
+        "monetization": "分成 + 平台大赛资格"
+      }
+    },
+    "hard_constraint": "短版结尾不得用可讨论钩子（它要询盘不要评论）；长版必须用。混用会让两个形态都失效。",
+    "products": {
+      "script_episode": {
+        "duration_sec": 90,
+        "hard_limits": {
+          "scenes_max": 3,
+          "characters_max": 4,
+          "shots_max": 20,
+          "line_per_shot_sec_max": 6
+        },
+        "structure": [
+          {
+            "slot": "hook",
+            "window_sec": [
+              0,
+              3
+            ],
+            "must": [
+              "信息差",
+              "稀缺性"
+            ],
+            "evidence_required": true
+          },
+          {
+            "slot": "turn",
+            "window_sec": [
+              25,
+              45
+            ],
+            "must": [
+              "代价具象化"
+            ]
+          },
+          {
+            "slot": "cliff",
+            "window_sec": [
+              75,
+              90
+            ],
+            "must": [
+              "至少两个未决变量"
+            ]
+          }
+        ],
+        "dialogue_policy": {
+          "reuse_only": true,
+          "allow_new_lines": false,
+          "source": "L1_facts.schema.allowed_dialogue"
+        },
+        "assertion_set": [
+          "A1",
+          "A2",
+          "A4",
+          "A11",
+          "A12",
+          "A24",
+          "A25",
+          "A31",
+          "A36"
+        ]
+      },
+      "novel_chapter": {
+        "word_count": [
+          2500,
+          3000
+        ],
+        "single_pov": true,
+        "time_range_days": [
+          1,
+          3
+        ],
+        "evidence_assertions_min": 2,
+        "assertion_set": [
+          "A1",
+          "A2",
+          "A8",
+          "A11",
+          "A12",
+          "A25",
+          "A30",
+          "A31",
+          "A36"
+        ]
+      },
+      "commentary_3min": {
+        "word_count": [
+          750,
+          850
+        ],
+        "speech_rate_cpm": 270,
+        "segment_sec_max": 20,
+        "segment_char_range": [
+          80,
+          100
+        ],
+        "hook_window_sec": 3,
+        "ending_type": "open_question",
+        "assertion_set": [
+          "A11",
+          "A12",
+          "A14",
+          "A15",
+          "A25",
+          "A30",
+          "A31",
+          "A32",
+          "A36"
+        ]
+      },
+      "video_60s": {
+        "duration_sec": 60,
+        "shots": 12,
+        "per_shot_required": [
+          "景别",
+          "运镜",
+          "画面",
+          "生成 prompt",
+          "不可变锚点",
+          "beat_role",
+          "cause_type"
+        ],
+        "grammar_source": "L1_facts.events[].beat_role × cause_type（见 cause_type_beat_role_map）",
+        "assertion_set": [
+          "A13",
+          "A16",
+          "A17",
+          "A18",
+          "A19",
+          "A27",
+          "A29",
+          "A34"
+        ],
+        "observation_set": {
+          "first_pass_rate": {
+            "type": "float",
+            "desc": "首次生成即通过镜数 / 总镜数",
+            "role": "主效率指标"
+          },
+          "retry_count": {
+            "type": "int",
+            "desc": "每条视频的重试轮数",
+            "baseline": "3-5"
+          },
+          "human_minutes": {
+            "type": "int",
+            "desc": "人工干预分钟数（按环节分）",
+            "role": "主成本代理变量"
+          },
+          "failure_attribution": {
+            "type": "object",
+            "keys": [
+              "face_drift",
+              "state_error",
+              "count_error",
+              "style_drift",
+              "composition",
+              "other"
+            ],
+            "falsifier": "other 占比 > 40% → 断言未覆盖真实失败模式，first_pass_rate 估算作废"
+          },
+          "note": "first_pass_rate + human_minutes 是主指标；retry_count 只是 API 侧代理变量（人工才是 64-87% 的成本）"
+        },
+        "compliance_ref": "L4_render_contract.compliance_ref_for_video"
+      }
+    },
+    "compliance_segments": [
+      {
+        "id": "ai_label_open",
+        "type": "opening_card",
+        "render_as": "独立字幕屏",
+        "assert": "A31",
+        "scope": {
+          "novel": "正文起始（第一段前，独立成段）",
+          "script": "第1页页眉 + 每集片头字幕页",
+          "commentary": "口播开头 + 视频简介"
+        },
+        "note": "文内标识不能替代平台声明，两者都要",
+        "label_layer": {
+          "type": "persistent_overlay",
+          "scope": "all_ai_visual_segments",
+          "min_height_ratio_of_short_edge": 0.05,
+          "min_duration_sec": 2,
+          "appears_within_sec": 3,
+          "audio_announcement": {
+            "at_sec": 0,
+            "duration_sec": 1.5
+          },
+          "platform_declaration": "required_in_addition"
+        },
+        "accepted_phrases": [
+          "AI 生成",
+          "AI 合成",
+          "数字人出演",
+          "AI 辅助创作"
+        ],
+        "rejected_phrases": [
+          "AI 辅助",
+          "科技制作",
+          "虚拟人"
+        ],
+        "this_project_choice": "AI 生成",
+        "choice_reason": "创作主体是模型不是人；用\"辅助\"在事实上不准确，且在\"标注不实\"维度有风险",
+        "must_read_as_work_description": {
+          "rule": "标识句必须读起来像作品说明，不能像模板套话",
+          "test": "如果把它删掉，读者会不会觉得少了什么信息？不会 → 套话；会 → 作品说明"
+        },
+        "standard_ref": "GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》",
+        "min_dwell_sec": null,
+        "min_dwell_sec_note": "仅画面/音轨标识适用；**文本标识无持续时长概念**。小说里那行标识是\"读者读到它为止\"，不是\"它停留了 N 秒\"。视频/音轨标识按国标 GB 45438-2025 §5.4 底线 ≥2 秒、实现目标 ≥3 秒。",
+        "text_ref": {
+          "open": "L0_ai_label_canonical.explicit.by_product.narrative",
+          "close": "L0_ai_label_canonical.explicit.by_product.narrative_close",
+          "rule": "**引用 L0，不在本文件存文案**（避免两个权威源漂移）"
+        }
+      },
+      {
+        "id": "ai_label_close",
+        "type": "closing_line",
+        "assert": "A31",
+        "scope": {
+          "novel": "文末独立一行"
+        },
+        "label_layer": {
+          "type": "persistent_overlay",
+          "scope": "all_ai_visual_segments",
+          "min_height_ratio_of_short_edge": 0.05,
+          "min_duration_sec": 2,
+          "appears_within_sec": 3,
+          "audio_announcement": {
+            "at_sec": 0,
+            "duration_sec": 1.5
+          },
+          "platform_declaration": "required_in_addition"
+        },
+        "accepted_phrases": [
+          "AI 生成",
+          "AI 合成",
+          "数字人出演",
+          "AI 辅助创作"
+        ],
+        "rejected_phrases": [
+          "AI 辅助",
+          "科技制作",
+          "虚拟人"
+        ],
+        "this_project_choice": "AI 生成",
+        "choice_reason": "创作主体是模型不是人；用\"辅助\"在事实上不准确，且在\"标注不实\"维度有风险",
+        "must_read_as_work_description": {
+          "rule": "标识句必须读起来像作品说明，不能像模板套话",
+          "test": "如果把它删掉，读者会不会觉得少了什么信息？不会 → 套话；会 → 作品说明"
+        },
+        "standard_ref": "GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》",
+        "min_dwell_sec": null,
+        "min_dwell_sec_note": "仅画面/音轨标识适用；**文本标识无持续时长概念**。小说里那行标识是\"读者读到它为止\"，不是\"它停留了 N 秒\"。视频/音轨标识按国标 GB 45438-2025 §5.4 底线 ≥2 秒、实现目标 ≥3 秒。",
+        "text_ref": {
+          "open": "L0_ai_label_canonical.explicit.by_product.narrative",
+          "close": "L0_ai_label_canonical.explicit.by_product.narrative_close",
+          "rule": "**引用 L0，不在本文件存文案**（避免两个权威源漂移）"
+        }
+      }
+    ],
+    "human_edit_marked": {
+      "_note": "G2 第①类限流规避。至少 1–2 处台词须人工改写标记；改写后仍须过 A12 出处检查",
+      "assert": "A33",
+      "voice_source": {
+        "enum": [
+          "ai_synthetic",
+          "human_recorded"
+        ],
+        "default": "ai_synthetic",
+        "rule": "human_recorded 触发 R14（民法典 1023 条 2 款 + 杭州滨江判例：未经知情同意商用 AI 合成声音 → 判赔 2 万 + 道歉）"
+      }
+    },
+    "evidence_assertions": {
+      "_note": "G2 人工修改痕迹 + compliance 独立表达要求。示例：韩七'一共说了57句话，最长10个字'（hanqi.behavior_evidence[0].stat）；柳娘'21局里有12局用掉最后一副药'（liuniang.behavior_evidence[0].stat）",
+      "assert": "A30",
+      "min_count": 1,
+      "recommended_count": 2
+    },
+    "label_layer_ref": "compliance_segments[].label_layer",
+    "compliance_ref_for_video": {
+      "_note": "视频标识载体是**画面图层**（持续性），不属于文内离散段。文案权威源唯一为 L0.ai_label，产物侧只引用不复制。",
+      "explicit_badge": "L0_ai_label_canonical.explicit.layer1_corner_badge",
+      "audio_prompt": "L0_ai_label_canonical.explicit.layer2_audio_prompt",
+      "publish_labels": "L0_ai_label_canonical.publish_labels",
+      "micro_drama_filing": "L7_derivatives[].compliance.micro_drama.filing_no",
+      "three_pieces": "视频合规标识是**三件，不是一件**：① AI 标识（角标+音轨）→ L0.ai_label；② 发布页 6 类必选标签 → L0_ai_label_canonical.publish_labels；③ 微短剧备案号（若构成微短剧）→ L7_derivatives[].compliance.micro_drama.filing_no",
+      "filing_warning": "③ 是**行政许可编号**（如「(抖音)微短剧备字(2026)第XXX号」），**与 AI 标识并列，不是从属**。漏了 = 未备案即播出 = R8 🔴 致命项。它只在构成微短剧时才有值，正因条件性最容易在实现时漏掉 → 显式挂一条让 CI 去查。",
+      "assert": "A31"
+    }
+  },
+  "cause_type_beat_role_map": {
+    "_note": "L-A 事实字段 → L-D 产物决策的唯一翻译层。不得在分镜表手写'这里要特写'——手写即回到'锚点只声明不注入'(D11/D12)。",
+    "rows": [
+      {
+        "cause_type": "linear",
+        "beat_role": "setup|turn",
+        "grammar": "景别沿因果方向收紧（A宽→B窄）",
+        "prompt": "②段加景别词序列 wide shot → medium shot → close-up；③段不重复同一景别",
+        "assert": "A34"
+      },
+      {
+        "cause_type": "linear",
+        "beat_role": "cost",
+        "grammar": "结果镜用状态物证而非表情",
+        "prompt": "②段写物证（right arm hanging limp and swollen），③段写动作而非情绪词",
+        "assert": "A16"
+      },
+      {
+        "cause_type": "reverse",
+        "beat_role": "echo|payoff",
+        "grammar": "先给结果（特写+硬切+冷色），回溯镜加白闪/过曝作时间标记",
+        "prompt": "④风格线段追加 overexposed white flash, cold blue grade；白闪只出现在闪回镜的前一帧",
+        "assert": "A34"
+      },
+      {
+        "cause_type": "irreversible",
+        "beat_role": "cost",
+        "grammar": "前-中-后三镜（A客观固定镜→事件镜→B揭示缓拉）；A与B之间必须有中",
+        "prompt": "②段写 state_in→state_out 的可见差异（axe on right shoulder → right arm hanging limp）；negatives 禁 raising right hand",
+        "assert": "A27+A34"
+      },
+      {
+        "cause_type": "parallel",
+        "beat_role": "setup|echo",
+        "grammar": "同一构图的两次出现，叠化或匹配剪辑",
+        "prompt": "③段两次写同一 camera angle 描述（same fixed framing, straight-on），只换主体动作",
+        "assert": "A34"
+      },
+      {
+        "cause_type": "any",
+        "beat_role": "cliff",
+        "grammar": "尖峰语法：特写、2–4s、硬切、切在动作顶点",
+        "prompt": "③段写 extreme close-up + hard cut on the apex of the motion；④段追加冷蓝压暗",
+        "assert": "A34"
+      },
+      {
+        "cause_type": "any",
+        "beat_role": "hook",
+        "grammar": "3 秒内给具体物证，不给全貌",
+        "prompt": "②段只写一个物件（three small dried roots）+ 手；禁止写全景",
+        "assert": "A34"
+      },
+      {
+        "cause_type": "any",
+        "beat_role": "echo",
+        "grammar": "长镜、静止、极暗、近乎无声",
+        "prompt": "③段写 static long take, very low light；④段追加 near-monochrome, deep shadow",
+        "assert": "A34"
+      }
+    ]
+  },
+  "assertion_registry": {
+    "A1": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "韩七台词 ≤15 字",
+      "detect": "regress.py a_hanqi_short：strict 模式按 **名字**： 抽台词，len()>15 即失败",
+      "on_violation": "fail 时列出超长台词及字数",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A2": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "韩七不主动道歉",
+      "detect": "regress.py a_no_apology：韩七台词命中词表（对不起/抱歉/对不住/是我错/我错了/我没护住）",
+      "on_violation": "fail 时标红该句",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A3": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "阿石本集台词 ≤1 句",
+      "detect": "regress.py a_ashi_silent：strict 模式统计阿石台词句数 >1 即失败",
+      "on_violation": "fail 时列出全部阿石台词",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A4": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "柳娘称阿石'石头'",
+      "detect": "regress.py a_liuniang_stone：文本含\"石头\"即 pass；柳娘对阿石说话却未用\"石头\"即 fail",
+      "on_violation": "fail 时标红",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A5": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "阿石不在人前哭",
+      "detect": "regress.py a_ashi_cry：阿石前后 24/12 字内出现哭/流泪/掉泪/抽泣 即失败",
+      "on_violation": "fail 时标红该描写",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A6": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "柳娘不饮酒",
+      "detect": "regress.py a_no_alcohol：柳娘同句内出现 酒 + 喝/饮/端/倒/酌 即失败（排除 不饮/从不/滴酒）",
+      "on_violation": "fail 时标红该句",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A7": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "药箱为空（canon）",
+      "detect": "regress.py a_medicine_empty：正文出现（还剩|剩下|还有）+药/副/包/剂 即失败",
+      "on_violation": "fail 时标红该表述",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A8": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "时间线 ≤ 第 4 日",
+      "detect": "regress.py a_timeline：正文出现 第N日/天 且 N≥5 即失败（仅约束小说）",
+      "on_violation": "fail 时标红越界日",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A9": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "断指在左手",
+      "detect": "regress.py a_hanqi_finger：断指描述前文出现 右手 即失败",
+      "on_violation": "fail 时标红位置错误",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A10": {
+      "tier": 1,
+      "owner": "V4 regress.py",
+      "text": "正文无元词",
+      "detect": "regress.py a_meta_words：正文出现 提示词/prompt/大模型/LoRA/资产包 即失败",
+      "on_violation": "fail 时标红元词",
+      "source": "V4 demo/pipeline/regress.py"
+    },
+    "A11": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "产物中每个具体事件/动作/物件都必须有 event_id 出处",
+      "detect": "对 L1.canon + L1.allowed_dialogue + L4.beats[].text/outcome + L2.behavior_evidence[].event_refs[].what 做最长公共子串匹配；未命中且不在文学性细节白名单内即计为未支持",
+      "on_violation": "标红并改写或补 event_id；连续 3 处未支持 → 整篇驳回，不许文学性豁免",
+      "covers": [
+        "D1",
+        "D2",
+        "D7",
+        "D19"
+      ]
+    },
+    "A12": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "每一句台词必须来自 lines_allowed 或 beat 原文",
+      "detect": "引号句 / **角色**：台词 双格式抽取，逐句精确匹配来源池",
+      "on_violation": "逐句标红；剧本/解说中直接删除，小说中须补 event_id 否则删",
+      "covers": [
+        "D4",
+        "D5"
+      ]
+    },
+    "A13": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "每个 prompt 必须含 style_line 全部关键词（逐 token 命中 ≥80%）",
+      "detect": "style_line token 集合与 prompt 求交集覆盖率",
+      "on_violation": "该镜重生成 prompt；连续 2 镜未注入则整表驳回",
+      "covers": [
+        "D11"
+      ]
+    },
+    "A14": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "数字断言必须与 L1.numeric_claims 一致且 scope 匹配",
+      "detect": "抽数字+量词与 numeric_claims 比对；上下文 20 字内出现'21局/全部/总共'时强制该 scope",
+      "on_violation": "替换为正确值；assets 冲突则报错到 S4",
+      "covers": [
+        "D6"
+      ]
+    },
+    "A15": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "解说每个信息增量段 ≤20 秒",
+      "detect": "段时长 = 汉字数 ÷ 270 × 60，误差 ≤2 秒；时间戳须等于字数推算值",
+      "on_violation": "拆段或压缩，不许改时间戳绕过",
+      "covers": [
+        "D8",
+        "D9"
+      ]
+    },
+    "A16": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "分镜'不可变锚点'列里的外观细节必须在 NAP 中有出处",
+      "detect": "锚点列中的外观名词反查 L2.views / L6.prompt_template / L1",
+      "on_violation": "无出处 → 降级为可选描述或删除，不允许作为'必须'",
+      "covers": [
+        "D15"
+      ]
+    },
+    "A17": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "每个含人物的 prompt 必须含参考图标记",
+      "detect": "检测 @ 引用 / element_id / ip_adapter 之一",
+      "on_violation": "补引用；不允许仅靠文字描述跨镜头保持一致",
+      "covers": [
+        "D12"
+      ]
+    },
+    "A18": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "同一角色跨镜头的英文描述词必须完全一致",
+      "detect": "提取该角色在各 prompt 的指称短语集合；集合大小>1 即失败",
+      "on_violation": "统一为 L6.prompt_template 派生的唯一英文指称串，全表替换",
+      "covers": [
+        "D13",
+        "D14"
+      ]
+    },
+    "A19": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "负面词必须独立成字段，主 prompt 内否定式数量 ≤2",
+      "detect": "检测字段归属；negatives 外出现 don't/不得/no 超过 2 次即失败",
+      "on_violation": "否定项移到 negatives，主 prompt 改写为正向描述",
+      "covers": [
+        "D16",
+        "D18"
+      ]
+    },
+    "A20": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "disputed[] 的 claim 不得出现在 L6.assertions / prompt_template / 任何 prompt 正文",
+      "detect": "claim 字符串与关键 token 在上述位置做子串匹配",
+      "on_violation": "从渲染约束移除；banned_claims 保留该条转为禁止使用",
+      "covers": [
+        "D18"
+      ]
+    },
+    "A21": {
+      "tier": 2,
+      "owner": "narrative-lead",
+      "text": "POV/主视角角色的 confidence ≥ 0.5",
+      "detect": "读产物声明的 POV，查 L2.character.confidence",
+      "on_violation": "驳回主视角；可作配角（≤1 场、无台词）"
+    },
+    "A22": {
+      "tier": 2,
+      "owner": "narrative-lead",
+      "text": "引用的 style_bible_id 与当前注册版本一致",
+      "detect": "hash 比对",
+      "on_violation": "用当前版本重生成"
+    },
+    "A23": {
+      "tier": 2,
+      "owner": "narrative-lead",
+      "text": "narrative_rules 每条规则本身可判定",
+      "detect": "静态检查：规则文本是否含计数、字段名、event_id 引用、阈值之一",
+      "on_violation": "不可判定的规则移出 narrative_rules，进 style_notes"
+    },
+    "A24": {
+      "tier": 2,
+      "owner": "narrative-lead",
+      "text": "结构槽位落在时间窗内",
+      "detect": "解析 hook/turn/cliff 标记与时间戳，比对 structure[].window_sec",
+      "on_violation": "越窗 → 重排，不许'约等于'"
+    },
+    "A25": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "产物必须满足其 render contract 的硬上限",
+      "detect": "按 hard_limits 逐项计数（场景数、角色数、镜头数、字数）",
+      "on_violation": "驳回并给出哪一项超了几个"
+    },
+    "A26": {
+      "tier": 2,
+      "owner": "narrative-lead",
+      "text": "人设反例扫描：soft trait 的'反向行为'不得出现",
+      "detect": "为每个 soft trait 构造反例词表（如「不信外人」→ 主动赠予/照料外来者：削/送/给/递给 + 外来者对象），正文命中即失败",
+      "on_violation": "标红该句并给出反例词来源",
+      "covers": [
+        "D3"
+      ]
+    },
+    "A27": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "每个 canon_events 条目必须能映射到至少一个镜头的 visual_evidence",
+      "detect": "for each canon c in L1_facts.canon_events[] where c.visual_evidence_required:\n    e ← L1_facts.events[] 中 event_id == c.event_id 的项          # 唯一事实源\n    if e is None: NOT_EXECUTABLE \"canon {c.event_id} 在 events[] 中无对应项\"\n    shots ← L5_scene[] 中 node == e.node 且\n            (beat_role == e.beat_role 或 cause_type == e.cause_type) 的镜\n    if shots 为空 或 shots 中 beat_role/cause_type 全缺:\n        NOT_EXECUTABLE \"L5_scene[] 缺 beat_role/cause_type，无法匹配镜归属\"\n    hit ← ∃ s ∈ shots, ∃ v ∈ s.visual_evidence :\n            e.event_id ∈ v.event_ids AND v.evidence_type == \"event\"   # 状态型/象征型不算\n    if not hit: FAIL \"canon {c.event_id} 在 {e.node} 无事件镜\"\n             修法：替换该节点下信息量最低的镜位（不增镜头数）\nA27 通过 ⟺ 全部 visual_evidence_required 的 canon 都有事件镜",
+      "on_violation": "标为\"无事件镜\" → 分镜表驳回；修法：替换该节点下信息量最低的镜位（**不增镜头数**）。**⚠️ 镜头数固定时镜位是零和的：补一个 canon 的事件镜必然挤掉另一个。** 因此**每次改完分镜表必须重跑全量 canon 覆盖检查**（三条 canon 都要有 event 镜），不能只验刚修的那条。",
+      "covers": [
+        "D20"
+      ],
+      "detect_note": "⚠️ 命中**只认 visual_evidence[] 且 evidence_type == \"event\"**。不得用 must_show 参与命中——must_show 语义上包含状态型（如镜 11 的\"右手垂着\"），若允许它参与，A27 就退化成\"字符串出现过\"，正是要避免的。",
+      "requires_fields": [
+        "L1_facts.events[]（含 visual_evidence_required）",
+        "L1_facts.canon_events[]（子集视图）",
+        "L5_scene[].beat_role",
+        "L5_scene[].cause_type",
+        "L5_scene[].visual_evidence[].evidence_type",
+        "L5_scene[].visual_evidence[].event_ids"
+      ],
+      "three_states": {
+        "passed": "执行了且通过",
+        "failed": "执行了但失败（真缺陷：canon 无事件镜）",
+        "not_executable": "因契约/数据缺陷无法执行（如 canon 在 events[] 无对应项、L5_scene[] 缺 beat_role/cause_type）。**独立桶：不进 first_pass_rate 的分子也不进分母，但必须单列上报。**",
+        "critical_rule": "**not_executable ≠ 0 时，first_pass_rate 必须标注 [不可比]，不得直接用于闸门判定。** 否则 A27 一旦失效，分母缩小，指标看起来反而变好——**这是一个会骗过闸门的方向性错误。**"
+      }
+    },
+    "A28": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "source=screen 的字段不得直接支撑 behavior_evidence",
+      "detect": "behavior_evidence[].event_refs[].event_id → 查该 event 的 source；为 screen 即失败",
+      "on_violation": "该 evidence 降级为 banned_claim 或补 source=log 的事件 ID；不得因'看起来对'就放行",
+      "evidence": "V5 §5.3 韩七右手案例"
+    },
+    "A29": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "禁止批量复用：产物 event_ids[] 与历史产物交集为空 = 换素材换文案（违规）；交集仅 1 个事件 = 高度雷同（风险）",
+      "detect": "与 L7.derivatives 的**全部历史产物**求交集（不是只比上一条）：取本产物 event_ids[] 与历史每条产物的 event_ids[] 求交。交集为空 = 换素材换文案（违规）；交集仅 1 个事件 = 高度雷同（风险）。",
+      "on_violation": "交集为空 → 驳回并要求换事件选取；交集 ≤1 → 要求补 per_episode_variation",
+      "evidence": "抖音 G2 第②类限流",
+      "requires_l7_accumulation": {
+        "rule": "L7.derivatives 必须**累积跨产物历史**（每次产物生成都追加一条，保留 asset_version + event_ids[] + style_bible_hash + form），不能只存当前产物。",
+        "note": "这是 A29 可判定的前提。若 L7 只存最近一条，A29 只能比相邻两条，检测不出跨周复用。",
+        "l7_entry_schema": [
+          "asset_version",
+          "event_ids[]",
+          "style_bible_hash",
+          "form",
+          "timestamp",
+          "provenance_coverage"
+        ]
+      }
+    },
+    "A30": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "每条产物至少 1–2 处人设断言必须是证据化断言",
+      "detect": "取产物中含人设断言的句子，要求含 behavior_evidence[].stat 里的至少一个数字，且该数字在 stat 中能找到",
+      "on_violation": "命中 0 处 → 驳回并要求改写为证据化断言",
+      "evidence": "G2 人工修改痕迹 + 平台看独立表达"
+    },
+    "A31": {
+      "tier": 1,
+      "owner": "compliance-officer + narrative-lead",
+      "text": "AI 标识段必须存在且符合位置要求",
+      "detect": "label_layer 为常驻元素：角标高度 ≥ 画面最短边 5%、持续 ≥2 秒、开头 3 秒内出现、贯穿所有 AI 画面段落；小说：正文第一段前有起始标识 + 文末有结束标识；剧本：每集有片头字幕页；话术必须命中白名单四类之一（AI 生成/AI 合成/数字人出演/AI 辅助创作），含被拒词（AI 辅助/科技制作/虚拟人）即失败",
+      "on_violation": "交付前驳回（文内标识不能替代平台声明，两者都要）；被拒词须换为白名单话术",
+      "evidence": "《AI生成合成内容标识办法》第4条(1)项；抖音 G1 显眼位置停留≥3秒"
+    },
+    "A32": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "长版解说结尾必须是可被日志验证的二选一问题",
+      "detect": "取结尾段；必须含问句 + 指向某个 event_id/session_id 的具体信息缺口",
+      "on_violation": "改为可讨论钩子；总结式结尾一律驳回"
+    },
+    "A33": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "禁止全程 AI 未改：至少 1–2 处台词须人工改写标记",
+      "detect": "取 A30 已通过的位置集合 S（S = 含 behavior_evidence[].stat 原数字且挂 event_id 的声明位置）；断言 S 中至少 1 处同时带 human_edit_marked 标记。**这样一次扫描同时判 A30 与 A33**，CI 更快，也避免\"过了 A30 但 A33 判空\"的矛盾。",
+      "on_violation": "补人工改写（改写后仍须过 A12）",
+      "evidence": "抖音 G2 第①类低流量池",
+      "detect_note": "A33 与 A30 检查的是同一批位置的不同属性：A30 判\"该处有无证据\"，A33 判\"该处是否被人工改过\"。合并扫描不改变任一条的语义，只改变执行次数。",
+      "input_field_contract": {
+        "product_level": "L4_render_contract.human_edit_marked[]（产物级，断言读这个）",
+        "generation_level": "L6_render.human_edit[]（生成级，含 type/at_frame/note/source_event_id）",
+        "projection_rule": "pipeline 在渲染时把生成级 L6_render.human_edit[] **投影**到产物级 human_edit_marked[]；A33 只读产物级。两者不是同一字段：生成级有帧号与来源事件，产物级只有\"哪些位置被改过\"。"
+      }
+    },
+    "A34": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "镜头语法必须由 cause_type×beat_role 映射得出，不得手写",
+      "detect": "每镜的景别/运镜/光线字符串与 cause_type_beat_role_map 的期望模板比对；命中 0 项即失败",
+      "on_violation": "按映射表重生成该镜 prompt；手写'这里要特写'即失败"
+    },
+    "A35": {
+      "tier": 1,
+      "owner": "narrative-lead + audio-lead",
+      "text": "voice_id 不得含真人/已故者姓名",
+      "detect": "检查 voice.voice_id 形态；仅允许 volcengine:*:preset / owned:<consent_ref> / licensed:<talent_id>；命中 celebrity:/deceased:/已知真人姓名即失败",
+      "on_violation": "block，直接改 voice_id；并核查 clone_policy.requires_written_consent 与 identity_source.consent_ref 非空",
+      "severity": "blocker"
+    },
+    "A36": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "出处覆盖率 ≥ 90%（CI 门禁，对外 T2 口径的机器判定）",
+      "detect": "覆盖率 = 声明级有出处数 ÷ 声明总数。声明 = 每条 behavior_evidence 支撑的人设声明 + 每条 canon 情节 + 每句承载转折的台词（不含过渡性文字）。声明及其 event_id 集合与 L1_facts 交叉，有命中即计为已覆盖",
+      "on_violation": "< 90% → CI 直接失败。这是 T2 口径（关键情节均可溯源）的机器判定依据；过渡性文字不计入分母，所以 90% 是可达的",
+      "severity": "blocker",
+      "covers": [
+        "M7 出处覆盖率门禁"
+      ]
+    },
+    "A37": {
+      "tier": 1,
+      "owner": "narrative-lead",
+      "text": "全部 canon 的事件镜覆盖完整性（防止\"修一条挤掉一条\"）",
+      "detect": "对 L1_facts.canon_events[] 的**每一条**（不只被报告的那条）执行 A27 的判定链，汇总为 {event_id: passed|failed|not_executable}。要求：failed 数 = 0，且 not_executable 数 = 0。",
+      "on_violation": "failed > 0 → 分镜表驳回，并**列出全部未覆盖的 canon**（不只第一条）。not_executable > 0 → 标 [不可比]，不得用于闸门判定。",
+      "why_separate_from_A27": "A27 是**单条**判定（报出第一条失败即可）；A37 是**全量汇总**（确保没有被遗漏的第二条）。**实测证明这个区分是必要的**：V7 demo 里 demo#026 的事件镜补上了，demo#034 的却在同一轮改动中丢掉了——只验\"刚修的那条\"会显示 PASS。",
+      "covers": [
+        "D20",
+        "D24"
+      ]
+    }
+  },
+  "known_defects_V4_demo": {
+    "_note": "本文件的存在理由：02 审计出 V4 Demo 四产物的 20 条实测缺陷，全部在 V4 现有 regress.py 的 10 条断言覆盖之外。A1–A10 全是'不许出现 X'（否定式），D1–D20 含大量'该有的东西没有'（肯定式）。",
+    "D1": "小说正文含无出处的具体事件（15 项抽样零命中）",
+    "D2": "小说可挂靠 behavior_evidence 的行为细节 = 0 处",
+    "D3": "韩七人设漂移：给流民孩子削木鸟，违反其证据级 claim「不信外人」",
+    "D4": "剧本'结构核验'表造假：16 句台词仅 3 句有出处（69% 无出处）",
+    "D5": "小说引号句越界（「柳先生，别缝太紧。」）",
+    "D6": "解说数字口径错：称'46 条事件'（单局），实为 902（21 局合计）",
+    "D7": "解说证据口径漂移：称'20 多局'，NAP 实为 support_sessions=19",
+    "D8": "解说'每 20 秒一个增量'未达成：2/7 段超限（60 秒、30 秒）",
+    "D9": "解说字数与规格不符：实测 837 字 = 3.10 分钟，规格 3.00",
+    "D10": "小说字数 2,556 汉字，落在 spec 2,500–3,000 内（合格）",
+    "D11": "分镜 11/12 镜未注入风格锚（表头却声明'写入每一个 prompt'）",
+    "D12": "分镜 0/12 镜有参考图标记，全靠文字重述外观",
+    "D13": "同一角色跨镜头描述词不一致：韩七 old soldier / old man",
+    "D14": "角色描述与 NAP role 语义错位：soldier ↔ 驿卒",
+    "D15": "分镜锚点列的外观细节凭空发明（左眉尾浅疤/发髻低挽/灰白短须/指甲短平）",
+    "D16": "数量约束写进了 prompt（干根必须是 3 截）——Kling 数不准",
+    "D17": "L6.refs.ip_adapter 全部悬空（指向 char_hanqi_34.png，views 里没有）",
+    "D18": "untested claim 被提升为渲染约束（阿石口癖'我能行'）",
+    "D19": "资产层字段缺失/未回写：L2 缺 persona/forbidden/arc；L6 顶层缺 negatives/model_registry；L7_derivatives=[]",
+    "D20": "不可逆事件在成片里没有画面：demo#026 不在 video.beat_order，只剩'右手垂着'这个状态",
+    "M7": "证据链在产物侧断裂：剧本 69% 台词无出处、小说 15 项细节零命中、20 条缺陷全部在 V4 现有 10 条断言覆盖之外（那 10 条全是否定式断言）",
+    "D24": "**D20 是类别不是孤例**：V7 demo 修 D20（补 demo#026 事件镜）时，因镜头数固定 12、镜位零和，把 demo#034「药箱从此是空的」的事件镜挤掉了（旧版镜12「倒扣的空药箱」→ 新版「灶房一锅稀粥」）。**三条 canon 里 demo#017/demo#026 有事件镜，demo#034 没有。**→ A27 在当前 demo 上会 FAIL。**教训：修一条必须重跑全量覆盖检查**（人眼只会注意到自己在修的那条）。"
+  },
+  "audit_scripts": {
+    "location": "V4_数字资产管线_2026-10-18/demo/pipeline/",
+    "run": "cd V4_数字资产管线_2026-10-18/demo && python pipeline/audit_prompt_layer.py",
+    "files": [
+      "audit_prompt_layer.py",
+      "audit_prompt_layer2.py",
+      "audit_prompt_layer3.py",
+      "audit_prompt_layer4.py",
+      "audit_prompt_layer5.py",
+      "audit_prompt_layer6.py"
+    ]
+  },
+  "L5_scene": {
+    "_note": "v1.3 增补。visual_evidence[] 是 A27 能机器判的前提：不分型的话 demo#026 会因镜 11 写了\"垂着\"而被误判通过 —— 但镜 11 展示的是代价，不是代价发生的那一刻。观众没看到\"他怎么伤的\"，只看到他\"已经伤了\"。这是叙事层的缺失，不是视觉层的缺失，所以断言必须卡在证据类型上，不能只卡字符串出现。",
+    "visual_evidence_schema": {
+      "evidence_type": {
+        "enum": [
+          "event",
+          "state",
+          "symbol"
+        ],
+        "required": true,
+        "semantics": {
+          "event": "**事件镜**：画面里有事件发生的**可数物证**。判定标准 = 观众只看这一镜就能说出\"发生了什么\"，不需要前后镜或文字补充。**只有 event 能满足 A27。**",
+          "state": "**状态镜**：画面里是事件的**后果**（如右手垂着、肿胀、不得握物）。判定标准 = 观众只看这一镜只能知道\"他出事了\"，但**说不出\"怎么出的事\"**。**不满足 A27**——它证明代价存在，不证明代价发生。",
+          "symbol": "**象征伏笔**：画面里是尚未发生的灾难的暗示（如马厩横梁上的裂痕）。判定标准 = 观众此刻**看不懂**，但成片看完后能回想起它。**不满足 A27**——它指向未来，不呈现已发生。",
+          "why_three_types": "**这个字段存在的唯一理由**：不分型的话 demo#026 会因镜 11 写了\"垂着\"而被判通过，但镜 11 展示的是代价，不是代价发生的那一刻。观众没看到\"他怎么伤的\"，只看到他\"已经伤了\"。**这是叙事层的缺失，不是视觉层的缺失**，所以断言必须卡在证据类型上，不能只卡字符串出现。",
+          "boundary_cases": {
+            "镜11「右手垂着、肿胀，不得握物」": "state —— 观众看得出他废了，看不出怎么废的",
+            "镜8「刀刃上雪，右手垂着，血顺袖口往下滴」": "event —— 观众看得出他刚被咬伤",
+            "镜6「马厩横梁上的裂痕」": "symbol —— 指向尚未发生的拆梁"
+          }
+        }
+      },
+      "event_ids": {
+        "type": "str[]",
+        "required": true,
+        "desc": "指向 L1_facts.events[].event_id，可多个"
+      },
+      "visible_cue": {
+        "type": "str",
+        "required": true,
+        "desc": "画面上**可数的物证**（如\"刀刃带血\"\"血顺袖口滴在雪上\"），**不是情绪**"
+      },
+      "assert_id": {
+        "type": "str",
+        "required": true,
+        "desc": "关联的 S6 视觉断言 ID。**缺失即该镜无视觉验收点**"
+      }
+    },
+    "example_three_types": [
+      {
+        "shot": 10,
+        "evidence_type": "event",
+        "event_ids": [
+          "demo#026"
+        ],
+        "visible_cue": "门开逆光 + 血顺袖口滴在门槛",
+        "assert_id": "A2.hanqi.hand"
+      },
+      {
+        "shot": 11,
+        "evidence_type": "state",
+        "event_ids": [
+          "demo#026"
+        ],
+        "visible_cue": "右手垂着、肿胀，不得握物",
+        "assert_id": "A2.hanqi.pinky"
+      },
+      {
+        "shot": 6,
+        "evidence_type": "symbol",
+        "event_ids": [
+          "demo#017"
+        ],
+        "visible_cue": "马厩横梁上的裂痕（伏笔）",
+        "assert_id": "A1.beam.crack"
+      }
+    ],
+    "shot_fields": {
+      "beat_role": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "hook",
+          "setup",
+          "turn",
+          "cost",
+          "payoff",
+          "echo",
+          "cliff",
+          "breath"
+        ],
+        "source": "L1_facts.events[].beat_role（事件级；一事件可有多镜共享同一 role）",
+        "note": "A27 第 3 步与 A34 都依赖此字段；缺失会使 A27 第 3 步匹配不上"
+      },
+      "cause_type": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "linear",
+          "reverse",
+          "irreversible",
+          "parallel"
+        ],
+        "source": "L1_facts.events[].cause_type",
+        "note": "A27 第 3 步（A27 用「或」关系：role 或 cause 有一个对即可）与 A34（要求两者都有）都依赖"
+      },
+      "fill_rule": "**逐镜必填，不得为空。** 缺失时：① A27 第 3 步匹配不上 → 记 not_executable；② A34 无法校验镜头语法来源。"
+    },
+    "shot_values_table_12": {
+      "_note": "V7 demo 的 12 镜取值表（供 pipeline-engineer 直接照抄）。**当前 demo 的 prompt_pack 里 beat_role/cause_type 0/12 镜全缺** → 本表是补齐依据。beat_role 按 `visual_zh` 的叙事功能判定，cause_type 按该镜在因果链上的位置判定。",
+      "source": "V7 demo/outputs/视频_60秒分镜.md 的 12 镜画面栏 + L1_facts.events",
+      "rows": [
+        {
+          "shot": 1,
+          "node": "d4_fever",
+          "beat_role": "hook",
+          "cause_type": "linear",
+          "visual_zh": "掌心三小截干根，手指在抖",
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#034"
+          ],
+          "visible_cue": "掌心三小截深褐色干根（三截）",
+          "note": "钩子镜：3 秒内给具体物证不给全貌。**D22：当前 prompt 未含 palm/roots，需补**"
+        },
+        {
+          "shot": 2,
+          "node": "d4_fever",
+          "beat_role": "setup",
+          "cause_type": "linear",
+          "visual_zh": "药柜前，柳娘背影，药包未拆",
+          "evidence_type": "state",
+          "event_ids": [
+            "demo#034"
+          ],
+          "visible_cue": "药包放在案上未拆"
+        },
+        {
+          "shot": 3,
+          "node": "d4_fever",
+          "beat_role": "setup",
+          "cause_type": "linear",
+          "visual_zh": "土炕上阿石的脸，柳娘手背贴额头",
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#026"
+          ],
+          "visible_cue": "阿石脸色发亮、嘴唇干裂"
+        },
+        {
+          "shot": 4,
+          "node": "d2_wood",
+          "beat_role": "setup",
+          "cause_type": "linear",
+          "visual_zh": "雪地过曝，后院马厩，仰角横梁",
+          "evidence_type": "symbol",
+          "event_ids": [
+            "demo#017"
+          ],
+          "visible_cue": "马厩横梁（未拆）"
+        },
+        {
+          "shot": 5,
+          "node": "d2_wood",
+          "beat_role": "setup",
+          "cause_type": "linear",
+          "visual_zh": "韩七扛斧站在梁下",
+          "evidence_type": "state",
+          "event_ids": [
+            "demo#017"
+          ],
+          "visible_cue": "右手握斧（此时完好）"
+        },
+        {
+          "shot": 6,
+          "node": "d2_wood",
+          "beat_role": "turn",
+          "cause_type": "irreversible",
+          "visual_zh": "斧刃切进木梁，木屑飞起；斧刃有缺口",
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#017"
+          ],
+          "visible_cue": "斧刃切进横梁，木屑飞起，斧刃有缺口"
+        },
+        {
+          "shot": 7,
+          "node": "d3_wolves",
+          "beat_role": "setup",
+          "cause_type": "linear",
+          "visual_zh": "雪地一片绿眼反光，不给实体；马灯倒地",
+          "evidence_type": "state",
+          "event_ids": [
+            "demo#026"
+          ],
+          "visible_cue": "雪地绿眼反光"
+        },
+        {
+          "shot": 8,
+          "node": "d3_wolves",
+          "beat_role": "cost",
+          "cause_type": "irreversible",
+          "visual_zh": "刀刃上雪，右手垂着，血顺袖口往下滴",
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#026"
+          ],
+          "visible_cue": "刀刃上雪 + 血顺袖口滴落",
+          "note": "★ D20 的事件镜：观众看得出他刚被咬伤。单镜验证已实测 4/4 物证命中"
+        },
+        {
+          "shot": 9,
+          "node": "d2_wood",
+          "beat_role": "breath",
+          "cause_type": "parallel",
+          "visual_zh": "韩七蹲地抽烟，手抖点不着火；柳娘递火",
+          "evidence_type": "state",
+          "event_ids": [
+            "demo#017"
+          ],
+          "visible_cue": "手抖、点不着第二根"
+        },
+        {
+          "shot": 10,
+          "node": "d4_fever",
+          "beat_role": "turn",
+          "cause_type": "linear",
+          "visual_zh": "药锅，药汁翻滚，浮薄沫，深褐近黑",
+          "evidence_type": "state",
+          "event_ids": [
+            "demo#034"
+          ],
+          "visible_cue": "药汁深褐近黑",
+          "note": "A16 锚点（药汁深褐近黑）的画面；**与镜 3 当前共用同一 action 串（D23）**"
+        },
+        {
+          "shot": 11,
+          "node": "d5_last",
+          "beat_role": "echo",
+          "cause_type": "linear",
+          "visual_zh": "灶房一锅稀粥，四只碗，没有第五只",
+          "evidence_type": "symbol",
+          "event_ids": [],
+          "visible_cue": "四只碗（没有第五只）"
+        },
+        {
+          "shot": 12,
+          "node": "d5_last",
+          "beat_role": "payoff",
+          "cause_type": "linear",
+          "visual_zh": "四只碗围灶台，灶火将熄；柳娘把碗里稠的拨给阿石",
+          "evidence_type": "event",
+          "event_ids": [],
+          "visible_cue": "柳娘把自己碗里的稠的拨过去",
+          "note": "payoff 而非 echo（账结清，非余味）"
+        }
+      ],
+      "canon_coverage_check": {
+        "demo#017": "镜 6（event：斧刃切进横梁、木屑飞起）✅",
+        "demo#026": "镜 8（event：刀刃上雪、血顺袖口滴落）✅",
+        "demo#034": "✗ **无事件镜** — 镜1（三截干根）是「还剩多少」的状态，镜2（药包未拆）是未拆，镜10（药锅翻滚）是熬药 —— **都不是「箱子空掉」这件事发生**。旧版分镜表镜 12 有「倒扣的空药箱」，新版换成了「灶房一锅稀粥」"
+      },
+      "canon_coverage_verdict": {
+        "status": "FAIL",
+        "failed_canon": [
+          "demo#034"
+        ],
+        "assert": "A27",
+        "cause": "修 D20（补 demo#026 的事件镜）时，把 demo#034 的事件镜换掉了——**镜头数固定 12，镜位是零和的**。补一个必然挤掉一个。",
+        "category_not_isolated": "**D20 不是孤例，是一个类别**：「不可逆事件在成片里没有画面」。三条 canon 里 demo#017/demo#026 有事件镜，demo#034 没有。任何一次\"补一个事件镜\"的改动都必须重跑全量 canon 覆盖检查，否则就是拆东墙补西墙。",
+        "fix_options": [
+          "选项一：镜 12 保留「四只碗拨稠粥」（payoff 不可动，它是 d5_last 的情感落点），把镜 11（灶房一锅稀粥）改为「倒扣的空药箱 + 药箱内无物 + 柳娘拿布擦」——**一镜两信息：灶房环境 + 药箱空掉**，且镜 11 是俯拍，正好俯拍空箱内部",
+          "选项二：镜 1 改为「倒扣的空药箱」作钩子（三截干根移到镜 2），但**钩子镜要\"具体物证不给全貌\"，空箱比三截干根弱",
+          "选项三：镜 10（药锅）改为「药锅在灶上煮 + 前景空药箱倒扣」，**保住 A16 的「药汁深褐近黑」同时给出空箱**"
+        ],
+        "recommended": "**选项一或选项三**——两者都满足「镜数不变 + A16 药汁锚点不丢 + canon 全覆盖」。**修法必须由 visual-director 拍板**（分镜表是他的 owner 物），但**验收口径是 A27：三条 canon 全部有 event 镜才算通过**。",
+        "regression_lesson": "**每改一次分镜表，必须重跑 A27 全量 canon 覆盖检查。** 这是 A27 相对于\"人眼扫一遍\"的全部价值——**人眼只会注意到自己在修的那条。**"
+      }
+    }
+  },
+  "L0_ai_label_canonical": {
+    "_note": "标识文案的**唯一权威源**。契约/产物/voice 侧一律引用，不得各自存一份。分层理由：by_product.video 是\"本视频由 AI 生成\"（产物标识），layer2_audio_prompt 是\"本视频配音由 AI 合成\"（音轨标识），**两句话语义不同，硬合并会写出\"本视频配音由 AI 生成\"这种语义错误的话**。",
+    "explicit": {
+      "by_product": {
+        "video": "本视频由 AI 生成",
+        "narrative": "本文由 AI 生成，人物与情节源自《七日·柳驿》玩家行为日志，均为虚构。",
+        "narrative_close": "——本文全部内容由 AI 生成，基于游戏行为日志重构，不含任何真实玩家个人信息，亦不构成对任何真实事件的陈述。",
+        "script": "本剧本由 AI 生成，人物与情节源自《七日·柳驿》玩家行为日志。"
+      },
+      "layer1_corner_badge": {
+        "text": "本视频由 AI 生成",
+        "render_as": "画面角标",
+        "min_dwell_sec": 3
+      },
+      "layer2_audio_prompt": {
+        "text": "本视频配音由 AI 合成",
+        "render_as": "音轨起始语音提示",
+        "min_dwell_sec": 1.5
+      }
+    },
+    "publish_labels": {
+      "required": [
+        "含有AI生成内容",
+        "含有虚构演绎内容"
+      ],
+      "rule": "6 类必选标签是发布必经环节，不选不能发；本项目必选前两项，不得选\"内容为个人观点\""
+    },
+    "accepted_phrases": [
+      "AI 生成",
+      "AI 合成",
+      "数字人出演",
+      "AI 辅助创作"
+    ],
+    "rejected_phrases": [
+      "AI 辅助",
+      "科技制作",
+      "虚拟人"
+    ],
+    "this_project_choice": "AI 生成",
+    "choice_reason": "创作主体是模型不是人（LLM 生成叙事 + AI 生成画面 + TTS 合成音），用\"辅助\"在事实上不准确，且在\"标注不实\"维度有风险",
+    "_canonical_path": {
+      "self": "L0_ai_label_canonical",
+      "rule": "本段是标识文案的唯一权威源。契约/产物/voice 侧一律用 `L0_ai_label_canonical.*` 引用，**不得用 `L0.ai_label.*`**——JSON 顶层键不能含点号，那样的路径不可解析，且会**静默失效**（取不到文案但不报错）。",
+      "resolvable_paths": [
+        "L0_ai_label_canonical.explicit.by_product.video",
+        "L0_ai_label_canonical.explicit.by_product.narrative",
+        "L0_ai_label_canonical.explicit.by_product.narrative_close",
+        "L0_ai_label_canonical.explicit.by_product.script",
+        "L0_ai_label_canonical.explicit.layer1_corner_badge",
+        "L0_ai_label_canonical.explicit.layer2_audio_prompt",
+        "L0_ai_label_canonical.publish_labels"
+      ]
+    }
+  }
+}

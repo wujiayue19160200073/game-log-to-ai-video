@@ -1,0 +1,36 @@
+<Slide style={{
+  width: 1280, height: 720, padding: 60,
+  background: '#F7F4EC',
+  fontFamily: 'Microsoft YaHei, Helvetica, Arial, sans-serif',
+  display: 'flex', flexDirection: 'column', position: 'relative',
+}}>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 30, height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>史官 · SHIGUAN</Text>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>09 / 11</Text>
+  </Box>
+  <Box style={{ flexDirection: 'column', height: 600 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.2 }}>把「能不能成」写成一个可判负的数字</Text>
+    <Box style={{ width: '100%', height: 1, background: '#A8843C', marginTop: 16, marginBottom: 20 }} />
+    <Box style={{ flexDirection: 'column', height: 498, justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'row', gap: 24, alignItems: 'stretch' }}>
+        <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: 20, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#B33A2B' }}>A · 有资产</Text>
+          <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>12 周 A/B：同一批输入，一组带 NAP 结构化资产，一组不带。<br />比较的是「首次生成即通过」的断言数。</Text>
+        </Box>
+        <Box style={{ width: 1, background: '#DCD5C4' }} />
+        <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: 20, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1C1B19' }}>B · 无资产</Text>
+          <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>闸门：first_pass_rate 提升不足 → 项目停止。<br />原口径「重试率下降不足 20%」已废止（V7）。</Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#1C1B19', borderRadius: 8, padding: 20, flexDirection: 'column', gap: 8 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#F7F4EC' }}>对外话术必须分档，不许含糊</Text>
+        <Text style={{ fontSize: 18, color: '#F7F4EC', lineHeight: 1.5 }}>T0 描述性　/　T1 可追溯　/　T2 覆盖率 ≥90%。V7 实测 16 句台词 11 句无出处，所以「可证明」不能整包承诺。</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 48, background: '#B33A2B', borderRadius: 8 }} />
+        <Text style={{ fontSize: 18, color: '#B33A2B', fontWeight: 'bold', lineHeight: 1.5 }}>止损线：跑不出「单价 ≥5000 元 + 复购 ≥1 次」就换行业，不做第 13 个月的坚持。</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,35 @@
+{
+  "path": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\outputs\\成片_60秒.mp4",
+  "bytes": 2802244,
+  "has_video_stream": true,
+  "has_audio_stream": true,
+  "duration_sec": 58.0,
+  "expected_sec": 58,
+  "duration_ok": true,
+  "frame_decoded": true,
+  "aigc_metadata_fields": [
+    "AIGC_CONTENT_TYPE",
+    "AIGC_LABEL_AUDIO",
+    "AIGC_LABEL_EXPLICIT",
+    "AIGC_LABEL_SOURCE",
+    "AIGC_MODEL_MODE",
+    "AIGC_PRODUCER",
+    "AIGC_SOURCE_TRACE"
+  ],
+  "aigc_metadata_count": 7,
+  "aigc_metadata_ok": false,
+  "ffmpeg": "9.0.2-essentials_build-www.gyan.dev",
+  "audio_label_check": {
+    "checked": true,
+    "mixed_in": true,
+    "reason": "成片前 3.19s 比不含提示音的参考轨响 3.40 dB，提示音已叠加进最终音轨",
+    "has_label": true,
+    "label_audio": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\ai_label_prompt.mp3",
+    "label_dur": 3.19,
+    "label_input_index": 4,
+    "mean_volume_with_label_db": -27.2,
+    "mean_volume_without_label_db": -30.6,
+    "delta_db": 3.4,
+    "threshold_db": 1.5
+  }
+}

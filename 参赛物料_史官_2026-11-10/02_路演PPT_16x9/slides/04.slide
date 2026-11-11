@@ -1,0 +1,47 @@
+<Slide style={{
+  width: 1280, height: 720, padding: 60,
+  background: '#F7F4EC',
+  fontFamily: 'Microsoft YaHei, Helvetica, Arial, sans-serif',
+  display: 'flex', flexDirection: 'column', position: 'relative',
+}}>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 30, height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>史官 · SHIGUAN</Text>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>04 / 11</Text>
+  </Box>
+  <Box style={{ flexDirection: 'column', height: 600 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.2 }}>四条看起来最赚钱的路，我们都不走</Text>
+    <Box style={{ width: '100%', height: 1, background: '#A8843C', marginTop: 16, marginBottom: 20 }} />
+    <Box style={{ flexDirection: 'column', height: 498, justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'column', gap: 16 }}>
+        <Box style={{ flexDirection: 'row', gap: 16 }}>
+          <Box style={{ flex: 1.2, background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 16, color: '#B33A2B' }}>法律 / 授权型</Text>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1C1B19' }}>采集第三方游戏日志</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>腾讯 EULA、800 万判赔，技术中立抗辩不适用。<br />触发线：厂商书面授权 / 官方 API / 法规变化。<br /><span style={{ color: '#B33A2B', fontWeight: 'bold' }}>市场再大也不能解禁</span></Text>
+          </Box>
+          <Box style={{ flex: 0.8, background: '#1C1B19', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 16, color: '#A8843C' }}>永久红线</Text>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#F7F4EC' }}>抓抖音视频再加工</Text>
+            <Text style={{ fontSize: 18, color: '#F7F4EC', lineHeight: 1.5 }}>2026-04 暗水印写入码流。<br />平台明示二次录屏违规。<br /><span style={{ color: '#A8843C', fontWeight: 'bold' }}>不列入暂缓</span></Text>
+          </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 16 }}>
+          <Box style={{ flex: 0.8, background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 16, color: '#B33A2B' }}>商业时机型</Text>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1C1B19' }}>AI 内容卖流量 / 小说分发</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>破亿率 0.47%，98.7% 不回本。<br />等平台政策与分成规则出现可观测变化。<br /><span style={{ color: '#B33A2B', fontWeight: 'bold' }}>归为暂缓，不是否决</span></Text>
+          </Box>
+          <Box style={{ flex: 1.2, background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 16, color: '#B33A2B' }}>硬件 / 成本交叉点型</Text>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1C1B19' }}>本地部署</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>当前多数用户显卡老旧。<br />触发线：显存普及率 + 本地与 API 成本交叉点。<br /><span style={{ color: '#B33A2B', fontWeight: 'bold' }}>不是不做，是等条件</span></Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, background: '#FFFFFF', borderRadius: 8, padding: 14 }}>
+        <Box style={{ width: 4, height: 40, background: '#B33A2B', borderRadius: 8 }} />
+        <Text style={{ fontSize: 18, color: '#B33A2B', fontWeight: 'bold', lineHeight: 1.5 }}>V10 修正：搁置是对的，但归因必须分类型，否则会把法律红线降级成排期问题。</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

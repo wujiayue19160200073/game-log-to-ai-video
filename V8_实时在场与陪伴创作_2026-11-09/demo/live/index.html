@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在场层实时演示｜边玩边产出提示词包</title>
+<link rel="stylesheet" href="live.css">
+</head>
+<body>
+
+<!-- §18 + GB 45438-2025 §5.6：交互场景界面须【持续显示】提示文字，不是角标打 2 秒 -->
+<div class="identity-bar" id="identityBar">
+  <span class="ai-badge">AI</span>
+  <span class="identity-text">你正在与人工智能互动，不是自然人</span>
+  <span class="identity-sub">本会话仅内存 · 关闭即丢弃 · 不录音 / 不落盘 / 不出网</span>
+  <span class="spacer"></span>
+  <span class="timer" id="timer">已用 00:00</span>
+  <button class="exit-btn" id="btnExit" type="button">退出会话</button>
+</div>
+
+<header class="page-head">
+  <h1>在场层 · 实时陪伴创作演示</h1>
+  <p>
+    玩家在左边玩自有 demo 游戏，右边把这一幕读成 <b>V/D/X</b> 观测、生成陪伴话术、
+    由你点选精彩片段，最后产出能直接喂给 V7 六人 agent 团队的四路提示词包。
+    <span class="tag t-amber">待验证</span>
+    全部为本机演示值；陪伴话术默认是<b>规则模板，不是模型输出</b>。
+  </p>
+</header>
+
+<main class="layout">
+
+  <!-- ================= 左：游戏画面 ================= -->
+  <section class="col">
+    <div class="col-head">
+      <h2>游戏画面</h2>
+      <span class="sub">自有 demo《七日·柳驿》· 画面来自 V5 的 11 帧同源快照</span>
+    </div>
+
+    <div class="game-window" id="gameWindow"
+         data-region="仅本卡片内｜逻辑区域 1280×720｜不读取屏幕其他窗口">
+      <div class="gw-top">
+        <span id="dayLabel" class="day-label">—</span>
+        <span id="nodeLabel" class="node-label">—</span>
+        <span class="region-tag">画面区</span>
+      </div>
+      <div class="gw-stage" id="stage">载入中…</div>
+      <div class="gw-bottom">
+        <div class="hud-block">
+          <div class="hud-title">资源 HUD</div>
+          <pre id="hudRes" class="hud-text">—</pre>
+        </div>
+        <div class="hud-block">
+          <div class="hud-title">关系 HUD</div>
+          <pre id="hudRel" class="hud-text">—</pre>
+        </div>
+      </div>
+      <div class="gw-options" id="options"></div>
+    </div>
+
+    <div class="frame-nav">
+      <span>进度 <b id="frameIdx">1</b> / <span id="frameTotal">11</span></span>
+      <span class="dot">·</span>
+      <span id="actionNote">点一个选项推进画面</span>
+      <span class="spacer"></span>
+      <button class="btn-ghost" id="btnReset" type="button">重开演示</button>
+    </div>
+    <p class="scope-note">
+      只读取上面卡片内的<b>可见画面文本</b>；游戏内遥测 / 调试面板在生成数据时已被裁掉，
+      未进入本页。这是 V5 划定的合法边界，不是隐私提示语。
+    </p>
+  </section>
+
+  <!-- ================= 右：在场层 ================= -->
+  <section class="col">
+    <div class="col-head">
+      <h2>在场层 P0–P5</h2>
+      <span class="sub">规则与阈值全部来自 V7 / V8 契约，本页不另存一份</span>
+    </div>
+
+    <!-- P0 -->
+    <div class="panel" id="p0Panel">
+      <div class="panel-head"><span class="p-tag">P0</span> 授权与范围闸门
+        <span class="pill pill-green" id="p0Status">检查中</span></div>
+      <div id="p0Conditions" class="cond-list"></div>
+      <div class="region-line" id="p0Region"></div>
+    </div>
+
+    <!-- P3 -->
+    <div class="panel">
+      <div class="panel-head"><span class="p-tag">P3</span> 陪伴互动
+        <span class="pill" id="p3Source">规则模板</span></div>
+      <div class="chat-box">
+        <div class="chat-avatar">柳</div>
+        <div class="chat-bubble" id="chatText">…</div>
+      </div>
+      <div class="validate-line" id="validateLine"></div>
+    </div>
+
+    <!-- P2 -->
+    <div class="panel">
+      <div class="panel-head"><span class="p-tag">P2</span> 画面观测
+        <span class="pill" id="p2Count">0 条</span></div>
+      <div class="vdx-legend">
+        <span class="t-blue">V 直读</span><span class="t-amber">D 跨帧推断</span><span class="t-red">X 不可观测</span>
+      </div>
+      <div class="obs-scroll" id="obsList"></div>
+    </div>
+
+    <!-- P4 -->
+    <div class="panel">
+      <div class="panel-head"><span class="p-tag">P4</span> 精彩片段候选
+        <span class="pill pill-amber" id="p4Count">0 个</span></div>
+      <p class="panel-note">规则只给候选，<b>不自动定稿</b>。「精彩」由你点一次确认。</p>
+      <div id="candList" class="cand-list"></div>
+    </div>
+
+    <!-- P5 -->
+    <div class="panel">
+      <div class="panel-head"><span class="p-tag">P5</span> 会话资产与提示词包
+        <span class="pill pill-green" id="p5Count">0 条</span></div>
+      <div id="assetList" class="asset-list"></div>
+      <div id="packPreview" class="pack-preview"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="page-foot">
+  <div class="metrics" id="metrics"></div>
+  <div class="foot-actions">
+    <button class="btn-primary" id="btnExportAsset" type="button">导出 session_asset.json</button>
+    <button class="btn-primary" id="btnExportPack" type="button">导出 prompt_pack.json</button>
+  </div>
+  <p class="foot-note" id="footNote"></p>
+  <p class="foot-note">
+    合规：AI 身份提示（第 18 条）· 交互界面持续标识（GB 45438-2025 §5.6）· 便捷退出（第 19 条）·
+    连续使用每超 2 小时提醒（第 18 条，阈值 7200 秒）· 交互数据不用于训练、不共享第三方（第 16 条）·
+    <b>不以停留时长 / 沉迷度为优化目标</b>（第 8(5)、10 条）。
+    <b>本页不对外发布任何内容</b>；导出文件只落到你本机，由你决定是否交给下游。
+  </p>
+</footer>
+
+<script src="data.js"></script>
+<script src="live.js"></script>
+</body>
+</html>

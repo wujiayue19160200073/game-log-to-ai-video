@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>参赛进程与通勤规划</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>参赛进程与通勤规划</h1><div class="meta">史官 · 虹桥黑客松 HONGQIAO TECH WEEK</div></div></header>
+<div class="wrap">
+<blockquote><p>生成日期：2026-11-11　｜　配套：<code>00_提交内容总表.md</code>　｜　状态：<strong>进程框架已就绪，官方赛事信息待你填</strong> 本文件把"什么时候参加 / 怎么去 / 哪种方式便宜"整理成可直接填、可直接用的清单。<strong>不编造任何赛事日期、地点、票价</strong>——凡官方信息缺失处一律留 <code>【待填】</code>，由你按赛事通知补。</p></blockquote>
+<hr>
+<h2>0. 一句话结论</h2>
+<p>赛事已锁定并补全：<strong>虹桥国际科技周黑客松（HONGQIAO TECH WEEK HACKATHON 2026）</strong>，由<strong>虹桥国际科技周 + 去探索（ExplorNeo）</strong>联合呈现；线下 2026-11-20 9:00 — 11-22 17:00，国家会展中心（上海）· 虹桥。三赛道（AI+出海 / AI+Agent / AI+硬件），<strong>推荐「史官」报 AI+Agent</strong>（理由见 §2.1）。</p>
+<p>⚠️ <strong>两个硬截止，极其紧迫</strong>：</p>
+<ul><li><strong>线上报名截至 2026-11-15 22:00</strong> —— 距现在（11-11）仅 <strong>4 天</strong>，必须立刻报名 + 组队 + 进选手群。</li><li><strong>作品提交截至 2026-11-18 22:00</strong> —— 仅 7 天，需把「史官」打包成可提交作品。</li></ul>
+<p>⚠️ <strong>出发地已定：成都</strong>。通勤方案见 §3.2b（成都 → 上海虹桥，飞机早订最划算，末段地铁 1 站到场馆）。</p>
+<hr>
+<h2>1. 参赛进程时间线（已确定，见 <code>00_提交内容总表.md</code> §11）</h2>
+<div class="tw"><table><thead><tr><th>阶段</th><th>动作</th><th>负责人</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>本人确认 6 项：赛道名 / 线下路演 / 成员姓名 / 背景 / 电话 / 主体资格</td><td>你本人</td><td>⚠️ 全 <code>【待确认】</code>/<code>【待填】</code>，阻塞提交</td></tr><tr><td>2</td><td>填待填位 → 海报导出 CMYK PDF、PPT 第 1/11 页替换占位</td><td>你（按送印说明）</td><td>模板已备</td></tr><tr><td>3</td><td>自行提交（线上系统 / 邮件 / 线下，按官方口径）</td><td>你本人</td><td>本助手不代提交、不联网</td></tr><tr><td>4</td><td>现场路演（若勾"可以"）：自备电脑 + U盘 + 转接头，离线 demo 双击即开</td><td>你 + 离线 demo</td><td>建议勾"可以"</td></tr><tr><td>5</td><td>答辩口径：明说哪些是桩 / 哪些没做，V8 产品 / V9 生意双轨</td><td>你</td><td>话术在 §10</td></tr></tbody></table></div>
+<hr>
+<h2>2. 官方赛事信息（已补全，来源：飞书参赛指南正文）</h2>
+<div class="tw"><table><thead><tr><th>字段</th><th>值</th><th>用途 / 证据级别</th></tr></thead><tbody><tr><td>赛事名称</td><td>虹桥国际科技周黑客松（HONGQIAO TECH WEEK HACKATHON 2026）</td><td><code>[事实·赛事封面/正文]</code></td></tr><tr><td>主办方 / 承办方</td><td>虹桥国际科技周 + 去探索（ExplorNeo）联合呈现</td><td><code>[事实·正文「一、写在前面」]</code></td></tr><tr><td>主题</td><td>全球科技愿景，落地中国势能</td><td><code>[事实·正文]</code></td></tr><tr><td>举办城市</td><td>上海</td><td><code>[事实·封面]</code></td></tr><tr><td>场馆 / 地址</td><td>国家会展中心（上海）· 虹桥（青浦区崧泽大道 333 号，邻虹桥枢纽）</td><td><code>[事实·封面]</code> + <code>[通用常识·待官方核对]</code></td></tr><tr><td>线下活动</td><td>2026-11-20 9:00 — 11-22 17:00（开幕式 / 游园会 / 签到 / 路演 / 颁奖）</td><td><code>[事实·正文 5.1]</code></td></tr><tr><td>线上报名截止</td><td><strong>2026-11-15 22:00 ⚠️ 距今天仅 4 天</strong></td><td><code>[事实·正文 5.1]</code></td></tr><tr><td>作品提交截止</td><td>2026-11-18 22:00</td><td><code>[事实·正文 5.1]</code></td></tr><tr><td>赛道 / 组别</td><td>三选一，各用一天独立评选：AI+出海（1—4 人）/ AI+Agent（1—4 人）/ AI+硬件（1—5 人）</td><td><code>[事实·正文 四]</code></td></tr><tr><td>推荐赛道</td><td><strong>AI+Agent</strong>（理由见 §2.1）</td><td><code><span class="tag t-purple">推断</span></code></td></tr><tr><td>组队规则</td><td>自行组队（无现场破冰）；一人可报多赛道但同作品不可重复；队长登记队伍；队伍提交表链接【待补充】</td><td><code>[事实·正文 3.2]</code></td></tr><tr><td>算力支持</td><td>每人 1000 元基础算力；按时提交 + 到场额外算力（额度【待补充】，选手群同步）</td><td><code>[事实·正文 3.2]</code></td></tr><tr><td>游园会评审</td><td>上午观众打分 → 选出下午路演项目；下午继续展示；路演后当天颁奖 + 游园会之星</td><td><code>[事实·正文 四小提示]</code></td></tr><tr><td>你的出发地</td><td>成都（四川）</td><td><code>[用户自述]</code></td></tr><tr><td>是否需过夜</td><td>是（跨城，建议 11-19 晚到或 11-20 早到）</td><td><code><span class="tag t-purple">推断</span></code></td></tr><tr><td>联系人</td><td>行知 15801312024 / 杨钊 18772836385（微信同号）</td><td><code>[事实·正文 一]</code></td></tr></tbody></table></div>
+<h3>2.1 为什么「史官」报 AI+Agent（而非出海 / 硬件）</h3>
+<ul><li><strong>AI+Agent 强匹配</strong>：史官的核心是「模型无关的观测层 + 多智能体内容生产链路」（V7 六人 agent 团队、V8 在场层），本质就是一套 <strong>Agent 系统把游玩过程转成结构化资产</strong>。与赛道主题直接对应。</li><li><strong>AI+出海 弱匹配</strong>：史官当前合规立场是「数据不出境、国内产品化换豆包」（V6/V10），与"出海"方向相反；除非重新定位"把中国玩家的游玩资产化能力输出海外"，否则不推荐。</li><li><strong>AI+硬件 不匹配</strong>：史官是纯软件 / AI 管线，无硬件载体。</li><li>⚠️ <strong>关键决策待你定</strong>：黑客松给算力、鼓励跑真模型；而史官现有 demo（V8 live）是<strong>离线 fixture、不接真模型、不对外提供生成式 AI 服务</strong>（V9/V10 红线）。是否为了比赛把管线接真模型，触及 V9/V10 备案义务与成本，须你本人确认——本规划不擅改。</li></ul>
+<blockquote><p>赛道具体在哪一天（11-20 / 21 / 22）指南 5.3 未贴全，须进选手群或问联系人确认「Agent 赛道日期」，再定到场日。</p></blockquote>
+<hr>
+<h2>3. 通勤与省钱方案（场馆：国家会展中心·上海虹桥 ｜ 出发地：成都）</h2>
+<blockquote><p>出发地已定 <strong>成都</strong>。场馆紧邻 <strong>虹桥枢纽</strong>（上海虹桥站 + 虹桥机场 T2），末段地铁 1 站即达，这是最大省钱优势。</p></blockquote>
+<h3>3.1 判法（不依赖城市）</h3>
+<ul><li><strong>同城（上海）</strong>：地铁 2 号线 / 17 号线直达场馆，最便宜，近零成本。</li><li><strong>跨城性价比</strong>：高铁 / 动车 &gt; 普速火车 &gt; 大巴 &gt; 自驾（自驾仅 3 人+且行李多才划算）。</li><li><strong>省钱关键</strong>：提前购票 + 错峰 + 学生 / 团体票；临期票价常翻倍。</li><li><strong>过夜</strong>：住宿是隐形成本大头，优先赛事协议酒店或地铁沿线（徐泾 / 虹桥商务区）。</li></ul>
+<h3>3.2 本场馆通勤要点（国家会展中心·上海虹桥）</h3>
+<p>场馆地址 <strong>青浦区崧泽大道 333 号</strong>，紧邻 <strong>虹桥枢纽</strong>（上海虹桥站 + 虹桥机场 T2），这是它最大的通勤优势：</p>
+<ul><li><strong>地铁</strong>：2 号线「徐泾东站」直达场馆西 / 北入口；17 号线「诸光路站」达东 / 南入口。场馆内部极大，出站后按指示走 5–15 分钟。</li><li><strong>高铁 / 城际</strong>：到「上海虹桥站」后，地铁 2 号线 <strong>1 站</strong>到徐泾东（约 5 分钟），或打车约 10 分钟 / 2.5 km。虹桥站是长三角高铁核心枢纽，江浙沪多地 1–2 小时直达。</li><li><strong>飞机</strong>：虹桥机场 T2 距场馆约 3 km（打车 10–15 分钟）；浦东机场约 50 km（远，优先选虹桥机场或高铁）。</li><li><strong>自驾</strong>：崧泽大道 333 号有停车场，但展会日车位紧张、周边易堵，<strong>首选地铁</strong>。</li></ul>
+<h3>3.2b 从成都出发（已算）</h3>
+<div class="tw"><table><thead><tr><th>方式</th><th>单程票价(估)</th><th>时长</th><th>往返合计(估)</th><th>适合场景</th></tr></thead><tbody><tr><td>飞机 成都(CTU/TFU)→上海虹桥 SHA</td><td>¥500–800（早订经济舱）</td><td>飞行 ~2h40m + 机场 2h</td><td>¥1000–1600</td><td><strong>成都出发首选</strong>：SHA 即在虹桥枢纽，落地即近场馆</td></tr><tr><td>高铁 成都东/南→上海虹桥站</td><td>¥780–850（二等）</td><td>~13 小时</td><td>¥1560–1700</td><td>想车上办公但极长，不建议带疲劳参赛</td></tr><tr><td>普速火车 成都→上海</td><td>¥280–400（硬卧）</td><td>~22–28 小时</td><td>¥560–800</td><td>最省钱但极累，到现场没精力</td></tr><tr><td>地铁 虹桥站/机场→场馆</td><td>¥4</td><td>~15 分钟</td><td>¥8</td><td>现场段，必选</td></tr><tr><td>打车 虹桥→场馆</td><td>¥25</td><td>~10 分钟</td><td>¥50</td><td>行李多 / 赶时间</td></tr></tbody></table></div>
+<blockquote><p>估算为 <code>[通用常识·待实时票价核对]</code>：11 月机票/高铁价随日期浮动，<strong>立刻查 11-19 或 11-20 成都→上海虹桥的实时价并下单</strong>。飞机到虹桥 SHA 最优（落地即枢纽，地铁 1 站到场馆，总耗时最短、总价可控）。</p></blockquote>
+<h3>3.3 成本对照（成都→上海，已填估算）</h3>
+<p>见 §3.2b 表格，逐项用实时票价替换「估」值即可。</p>
+<h3>3.4 本项目现场特殊优势 + 黑客松适配</h3>
+<p>demo 离线双击即开、不联网不调模型 → 游园会现场不依赖场馆 Wi-Fi，观众可亲手点选互动，正好契合「上午观众打分→下午路演」的游园会评审；也省掉"现场没网演示崩"的风险。 ⚠️ 但若接真模型做 live 生成，须先确认 V9/V10 备案与成本边界（见 §2.1）。</p>
+<hr>
+<h2>4. 待办勾选（按紧迫度排序）</h2>
+<ul><li>[ ] <strong>【紧急·11-15 22:00 前】线上报名 + 组队 + 进选手群</strong>（队长登记队伍；表单链接待群内补）</li><li>[ ] <strong>【紧急·11-18 22:00 前】提交作品</strong>（把「史官」打包成可提交作品；含离线 demo + 说明）</li><li>[ ] 阶段 1：确认赛道 = AI+Agent（见 §2.1）、成员姓名/背景（§6）、负责人电话（§7）、主体资格（V9/V10）</li><li>[ ] 阶段 2：导出海报（CMYK PDF）+ 替换 PPT 占位（加 team 页 / track = AI+Agent）</li><li>[ ] 阶段 3：按官方方式提交作品（非本助手代提交）</li><li>[ ] 阶段 4：订成都→上海虹桥交通（见 §3.2b）+ 订住宿；准备现场离线 demo（游园会可互动）</li><li>[ ] 阶段 5：熟记答辩口径（哪些是桩 / 哪些没做；是否接真模型须先定，见 §2.1）</li><li>[ ] 确认 Agent 赛道具体日期（11-20/21/22 哪天），按日到场</li></ul>
+<hr>
+<h2>5. 边界与合规</h2>
+<ul><li>不代提交、不联网发布；个人信息绝不编造。</li><li>通勤成本已给成都→上海估算（§3.2b），为 <code>[通用常识·待实时核对]</code>，非项目内结论；具体数字须以实时票价 / 你实际行程为准。</li><li>V10 §7.1 参赛物料 AI 标识补正、对外名「史官」否定（待重拟）仍须本人确认，本文件不改已交付物料。</li><li>法律专题 <code>02_权属分析.md</code> / <code>03_免责协议草案.md</code> 仍待整合落盘（标注"草案·非法律意见书·须执业律师确认"）。</li></ul>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

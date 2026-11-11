@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>低分辨率生成 → 后期超分插帧：技术可行性报告</title>
+<style>
+  :root{
+    --bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding-bottom:80px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 46px;margin-bottom:32px}
+  header h1{font-size:29px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px}
+  header .sub{color:#cbd5e1;font-size:14px}
+  header .meta{margin-top:16px;font-size:13px;color:#94a3b8}
+  h2{font-size:21px;font-weight:700;margin:42px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16px;font-weight:650;margin:24px 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+  .verdict{background:var(--card);border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:22px 26px;margin-bottom:16px}
+  .verdict p{font-size:15px;margin-bottom:12px}.verdict p:last-child{margin-bottom:0}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+  @media(max-width:720px){.split{grid-template-columns:1fr}}
+  .half{border-radius:12px;padding:22px 24px;border:1px solid var(--line);background:var(--card)}
+  .half.yes{border-top:4px solid var(--green)}
+  .half.no{border-top:4px solid var(--red)}
+  .half h3{margin:0 0 6px;font-size:17px}
+  .half .verdict-tag{display:inline-block;padding:3px 11px;border-radius:20px;font-size:12px;font-weight:650;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;margin:16px 0;font-size:14px}
+  th{background:#eef0f4;text-align:left;padding:11px 14px;font-weight:650;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line)}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:650;white-space:nowrap}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .big{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}
+  .stat{flex:1;min-width:175px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .stat .n{font-size:25px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
+  .stat .l{font-size:12.5px;color:var(--ink3);margin-top:6px}
+  .quote{border-left:3px solid var(--blue);background:var(--bluebg);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;color:var(--ink2)}
+  .warn{border-left:3px solid var(--red);background:var(--redbg);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;color:#8b2a1f}
+  code{background:#eef0f4;padding:2px 6px;border-radius:4px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  pre{background:#1f2937;color:#e5e7eb;padding:16px 18px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.7;margin:12px 0}
+  pre .c{color:#86efac}.pre-c{color:#9ca3af}
+  ul{padding-left:22px;margin:10px 0}li{margin-bottom:7px;font-size:14.5px}
+  .funnel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:18px 0}
+  .fn-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:14px}
+  .fn-row .bar{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#fff;font-size:13px;font-weight:600}
+  .fn-cost{margin-left:auto;font-weight:700;font-family:ui-monospace,monospace;font-size:14px}
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:14px}
+  .phase-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;margin-right:10px}
+  .phase h4{font-size:15.5px;font-weight:650;display:inline;vertical-align:middle;margin-right:10px}
+  .kill{margin-top:12px;padding:11px 15px;background:var(--redbg);border-radius:8px;font-size:13.5px;color:#8b2a1f}
+  .foot{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>低分辨率生成 → 后期超分插帧</h1>
+  <div class="sub">技术可行性研究报告 · 实事求是版</div>
+  <div class="meta">研究日期 2026-10-17 &nbsp;|&nbsp; 方法：求是研究法 &nbsp;|&nbsp; 结论：一半成立，一半前提不成立</div>
+</div></header>
+
+<div class="wrap">
+
+<div class="verdict">
+  <p><strong>1. 分辨率这一半，你是对的。</strong>「720p 生成再超分到 1080p」不只是省钱，在特定场景下质量<strong>反而更好</strong>——因为 1080p 直接生成会忠实地放大压缩伪影。</p>
+  <p><strong>2. 帧率这一半，前提是错的。</strong>我查了 11 家主流模型的官方文档，<strong>只有 1 家支持你指定帧率</strong>。而且计费单位是<strong>按秒不是按帧</strong>——<strong>降帧率一分钱都不省</strong>，只会让你后期插帧时凭空造帧、引入鬼影。</p>
+  <p><strong>3. 真正的降本杠杆不是「后期补」，是「前期筛」。</strong>先用 480p 粗筛选题是否成立，只对赢家重渲染，能省 <strong>82%</strong> 且<strong>零质量损失</strong>；你的方案只省 19%。</p>
+</div>
+
+<div class="split">
+  <div class="half yes">
+    <span class="verdict-tag t-green">✅ 成立</span>
+    <h3>低分辨率生成 + 后期超分</h3>
+    <p style="font-size:14.5px;color:var(--ink2)">480p/720p 生成 → SeedVR2 或 RealESRGAN 超分到 1080p/4K。有官方文档支持、有实测数据、有成熟开源工具链。</p>
+    <p style="font-size:14.5px;color:var(--ink2);margin-top:12px"><strong>额外惊喜</strong>：HeyGem 实测发现 720p 升频的唇部 PSNR（32.7 dB）<strong>高于</strong> 1080p 升频（31.1 dB），动作抖动帧数也从 8 帧降到 3 帧。</p>
+  </div>
+  <div class="half no">
+    <span class="verdict-tag t-red">❌ 前提不成立</span>
+    <h3>低帧率生成 + 后期插帧</h3>
+    <p style="font-size:14.5px;color:var(--ink2)">可灵官方 API 文档<strong>没有 fps 参数</strong>，计费公式是「生成秒数 × 每秒费率」，帧率不进入计算。</p>
+    <p style="font-size:14.5px;color:var(--ink2);margin-top:12px"><strong>更糟的是</strong>：短视频平台都是 30fps 上限，你插到 48/60fps <strong>观众根本看不见</strong>——为一个不可见的东西付出了质量和成本。</p>
+  </div>
+</div>
+
+<h2>核心数字</h2>
+<div class="big">
+  <div class="stat"><div class="n" style="color:var(--green)">1 / 11</div><div class="l">支持指定帧率的主流模型（LTX-2.5 Fast）</div></div>
+  <div class="stat"><div class="n" style="color:var(--red)">82%</div><div class="l">「早期筛」方案可省成本（你的方案仅 19%）</div></div>
+  <div class="stat"><div class="n" style="color:var(--amber)">$0.42</div><div class="l">可灵 4K 每秒单价（是 720p 的 5 倍）</div></div>
+  <div class="stat"><div class="n" style="color:var(--red)">&gt;90%</div><div class="l">720p→4K 时必须由模型编造的像素比例</div></div>
+</div>
+
+<h2>一、必须先拆开的概念</h2>
+<p style="color:var(--ink2);font-size:14.5px">你原话说的是「画质低、帧数低」，但这两件事的技术机制、成本结构、风险完全不同，必须分开评估：</p>
+<table>
+<thead><tr><th>维度</th><th>画质（分辨率）</th><th>帧率</th></tr></thead>
+<tbody>
+<tr><td><strong>能不能省</strong></td><td><span class="tag t-green">能</span>，且质量可能更好</td><td><span class="tag t-red">不能</span>，模型不可指定</td></tr>
+<tr><td><strong>计费单位</strong></td><td>按秒，但不同分辨率单价不同</td><td><strong>按秒，与帧率无关</strong></td></tr>
+<tr><td><strong>后期手段</strong></td><td>超分辨率（超分）</td><td>帧插值（插帧）</td></tr>
+<tr><td><strong>本质</strong></td><td>从低采样率重建高频细节</td><td>从相邻帧推测运动中间态</td></tr>
+<tr><td><strong>能恢复真信息吗</strong></td><td><span class="tag t-amber">不能</span>，是「合理推测」</td><td><span class="tag t-red">绝对不能</span>，纯属编造</td></tr>
+</tbody>
+</table>
+
+<h2>二、分辨率路径：成立，且有实测支持</h2>
+
+<h3>成本差异是真实的</h3>
+<table>
+<thead><tr><th>可灵官方规格</th><th>单价</th><th>10 秒</th><th>相对 1080p</th></tr></thead>
+<tbody>
+<tr><td>720p 含音轨</td><td>$0.112/秒</td><td>$1.12</td><td><strong>80%</strong></td></tr>
+<tr><td>1080p 含音轨</td><td>$0.14/秒</td><td>$1.40</td><td>100%</td></tr>
+<tr><td>4K</td><td>$0.42/秒</td><td>$4.20</td><td style="color:var(--red)"><strong>300%</strong></td></tr>
+</tbody>
+</table>
+<div class="quote">720p → 1080p 只省 <strong>20%</strong>，很少。<strong>480p → 4K 省 75%~80%，这才是降本主战场。</strong>所以正确策略是「480p 粗筛 → 720p/1080p 定稿」，而不是「720p → 4K」。</div>
+
+<h3>720p 生成 + 超分，在某些场景质量更好</h3>
+<div class="card">
+<p style="font-size:14.5px;color:var(--ink2)">来自两个独立来源的实测，同一组 30 秒音频驱动三组生成：</p>
+<table style="margin:14px 0 0"><thead><tr><th>指标</th><th>480p</th><th>720p</th><th>1080p</th></tr></thead>
+<tbody>
+<tr><td>唇部边缘 PSNR（越高越好）</td><td>28.3 dB</td><td style="color:var(--green)"><strong>32.7 dB</strong></td><td>31.1 dB</td></tr>
+<tr><td>动作抖动帧数（越少越好）</td><td>12 帧</td><td style="color:var(--green)"><strong>3 帧</strong></td><td>8 帧</td></tr>
+<tr><td>口型同步误差</td><td>±86ms</td><td style="color:var(--green)"><strong>±23ms</strong></td><td>±41ms</td></tr>
+</tbody></table>
+<p style="font-size:14.5px;color:var(--ink2);margin-top:14px">HeyGem 官方文档原文：<strong>「1080p 因过度放大原始视频中的压缩伪影（如块效应、色带），反而降低了唇部特征提取精度」</strong>。CogVideoX 奥运赛事实测也给出同样建议：<strong>「统一用 720p 生成，后续用超分提升至 1080p，质量更稳」</strong>。</p>
+</div>
+<div class="warn"><strong>但要诚实标注</strong>：这两个来源都是<strong>特定模型 + 特定任务（口型驱动）</strong>的结果，不是普适定律。它们的样本条件是「输入源本身就是低分辨率压缩视频」。如果你的源素材是纯文生视频（无低清源），情况可能不同——<strong>这个差异必须你自己实测</strong>。</div>
+
+<h3>物理上限：超分不能恢复真信息</h3>
+<ul>
+<li>720p 约 <strong>0.9 兆像素</strong>，4K 是 <strong>8.3 兆像素</strong>——插值必须<strong>编造超过 90% 的像素数据</strong></li>
+<li>学术界稳定放大上限：<code>2x</code> 数值稳定；<code>3x @20dB SNR</code>；<code>4x @40dB SNR</code>——<strong>超过即依赖生成式幻觉</strong></li>
+<li>Adobe 官方文档直言：模型重建「更清晰的版本<strong>可能看起来是什么样</strong>」，<strong>「并不恢复原本存在的东西」</strong></li>
+</ul>
+<div class="quote">MIT 计算成像研究者原话：<strong>「AI 超分不是恢复丢失的细节——它是用有根据的预期替代无知。这对感知很有力，但一旦被误当作证据就很危险。」</strong></div>
+<p style="font-size:14.5px;color:var(--ink2)">→ 做创意内容没问题，做纪实/证据类内容就是造假。</p>
+
+<h2>三、帧率路径：前提不成立</h2>
+
+<h3>11 家主流模型的帧率实测</h3>
+<table>
+<thead><tr><th>模型</th><th>分辨率选项</th><th>帧率</th></tr></thead>
+<tbody>
+<tr><td>Seedance 2.5</td><td>480p / 720p / 1080p</td><td><strong>24 fps 固定</strong></td></tr>
+<tr><td>Veo 3.1</td><td>720p / 1080p / 4K</td><td><strong>24 fps 固定</strong></td></tr>
+<tr><td>Luma Ray 3.2</td><td>360p→1080p</td><td><strong>24 fps 固定</strong></td></tr>
+<tr><td>LTX-2.5 Fast</td><td>720p→4K</td><td style="color:var(--green)"><strong>24/25/48/50 可选</strong> ✅</td></tr>
+<tr><td>Kling 3.0 / 3.0 Omni</td><td>720p / 1080p / 4K</td><td>未公开</td></tr>
+<tr><td>Vidu Q3 / Grok / Wan 2.7</td><td>480p→1080p</td><td>未公开</td></tr>
+<tr><td>Runway Gen-4.5</td><td>1280:720 等</td><td>未公开</td></tr>
+</tbody>
+</table>
+<div class="warn"><strong>结论：11 家里只有 1 家支持你指定帧率。</strong>可灵官方 API 文档中<strong>没有 fps 参数</strong>，只有 <code>mode</code>（std=720p / pro=1080p）和 <code>duration</code>（秒）。部分第三方聚合平台暴露了 fps 参数，但<strong>是否真实生效是未知的</strong>——聚合平台的未公开参数经常是摆设。</div>
+
+<h3>计费按秒，降帧率不省钱</h3>
+<div class="card" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#1f2937;color:#e5e7eb;border-color:#1f2937">
+可灵官方 API 文档原文：<br><br>
+<span style="color:#86efac">duration</span> — 视频时长（秒）。⚠️ duration 直接影响费用，<span style="color:#fca5a5">按秒计费</span>。<br><br>
+<span style="color:#9ca3af">计费公式 = 生成秒数 × 每秒费率。帧率不进入计费公式。</span>
+</div>
+<p style="font-size:15px;margin-top:14px">所以<strong>「降低帧率来省钱」在数学上不成立</strong>。你生成 24fps 还是 12fps，账单一样。</p>
+
+<h3>而且帧率这条路代价更大</h3>
+<ul>
+<li><strong>插帧顺序错了会翻倍降质</strong>：官方文档明确「插帧应始终在超分之前」，先超分再插帧会导致处理时间翻倍且质量下降</li>
+<li><strong>8x 插帧会产生明显鬼影</strong>：ComfyUI 实战文档警告，除非确实需要否则应避免</li>
+<li><strong>游戏画面是最容易失败的场景</strong>：快速运动 + 大量细碎高频元素（UI、特效、粒子）恰好是光流估计最容易出错的场景 <span style="color:var(--ink3)">［推断，但基于光流算法的已知缺陷］</span></li>
+</ul>
+
+<h2>四、真正的降本杠杆：早期筛</h2>
+<div class="quote">Wan 官方选型指南列为首要原则：<strong>「480p 草稿能告诉你这个镜头行不行，然后只重渲染胜出的那个。」</strong></div>
+
+<h3>100 个镜头的真实成本对比</h3>
+<div class="funnel">
+  <div style="font-size:13px;color:var(--ink3);margin-bottom:16px">假设：100 个候选镜头，约 10 个可用（重试后赢家率 10%）</div>
+  <div style="font-size:13.5px;font-weight:650;margin-bottom:10px;color:var(--green)">✅ 早期筛方案（推荐）</div>
+  <div class="fn-row"><div class="bar" style="width:36%;background:#34a06f">100 × 480p 粗筛</div><div class="fn-cost">$112</div></div>
+  <div class="fn-row"><div class="bar" style="width:12%;background:#7fc4a5">10 × 1080p 重渲染</div><div class="fn-cost">$14</div></div>
+  <div class="fn-row" style="border-top:2px solid var(--line);padding-top:10px;font-weight:700"><div>总计</div><div class="fn-cost" style="color:var(--green)">≈ ¥900</div></div>
+  <div style="height:22px"></div>
+  <div style="font-size:13.5px;font-weight:650;margin-bottom:10px;color:var(--red)">❌ 全部直接 1080p 生成</div>
+  <div class="fn-row"><div class="bar" style="width:100%;background:#d97a6c">100 × 1080p × 5 次重试</div><div class="fn-cost">$700</div></div>
+  <div class="fn-row" style="border-top:2px solid var(--line);padding-top:10px;font-weight:700"><div>总计</div><div class="fn-cost" style="color:var(--red)">≈ ¥5000</div></div>
+  <div style="margin-top:18px;padding:14px 16px;background:var(--greenbg);border-radius:8px;font-size:14px;color:#14624a">
+    <strong>省 82%，且零质量损失</strong>——因为赢家本来就要重渲染。
+  </div>
+</div>
+
+<div class="warn"><strong>但诚实说明三个未知数</strong>：
+<ul style="margin:10px 0 0">
+<li>480p 粗筛的<strong>判断准确率</strong>有多高？480p 下看着不行的镜头，放大后未必更好 —— <strong>只能实测</strong></li>
+<li>如果赢家率高于 30%（粗筛太严），节省会显著缩水</li>
+<li>粗筛-重渲染流程增加了人工/时间成本，不能只看 API 账单</li>
+</ul></div>
+
+<h2>五、后期增强技术栈</h2>
+<table>
+<thead><tr><th>方案</th><th>许可/价格</th><th>强项</th><th>致命短板</th></tr></thead>
+<tbody>
+<tr><td><strong>Real-ESRGAN</strong></td><td>BSD-3<br>免费可商用</td><td>零成本、支持 AMD/Intel/NVIDIA</td><td><strong>逐帧处理，必然闪烁</strong>；无稳定化</td></tr>
+<tr><td><strong>RIFE</strong></td><td>开源</td><td>插帧主流方案</td><td>flow_threshold 需按运动量调；快速运动易鬼影</td></tr>
+<tr><td><strong>SeedVR2</strong><br><span style="font-size:12px;color:var(--ink3)">字节 · ICLR 2026</span></td><td><strong>Apache 2.0</strong><br>免费可商用</td><td>一步扩散修复；任意分辨率；目前开源最强</td><td><strong>1×H100 才跑 720p，4×H100 才跑 1080p</strong>；官方警告对 720p AIGC 会过度锐化</td></tr>
+<tr><td><strong>Topaz Video</strong></td><td><strong>2025-10 起改纯订阅</strong><br>$299/$699 年</td><td>画质最高；AE/Resolve 插件</td><td>无 Linux、无应用级 API；⚠️ <strong>Adobe 已宣布收购</strong></td></tr>
+<tr><td><strong>DaVinci Resolve Studio</strong></td><td><strong>$295 买断</strong><br>永不过期</td><td>剪辑+调色+超分+交付一体</td><td>免费版锁了 Super Scale；画质偏软</td></tr>
+</tbody>
+</table>
+
+<div class="card">
+<h3 style="margin-top:0">3 年周期成本对比</h3>
+<p style="font-size:14.5px;color:var(--ink2)">Topaz Personal 订阅 3 年 ≈ <strong>$897</strong>，且停付即失效。<br>DaVinci Resolve Studio 买断 3 年 = <strong>$295</strong>，永不过期。</p>
+</div>
+
+<h3>VMAF 实测对比</h3>
+<table>
+<thead><tr><th>处理路径</th><th>VMAF</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>原始输出（无增强）</td><td>42</td><td>不可用</td></tr>
+<tr><td>RealESRGAN + RIFE（免费）</td><td>73</td><td>有鬼影/过度锐化/"AI 味"</td></tr>
+<tr><td>Topaz（付费）</td><td style="color:var(--green)"><strong>89</strong></td><td>Netflix 阈值为 85</td></tr>
+</tbody>
+</table>
+<div class="warn" style="background:var(--amberbg);color:#8b5e0a"><strong>样本极小（n=1，5 秒视频），不可外推。</strong>方向性参考：付费方案明显更优，差距约 16 分。</div>
+
+<h2>六、30 天验证实验（成本上限 ¥2,000）</h2>
+<p style="color:var(--ink2);font-size:14.5px">验证目标：不是「超分好不好用」（已有充分证据），而是<strong>「低分辨率生成 → 超分」在你的具体素材上是否达到可接受质量</strong>。</p>
+
+<div class="phase">
+  <h4><span class="phase-n">1</span>交付终点确认 · Day 1-3</h4>
+  <p style="font-size:14.5px;margin-top:12px;color:var(--ink2)">找 5 条你认可的同类爆款，逐条在抖音/B站下载其实际码率和分辨率。</p>
+  <div class="kill">证伪：若爆款主流档位就是 720p 且平台压缩严重 → <strong>直接放弃超分，本实验终止</strong></div>
+</div>
+
+<div class="phase">
+  <h4><span class="phase-n">2</span>A/B 对照（核心）· Day 4-15</h4>
+  <p style="font-size:14.5px;margin-top:12px;color:var(--ink2)">同一提示词 × 同一素材，做三组：①直接 1080p ②720p+超分 ③480p+超分。每组各 5 条，混剪成盲测片，请 10 个人盲评。</p>
+  <div class="kill">证伪：若②③盲评显著输给①（&lt; 60% 胜率）→ <strong>方案不成立</strong></div>
+</div>
+
+<div class="phase">
+  <h4><span class="phase-n">3</span>真实管线压测 · Day 16-30</h4>
+  <p style="font-size:14.5px;margin-top:12px;color:var(--ink2)">跑 100 个镜头完整漏斗：480p 粗筛 → 10 个赢家 1080p 重渲染。记录粗筛准确率、总账单、总耗时。</p>
+  <div class="kill">证伪：粗筛准确率 &lt; 70%（误杀太多）→ <strong>漏斗不成立</strong></div>
+</div>
+
+<div class="verdict" style="border-left-color:var(--red)">
+<h3 style="margin-top:0">给你的最终建议</h3>
+<p><strong class="t-green" style="padding:2px 9px;border-radius:20px;font-size:13px">✅ 保留</strong>　采用「480p 粗筛 → 720p/1080p 定稿」的漏斗流程。成本省 80% 量级，零质量损失。</p>
+<p><strong class="t-red" style="padding:2px 9px;border-radius:20px;font-size:13px">❌ 放弃</strong>　放弃「低帧率生成 + 后期插帧」。① 模型不支持 ② 按秒计费不省钱 ③ 游戏画面是插帧最易失败场景 ④ 短视频平台 30fps 上限，观众看不见。</p>
+<p><strong>三个你可能没想清楚的问题</strong>：① 你的交付终点是平台还是自有渠道？如果是平台，<strong>你的画质天花板就是 720p</strong>，整条超分链路是纯浪费。② 生成 480p 会改变模型的构图决策吗？只能实测。③ <strong>你的重试率是多少？</strong>这是成本模型里最大的变量——如果只有 1.5 而不是 5，降本重点根本不在分辨率上。</p>
+</div>
+
+<div class="foot">
+方法论见 <code>.workbuddy/skills/grounded-research/SKILL.md</code>。本报告最反直觉的发现是：<strong>帧率降不了也不省钱，而真正的省钱杠杆在筛选期而不在后期</strong>——这与直觉相反，但数据支持。
+</div>
+
+</div>
+</body>
+</html>

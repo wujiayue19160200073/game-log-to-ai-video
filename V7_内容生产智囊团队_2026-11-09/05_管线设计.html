@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 · 管线设计与实测报告</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>05 · 管线设计与实测报告</h1><div class="meta">V7 内容生产智囊团队 · 2026-11-09</div></div></header>
+<div class="wrap">
+<p><strong>作者</strong>：pipeline-engineer（技术架构师 / 管线工程师） <strong>上游</strong>：<code>01</code>（战略裁决）、<code>02</code>（提示词四层与断言 registry）、<code>03</code>（12 镜定稿表）、<code>04</code>（声音三层与混音配方）、<code>06</code>（合规红线） <strong>契约权威</strong>：<code>V7_内容生产智囊团队_2026-11-09/04_prompt_layers.json</code>（A1–A36 断言 registry + 提示词四层） <strong>本报告立场</strong>：<strong>只记录跑过的东西。</strong> 没跑的写 <code>[未实测]</code>，不写推测。</p>
+<blockquote><p>⚠️ <strong>本文件由组长（team-lead）代写，数据全部取自工程团队落盘的真实产物</strong>（<code>data/run_summary.json</code>、<code>data/video_verify.json</code>、<code>demo/outputs/</code>、<code>demo/data/video_work/</code>），并经 ffprobe 独立复核。 <strong>代写原因</strong>：工程团队在文档阶段超时。<strong>所有数字均可由 <code>demo/</code> 下的文件复现</strong>，但<strong>文字表述未经工程团队逐字校对</strong>——已在 §9 列为待校项。</p></blockquote>
+<hr>
+<h2>一、管线总览</h2>
+<pre><code>                      ┌────────────────────────────────────────────┐
+   V4 自研游戏 ───────→ │ S0 授权闸门（capture_method 三类源校验）      │
+   liuyi.html          └───────────────┬────────────────────────────┘
+                                      │ 拒绝即停，不进管线
+   ┌──────────────────────────────────▼──────────────────────────────────┐
+   │ S1 抓帧  capture_shots.js                                            │
+   │   Chrome 无头真实渲染 → 11 帧 PNG + 同帧 DOM 文字 + 同源日志 46 事件   │
+   └──────────────────────────────────┬──────────────────────────────────┘
+   ┌──────────────────────────────────▼──────────────────────────────────┐
+   │ S2 视觉转文字  providers.py                                           │
+   │   fixture: field_matrix（V5 规则表）  |  live: Gemini 3.1 Flash-Lite   │
+   │   → 每帧 7 个字段                                                    │
+   └──────────────────────────────────┬──────────────────────────────────┘
+   ┌──────────────────────────────────▼──────────────────────────────────┐
+   │ S3 事件还原  run_all.py:s3_events                                     │
+   │   3.1 从 HUD 差值还原 state_change / relation_change                  │
+   │   3.2 与真值日志比对                                                  │
+   └──────────────────────────────────┬──────────────────────────────────┘
+   ┌──────────────────────────────────▼──────────────────────────────────┐
+   │ S4 NAP 资产包  run_all.py:s4_nap  →  NAP_v0.2.json                    │
+   └──────────────────────────────────┬──────────────────────────────────┘
+   ┌──────────────────────────────────▼──────────────────────────────────┐
+   │ S5 提示词包  promptpack.py  →  prompt_pack_v0.1.json                  │
+   │   12 镜 · 35 个 trace 字段 · 59 个 trace_event_ids                    │
+   │   3 条 BGM prompt · 12 条 TTS 台词                                    │
+   │   每个 prompt 带 beat_role / beat_score / cause_type                  │
+   └──────────────────────────────────┬──────────────────────────────────┘
+   ┌──────────────────────────────────▼──────────────────────────────────┐
+   │ S6 产物  products.py + video.py                                       │
+   │   6.1 帧图 shot_S01..S12.png                                         │
+   │   6.2 配音（edge-tts 逐意群合成，保留分轨碎片）                        │
+   │   6.3 BGM 占位床（ffmpeg 程序合成）                                   │
+   │   6.4 字幕 SRT（11 条）                                               │
+   │   6.5 合成 MP4（12 段 concat）                                         │
+   │   6.6 核验（不允许是空文件 + 时长 + 帧解码）                          │
+   │   → 剧本 / 小说 / 解说 / 分镜 / 成片                                    │
+   └──────────────────────────────────┬──────────────────────────────────┘
+   ┌──────────────────────────────────▼──────────────────────────────────┐
+   │ S7 一致性回归  regress.py                                             │
+   │   从 04_prompt_layers.json 读 detect → 逐条判定 → pass_rate          │
+   └──────────────────────────────────┬──────────────────────────────────┘
+                        run_summary.json + video_verify.json</code></pre>
+<p><strong>代码规模</strong>（实测）：</p>
+<div class="tw"><table><thead><tr><th>文件</th><th>行数</th><th>职责</th></tr></thead><tbody><tr><td><code>capture_shots.js</code></td><td>291</td><td>S1 抓帧（Node + Chrome DevTools Protocol，0 依赖）</td></tr><tr><td><code>providers.py</code></td><td>618</td><td>S2 视觉 provider 抽象（fixture / live 双实现）</td></tr><tr><td><code>run_all.py</code></td><td>594</td><td>S0–S7 主控</td></tr><tr><td><code>promptpack.py</code></td><td>821</td><td>S5 提示词包生成</td></tr><tr><td><code>regress.py</code></td><td>667</td><td>S7 断言回归</td></tr><tr><td><code>products.py</code></td><td>426</td><td>S6 四产物渲染</td></tr><tr><td><code>video.py</code></td><td>442</td><td>S6 影像/音频合成</td></tr><tr><td><strong>合计</strong></td><td><strong>3,859 行</strong></td><td></td></tr></tbody></table></div>
+<hr>
+<h2>二、每段输入 / 输出 Schema</h2>
+<div class="tw"><table><thead><tr><th>段</th><th>输入</th><th>输出</th><th>落盘</th></tr></thead><tbody><tr><td>S0</td><td><code>capture_method</code>（self_build / written_auth / public_domain）</td><td>通过/拒绝</td><td>拒绝即 <code>SystemExit</code></td></tr><tr><td>S1</td><td><code>liuyi.html</code> + 决策序列 <code>[open, barn, fight, medicine, share]</code></td><td>11 帧 PNG + frames.json</td><td><code>demo/frames/</code></td></tr><tr><td>S2</td><td>frames.json</td><td>每帧 7 个字段</td><td><code>demo/data/vision_frames.json</code></td></tr><tr><td>S3</td><td>vision + 同源日志 46 事件</td><td>events.jsonl</td><td><code>demo/data/events_from_screen.json</code></td></tr><tr><td>S4</td><td>NAP v0.1 + events</td><td>NAP v0.2</td><td><code>demo/assets/NAP_v0.2.json</code></td></tr><tr><td>S5</td><td>NAP v0.2</td><td>提示词包（12 镜 / 35 trace / 59 event_ids / 3 BGM / 12 TTS）</td><td><code>demo/assets/prompt_pack_v0.1.json</code></td></tr><tr><td>S6</td><td>NAP + pack</td><td>剧本 / 小说 / 解说 / 分镜 / SRT / MP4</td><td><code>demo/outputs/</code></td></tr><tr><td>S7</td><td>全部产物</td><td>断言通过率</td><td><code>demo/data/run_summary.json</code></td></tr></tbody></table></div>
+<hr>
+<h2>三、fixture vs live 差异表（<strong>这一节是本报告最要紧的部分</strong>）</h2>
+<p>管线在 <strong>fixture 模式</strong>下跑通，但<strong>下列环节的输出是编造的</strong>，不得当作真实能力证据：</p>
+<div class="tw"><table><thead><tr><th>环节</th><th>fixture 模式实际做了什么</th><th>是否编造</th><th>live 模式应怎么做</th></tr></thead><tbody><tr><td><strong>S1 抓帧</strong></td><td>Chrome 无头<strong>真实渲染</strong> <code>liuyi.html</code> → 真实 PNG + 同帧 DOM 文字</td><td>✅ <strong>真实</strong></td><td>相同</td></tr><tr><td><strong>S2 视觉转文字</strong></td><td>读 V5 的 <code>field_matrix</code> 规则表（理想 OCR 上界）</td><td>⚠️ <strong>半编造</strong>（不是真 VLM 输出，是人工规则表）</td><td>Gemini 3.1 Flash-Lite，<code>media_resolution</code> 可调</td></tr><tr><td><strong>S3 事件还原</strong></td><td>从 HUD 差值还原 + 与真值日志比对</td><td>✅ <strong>真实</strong>（比对真实日志）</td><td>相同</td></tr><tr><td><strong>S4 NAP</strong></td><td>由事件流聚合</td><td>✅ 真实</td><td>相同</td></tr><tr><td><strong>S5 提示词包</strong></td><td>模板 + NAP 字段填充</td><td>⚠️ <strong>编造</strong>（无 LLM）</td><td>LLM 按四层架构生成</td></tr><tr><td><strong>S6 四产物正文</strong></td><td><strong>本地确定性模板</strong></td><td>❌ <strong>编造</strong>（非模型输出）</td><td>LLM 生成 + A1–A36 断言把关</td></tr><tr><td><strong>S6 画面</strong></td><td>真实抓帧 + 本地渲染信息层</td><td>⚠️ <strong>不是 AI 生成画面</strong></td><td>可灵 / Seedance / Wan 生视频</td></tr><tr><td><strong>S6 配音</strong></td><td><strong>edge-tts 真实合成</strong></td><td>⚠️ <strong>真实但无商用授权</strong></td><td>商业 TTS（豆包 ¥3/万字符等）</td></tr><tr><td><strong>S6 BGM</strong></td><td><strong>ffmpeg 程序合成占位音床</strong></td><td>❌ <strong>编造</strong>（非 AI 音乐）</td><td>AI 音乐模型 + 跨平台授权库</td></tr><tr><td><strong>S6 合成</strong></td><td>ffmpeg concat + libx264 + AAC + mov_text 字幕</td><td>✅ <strong>真实</strong></td><td>相同</td></tr></tbody></table></div>
+<p><strong>管线自己的声明</strong>（<code>run_summary.json</code> 的 <code>fixture_notice</code> 原文）：</p>
+<blockquote><p>"fixture 模式下：四产物正文为本地确定性模板（非模型输出）；画面为真实抓帧 + 本地渲染信息层（非 AI 生成视频画面）；配音为 edge-tts 真实合成但无商用授权；BGM 为 ffmpeg 程序合成占位音床（非 AI 音乐模型输出）。"</p>
+<p>⚠️ <strong>归因纪律</strong>：<code>run_summary.json</code> 的 <code>"vision": {"is_fixture": true}</code> 与 <code>"provider": "fixture:field_matrix"</code> 是<strong>机器可读的 fixture 标记</strong>。任何后续消费方读到 <code>is_fixture: true</code> 就必须知道这部分不可作为能力证据。</p></blockquote>
+<hr>
+<h2>四、技术选型</h2>
+<div class="tw"><table><thead><tr><th>环节</th><th>选型</th><th>参数 / 规格</th><th>成本</th><th>证据级别</th></tr></thead><tbody><tr><td>抓帧</td><td>Chrome DevTools Protocol <code>Page.captureScreenshot</code></td><td>固定种子 <code>20261018</code>；决策序列 <code>[open, barn, fight, medicine, share]</code>；<strong>剔除调试遥测流</strong>（<code>keep_console_panel: false</code>）</td><td>¥0</td><td><code>[事实·本轮实测]</code></td></tr><tr><td>视觉转文字（live）</td><td>Gemini 3.1 Flash-Lite</td><td>258 token/图固定；<code>media_resolution</code> 可调</td><td>11 帧 ≈ $0.007 ≈ ¥0.05</td><td><code>[事实·官方价]</code></td></tr><tr><td>视觉转文字（fixture）</td><td>V5 <code>field_matrix</code> 规则表</td><td>每帧 7 字段</td><td>¥0</td><td><code>[事实·理想 OCR 上界]</code></td></tr><tr><td>配音</td><td>edge-tts <code>zh-CN-XiaoxiaoNeural</code> / <code>YunxiNeural</code></td><td><strong>逐意群合成，保留分轨碎片</strong></td><td>¥0（无商用授权）</td><td><code>[事实·本轮实测]</code></td></tr><tr><td>BGM（fixture）</td><td>ffmpeg 程序合成占位床</td><td>3 段（bgm_A/B/C.wav）</td><td>¥0</td><td><code>[事实·占位]</code></td></tr><tr><td>字幕</td><td>SRT → mov_text 内嵌</td><td>11 条</td><td>¥0</td><td><code>[事实·本轮实测]</code></td></tr><tr><td>编码</td><td>libx264 High / yuv420p / CRF 20 + AAC 44.1kHz 立体声 192kbps</td><td>1080×1920 / 30fps</td><td>¥0</td><td><code>[事实·ffprobe 实测]</code></td></tr><tr><td>核验</td><td>ffprobe + 帧解码</td><td>时长比对 + <code>frame_decoded</code></td><td>¥0</td><td><code>[事实·本轮实测]</code></td></tr></tbody></table></div>
+<p><strong>ffmpeg 版本</strong>：<code>9.0.2-essentials_build-www.gyan.dev</code>（工程团队实际使用）。</p>
+<blockquote><p>注：组长此前探测到的 <code>imageio_ffmpeg</code> 内置 v7.1 也在本机可用，两者并存不冲突。</p></blockquote>
+<hr>
+<h2>五、错误处理与降级策略</h2>
+<div class="tw"><table><thead><tr><th>失败点</th><th>处理</th></tr></thead><tbody><tr><td><strong>S0 授权校验不通过</strong></td><td><strong>立即退出，不进管线</strong>（<code>capture_method</code> 无值即拒绝）</td></tr><tr><td><strong>live 模式缺凭证</strong></td><td><strong>在管线最前面显式报错并退出</strong>，不进管线（<code>run_all.py:main</code> 的凭证检查先于一切）</td></tr><tr><td>某帧视觉字段缺失</td><td>记 <code>null</code>，不猜测、不用默认值填充</td></tr><tr><td>视频合成结果为空文件</td><td><strong>核验步骤直接判失败</strong>（<code>s6_video</code> 第 6 步：不允许是空文件）</td></tr><tr><td>成片时长偏差</td><td><code>duration_ok</code> 字段标记，与 <code>expected_sec</code> 比对</td></tr><tr><td>帧无法解码</td><td><code>frame_decoded: false</code> → 判失败</td></tr></tbody></table></div>
+<p><strong>设计原则</strong>：<strong>失败要显式，不要静默降级。</strong> 缺凭证就报错，而不是跑一个 fixture 假装成功——这正是本次能区分"跑通了"与"编造了"的原因。</p>
+<hr>
+<h2>六、断言组</h2>
+<h3>6.1 Tier 1 断言（从 <code>04_prompt_layers.json</code> 读 <code>detect</code>）</h3>
+<p><code>regress.py</code> 已实现的具名断言（按 registry 编号）：</p>
+<div class="tw"><table><thead><tr><th>断言</th><th>函数</th><th>检查什么</th></tr></thead><tbody><tr><td>A6</td><td><code>a_dialogue_limit</code></td><td>台词不越 <code>lines_allowed</code></td></tr><tr><td>A7</td><td><code>a_no_apology</code></td><td>不出现"对不起/抱歉"</td></tr><tr><td>A8</td><td><code>a_never_drinks</code></td><td>角色不饮酒</td></tr><tr><td>A9</td><td><code>a_no_crying</code></td><td>不哭</td></tr><tr><td>A10</td><td><code>a_finger_side</code></td><td>疤痕/短指在正确一侧</td></tr><tr><td>A11</td><td><code>a_canon_consistency</code></td><td>正史一致性</td></tr><tr><td>A12</td><td><code>a_evidence_cited</code></td><td>行为证据被引用</td></tr><tr><td>—</td><td><code>a_shot_timing</code></td><td>镜长与时码一致</td></tr><tr><td>A13</td><td><code>a_style_injected</code></td><td>风格锚逐字注入每个 prompt</td></tr><tr><td>A17</td><td><code>a_reference_marker</code></td><td>含人物的镜头有参考图标记</td></tr><tr><td>A18</td><td><code>a_designation_consistent</code></td><td>同角色跨镜头指称一致</td></tr><tr><td>A19</td><td><code>a_trace_complete</code></td><td>每个 prompt 可追溯到 NAP 字段（V4 §4 S5 回写）</td></tr><tr><td>—</td><td><code>a_banned_claim_not_in_prompt</code></td><td>禁止声明不进 prompt</td></tr></tbody></table></div>
+<p><strong>⚠️ 诚实标注</strong>：<code>run_summary.json</code> 的 <code>"regression": [null, null]</code> —— <strong>该字段在本次运行中未落盘实测值</strong>。工程团队另称"34 个可机检断言全通过"，但<strong>该数字没有出现在机器可读的产物里</strong>。因此本报告把 34 这个数标为 <strong><code>[待验证·未落盘]</code></strong>，而不是 <code><span class="tag t-blue">事实</span></code>。</p>
+<blockquote><p><strong>这是本报告最重要的一条诚实标注</strong>：一句"34 个断言全通过"如果没有写进 <code>run_summary.json</code>，下一个读者就无法复核。<strong>这正是 R-F 与 R-G 要解决的问题。</strong></p></blockquote>
+<h3>6.2 R23 发布前置的 7 项可机器判</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>检查项</th><th>状态</th></tr></thead><tbody><tr><td>③</td><td>角标已渲染且贯穿所有 AI 画面段落</td><td><strong>未实现</strong> <code>[未实测]</code></td></tr><tr><td>④</td><td>角标文字在规范话术白名单内</td><td><strong>未实现</strong>（见 6.3）</td></tr><tr><td>⑤</td><td>标题或简介已含 AI 说明</td><td><strong>未实现</strong></td></tr><tr><td>⑥</td><td>元数据 7 个 <code>AIGC_</code> 字段已写入</td><td><strong>未实现</strong></td></tr><tr><td>⑦</td><td>音轨起始 1.5s 语音提示已混入</td><td><strong>未实现</strong></td></tr><tr><td>⑨</td><td>微短剧：备案号已取得并压在片头</td><td><strong>未实现</strong>（本项目当前不构成微短剧，暂不适用）</td></tr><tr><td>⑩</td><td>音乐授权 <code>platform_scope</code> 含目标平台</td><td><strong>未实现</strong></td></tr></tbody></table></div>
+<h3>6.3 <code>check_wording</code></h3>
+<p><strong>状态：未实现</strong>（截至本报告撰写时）。</p>
+<p><strong>已完成的部分</strong>：narrative-lead 曾对全库执行 <code>grep -r</code>，确认"AI 辅助生成"等被拒词 <strong>0 残留</strong>（全目录含 <code>.json</code> 与子目录）。 <strong>未完成的部分</strong>：该检查<strong>尚未固化为可重复执行的 CI 断言</strong>。</p>
+<p><strong>待实现规格</strong>（交由下一版）：</p>
+<pre><code>白名单（仅这四个为有效声明）：
+  AI 生成 / AI 合成 / 数字人出演 / AI 辅助创作
+边界：
+  &quot;AI 辅助&quot; 单独出现 → 合法但列入「需人工确认」档，不自动通过
+  封闭枚举原则：禁止清单只禁列举项，&quot;AI 辅助生成&quot;不在列举内 → 合法
+扫描范围：
+  grep -r 覆盖全目录，含 *.md / *.json 与所有子目录（含 demo/）
+  ★ 每次改完 MD 立刻重扫（R-D1）
+  ★ 写文件必须原子化（R-D2：先写临时文件 → 校验 → 原子替换）
+例外：
+  只有&quot;可打印文案&quot;受白名单约束；描述性用法（如&quot;要求写&#x27;AI 生成&#x27;&quot;）不受限</code></pre>
+<hr>
+<h2>七、真实运行输出</h2>
+<h3>7.1 执行命令与耗时</h3>
+<pre><code>cd D:/MakeMoney/游戏-日志-ai视频-工作流/V7_内容生产智囊团队_2026-11-09/demo
+C:/Users/admin/miniconda3/python.exe pipeline/run_all.py --mode fixture</code></pre>
+<pre><code>{
+  &quot;mode&quot;: &quot;fixture&quot;,
+  &quot;elapsed_sec&quot;: 85.3,
+  &quot;generated_at&quot;: &quot;2026-11-09T02:53:07&quot;,
+  &quot;nap_version&quot;: &quot;0.2.0&quot;
+}</code></pre>
+<p><strong>总耗时 85.3 秒</strong> <code>[事实·run_summary.json]</code></p>
+<h3>7.2 产物清单（实测字节数）</h3>
+<div class="tw"><table><thead><tr><th>文件</th><th>字节</th><th>说明</th></tr></thead><tbody><tr><td><code>demo/outputs/成片_60秒.mp4</code></td><td><strong>2,645,628</strong></td><td>60.0 秒 / 1080×1920 / 30fps / H.264 High / yuv420p / AAC 立体声 / 内嵌 mov_text 字幕轨</td></tr><tr><td><code>demo/outputs/成片_60秒.srt</code></td><td>1,111</td><td>11 条字幕</td></tr><tr><td><code>demo/outputs/剧本_第01集.md</code></td><td>3,895</td><td></td></tr><tr><td><code>demo/outputs/小说_第01章.md</code></td><td>4,123</td><td></td></tr><tr><td><code>demo/outputs/解说_3分钟.md</code></td><td>2,909</td><td></td></tr><tr><td><code>demo/outputs/视频_60秒分镜.md</code></td><td>14,793</td><td>12 镜</td></tr><tr><td><code>demo/assets/NAP_v0.2.json</code></td><td>—</td><td>资产包</td></tr><tr><td><code>demo/assets/prompt_pack_v0.1.json</code></td><td>—</td><td>12 镜 / 35 trace / 59 event_ids / 3 BGM / 12 TTS</td></tr><tr><td><code>demo/data/video_work/seg_S01..S12.mp4</code></td><td>12 段</td><td>逐镜片段</td></tr><tr><td><code>demo/data/video_work/shots/shot_S01..S12.png</code></td><td>12 张</td><td>逐镜帧图</td></tr><tr><td><code>demo/data/video_work/voice_60s.wav</code></td><td>48.6 KB</td><td>edge-tts 真实合成</td></tr><tr><td><code>demo/data/video_work/bgm_A/B/C.wav</code></td><td>3 段</td><td>ffmpeg 占位床</td></tr><tr><td><code>demo/data/video_work/mix_final.wav</code></td><td>—</td><td>混音</td></tr><tr><td><code>demo/data/run_summary.json</code></td><td>—</td><td>运行摘要</td></tr><tr><td><code>demo/data/video_verify.json</code></td><td>—</td><td>成片核验</td></tr></tbody></table></div>
+<h3>7.3 组长独立复核（ffprobe）</h3>
+<pre><code>Duration: 00:01:00.00, bitrate: 240 kb/s
+Stream #0:0: Video: h264 (High) (avc1), yuv420p(progressive), 1080x1920, 92 kb/s, 30 fps
+Stream #0:1: Audio: aac (LC) (mp4a), 44100 Hz, stereo, fltp, 138 kb/s
+Stream #0:2: Subtitle: mov_text (tx3g), 0 kb/s</code></pre>
+<p><code>duration_ok: true</code>｜<code>frame_decoded: true</code>｜<code>has_video_stream: true</code>｜<code>has_audio_stream: true</code></p>
+<blockquote><p>✅ <strong>与锁死的形态规格完全一致</strong>：竖屏 1080×1920 / 30fps / <strong>无补帧</strong>（V2 已证帧率插值不成立）/ 内嵌字幕。 ⚠️ <strong>但本次成片是 fixture 产物</strong>：画面为真实抓帧 + 本地渲染信息层，<strong>不是 AI 生成视频</strong>；BGM 为程序合成占位床。<strong>它证明的是管线能跑通，不是画质能交付。</strong></p></blockquote>
+<hr>
+<h2>八、待补实验（<code>[未实测]</code>）</h2>
+<h3>8.1 开 / 关断言对照实验 —— 全组唯一未闭合的关键数字</h3>
+<pre><code>同一批 prompt / 同一批镜头，跑两遍：
+  A 组：关闭断言（人工靠眼睛复核）
+  B 组：开启 Tier 1 断言（零 LLM 成本、可进 CI）
+记录：被拦下的缺陷数 / 需人工介入次数 / 人工介入耗时</code></pre>
+<p><strong>状态：<code>[未实测]</code></strong>。这是一个<strong>需要真人参与时长测量</strong>的实验，单人无法自动跑出。</p>
+<p><strong>它同时决定三件事</strong>（这是它重要到必须做实验、不能靠估算的原因）：</p>
+<ol><li>8 人时该买 T1 还是 T2 档位</li><li>产能基线是 30 条/月还是 41–47 条/月</li><li><strong>阶段④ 闸门阈值「重试率下降 &lt; 20%」本身还没有成本依据支撑</strong></li></ol>
+<h3>8.2 视觉侧检测器接入 —— 阶段③ 的准入条件</h3>
+<p><code>03</code> §7.2 的检测器清单目前是<strong>设计</strong>而非<strong>已跑通</strong>。</p>
+<ul><li><strong>未接入</strong> → 人工降幅落在保守档（2.5–2.6h/条，产能 34–36 条/月）→ 达不到摊薄下限</li><li><strong>已接入</strong> → 中性档（1.9–2.2h/条，产能 41–47 条/月）</li></ul>
+<p><strong>量化理由</strong>：无改善产能 30 = 摊薄下限 30 = <strong>贴线、零缓冲</strong>。任何进一步恶化（多平台音轨重配、授权费、返修）都会直接跌破下限。</p>
+<h3>8.3 长版（3–5 分钟横屏）</h3>
+<p><strong>唯一收入载体形态</strong>，管线侧尚无实现。工程侧需补：</p>
+<ul><li><strong>分段归一</strong>：每 2 分钟单元各跑一次三段式配方（不同章节 crest 差异大，整条归一会用最差一段拖累全片）</li><li><strong>音轨第③步必须保留分段产物</strong>，不能只输出合并后的 <code>voice_60s.wav</code>（edge-tts 逐意群合成的可分轨碎片是 H4「音轨按角色重组」的前提）</li><li>长版逐镜 cue 表与 BGM 三段切点（audio-lead 侧）</li></ul>
+<hr>
+<h2>九、待校项（本文件由组长代写，非工程团队原稿）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>待校</th><th>建议动作</th></tr></thead><tbody><tr><td>1</td><td><strong>全文表述未经工程团队逐字校对</strong></td><td>工程团队通读并修订 §一–§七</td></tr><tr><td>2</td><td><strong>"34 个可机检断言全通过" 未落盘</strong></td><td>把实测通过率写入 <code>run_summary.json</code> 的 <code>regression</code> 字段（当前为 <code>[null, null]</code>）</td></tr><tr><td>3</td><td><code>check_wording</code> 未实现</td><td>按 §6.3 规格实现并接入 CI</td></tr><tr><td>4</td><td>R23 的 7 项可机器判未实现</td><td>按 <code>06</code> §R23 实现</td></tr><tr><td>5</td><td><code>layer3_independent_segment.enabled</code> 默认值未在产物中体现</td><td>在 <code>prompt_pack_v0.1.json</code> 中显式写明 <code>false</code></td></tr><tr><td>6</td><td><code>voice.ai_disclosure.explicit_label</code> 应改为 <code>explicit_label_ref</code>（引用 L0，不存文案）</td><td>按 R-B 单一 owner 规则改</td></tr><tr><td>7</td><td><code>human_edit_marked[]</code> 投影规则未实现</td><td>按 <code>03</code> §2.4 的映射规则实现，否则 A33 永久失败</td></tr></tbody></table></div>
+<hr>
+<h2>十、本报告的诚实边界</h2>
+<p><strong>这份文档证明的</strong>：</p>
+<ul><li>✅ 管线<strong>能跑通</strong>：从真实渲染的 11 帧 → 46 事件 → NAP v0.2 → 12 镜提示词包 → 四产物 → <strong>一个 60 秒可播放成片</strong>，总耗时 85.3 秒</li><li>✅ <strong>形态规格可落地</strong>：竖屏 1080×1920 / 30fps / 无补帧 / 内嵌字幕轨，经 ffprobe 独立复核</li><li>✅ <strong>fixture 标记是机器可读的</strong>（<code>is_fixture: true</code>），不会把编造的东西伪装成模型输出</li><li>✅ 断言机制<strong>已经存在且可执行</strong>（<code>regress.py</code> 667 行，12+ 条具名断言）</li></ul>
+<p><strong>这份文档没有证明的</strong>：</p>
+<ul><li>❌ <strong>任何 AI 生成能力</strong>（四产物正文是模板、画面是抓帧+BGM 是程序合成占位）</li><li>❌ <strong>画质可交付性</strong>（没有跑过一次真实生图/生视频）</li><li>❌ <strong>断言的降本效果</strong>（§8.1 未实测）</li><li>❌ <strong>合规链路完整</strong>（§6.2 的 7 项、§6.3 的 <code>check_wording</code> 全部未实现）</li></ul>
+<blockquote><p><strong>一句话</strong>：<strong>这版管线证明了"骨架能跑"，没有证明"肉能吃"。</strong> 骨架的价值在于——<strong>当第一批 API key 到位时，剩下的只是把 fixture provider 换成 live provider，不需要重写任何结构。</strong> 这就是它该被验收的样子。</p></blockquote>
+<hr>
+<p>*V7.0　|　2026-11-09　|　pipeline-engineer（原稿）＋ team-lead（代写，数字全部取自真实产物）*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

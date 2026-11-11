@@ -1,0 +1,218 @@
+[
+  {
+    "type": "decision_options",
+    "frame": "frame_00_choice.png",
+    "options": [
+      "开门，把人让进来",
+      "闭门，装作没听见",
+      "给半袋粮，不开门"
+    ]
+  },
+  {
+    "type": "state_change",
+    "frame": "frame_01_result.png",
+    "key": "粮",
+    "before": 8.0,
+    "after": 5.0,
+    "delta": -3.0
+  },
+  {
+    "type": "state_change",
+    "frame": "frame_01_result.png",
+    "key": "人心",
+    "before": 5.0,
+    "after": 6.0,
+    "delta": 1.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_01_result.png",
+    "pair": "韩七 · 柳娘",
+    "before": 1.0,
+    "after": -1.0,
+    "delta": -2.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_01_result.png",
+    "pair": "阿石 · 柳娘",
+    "before": 2.0,
+    "after": 3.0,
+    "delta": 1.0
+  },
+  {
+    "type": "decision_options",
+    "frame": "frame_01_result.png",
+    "options": [
+      "……"
+    ]
+  },
+  {
+    "type": "decision_options",
+    "frame": "frame_02_choice.png",
+    "options": [
+      "拆马厩",
+      "让阿石上山",
+      "烧书和旧家具"
+    ]
+  },
+  {
+    "type": "state_change",
+    "frame": "frame_03_result.png",
+    "key": "柴",
+    "before": 7.0,
+    "after": 11.0,
+    "delta": 4.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_03_result.png",
+    "pair": "韩七 · 柳娘",
+    "before": -1.0,
+    "after": -2.0,
+    "delta": -1.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_03_result.png",
+    "pair": "阿石 · 韩七",
+    "before": 0.0,
+    "after": -2.0,
+    "delta": -2.0
+  },
+  {
+    "type": "decision_options",
+    "frame": "frame_03_result.png",
+    "options": [
+      "……"
+    ]
+  },
+  {
+    "type": "decision_options",
+    "frame": "frame_04_choice.png",
+    "options": [
+      "让韩七出去",
+      "全员守夜，不出去",
+      "弃外栏，缩进内院"
+    ]
+  },
+  {
+    "type": "state_change",
+    "frame": "frame_05_result.png",
+    "key": "人心",
+    "before": 6.0,
+    "after": 8.0,
+    "delta": 2.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_05_result.png",
+    "pair": "韩七 · 柳娘",
+    "before": -2.0,
+    "after": -1.0,
+    "delta": 1.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_05_result.png",
+    "pair": "阿石 · 韩七",
+    "before": -2.0,
+    "after": 0.0,
+    "delta": 2.0
+  },
+  {
+    "type": "decision_options",
+    "frame": "frame_05_result.png",
+    "options": [
+      "……"
+    ]
+  },
+  {
+    "type": "decision_options",
+    "frame": "frame_06_choice.png",
+    "options": [
+      "用掉最后一副药",
+      "硬熬，看他自己",
+      "用韩七的偏方"
+    ]
+  },
+  {
+    "type": "state_change",
+    "frame": "frame_07_result.png",
+    "key": "药",
+    "before": 3.0,
+    "after": 0.0,
+    "delta": -3.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_07_result.png",
+    "pair": "韩七 · 柳娘",
+    "before": -1.0,
+    "after": -2.0,
+    "delta": -1.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_07_result.png",
+    "pair": "阿石 · 柳娘",
+    "before": 3.0,
+    "after": 5.0,
+    "delta": 2.0
+  },
+  {
+    "type": "decision_options",
+    "frame": "frame_07_result.png",
+    "options": [
+      "……"
+    ]
+  },
+  {
+    "type": "decision_options",
+    "frame": "frame_08_choice.png",
+    "options": [
+      "把余粮全煮了",
+      "保住麦种，饿一夜",
+      "自己走，把粮留下"
+    ]
+  },
+  {
+    "type": "state_change",
+    "frame": "frame_09_result.png",
+    "key": "粮",
+    "before": 5.0,
+    "after": 2.0,
+    "delta": -3.0
+  },
+  {
+    "type": "state_change",
+    "frame": "frame_09_result.png",
+    "key": "人心",
+    "before": 8.0,
+    "after": 11.0,
+    "delta": 3.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_09_result.png",
+    "pair": "韩七 · 柳娘",
+    "before": -2.0,
+    "after": -1.0,
+    "delta": 1.0
+  },
+  {
+    "type": "relation_change",
+    "frame": "frame_09_result.png",
+    "pair": "阿石 · 韩七",
+    "before": 0.0,
+    "after": 1.0,
+    "delta": 1.0
+  },
+  {
+    "type": "decision_options",
+    "frame": "frame_09_result.png",
+    "options": [
+      "……"
+    ]
+  }
+]

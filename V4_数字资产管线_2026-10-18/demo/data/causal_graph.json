@@ -1,0 +1,216 @@
+{
+  "issues": [],
+  "edges": [
+    {
+      "from": "demo#002",
+      "to": "demo#003",
+      "rel": "causes",
+      "node": "d1_knock"
+    },
+    {
+      "from": "demo#002",
+      "to": "demo#004",
+      "rel": "causes",
+      "node": "d1_knock"
+    },
+    {
+      "from": "demo#002",
+      "to": "demo#005",
+      "rel": "causes",
+      "node": "d1_knock"
+    },
+    {
+      "from": "demo#002",
+      "to": "demo#006",
+      "rel": "causes",
+      "node": "d1_knock"
+    },
+    {
+      "from": "demo#002",
+      "to": "demo#007",
+      "rel": "results_in",
+      "node": "d1_knock"
+    },
+    {
+      "from": "demo#010",
+      "to": "demo#011",
+      "rel": "causes",
+      "node": "d2_wood"
+    },
+    {
+      "from": "demo#010",
+      "to": "demo#012",
+      "rel": "causes",
+      "node": "d2_wood"
+    },
+    {
+      "from": "demo#010",
+      "to": "demo#013",
+      "rel": "causes",
+      "node": "d2_wood"
+    },
+    {
+      "from": "demo#010",
+      "to": "demo#014",
+      "rel": "results_in",
+      "node": "d2_wood"
+    },
+    {
+      "from": "demo#010",
+      "to": "demo#017",
+      "rel": "costs",
+      "node": "d2_wood"
+    },
+    {
+      "from": "demo#019",
+      "to": "demo#020",
+      "rel": "causes",
+      "node": "d3_wolves"
+    },
+    {
+      "from": "demo#019",
+      "to": "demo#021",
+      "rel": "causes",
+      "node": "d3_wolves"
+    },
+    {
+      "from": "demo#019",
+      "to": "demo#022",
+      "rel": "causes",
+      "node": "d3_wolves"
+    },
+    {
+      "from": "demo#019",
+      "to": "demo#023",
+      "rel": "results_in",
+      "node": "d3_wolves"
+    },
+    {
+      "from": "demo#019",
+      "to": "demo#026",
+      "rel": "costs",
+      "node": "d3_wolves"
+    },
+    {
+      "from": "demo#028",
+      "to": "demo#029",
+      "rel": "causes",
+      "node": "d4_fever"
+    },
+    {
+      "from": "demo#028",
+      "to": "demo#030",
+      "rel": "causes",
+      "node": "d4_fever"
+    },
+    {
+      "from": "demo#028",
+      "to": "demo#031",
+      "rel": "causes",
+      "node": "d4_fever"
+    },
+    {
+      "from": "demo#028",
+      "to": "demo#032",
+      "rel": "results_in",
+      "node": "d4_fever"
+    },
+    {
+      "from": "demo#028",
+      "to": "demo#034",
+      "rel": "costs",
+      "node": "d4_fever"
+    },
+    {
+      "from": "demo#036",
+      "to": "demo#037",
+      "rel": "causes",
+      "node": "d5_last"
+    },
+    {
+      "from": "demo#036",
+      "to": "demo#038",
+      "rel": "causes",
+      "node": "d5_last"
+    },
+    {
+      "from": "demo#036",
+      "to": "demo#039",
+      "rel": "causes",
+      "node": "d5_last"
+    },
+    {
+      "from": "demo#036",
+      "to": "demo#040",
+      "rel": "causes",
+      "node": "d5_last"
+    },
+    {
+      "from": "demo#036",
+      "to": "demo#041",
+      "rel": "causes",
+      "node": "d5_last"
+    },
+    {
+      "from": "demo#036",
+      "to": "demo#042",
+      "rel": "results_in",
+      "node": "d5_last"
+    },
+    {
+      "from": "demo#017",
+      "to": "demo#019",
+      "rel": "constrains",
+      "node": "d3_wolves"
+    },
+    {
+      "from": "demo#026",
+      "to": "demo#028",
+      "rel": "constrains",
+      "node": "d4_fever"
+    },
+    {
+      "from": "demo#034",
+      "to": "demo#036",
+      "rel": "constrains",
+      "node": "d5_last"
+    }
+  ],
+  "turning_points": [
+    {
+      "eid": "demo#005",
+      "node": "d1_knock",
+      "why": "关系翻转：韩七↔柳娘 -2（1→-1，关系翻转）"
+    },
+    {
+      "eid": "demo#013",
+      "node": "d2_wood",
+      "why": "关系翻转：阿石↔韩七 -2（0→-2，关系翻转）"
+    },
+    {
+      "eid": "demo#021",
+      "node": "d3_wolves",
+      "why": "关系翻转：阿石↔韩七 +2（-2→0，关系翻转）"
+    },
+    {
+      "eid": "demo#040",
+      "node": "d5_last",
+      "why": "关系翻转：阿石↔韩七 +1（0→1，关系翻转）"
+    },
+    {
+      "eid": "demo#019",
+      "node": "d3_wolves",
+      "why": "前一夜的不可逆代价成为这一夜的既定处境（马厩被拆，老马当夜冻死）"
+    },
+    {
+      "eid": "demo#028",
+      "node": "d4_fever",
+      "why": "前一夜的不可逆代价成为这一夜的既定处境（韩七右手筋被咬断，此后不能再拉弓）"
+    },
+    {
+      "eid": "demo#036",
+      "node": "d5_last",
+      "why": "前一夜的不可逆代价成为这一夜的既定处境（药箱从此是空的）"
+    }
+  ]
+}

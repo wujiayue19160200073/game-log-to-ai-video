@@ -1,0 +1,25 @@
+<Slide style={{
+  width: 1280, height: 720, padding: 60,
+  background: '#F7F4EC',
+  fontFamily: 'Microsoft YaHei, Helvetica, Arial, sans-serif',
+  display: 'flex', flexDirection: 'column', position: 'relative',
+}}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#B33A2B' }} />
+  <Box style={{ flexDirection: 'row', height: 600, gap: 48, alignItems: 'center' }}>
+    <Box style={{ flex: 1.3, flexDirection: 'column', gap: 32 }}>
+      <Text style={{ fontSize: 16, color: '#A8843C', letterSpacing: 3 }}>SHIGUAN　/　END</Text>
+      <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.45 }}>不替你编故事，<br />只保证每一句都有出处。</Text>
+      <Box style={{ width: 96, height: 4, background: '#B33A2B', borderRadius: 8 }} />
+      <Text style={{ fontSize: 24, color: '#6B665C' }}>史官　·　把一段游玩，写成可交付的数字资产</Text>
+    </Box>
+    <Box style={{ width: 1, height: 360, background: '#DCD5C4' }} />
+    <Box style={{ flex: 0.7, flexDirection: 'column', gap: 20 }}>
+      <Text style={{ fontSize: 64, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.2 }}>Q / A</Text>
+      <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>现场可双击演示：离线链路、四路提示词包、60 秒成片。不联网、不调模型、不截屏。</Text>
+      <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 20, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#B33A2B' }}>以下信息待本人填写</Text>
+        <Text style={{ fontSize: 18, color: '#1C1B19', lineHeight: 1.6 }}>团队名称：【待填】<br />负责人：【待填】<br />联系电话：【待填】<br />参赛赛道：【待确认】</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

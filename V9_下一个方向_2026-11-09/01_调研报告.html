@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V9 调研报告</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>V9 调研报告</h1><div class="meta">四组交叉验证 · 2026-11-09</div></div></header>
+<div class="wrap">
+<blockquote><p>日期：2026-11-09　｜　调研窗口：2025-01 至 2026-11 四组分工：技术产能 / 需求付费 / 个人可及性 / 监管平台</p></blockquote>
+<hr>
+<h2>0. 方法与证据规则</h2>
+<h3>0.1 四组的提问方式</h3>
+<div class="tw"><table><thead><tr><th>组</th><th>问的问题</th><th>为什么这样问</th></tr></thead><tbody><tr><td>技术产能</td><td>哪些能力已白菜价？</td><td>判断"靠这个能力赚钱"的死亡区</td></tr><tr><td>需求付费</td><td>谁在真掏钱、掏多少？</td><td>区分"愿意付"与"已经付"</td></tr><tr><td>个人可及性</td><td>一个人 10–20 h/周能做到什么？</td><td>用概率基线压住乐观</td></tr><tr><td>监管平台</td><td>12 个月内不会变的硬边界在哪？</td><td>排除"做了就违法"的选项</td></tr></tbody></table></div>
+<h3>0.2 证据级别</h3>
+<div class="tw"><table><thead><tr><th>标记</th><th>含义</th></tr></thead><tbody><tr><td><code>[事实·官方]</code></td><td>政府/平台/标准原文、官方定价页、财报</td></tr><tr><td><code>[事实·第三方]</code></td><td>媒体、研究报告、服务商报价页（<strong>可能含营销成分</strong>）</td></tr><tr><td><code><span class="tag t-purple">推断</span></code></td><td>由事实推导，未经直接验证</td></tr><tr><td><code><span class="tag t-amber">待验证</span></code></td><td>单一来源、n=1、或口径不明</td></tr><tr><td><code><span class="tag t-red">未知</span></code></td><td>检索后仍无可靠数据，<strong>不填空</strong></td></tr></tbody></table></div>
+<h3>0.3 两条自我约束</h3>
+<ol><li><strong>官方域名优先</strong>。政策只采信 gov.cn / cac.gov.cn / 平台官方规则页；律所与媒体解读仅作 <code>[事实·第三方]</code>，不得当法条引用。</li><li><strong>n=1 不作结论依据</strong>。所有"某人月入 X 万"的案例，一律标 <code><span class="tag t-amber">待验证</span></code> 并注明幸存者偏差。</li></ol>
+<hr>
+<h2>1. 监管与平台：五条硬红线</h2>
+<blockquote><p>这一组的意义不是"告诉你别做什么"，而是<strong>把"看起来能做"的选项提前排掉</strong>，避免投入后再推倒。</p></blockquote>
+<h3>1.1 硬红线（做了会被罚/被封，12 个月内不会松）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>规则</th><th>条文/来源</th><th>对个人的实际含义</th></tr></thead><tbody><tr><td>1</td><td><strong>个人不得在境内面向公众"提供"生成式 AI 服务</strong></td><td>《生成式人工智能服务管理暂行办法》第 22 条：提供者含个人；须备案＋安全评估 <code>[事实·官方：cac.gov.cn]</code></td><td>不能自己上线一个公众可用的 AI 生成产品。<strong>但受托为单一企业加工内容不落入此定义</strong> <code>[推断，须法务确认]</code></td></tr><tr><td>2</td><td><strong>拟人化互动服务另有门槛</strong></td><td>五部门令第 21 号，2026-07-15 施行；安全评估报省级网信办 <code>[事实·官方：gov.cn]</code></td><td>V8 的陪伴产品形态，个人主体扛不住运营与备案成本 → 本版降级为能力储备</td></tr><tr><td>3</td><td><strong>AI 生成内容必须标识</strong></td><td>《标识办法》＋GB 45438-2025 <code>[事实·官方]</code></td><td>境内发布不标识<strong>已无合法路径</strong>；V7 的"标识齐全"是准入而非加分</td></tr><tr><td>4</td><td><strong>微短剧把个人排除在制作经营主体外</strong></td><td>须持《广播电视节目制作经营许可证》<code>[事实·官方]</code></td><td>个人做 AI 短剧去发行 = 主体资格缺失，不是"补个证"的问题</td></tr><tr><td>5</td><td><strong>采集第三方游戏数据/画面</strong></td><td>V1 已确立（腾讯 7.3(4)、800 万判赔）<code>[事实·司法]</code></td><td>本版不重复论证，继续作为前提</td></tr></tbody></table></div>
+<p><strong>结论</strong>：路径 A（做内容卖流量）与"自建 AI 产品"两条路，在境内对个人主体<strong>同时被法规排除</strong>。这不是保守，是主体资格问题。</p>
+<h3>1.2 软约束（可申请、可规避、需成本）</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>事实</th><th>级别</th></tr></thead><tbody><tr><td>《信息网络传播视听节目许可证》</td><td>适用于平台向公众提供视听节目；<strong>做账号、接单不需要</strong></td><td>事实·官方</td></tr><tr><td>《网络文化经营许可证》</td><td><strong>知识付费、网课不需要</strong></td><td>事实·官方</td></tr><tr><td>《广播电视节目制作经营许可证》</td><td><strong>个人无申请资格</strong>（须机构）</td><td>事实·官方</td></tr><tr><td>增值税</td><td>小规模纳税人月销售额 <strong>10 万元以下免征</strong></td><td>事实·官方</td></tr><tr><td>个人所得税</td><td>个体户年应纳税所得额 ≤200 万元部分<strong>减半征收</strong></td><td>事实·官方</td></tr></tbody></table></div>
+<p><strong>含义</strong>：在月流水 10 万以下，<strong>合规成本接近于零</strong>。这条对兼职者极其有利——不必为了"正规"提前注册公司。</p>
+<h3>1.3 GEO 市场的口径警示（一个反面教材）</h3>
+<p>GEO（生成式引擎优化）是 2026 年最热的新服务品类。它的规模数据是这样的：</p>
+<div class="tw"><table><thead><tr><th>来源</th><th>2026 年规模口径</th></tr></thead><tbody><tr><td>中国信通院（转述）</td><td>286 亿元，增速 125%</td></tr><tr><td>爱分析</td><td>48 亿元</td></tr><tr><td>希鸥网研究院</td><td>30–48 亿元</td></tr><tr><td>易观分析</td><td>21 亿元</td></tr><tr><td>同花顺《实战白皮书》</td><td>21 亿元</td></tr></tbody></table></div>
+<p><strong>同一行业、同一年份，最大值与最小值相差 13.6 倍</strong> <code>[事实·第三方，多来源对比]</code>。</p>
+<p>更关键的是机制研究给的结论 <code>[事实·第三方：希鸥网研究院]</code>：</p>
+<ul><li>行业最推荐的实践，<strong>跨站点比较时全部显著为正，限定在同一网站内则全部不显著</strong>（辛普森悖论）；</li><li>页面属性只能解释站内引用差异的 <strong>2.8%</strong>，引擎自身检索解释 32%；</li><li>第三方网站获得全部引用的 <strong>75.0%</strong>，品牌自有网站仅 <strong>11.1%</strong>。</li></ul>
+<p><strong>这条数据的用法</strong>：它证明了"需求真实"（68% 大中型企业已把 GEO 纳入预算），同时证明了"效果不可控"。所以本版的选择是——<strong>卖可验证的工程，不卖结果承诺</strong>。</p>
+<hr>
+<h2>2. 个人可及性：最硬的一节</h2>
+<blockquote><p>这一节的数据最不讨喜，但它决定了整份规划的节奏。</p></blockquote>
+<h3>2.1 收入分布：幂律，不是正态</h3>
+<div class="tw"><table><thead><tr><th>指标</th><th>数值</th><th>级别</th></tr></thead><tbody><tr><td>独立开发者达到 $1k MRR 的比例</td><td>约 18%</td><td>事实·第三方，口径待核</td></tr><tr><td>达到所需时间（中位）</td><td>12–18 个月</td><td>事实·第三方</td></tr><tr><td><strong>12 个月内月净收入 ≥1 万元的概率</strong></td><td><strong>≤10%</strong></td><td>推断（基于上述分布）</td></tr><tr><td>首个月收入达 1 万元的样本</td><td>极少，且多为已有受众或团队</td><td>待验证</td></tr><tr><td>一人公司月收入 &lt;7000 元的比例</td><td>52.7%</td><td>事实·第三方，样本口径待核</td></tr><tr><td>独立开发者第一年未实现稳定收入</td><td>约 42%</td><td>事实·第三方，口径待核</td></tr><tr><td>兼职者把"找不到时间"列为首要障碍</td><td>28%</td><td>事实·第三方</td></tr></tbody></table></div>
+<blockquote><p><strong>口径警告（必须一起读）</strong>：闲鱼那个"月均成交额 897 元"是 <strong>GMV 均值</strong>，不是净收入、不是中位数，且分母包含大量业余卖家。<strong>中位数应显著低于 897 元</strong>。</p>
+<p>另外，<strong>不要试图用"客单价 ÷ 订单数"去反推卖家数，再用卖家数反除出客单价</strong>——这两者互为镜像，官方两个数都没披露，反推必然得到自己假设的那个值，属于循环论证。本版不出现任何"闲鱼客单价 = X 元"的具体数字。</p>
+<p><strong>支撑"闲鱼是低客单市场"只用官方独立事实</strong>：官方原话是"从单价数元的提示词模板到价值数万元的技术部署"；而<strong>AI 部署与技术服务仅占订单 0.6%</strong>，技能接单 45.1% + 教程课程 8.1% + 模板工作流 6.6% = <strong>59.8% 集中在低价段</strong> <code>[事实·平台官方]</code>。</p>
+<p><strong>含义</strong>：12 个月做到月入过万，是<strong>跑赢 90% 以上的人</strong>，不是"努力就能到"。任何把它当基准线的规划，第 6 个月就会崩。</p></blockquote>
+<h3>2.2 时间预算：10 小时/周只够"验证"，不够"交付"</h3>
+<div class="tw"><table><thead><tr><th>每周投入</th><th>实际能做到</th><th>级别</th></tr></thead><tbody><tr><td>10 h</td><td>只够做需求验证与少量产出，<strong>不足以同时交付＋获客</strong></td><td>推断</td></tr><tr><td>15 h</td><td>可以交付 1 个稳定客户</td><td>推断</td></tr><tr><td>20 h</td><td>交付 1 个 + 并行获客</td><td>推断</td></tr></tbody></table></div>
+<p><strong>单客交付工时</strong>：服务类项目 20–40 小时/单 → 每周 15–20 h 时，<strong>每月只能接 1–2 单</strong>。 <strong>推论</strong>：单价必须 ≥5000 元，否则单位时间收益低于最低工资。这条推论直接决定了本版的定价下限。</p>
+<h3>2.3 AI 提效被显著高估（本版最重要的一条反直觉证据）</h3>
+<div class="tw"><table><thead><tr><th>场景</th><th>实测提效</th><th>来源</th><th>时效</th></tr></thead><tbody><tr><td>客服</td><td><strong>+14%</strong></td><td>第三方实验</td><td>2025</td></tr><tr><td>GitHub Copilot（结构化任务）</td><td><strong>+55%</strong></td><td>官方/学术实验</td><td>2023–2024</td></tr><tr><td><strong>资深开发者用 AI 做自己熟悉的仓库</strong></td><td><strong>−19%（变慢）</strong></td><td>METR 随机对照实验</td><td>2025</td></tr><tr><td>写作岗位需求</td><td><strong>−30%~−32%</strong></td><td>帝国理工 + HBS，170 万条岗位</td><td>⚠️ 2021.7–2023.7，<strong>第一波冲击，不能代表 2026</strong></td></tr><tr><td>编程岗位需求</td><td><strong>−20%~−21%</strong></td><td>同上</td><td>⚠️ 同上</td></tr><tr><td><strong>合同数 / 人力资本信号权重</strong></td><td><strong>−7.0% / −7.8%</strong></td><td>Siddiq &amp; Zhang，UCLA Anderson 2026-03，49,610 人 / 226 万合同</td><td>✅ 2026 现状</td></tr></tbody></table></div>
+<blockquote><p><strong>一个必须显式记录的修正</strong>：本版初稿把「写作 −30%、编程 −21%」当成 2026 年的现状引用，这是<strong>错的</strong>。那组数据覆盖 2021.7–2023.7，属于 ChatGPT 刚发布的第一波冲击。2026 年的直接证据是 Siddiq &amp; Zhang 的合同级研究：合同数 −7.0%、人力资本信号权重 −7.8%——<strong>冲击没有反转，但幅度远小于第一波的岗位统计</strong>。</p>
+<p><strong>含义</strong>：AI 对"新手做陌生任务"提效最大，对"专家做熟悉任务"甚至负提效。所以<strong>不要把规划建立在"AI 让我产能翻 5 倍"上</strong>——那是宣传语，不是实测。</p></blockquote>
+<p>真实的杠杆不在"做得更快"，在"<strong>做别人做不了的那一段</strong>"。</p>
+<h3>2.4 失败原因排序</h3>
+<div class="tw"><table><thead><tr><th>原因</th><th>占比</th><th>级别</th></tr></thead><tbody><tr><td>资金耗尽</td><td>70%</td><td>事实·第三方（CB Insights 类统计）</td></tr><tr><td>没有市场需求（PMF 不足）</td><td>43%</td><td>同上</td></tr><tr><td>团队/能力不匹配</td><td>23%</td><td>同上</td></tr></tbody></table></div>
+<p><strong>注意</strong>：本约束下"资金耗尽"不适用（投入本来就小），所以<strong>主要死因会变成"没有需求"</strong>——这正好对应 P0 阶段的证据采集。</p>
+<hr>
+<h2>3. 需求与付费：谁在真掏钱</h2>
+<blockquote><p>汇率假设：1 USD = 7.1 CNY（仅用于换算）。</p></blockquote>
+<h3>3.1 有真实付费的方向</h3>
+<div class="tw"><table><thead><tr><th>方向</th><th>实付客单价</th><th>级别</th></tr></thead><tbody><tr><td>海外 AI 视频剪辑/生成</td><td>$35–85/时（248–604 元）；单条 $50–500</td><td>事实·官方（upwork 报告）+ 第三方</td></tr><tr><td>海外 n8n/Make 自动化集成</td><td>项目 $500–5000；月维护 $100–500</td><td>事实·第三方（多份定价指南口径一致）</td></tr><tr><td>海外 RAG/定制 Agent</td><td>$2000–2 万（1.4 万–14.2 万元）</td><td>事实·第三方</td></tr><tr><td>国内短视频代运营</td><td>3000–8000 元/月（基础）；8000–2 万/月（主流）</td><td>事实·第三方（多家报价页）</td></tr><tr><td>国内独立站/外贸 SEO</td><td>3000–8000 元/月（基础）；1.4–2.9 万（深水区）</td><td>事实·第三方</td></tr><tr><td><strong>国内中小企业 AI 落地（客服/知识库）</strong></td><td><strong>8000–12000（轻量）/15000–22000（标准）/25000–30000（集成）</strong>；交付 3–15 个工作日；年维护 15–20%</td><td>事实·第三方（服务商公开价目表，含营销成分）</td></tr><tr><td>智能客服 SaaS</td><td>2999 / 8999 / 19999 元/月</td><td>事实·第三方</td></tr><tr><td>政府/国企 AI 项目</td><td>59.5 万 / 93.98 万 / 300 万 / 386.66 万 / 767 万</td><td>事实·官方（政府采购网）</td></tr></tbody></table></div>
+<p><strong>最关键的结构性事实</strong>：</p>
+<blockquote><p><strong>≥50 万元的项目，全部由集成商（讯飞智元、中软国际等）中标，个人承接概率≈0。</strong> <strong>个人能触达的是 ≤3 万元的"部门级小单"，决策人是老板本人，不走招标流程。</strong> <code>[事实·第三方，基于采购公告样本]</code></p></blockquote>
+<p>这一条比任何"市场多大"的数字都有用——它直接告诉你在哪一层竞争。</p>
+<h3>3.2 正在萎缩的方向</h3>
+<div class="tw"><table><thead><tr><th>方向</th><th>变化</th><th>级别</th></tr></thead><tbody><tr><td>通用文案/SEO 文章/翻译</td><td>Upwork 写作单量 <strong>−30%~−32%</strong></td><td>事实·第三方（帝国理工+HBS，170 万条岗位）</td></tr><tr><td>基础编程/落地页</td><td><strong>−20%~−21%</strong></td><td>同上</td></tr><tr><td>平面设计/logo/插画</td><td>需求 <strong>−13%</strong>；插画 500 元/张 → 几十元</td><td>事实·第三方 / 待验证</td></tr><tr><td>提示词模板/低价教程</td><td>9.9–99 元，复购≈0</td><td>事实·官方（闲鱼数据）</td></tr><tr><td>AI 批量做号/搬运</td><td>抖音处置违规 AI 内容 4.2 万条；小红书拦截 302 万异常账号</td><td>事实·第三方（平台处置数据）</td></tr></tbody></table></div>
+<h3>3.3 平台分成真相：实测口径 ≠ 宣传口径</h3>
+<div class="tw"><table><thead><tr><th>平台</th><th>千次播放实际收益</th><th>门槛</th></tr></thead><tbody><tr><td>抖音中视频</td><td><strong>0.3–3 元</strong>（官方口径 1–10 元）</td><td>1000 粉 + 累计 1.7 万播放</td></tr><tr><td>B 站创作激励</td><td><strong>1–5 元</strong></td><td>1000 粉 + 10 万播放</td></tr><tr><td>视频号</td><td><strong>0.3–0.5 元</strong>（另有 CPM 5–10 元说法，<strong>冲突 10 倍以上</strong> <code><span class="tag t-amber">待验证</span></code>）</td><td>100 关注 + 10 条原创</td></tr><tr><td>公众号流量主</td><td><strong>8–20 元/千次阅读</strong>（全平台最高，仅图文）</td><td>500 粉</td></tr><tr><td>小红书</td><td><strong>0</strong>（无播放分成），靠商单：千粉 200–500 元/篇</td><td>1000 粉</td></tr><tr><td>YouTube</td><td>英文 RPM $2–8；中文 $1–3</td><td>1000 订阅 + 4000 小时</td></tr></tbody></table></div>
+<p><strong>算术</strong>：视频类千次播放 ≤5 元 → 月入 3000 元需 <strong>60 万至 1000 万次播放/月</strong>。</p>
+<p><strong>结论</strong>：每周 10–20 小时的兼职，无法稳定产出这个量级。<strong>分成是给已跑出来的内容发奖金，不是给新入场者发工资。</strong></p>
+<h3>3.4 单人可承接的最小订单（MOQ）</h3>
+<div class="tw"><table><thead><tr><th>层级</th><th>金额</th><th>说明</th></tr></thead><tbody><tr><td>地板价</td><td>5–50 元</td><td>提示词模板、AI 写真。真实存在但不构成生意（闲鱼卖家月均 897 元）</td></tr><tr><td>有毛利的最小单</td><td>200–500 元</td><td>一条剪辑 / 一套 PPT。扣沟通成本后时薪 50–150 元</td></tr><tr><td>月度合约地板</td><td>3000 元/月</td><td>低于此基本是套模板流水线，留存差</td></tr><tr><td>海外项目地板</td><td>$500（≈3550 元）一次性 + $100/月维护</td><td>n8n 类简单 chatbot 市场底价</td></tr><tr><td>企业级起点</td><td>$2000–5000（1.4–3.6 万元）</td><td>带 RAG 的复杂 chatbot</td></tr><tr><td><strong>买家侧锚点</strong></td><td><strong>Fiverr 单买家年支出 $330（≈2343 元）</strong></td><td>一个客户一年只愿掏 2000 多元</td></tr></tbody></table></div>
+<blockquote><p><strong>这条锚点很重要</strong>：它说明 B 端小额客户的年预算就是两三千元级别。所以 <strong>5000 元以上的单，必须是一次性项目制，不能指望做成低价订阅</strong>。想做成订阅，客单价必须落到 3000 元/月以上——那是另一个客户层级（中小企业主，不是个人买家）。</p></blockquote>
+<p><strong>把它换算成"接单平台能挣多少"</strong>（这一步比锚点本身更有说服力）：</p>
+<div class="tw"><table><thead><tr><th>步骤</th><th>数值</th></tr></thead><tbody><tr><td>Fiverr 单买家年支出（含平台服务费）</td><td>$330</td></tr><tr><td>扣除卖方佣金 20% + 提现费 ≈ 27.6% 后，卖方实得</td><td>≈ $239/年 ≈ <strong>$19.9/月（¥141）</strong></td></tr><tr><td>要月入 $1000（¥7100）</td><td>需 <strong>约 50 个"平均买家"同时在线</strong></td></tr></tbody></table></div>
+<p><code>[事实·官方：Fiverr 2025 年报 AOV $330；费率 20%+2%]</code> <code>[推断：净额与买家数换算]</code></p>
+<p><strong>结论</strong>：靠 Fiverr/Upwork 这类撮合平台，把"平均值买家"凑到 50 个才能月入 7000——而 50 个持续复购的买家，对兼职者是一个不现实的运营量。<strong>这条路径不是"难"，是算术上不划算。</strong></p>
+<hr>
+<h2>4. 技术产能：什么在贬值，什么还在升值</h2>
+<h3>4.0 先把「AI 提效倍数」校正掉（否则后面全错）</h3>
+<p>这一版<strong>不采用任何「10 倍提效」的表述</strong>，也不采用任何二手转述的精确百分比（如"+441% 评审时间"）。按场景拆开后，只给两档区间：</p>
+<div class="tw"><table><thead><tr><th>场景</th><th>真实倍数</th><th>依据</th></tr></thead><tbody><tr><td>单点、自包含任务</td><td><strong>1.2–1.5×</strong></td><td>Copilot 受控实验 +55% 为上限（n=95，任务自包含）</td></tr><tr><td><strong>有内部评审关口的交付</strong>（代码、企业项目）</td><td><strong>全流程 1.0–1.2×</strong></td><td>DORA 官方<strong>只给方向</strong>：90% 从业者使用 AI、80%+ 自报提效、30% 对 AI 代码信任不足，且「吞吐与交付不稳定性同时上升」<code>[事实·第三方·官方方向]</code></td></tr><tr><td><strong>无内部评审、单一交付物的内容生产</strong>（短视频、图文）</td><td><strong>1.2–1.5×</strong>，上限由<strong>客户验收与改稿次数</strong>决定</td><td>同上</td></tr><tr><td>资深 / 遗留系统 / 需人工审核</td><td><strong>≈1.0×（甚至更慢）</strong></td><td>METR 2025 RCT（n=16、246 个真实任务）：用 AI 后<strong>慢 19%</strong>，但<strong>主观觉得快了 20%</strong></td></tr><tr><td>客服类真实业务</td><td><strong>+14%</strong>（新手 +34%，资深 ≈0）</td><td>Brynjolfsson/Li/Raymond, QJE 2025, <strong>n=5,179</strong></td></tr></tbody></table></div>
+<p><strong>任何 2× 以上的说法都需要单独举证。本版不给。</strong></p>
+<p><strong>一手锚点（github.blog / Octoverse 2026）</strong> <code>[事实·第三方·一手]</code>：</p>
+<ul><li>2026 年 9 月，GitHub 上 <strong>40% 的 PR 由 Agent 起草</strong>（3 月为 17%），单月 1.1 亿个；</li><li>Agent 参与的 PR <strong>90% 在两周内合并</strong>，无 Agent 参与为 86%；87% 的 Agent PR 跨多个文件；</li><li>Copilot 月活中 55% 使用 Agent 功能（去年 35%），云 Agent 同比 +230%。</li></ul>
+<blockquote><p><strong>这组数据的正确读法</strong>：合并动作已经不是瓶颈（90% vs 86%，差距只有 4 个点）。<strong>瓶颈在评审注意力与责任归属</strong>——这正好接上本版的核心判断：稀缺的是分发与信任，不是生成。</p></blockquote>
+<p><strong>一句话结论（可直接引用）</strong>：</p>
+<blockquote><p><strong>AI 没有放宽时间约束，只是把瓶颈从「生产」移到「验收」。</strong> 增益滞留在在制品与评审队列里，没有转成可交付吞吐——而滞留要靠改流程或加编制回收，<strong>单人回收不了</strong>。 所以单人产能的上限，由<strong>可验收交付数</strong>决定，而不是生成速度。</p></blockquote>
+<p><strong>两个 METR 数字不能混用</strong>：<code>12–17 小时</code>是 <strong>Time Horizon</strong>（Agent 能自主跑多长），<code>2.3 小时</code>是 80% 可靠性对应的时长——<strong>都是"能跑多久"，不是"跑得多快"</strong>。本版只把它们当"可靠性边界"用，不当提效证据。</p>
+<h3>4.1 已商品化（价格已无溢价空间）</h3>
+<div class="tw"><table><thead><tr><th>能力</th><th>2026-11 单价</th><th>降幅</th><th>级别</th></tr></thead><tbody><tr><td>视频 720p/1080p 无声</td><td>Kling 3.0 <strong>$0.09/s</strong>；WAN 3.0 720p $0.10/s；Gen-4.5 $0.12/s</td><td>Veo 3.1 $0.40/s → Omni Flash $0.07/s，约 <strong>5.7×</strong></td><td>事实·官方（dev.runway.com/pricing、klingai.com）</td></tr><tr><td>视频 4K</td><td>Kling 3.0 <strong>$0.43/s</strong></td><td>—</td><td>事实·官方</td></tr><tr><td>30 秒带音成片</td><td>Kling 4.0 一次生成，Pro $0.157/s ⇒ <strong>$4.7/条</strong>；Flash ⇒ $2.8</td><td>—</td><td>事实·官方＋第三方</td></tr><tr><td>图像 1K / 4K</td><td>$0.02–$0.07 / $0.16</td><td>对比 2025 年 $0.17/张，低端约 <strong>8×</strong></td><td>事实·官方</td></tr><tr><td>TTS</td><td>ElevenLabs v4 Turbo 促销 ≈<strong>$0.01/分钟</strong></td><td>同厂 v3→v4 约 2.5–9×</td><td>事实·第三方</td></tr><tr><td>音乐</td><td>Suno Pro ≈<strong>$0.02/首</strong></td><td>低于人工配乐两个数量级</td><td>事实·第三方</td></tr><tr><td>文本（够用档）</td><td>GPT-6 Luna / Haiku 5.5 <strong>$0.10/$0.50</strong> 每百万 token</td><td>GPT-4 时代 $30/$60 → 输入 <strong>300×</strong></td><td>事实·官方（openai.com/api/pricing）</td></tr></tbody></table></div>
+<p><strong>同时</strong>：免费额度已足以淹没低端需求——Kling 免费 66 credits/天、即梦实测免费上限 5 条/天、Suno 50 credits/天 <code>[事实·官方/第三方]</code>。</p>
+<blockquote><p><strong>含义</strong>：任何"我帮你生成 X"的服务，客户自己也能免费做。定价权归零。</p></blockquote>
+<h3>4.2 仍稀缺（溢价可维持 12–24 个月）</h3>
+<p>这一节是本版结论的地基，请逐条读：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>稀缺项</th><th>硬数据</th><th>级别</th></tr></thead><tbody><tr><td>1</td><td><strong>可交付的长任务</strong></td><td>METR 口径：50% 可靠时长已达 12–17 小时，但 <strong>80% 可靠时长中位数仅为前者的 18.9%，约 2.3 小时</strong>。超过 3 小时的无人值守交付仍需人兜底</td><td>事实·第三方</td></tr><tr><td>2</td><td><strong>验证与责任</strong></td><td>Stack Overflow 2026（<strong>n=30,903</strong>）：66% 使用编码助手/Agent，但 <strong>48% 只在"能轻易验证"时才信任 AI</strong>，仅 <strong>16%</strong> 愿把非关键决策托付出去；<strong>73%</strong> 的 Agent 用户仍需人工在环</td><td>事实·官方</td></tr><tr><td>3</td><td><strong>跨镜头一致性与成片</strong></td><td>单次生成上限 15–30 秒；给 15 个参考素材仍做不到 3 分钟连贯叙事</td><td>事实·官方</td></tr><tr><td>4</td><td><strong>治理与合规</strong></td><td>欧盟 AI Act 第 50 条标识义务、平台 AI 标注、数据驻留</td><td>事实·第三方</td></tr><tr><td>5</td><td><strong>算力本身</strong></td><td>硬件在<strong>涨价</strong>（见 4.3）</td><td>事实·第三方</td></tr></tbody></table></div>
+<blockquote><p><strong>第 1 条与第 2 条合起来，就是本版主定位的全部依据</strong>：</p>
+<p>AI 的可靠边界在 <strong>2.3 小时</strong>，而 <strong>84% 的人（100−16）不愿意把"不用自己核对"的活交出去</strong>。</p>
+<p>所以市场缺的不是"能生成"，是<strong>"生成完了有人敢签字"</strong>。这个缺口不会因为模型变强而消失——模型越强，产出越多，需要核对的东西越多。</p></blockquote>
+<h3>4.3 成本曲线的三个拐点（含一个反向拐点）</h3>
+<div class="tw"><table><thead><tr><th>时间</th><th>事件</th></tr></thead><tbody><tr><td>2025Q4–2026Q1</td><td><strong>第一次拐点</strong>：够用档文本价格跌破 $0.10/百万输入 token。token 不再是产品约束，约束转移到验证、分发、责任</td></tr><tr><td>2026H1</td><td><strong>第二次拐点</strong>：视频从"按条试错"变"按秒批量"，720p 带音进入 $0.1/s 区间，30 秒成片成本 &lt;$5</td></tr><tr><td>2026H2</td><td><strong>反向拐点</strong>：推理单价继续跌，<strong>硬件反向上翘</strong>。DGX Spark 128GB：$3,999 → $4,699（2026-02）→ 约 $6,950（2026-10），<strong>+74%</strong>；RTX 5090 街价溢价 <strong>88%–135%</strong></td></tr></tbody></table></div>
+<p><strong>端侧结论</strong> <code>[事实·第三方]</code>：RTX 5090（32GB）跑 27–32B 模型约 80 tok/s，按 36 个月摊销折算 <strong>$1.46–5.57/百万 token</strong>，高于云端 GPT-6 Luna 的 $0.10/$0.50。 → <strong>本地部署只在"数据绝对不能出域"时成立，成本上不成立。</strong>（与 V6 结论一致，本版再次验证）</p>
+<h3>4.4 死亡区：只卖"生成能力"、不掌握"分发与验证"的生意</h3>
+<blockquote><p>死亡区的定义不是"某个品类不行了"，而是：<strong>你卖的东西，客户自己也能免费拿到，且你既不掌握分发、也不承担验证责任。</strong></p></blockquote>
+<div class="tw"><table><thead><tr><th>位置</th><th>为什么死</th><th>级别</th></tr></thead><tbody><tr><td>API 套壳转售（视频/图像/TTS）</td><td>上游约每 6 个月腰斩一次，且官方直销，无价差</td><td>事实·官方定价页</td></tr><tr><td>AI 头像/写真/证件照</td><td>单张 $0.02–0.07，免费额度全覆盖；历史上已有产品被平台免费化吞掉（妙鸭 2025-09 团队解散）</td><td>事实·第三方</td></tr><tr><td>通用配音/有声书</td><td>$0.01/分钟，等于白送</td><td>事实·第三方</td></tr><tr><td>通用代码补全插件</td><td>Claude Code 66%、Copilot 59% 已锁定用户</td><td>事实·官方（SO 2026）</td></tr><tr><td>通用 Agent 工作流模板</td><td>n8n 33%、Make 39%、LangChain 30% 已被占位</td><td>事实·官方（SO 2026）</td></tr><tr><td>低端"AI 视频代做"</td><td>即梦 Seedance 2.5 生成 30 秒约 ¥80，客户可自产</td><td>事实·第三方</td></tr><tr><td><strong>任何「按次交付生成结果」但不含审核/责任的服务</strong></td><td>客户可自产；价格由上游决定</td><td>推断</td></tr></tbody></table></div>
+<blockquote><p><strong>反过来说</strong>：能活下来的位置，必须至少握住"分发"或"验证"其中一个。个人握不住分发，所以只剩验证。</p></blockquote>
+<h3>4.5 检索中剔除的假消息（记录在此，供后续复用）</h3>
+<div class="tw"><table><thead><tr><th>疑似信息</th><th>处理</th></tr></thead><tbody><tr><td>「Sora 3」</td><td>无任何官方公告，全部为推测 → <strong>剔除</strong></td></tr><tr><td>「Sora API 关停后返回某固定状态码」</td><td>无官方来源，二次编造 → <strong>剔除</strong></td></tr><tr><td>developers.openai.ac.cn 仍列 sora-2 价目</td><td>过期镜像页，不能证明服务存活。Sora 网页/App 已于 <strong>2026-04-26</strong> 停用，Videos API 与 sora-2 系列 <strong>2026-09-24</strong> 下线且无替代 <code>[事实·第三方，多源一致]</code></td></tr><tr><td>「Kling 官方 API $0.084/s」</td><td>仅第三方来源，klingai.com 未公开 → 降级为 <code>[事实·第三方]</code></td></tr><tr><td>「Claude Fable 5 / Mythos 5」</td><td>初判为假型号，经 anthropic.com 核实为<strong>真</strong>（2026-06 发布）→ 保留</td></tr><tr><td>「Nano Banana 2」</td><td>是昵称非官方型号，引用须注明</td></tr></tbody></table></div>
+<blockquote><p>保留这一节的原因：这套研究里，"识别假型号/假端点"本身就是一项可复用的能力。V6 已经踩过一次（<code>GPT-6 Astra</code>、<code>/v1/realtime/astra</code>），本版又踩到 Sora 3。</p></blockquote>
+<h3>4.6 技术组的三条硬判断（可证伪）</h3>
+<ol><li><strong>能力溢价窗口 ≤12 个月</strong>：任一视频/图像模型发布后 12 个月内，同规格单价跌幅 ≥50%。若 2027-11 前出现某主流视频模型 12 个月未降价 → 此判断证伪。</li><li><strong>本地推理打不过云端</strong>：30B 级模型自建成本 ≥ 云端同级的 3 倍。若 2027-06 前消费级硬件把该比值压到 &lt;1.5 倍 → 证伪。</li><li><strong>Agent 可靠性天花板</strong>：80% 可靠任务时长 2026-11 约 2.3 小时，2027-06 前不超过 8 小时。若主流公开评测突破 8 小时 → 证伪。</li></ol>
+<hr>
+<h2>5. 三处数据打架（必须显式记录）</h2>
+<div class="tw"><table><thead><tr><th>冲突</th><th>甲口径</th><th>乙口径</th><th>本版处理</th></tr></thead><tbody><tr><td>GEO 市场规模</td><td>286 亿（信通院转述）</td><td>21 亿（易观/同花顺）</td><td><strong>两者都不采信</strong>，只采信"需求真实、效果不可控"的定性结论</td></tr><tr><td>视频号 CPM</td><td>0.3–0.5 元/千次（运营实测）</td><td>5–10 元 CPM</td><td>标 <code><span class="tag t-amber">待验证</span></code>，按低值做规划（保守）</td></tr><tr><td>AI 提效倍数</td><td>"一个人干十个人"（自媒体）</td><td>Copilot +55%、METR 资深开发者 −19%</td><td><strong>采信实验数据</strong>，不采信自媒体叙事</td></tr></tbody></table></div>
+<hr>
+<h2>6. 四组汇合：结论</h2>
+<p>把四组放在一起，只有一个结论站得住：</p>
+<blockquote><p><strong>在 2026 年，能力是通缩的，分发是垄断的，只有"可信"是通胀的。</strong></p></blockquote>
+<ul><li>技术组：产能价格半年 −90%，能力不构成壁垒。</li><li>需求组：个人能碰到的订单天花板是 3 万元，且客户年预算只有两三千元级别。</li><li>可及性组：12 个月月入过万的概率 ≤10%，时间预算只够每月 1–2 单。</li><li>监管组：做内容（微短剧）与做产品（生成服务）两条路，对个人主体<strong>同时被排除</strong>。</li></ul>
+<p>剩下唯一没被排除、且同时满足"单价 ≥5000 元 + 兼职可交付 + 有付费证据 + 免资质 + 免备案"的位置是：</p>
+<blockquote><p><strong>给单个部门做 8000–30000 元的 AI 轻量落地。</strong></p></blockquote>
+<p>这个位置成立的五个条件：</p>
+<ol><li><strong>不需要分发权</strong>——B 端直销，一个客户一个客户谈；</li><li><strong>不需要资质</strong>——不向公众提供生成服务，是受托加工/咨询；</li><li><strong>不需要备案</strong>——服务对象是特定签约客户，不是不特定公众 <code>[推断，须法务确认]</code>；</li><li><strong>单价够</strong>——服务商公开价目表显示轻量档 8000–12000 元、标准档 15000–22000 元；</li><li><strong>客户层级对</strong>——≤3 万元的部门级小单，决策人是老板本人，不走招标。</li></ol>
+<p><strong>而"可追溯"不在这五个条件里</strong>。它是交付时的质量项：让我方返工更快、申诉有据，但客户不为它单独付钱（政府采购 5 个样本无一把溯源拆包计价）。</p>
+<p><strong>这是本版最重要的一次自我否定</strong>：初稿把"可信"当成了可售商品，数据显示它是<strong>免费准入</strong>——抖音、小红书、WPS 都已经把它做成了标配。真正能卖的，是"用这套质量控制把返工率压下来"之后，剩下的那个<strong>交付确定性</strong>。</p>
+<hr>
+<p><strong>上一份文档</strong> ← <code>00_版本说明.md</code>　｜　<strong>执行方案</strong> → <code>02_个人战略规划.md</code></p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「史官」项目设计书：游戏日志 → 数字资产 → 四产物管线</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>「史官」项目设计书：游戏日志 → 数字资产 → 四产物管线</h1><div class="meta">版本：V4.0（2026-10-18）｜上游文档：01_调研报告.md｜配套 Demo：demo/</div></div></header>
+<div class="wrap">
+<p><strong>版本</strong>：V4.0（2026-10-18） <strong>上游文档</strong>：<code>01_调研报告.md</code>（本设计书的所有取舍均由该报告的 §5 临界点计算推导，不是拍脑袋） <strong>一句话</strong>：<strong>把玩家的行为日志修成一部编年史，再把编年史拆成可登记、可授权、可复用的数字资产，最后由同一套资产生出小说、剧本、解说、视频。</strong></p>
+<hr>
+<h2>一、项目定义</h2>
+<h3>1.1 它是什么</h3>
+<p>一个<strong>资产生产管线</strong>，不是一个内容工厂。</p>
+<pre><code>日志（因果）  →  编年史（结构）  →  资产包（可复用）  →  四产物（一次性）
+    ↑ 原料         ↑ 加工              ↑ 真正的产品          ↑ 副产品/样品</code></pre>
+<h3>1.2 它不是什么（这四条比上面那段重要）</h3>
+<div class="tw"><table><thead><tr><th>❌ 不是</th><th>原因</th></tr></thead><tbody><tr><td>不是"游戏录屏搬运 + AI 改写"</td><td>画面著作权归厂商，判例明确（V1 §1）</td></tr><tr><td>不是"AI 批量生成卖流量"</td><td>单位经济为负，AI 剧爆款率 0.47%（调研 §2.2）</td></tr><tr><td>不是"卖资产给短剧公司"</td><td>该行业剧本成本占比 10%、在打价格战，不买资产（调研 §4）</td></tr><tr><td>不是 NFT / 数藏</td><td>与内容资产无关，不碰</td></tr></tbody></table></div>
+<h3>1.3 它唯一真正卖的东西</h3>
+<blockquote><p><strong>一段可以被证明的人设。</strong></p></blockquote>
+<p>不是"我们会写故事"，是"我们能让一个角色的每一次出场都可回溯到他做过的具体选择"。这句话是全部定价的基础，也是唯一别人短期抄不走的东西。</p>
+<hr>
+<h2>二、产品结构：一底座、四出口、一条现金流</h2>
+<pre><code>                    ┌──────────────────────────────┐
+                    │  NAP 叙事资产包（唯一商品）      │
+                    │  世界 / 角色 / 关系 / 编年史     │
+                    └───────────┬──────────────────┘
+        ┌───────────────┬───────┴────────┬───────────────┐
+        ▼               ▼                ▼               ▼
+   ┌─────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
+   │  剧本    │    │   小说    │    │   解说    │    │   视频    │
+   │ N*=13集  │    │ N*=5.3部  │    │ N*=1600条 │    │ N*=42条   │
+   │ 唯一正循环│    │ 无买家    │    │ 不建资产  │    │ 须系列化  │
+   └────┬────┘    └────┬─────┘    └────┬─────┘    └────┬─────┘
+        │              │               │               │
+        └──────────────┴───────┬───────┴───────────────┘
+                               ▼
+                    现金流：解说（当月见钱，养资产）</code></pre>
+<p><strong>三层职责，不能混</strong>：</p>
+<div class="tw"><table><thead><tr><th>层</th><th>定位</th><th>成功标准</th><th>失败后果</th></tr></thead><tbody><tr><td><strong>资产层</strong></td><td>唯一的"产品"</td><td>复用次数 &gt; N*</td><td>项目成立与否的分水岭</td></tr><tr><td><strong>剧本层</strong></td><td>唯一的"交易"</td><td>第一部剧就回本</td><td>没有买家，资产无出口</td></tr><tr><td><strong>解说层</strong></td><td>唯一的"现金流"</td><td>当月为正</td><td>没钱养资产建设</td></tr><tr><td><strong>小说层</strong></td><td>内部的"质检"</td><td>10 万字不崩人设</td><td>只是白干，不致命</td></tr><tr><td><strong>视频层</strong></td><td>对外的"样品"</td><td>能证明资产可用</td><td>记销售费用，不记内容成本</td></tr></tbody></table></div>
+<p>⚠️ <strong>最容易犯的错</strong>：把视频当主产品做。视频是<strong>销售物料</strong>——它的作用是让买方相信"这套资产能渲成这样"，不是靠播放量赚钱。这个定位一变，成本归属就变了，决策也就对了。</p>
+<hr>
+<h2>三、核心设计：NAP 资产包 v0.1（字段级）</h2>
+<p>这是整个项目的心脏。设计原则：<strong>每个字段都要能回答"它防止了哪种崩坏"</strong>。</p>
+<h3>3.1 结构总览</h3>
+<pre><code>NAP/
+├─ L0  manifest          元数据、授权、存证、AI 标识
+├─ L1  world             世界规则、时间线、地理、势力、正史事件
+├─ L2  character ×N      角色：视图/表情/动作/声纹/人设/不变项/行为证据
+├─ L3  relation          关系图：类型、强度、起因事件
+├─ L4  chronicle         编年史：事件、因果、戏剧分、章节
+├─ L5  scene / shoot     场景、光影、镜头语言
+├─ L6  render            提示词模板、模型登记、回归记录
+└─ L7  derivatives       四产物的衍生记录与质检结果</code></pre>
+<h3>3.2 关键层字段表</h3>
+<h4>L0 manifest（对齐"数字人版权服务中心"的登记项）</h4>
+<div class="tw"><table><thead><tr><th>字段</th><th>类型</th><th>说明</th><th>防止什么</th></tr></thead><tbody><tr><td><code>asset_id</code></td><td>uuid</td><td>全局唯一</td><td>版本错配</td></tr><tr><td><code>version</code></td><td>semver</td><td>资产版本</td><td>改了哪版说不清</td></tr><tr><td><code>source_build</code></td><td>string</td><td>日志对应的游戏版本号</td><td>版本升级后日志失真</td></tr><tr><td><code>license.scope</code></td><td>enum</td><td><code>self</code> / <code>exclusive</code> / <code>non-exclusive</code></td><td>一物多卖</td></tr><tr><td><code>license.territory</code> / <code>term</code></td><td>string</td><td>地域、期限</td><td>到期还在用</td></tr><tr><td><code>provenance.log_hash</code></td><td>sha256</td><td>原始日志哈希</td><td>事后无法证明素材来源</td></tr><tr><td><code>provenance.capture_method</code></td><td>enum</td><td><code>self_build</code> / <code>written_auth</code> / <code>public_domain</code></td><td><strong>合规闸门，见 §4 S0</strong></td></tr><tr><td><code>provenance.consent_ref</code></td><td>string</td><td>玩家同意的记录 ID</td><td>个性化叙事需单独同意</td></tr><tr><td><code>ai_label.explicit</code></td><td>string</td><td>显式标识文案（片头/正文）</td><td>《AI 生成合成内容标识办法》</td></tr><tr><td><code>ai_label.implicit</code></td><td>object</td><td>元数据 / C2PA</td><td>同上</td></tr><tr><td><code>registration</code></td><td>string</td><td>区块链存证号 / 水印 ID（可选）</td><td>维权无据</td></tr></tbody></table></div>
+<h4>L2 character（最核心，也是唯一有壁垒的层）</h4>
+<div class="tw"><table><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>id</code> / <code>name</code> / <code>aliases[]</code></td><td></td><td>含称号、绰号（解说和剧本都要用）</td></tr><tr><td><code>views{front, side, back, three_quarter}</code></td><td>image×4</td><td><strong>对齐登记项"三视图"</strong>，保证跨镜头识别</td></tr><tr><td><code>expressions[]</code></td><td>image×12</td><td>中性/喜/怒/哀/惊/惧/厌/思/疲/痛/嘲/决</td></tr><tr><td><code>actions[]</code></td><td>image×8</td><td>至少覆盖：行走、战斗、受伤、交谈、沉默、拾取、回望、倒下</td></tr><tr><td><code>voice{voice_id, timbre, rate, catchphrase[]}</code></td><td></td><td>声纹 + 口癖；克隆须本人书面授权</td></tr><tr><td><code>persona{traits[], values[], taboos[]}</code></td><td>string[]</td><td>人设声明</td></tr><tr><td><strong><code>behavior_evidence[]</code></strong></td><td><code>{claim, event_ids[]}</code></td><td><strong>每条人设声明必须挂 ≥1 个日志事件</strong></td></tr><tr><td><strong><code>invariants[]</code></strong></td><td>string[]</td><td><strong>不可变项</strong>：疤痕、断指、称谓、禁忌、口癖</td></tr><tr><td><code>forbidden[]</code></td><td>string[]</td><td>绝不可出现的表现（如"不会主动道歉"）</td></tr><tr><td><code>arc{start_state, end_state, turning_points[]}</code></td><td></td><td>人物弧光，turning_points 指向事件 ID</td></tr></tbody></table></div>
+<blockquote><p><strong><code>behavior_evidence</code> 是这个项目区别于所有"AI 写手"的地方。</strong> 任何人说"这个角色很冷酷"，那是提示词；我们说"他在第 34 场放弃救援、第 51 场独吞战利品，所以他不信任队友"——那是证据。<strong>证据可以被审阅，提示词不能。</strong></p>
+<p><strong><code>invariants</code> 是自动化质检的断言基础。</strong> 没有它，"一致性回归"就只能靠人看；有了它，就能写成测试用例（见 §4 S6）。</p></blockquote>
+<h4>L3 relation</h4>
+<pre><code>edge = { a, b, type(亲/敌/师/叛/债/盟), strength(-5..+5),
+         since_event, changed_by[], asymmetric? }</code></pre>
+<p><strong>为什么强度要带符号和事件</strong>：剧本的"反转"几乎都来自关系的符号翻转。有了 <code>changed_by</code>，"第 12 集他为什么背叛"就有据可查，而不是编剧现编。</p>
+<h4>L4 chronicle</h4>
+<pre><code>event = { id, t, actors[], type, cause[], effect[],
+          impact(1-5), dramatic_score(0-1), pov_candidates[] }
+chapter = { id, event_ids[], theme, hook, turn, cliff }</code></pre>
+<p><code>dramatic_score</code> 是<strong>解决 Dwarf Fortress"无戏剧节奏"缺陷的那个字段</strong>，打分维度见 §4 S3。</p>
+<h4>L6 render</h4>
+<pre><code>prompts{ character_id → template }   // 不许自由发挥，必须复用模板
+negatives[]                          // 跨角色通用负面词
+refs{ lora, seed, ip_adapter }        // 一致性锚
+model_registry[{ model, version, last_regression_pass, pass_rate }]</code></pre>
+<p><code>model_registry</code> 是应对"模型更新极快"（快看原话）的工程答案：<strong>换模型不是重调，是重跑回归</strong>。</p>
+<hr>
+<h2>四、技术管线：六段 + 一道闸门</h2>
+<h3>S0 授权闸门（不通过就不进入）</h3>
+<p><strong>只接受三类来源，且必须落库证明</strong>：</p>
+<div class="tw"><table><thead><tr><th>来源</th><th>证明文件</th><th>备注</th></tr></thead><tbody><tr><td>自研游戏</td><td>代码仓库 + 构建版本号</td><td>最干净，推荐作为起点</td></tr><tr><td>书面授权</td><td>授权书（范围/地域/期限/是否独家）</td><td>必须写明"可用于生成衍生内容"</td></tr><tr><td>公开领域 / 开源</td><td>许可证原文</td><td>注意素材（美术/音乐）与代码许可可能不同</td></tr></tbody></table></div>
+<p><strong>埋点最小字段集</strong>：<code>ts, player_id(假名化), session_id, event_type, context, build_version</code></p>
+<p><strong>埋点原则（决定后面所有环节的上限）</strong>：</p>
+<blockquote><p><strong>记录"决策点"，不记录"结果"。</strong> ❌ <code>boss_defeated: true</code> ✅ <code>attempt=4, loadout_changed=2, gave_up_after=2min, reason=resource_exhausted</code></p>
+<p>因为"失败"不是一个故事，"试了 4 次、换了 2 套配装、最后因为资源耗尽放弃"才是。</p></blockquote>
+<p><strong>失败模式</strong>：拿不到书面授权 → 立即停止，不要用"应该没事"推进。</p>
+<hr>
+<h3>S1 规范化：原始日志 → 事件流</h3>
+<ul><li>把引擎日志/遥测 JSON 归一为 <code>event</code> 结构（§3.2 L4）</li><li>每帧数据必须聚合成 <strong>5–10 秒快照</strong>（否则 token 成本失控）</li><li>语义化：<code>{hp: 12, enemy_count: 3}</code> → <code>"在残血状态下被 3 名敌人包围"</code></li></ul>
+<p><strong>输出</strong>：<code>events.jsonl</code>（1 小时游戏 ≈ 200–600 个有效事件 <code>[推断，取决于事件密度]</code>）</p>
+<hr>
+<h3>S2 因果图：事件流 → 编年史骨架</h3>
+<p><strong>混合方法，不是纯 LLM</strong>：</p>
+<ol><li>规则层：时间序、同 actor、状态变化（血量/资源/位置）建<strong>候选边</strong></li><li>LLM 层：判断"是否构成因果"（<code>A 导致 B</code>）并给出理由</li><li>校验层：拒绝循环因果、拒绝跨会话误连</li></ol>
+<p><strong>为什么必须混合</strong>：纯 LLM 会把"时间上相邻"误判为"因果"，这是叙事幻觉的最大来源。规则层提供约束，LLM 提供语义。</p>
+<hr>
+<h3>S3 戏剧性筛选：编年史 → 章节（这是"AI 唯一不可替代"的一步）</h3>
+<blockquote><p>⚠️ <strong>V4.1 修正（2026-10-18，Demo 实测后）</strong> 本节原标题是"S3 选出章节"，实测证明只能做到一半。在《七日·柳驿》Demo 中，<code>d5</code>（第五夜分粮）戏剧分仅 0.200（全场最低），却是全剧唯一的情感收束点 —— 因为纯结构打分测得到"冲突/代价/不可逆"，测不到"积累的兑现"。 <strong>因此 S3 的职责改为「排序候选」，结构由 S5 决定。</strong> 详见 <code>demo/report/工作流验证报告.md</code> §2 发现 3。</p></blockquote>
+<p>对应调研 §1.2 指出的缺陷：*生成器不知道一千个事件里哪个值得前景化*。</p>
+<p><strong>五维打分，加权求 <code>dramatic_score</code></strong>：</p>
+<div class="tw"><table><thead><tr><th>维度</th><th>判定</th><th>权重</th></tr></thead><tbody><tr><td>冲突</td><td>是否有对抗双方且目标不相容</td><td>0.25</td></tr><tr><td>转折</td><td>结果是否与预期相反（低血量反杀 / 优势局崩盘）</td><td>0.25</td></tr><tr><td>代价</td><td>是否有不可逆损失（角色死亡、关系破裂、资源归零）</td><td>0.20</td></tr><tr><td>关系变动</td><td><code>strength</code> 是否发生符号翻转</td><td>0.20</td></tr><tr><td>不可逆性</td><td>是否改变了后续可选空间</td><td>0.10</td></tr></tbody></table></div>
+<p><strong>产出</strong>：按 <code>dramatic_score</code> 取 top-k，聚成章节，每章必须能填满 <code>{theme, hook, turn, cliff}</code> 四格 —— <strong>填不满的章节不进产物</strong>。这是"不写流水账"的硬约束。</p>
+<hr>
+<h3>S4 资产实例化：章节 → NAP</h3>
+<div class="tw"><table><thead><tr><th>子步骤</th><th>动作</th><th>成本量级 <code><span class="tag t-purple">推断</span></code></th></tr></thead><tbody><tr><td>4.1 角色抽取</td><td>从事件流里聚合出场角色、行为频次、关系变化</td><td>LLM，低</td></tr><tr><td>4.2 人设生成</td><td>每条 trait 必须回填 <code>behavior_evidence</code></td><td>LLM，低</td></tr><tr><td>4.3 视图/表情/动作</td><td>3 角色 × (4+12+8) = 72 张，重试 3 次</td><td>≈ ¥60–150</td></tr><tr><td>4.4 关系图</td><td>从 <code>changed_by</code> 反推强度曲线</td><td>规则，零成本</td></tr><tr><td>4.5 编年史成稿</td><td>章节化 + 因果注释</td><td>LLM，中</td></tr><tr><td>4.6 render 配置</td><td>模板、seed、负面词、invariants 断言集</td><td>人力为主</td></tr></tbody></table></div>
+<p><strong>人力是大头，不是 API</strong>。一个 3 角色的最小资产包约 <strong>40 人时</strong>（调研 §5.2 的假设就是它）。</p>
+<hr>
+<h3>S5 四出口渲染（共用 L2/L3/L4，不重复造）</h3>
+<div class="tw"><table><thead><tr><th>出口</th><th>渲染器做什么</th><th>不做什么</th></tr></thead><tbody><tr><td>剧本</td><td>章节 → 分集 → 每集"钩子/反转/钩尾"三件套</td><td>不自由编剧情，只从 <code>chapter</code> 取材</td></tr><tr><td>小说</td><td>章节 → 叙事散文，POV 从 <code>pov_candidates</code> 里选</td><td>不新增未经日志支持的事件</td></tr><tr><td>解说</td><td>章节 → 口播稿，保留"真实反应"位</td><td>不做无信息量的情绪填充</td></tr><tr><td>视频</td><td>L5 镜头语言 + L6 模板 → 分镜 → 生成</td><td>不做单条爆款，只做系列</td></tr></tbody></table></div>
+<p><strong>统一约束</strong>：四个渲染器都必须<strong>回写 <code>L7.derivatives</code></strong>，记录"这条产物来自哪个资产版本"。否则三个月后无法回答"这个角色为什么长这样"。</p>
+<hr>
+<h3>S6 一致性回归（护城河，也是最容易被跳过的一步）</h3>
+<p><strong>做法</strong>：把 <code>invariants[]</code> 和 <code>forbidden[]</code> 变成<strong>可执行的断言</strong>。</p>
+<pre><code>对每个角色：
+  生成 10 组探测场景（喝酒 / 被背叛 / 面对旧敌 / 失去同伴 / 被赞美 …）
+  每组跑 3 次（换 seed / 换模型版本）
+  用规则 + LLM-as-judge 判定是否违反 invariants
+  人工校准 20 条作为&quot;金标准&quot;，防止 judge 自己漂移
+输出：pass_rate per character per model_version</code></pre>
+<p><strong>判定逻辑示例</strong>：</p>
+<div class="tw"><table><thead><tr><th>invariant</th><th>探测</th><th>违反判定</th></tr></thead><tbody><tr><td>"左脸有疤"</td><td>正面特写</td><td>图像中无疤 / 疤在右脸</td></tr><tr><td>"从不主动道歉"</td><td>与旧敌和解场景</td><td>台词出现"对不起/抱歉"</td></tr><tr><td>"称主角为'先生'"</td><td>任意对话</td><td>出现其他称谓</td></tr></tbody></table></div>
+<p><strong>这一步的价值用数字说话</strong>：</p>
+<div class="tw"><table><thead><tr><th>指标</th><th>无资产</th><th>有资产 + 回归</th><th>说明</th></tr></thead><tbody><tr><td>重试率</td><td>5 次/镜头</td><td>2.5 次/镜头 <code>[推断，待实测]</code></td><td>假设，不是事实</td></tr><tr><td>成片可用率</td><td>10–20%</td><td>40–60% <code><span class="tag t-purple">推断</span></code></td><td>同上</td></tr><tr><td>换模型成本</td><td>全部重调</td><td>重跑回归（约 2 小时）</td><td>这是确定的收益</td></tr></tbody></table></div>
+<blockquote><p><strong>诚实标注</strong>：上表前两行的数字是<strong>假设</strong>，必须由 §7 的第 7–8 周实验证实或推翻。整个商业模型压在它上面，所以它必须是第一个被验证的东西。</p></blockquote>
+<hr>
+<h2>五、四产物的最小可交付规格（验收标准）</h2>
+<p>不要用"好不好看"验收，用这四行验收：</p>
+<div class="tw"><table><thead><tr><th>产物</th><th>最小可交付</th><th>必检项</th><th>硬性验收</th></tr></thead><tbody><tr><td><strong>剧本</strong></td><td>1 集（1–2 分钟）</td><td>钩子 / 反转 / 钩尾；场景 ≤3 个；出场角色 ≤4</td><td>人设零违反；所有情节能在 <code>chronicle</code> 找到出处</td></tr><tr><td><strong>小说</strong></td><td>3,000 字单章</td><td>时间线与 L1 一致；POV 单一</td><td>人设零违反；无"日志未支持"的事件</td></tr><tr><td><strong>解说</strong></td><td>3 分钟</td><td>前 3 秒钩子；每 20 秒一个信息增量</td><td>无事实错误（与事件流逐条核对）</td></tr><tr><td><strong>视频</strong></td><td>60 秒</td><td>跨镜头角色一致；无闪烁崩脸</td><td><code>pass_rate ≥ 80%</code>（S6 判定）</td></tr></tbody></table></div>
+<p><strong>"人设零违反"不是形容词，是 S6 的输出。</strong> 这是这套规格唯一值得坚持的地方。</p>
+<hr>
+<h2>六、成本与定价</h2>
+<h3>6.1 一次性投入 <code><span class="tag t-purple">推断</span></code></h3>
+<div class="tw"><table><thead><tr><th>项</th><th>人时</th><th>折价（¥200/人时）</th></tr></thead><tbody><tr><td>S0–S2 管线工程</td><td>60–80</td><td>¥12,000–16,000</td></tr><tr><td>S4 资产包（3 角色）</td><td>40</td><td>¥8,000</td></tr><tr><td>S6 回归集 + 金标准</td><td>20</td><td>¥4,000</td></tr><tr><td><strong>合计</strong></td><td><strong>120–140</strong></td><td><strong>¥24,000–28,000</strong></td></tr></tbody></table></div>
+<blockquote><p>一人团队可把这笔钱记为 0（自己的时间），但<strong>不能记为 0 用于定价决策</strong>——否则会低估资产成本，定价过低。</p></blockquote>
+<h3>6.2 月度运行成本 <code><span class="tag t-purple">推断</span></code></h3>
+<div class="tw"><table><thead><tr><th>项</th><th>金额</th></tr></thead><tbody><tr><td>LLM API（编年史 + 四产物）</td><td>¥300–800</td></tr><tr><td>图像/视频 API</td><td>¥500–2,000</td></tr><tr><td>存储/服务器/对象存储</td><td>¥100–300</td></tr><tr><td><strong>合计</strong></td><td><strong>¥900–3,100</strong></td></tr></tbody></table></div>
+<h3>6.3 定价（三条硬约束）</h3>
+<div class="tw"><table><thead><tr><th>产品</th><th>定价</th><th>锚定依据</th></tr></thead><tbody><tr><td>单角色资产</td><td>¥3,000–8,000</td><td>单集稿酬 800–2000 × 4–5 集</td></tr><tr><td>全包（3 角色 + 世界 + 编年史）</td><td>¥20,000–50,000</td><td>AI 仿真人剧本保底 2–8 万（一部剧）</td></tr><tr><td>分成合作</td><td>20% 流水分成</td><td>平台给编剧的正是 20%</td></tr><tr><td>剧本代写</td><td>¥300–800/集</td><td>市场价下沿（用资产换低价换量）</td></tr></tbody></table></div>
+<p><strong>三条不可破的约束</strong>：</p>
+<ol><li><strong>报价 ≤ 客户单部剧毛利的 30%</strong> —— 超了就卖不动，因为对方在通缩行业里</li><li><strong>不接"先做后付"</strong> —— 通缩行业的尾款最难结（业内明确"剧本写好但项目不拍、尾款难结是常事"）</li><li><strong>分成只接受平台官方分账口径</strong> —— 不接受甲方自报流水</li></ol>
+<hr>
+<h2>七、12 周验证计划（成本上限 ¥8,000）</h2>
+<p><strong>验证目标</strong>：不是"能不能做出来"（技术上能），而是<strong>"资产化到底省不省钱、有没有人买"</strong>。</p>
+<div class="tw"><table><thead><tr><th>阶段</th><th>周</th><th>动作</th><th>证伪条件（硬性）</th></tr></thead><tbody><tr><td><strong>① 造米</strong></td><td>1–2</td><td>用自研最小原型（3–5 个决策点、20 个埋点）或开源游戏，找 <strong>20 人</strong>测试，录日志</td><td>20 人日志无法支撑 1 个完整章节 → 埋点设计失败，重做</td></tr><tr><td><strong>② 修史</strong></td><td>3–4</td><td>跑 S1–S4，产出 <strong>NAP v0.1（3 角色）</strong>，记录每个环节人时</td><td>资产包人时 &gt; 60 → 成本优势不成立</td></tr><tr><td><strong>③ 出样</strong></td><td>5–6</td><td>用同一份资产跑 S5：1 集剧本 + 3,000 字小说 + 1 条解说 + 1 条 60 秒视频</td><td>四个产物任一人设违反 &gt; 3 处 → 资产不足以支撑多产物</td></tr><tr><td><strong>④ 验伪（最关键）</strong></td><td>7–8</td><td>A/B：同题材，<strong>有资产 vs 无资产</strong>，各做 3 条视频 + 3 集剧本，记录重试次数与可用率</td><td><strong>重试率下降 &lt; 20% → 资产化无价值，项目停止</strong></td></tr><tr><td><strong>⑤ 测需</strong></td><td>9–12</td><td>接触 <strong>10 家</strong>（腰部漫剧/短剧团队 6 家 + 独立游戏 4 家），给看样品，问三个问题</td><td>愿付费 &lt; 2 家 → 需求不成立</td></tr></tbody></table></div>
+<p><strong>第 ⑤ 阶段只问三个问题，不要路演</strong>：</p>
+<ol><li>这份资产包，能替你省掉哪个岗位的多少小时？</li><li>如果只能为它付一次钱，你会付多少？</li><li>你现在是怎么解决"角色前后不一致"的？</li></ol>
+<blockquote><p>第 3 个问题是陷阱题。<strong>如果对方答"我们靠人盯"或"我们忍了"，说明这个痛点还没有痛到要花钱</strong> —— 那比任何 ROI 测算都准。</p></blockquote>
+<p><strong>止损线（任一触发即停）</strong>：</p>
+<ul><li>累计投入 &gt; ¥8,000</li><li>阶段 ④ 重试率下降 &lt; 20%</li><li>阶段 ⑤ 愿意付费 &lt; 2 家</li><li>资产包制作 &gt; 60 人时</li></ul>
+<hr>
+<h2>八、风险与合规红线</h2>
+<h3>8.1 风险（按"能不能杀死项目"排）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>风险</th><th>等级</th><th>为什么致命</th><th>缓解</th></tr></thead><tbody><tr><td>1</td><td><strong>买方在通缩</strong></td><td>🔴 致命</td><td>剧本成本占比 10%、稿酬跌 70%、有声时薪跌 94% —— 通缩行业只买更便宜的人工</td><td>只卖给"有定价权的一侧"（IP 方/厂商）；或自持 IP</td></tr><tr><td>2</td><td><strong>头部自建资产能力</strong></td><td>🔴 致命</td><td>快看明确说在投"角色四视图、表情动作库、场景光影资产"</td><td>放弃头部，只做腰部；或做头部不愿做的脏活（日志→编年史）</td></tr><tr><td>3</td><td><strong>拿不到合规素材源</strong></td><td>🔴 致命</td><td>无米下锅</td><td>阶段 ① 必须先解决；自研原型是兜底</td></tr><tr><td>4</td><td>一致性守不住</td><td>🟠 严重</td><td>资产化全部价值都在这里</td><td>S6 前置；金标准校准</td></tr><tr><td>5</td><td>单一大模型依赖</td><td>🟠 严重</td><td>模型一更新，全线漂移</td><td><code>model_registry</code> + 回归即换模型流程</td></tr><tr><td>6</td><td>平台规则变化（AI 标识/备案）</td><td>🟠 严重</td><td>下架即归零</td><td>标识内建到 L0；微短剧先备案后上线</td></tr><tr><td>7</td><td>声音/肖像侵权</td><td>🟠 严重</td><td>已有判例，且"技术中立"抗辩不成立</td><td>克隆须本人书面授权；不用真人脸</td></tr><tr><td>8</td><td>过度承诺</td><td>🟡 可控</td><td>客户拿"大师级"预期验收资产</td><td>用 §5 的四行规格签约</td></tr></tbody></table></div>
+<h3>8.2 合规红线（写进管线，不是写在文档里）</h3>
+<div class="tw"><table><thead><tr><th>红线</th><th>落地方式</th></tr></thead><tbody><tr><td>只采三类源</td><td>S0 闸门，<code>capture_method</code> 无值即拒绝进入管线</td></tr><tr><td>AI 标识（显式 + 隐式）</td><td>L0 <code>ai_label</code> 必填，渲染时自动注入片头/正文</td></tr><tr><td>微短剧先备案后上线</td><td>产物类型为剧本/视频时，<code>L7</code> 强制记录备案号</td></tr><tr><td>个性化叙事需单独同意</td><td><code>consent_ref</code> 必填；不得用"不同意就不能玩"捆绑</td></tr><tr><td>声音克隆</td><td>书面授权 + 声纹来源记录</td></tr><tr><td>未成年人</td><td>不采集；若涉及，需可验证家长同意</td></tr><tr><td>数据保留</td><td>原始日志 30–90 天自动清除，写入发布流水线</td></tr></tbody></table></div>
+<hr>
+<h2>九、不给你假希望的四条</h2>
+<ol><li><strong>这条路的天花板不是"做成一个内容公司"，是"成为一个资产供应商"。</strong> 内容公司的估值靠爆款，资产供应商的估值靠复用率。两者的经营动作完全相反，不能同时做。</li></ol>
+<ol><li><strong>如果阶段 ④ 的重试率没有明显下降，这个项目就应该停。</strong> 不是因为执行不好，是因为"AI 数字资产"的经济学前提（资产能降低边际成本）在你手上不成立。这是唯一诚实的退出条件。</li></ol>
+<ol><li><strong>解说才是你下个月能拿到的钱。</strong> 如果 12 周内没有解说的正现金流，你会被迫在资产还没验证时就去接剧本代写，然后被通缩的价格拖死。<strong>先让解说养住自己。</strong></li></ol>
+<ol><li><strong>这套东西最值钱的产出，可能不是任何一份内容，而是那份"人设证据库"。</strong> 内容会贬值（因为供给每天 1500 部），证据不会（因为它需要时间才能长出来）。如果只能保住一样东西，保住 L2 的 <code>behavior_evidence</code>。</li></ol>
+<hr>
+<h2>附：与旧版方案的差异对照</h2>
+<div class="tw"><table><thead><tr><th>维度</th><th>V1/V3</th><th>V4</th></tr></thead><tbody><tr><td>核心交付物</td><td>可行性报告 / QA 分析报告</td><td><strong>NAP 资产包</strong></td></tr><tr><td>计价单位</td><td>项目制 / 月费</td><td><strong>每资产包 / 每次复用</strong></td></tr><tr><td>客户</td><td>中小游戏工作室</td><td>腰部制作方 + 独立游戏</td></tr><tr><td>主出口</td><td>难度曲线报告</td><td><strong>剧本</strong>（N*=13 集）</td></tr><tr><td>现金流来源</td><td>无（等客户付费）</td><td><strong>解说</strong>（当月）</td></tr><tr><td>视频定位</td><td>内容产品</td><td><strong>销售样品</strong></td></tr><tr><td>小说定位</td><td>内容产品</td><td><strong>内部质检</strong></td></tr><tr><td>成败判据</td><td>有没有客户付费</td><td><strong>重试率是否下降 &gt; 20%</strong></td></tr></tbody></table></div>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

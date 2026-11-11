@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 移交打包产物（build artifact，不入库）
+移交包_*.zip
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 临时/备份
+*.tmp
+*.bak
+.build/_deprecated/
+.build/backup/
+
+# 说明：
+# - V7 的音频素材（wav，约 42MB）默认保留入库（项目仅 47MB，无压力）。
+#   若日后想瘦身，可加：*.wav
+# - 产物证据（outputs/*.mp4、*.png）保留。

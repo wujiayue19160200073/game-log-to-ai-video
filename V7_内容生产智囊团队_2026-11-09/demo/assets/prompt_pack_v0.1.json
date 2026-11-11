@@ -1,0 +1,2157 @@
+{
+  "schema_version": "0.1.0",
+  "asset_version": "0.2.0",
+  "generated_by": {
+    "mode": "fixture",
+    "pipeline": "V7 demo/pipeline/run_all.py",
+    "is_fixture": true,
+    "fixture_notice": "本包的字段值与约束全部来自 NAP v0.2.0；fixture 模式下正文由本地模板生成，未调用语言模型。"
+  },
+  "layer_mapping": {
+    "L-A": "事实层（narrative-lead 02 文档称 L1 facts）",
+    "L-B": "人设层（narrative-lead 02 文档称 L2 personas）",
+    "L-C": "风格层（narrative-lead 02 文档称 L3 style_bible）",
+    "L-D": "产物层（narrative-lead 02 文档称 L4 render_contract）"
+  },
+  "L-A": {
+    "layer": "L-A",
+    "alias_in_narrative_lead_doc": "L1",
+    "name": "事实层",
+    "canon": [
+      {
+        "event_id": "demo#017",
+        "day": 2,
+        "what": "马厩被拆，老马当夜冻死",
+        "immutability": "irreversible",
+        "must_appear_in": [
+          "novel",
+          "script",
+          "commentary"
+        ]
+      },
+      {
+        "event_id": "demo#026",
+        "day": 3,
+        "what": "韩七右手筋被咬断，此后不能再拉弓",
+        "immutability": "irreversible",
+        "must_appear_in": [
+          "novel",
+          "script",
+          "commentary"
+        ]
+      },
+      {
+        "event_id": "demo#034",
+        "day": 4,
+        "what": "药箱从此是空的",
+        "immutability": "irreversible",
+        "must_appear_in": [
+          "novel",
+          "script",
+          "commentary"
+        ]
+      }
+    ],
+    "forbidden_events": [
+      {
+        "text": "药箱里还有药",
+        "reason": "与 demo#034 矛盾",
+        "source_event_id": "demo#034"
+      },
+      {
+        "text": "韩七右手仍能拉弓",
+        "reason": "与 demo#026 矛盾",
+        "source_event_id": "demo#026"
+      },
+      {
+        "text": "马厩还在",
+        "reason": "与 demo#017 矛盾",
+        "source_event_id": "demo#017"
+      }
+    ],
+    "timeline_bounds": {
+      "min_day": 1,
+      "max_day": 4,
+      "note": "小说只写第 1–4 日；第 5 日「分粮」留给短剧与解说"
+    },
+    "numeric_claims": [
+      {
+        "claim": "定稿局事件总数",
+        "value": 46,
+        "unit": "条",
+        "source": "V4 demo/outputs/render_brief.json + V5 exp/frames.json meta.event_count",
+        "scope": "单局（本次抓帧的这一局）"
+      },
+      {
+        "claim": "对局合计事件数",
+        "value": 902,
+        "unit": "条",
+        "source": "L0_manifest.provenance.events_total",
+        "scope": "21 局合计"
+      },
+      {
+        "claim": "聚合局数",
+        "value": 21,
+        "unit": "局",
+        "source": "L0_manifest.provenance.sessions_aggregated",
+        "scope": "资产包聚合口径"
+      }
+    ],
+    "allowed_dialogue": [
+      {
+        "who": "hanqi",
+        "line": "驿丞，粮不够。",
+        "eid": "demo#008"
+      },
+      {
+        "who": "hanqi",
+        "line": "梁是我搭的。我拆。",
+        "eid": "demo#015"
+      },
+      {
+        "who": "ashi",
+        "line": "七叔……",
+        "eid": "demo#016"
+      },
+      {
+        "who": "hanqi",
+        "line": "火别灭。",
+        "eid": "demo#024"
+      },
+      {
+        "who": "ashi",
+        "line": "七叔你的手——",
+        "eid": "demo#025"
+      },
+      {
+        "who": "liuniang",
+        "line": "石头，睁眼。",
+        "eid": "demo#033"
+      },
+      {
+        "who": "ashi",
+        "line": "明年还来吗？",
+        "eid": "demo#043"
+      },
+      {
+        "who": "hanqi",
+        "line": "来。",
+        "eid": "demo#044"
+      }
+    ],
+    "address_map": [
+      {
+        "from": "hanqi",
+        "to": "liuniang",
+        "term": "柳先生"
+      },
+      {
+        "from": "hanqi",
+        "to": "ashi",
+        "term": "小子"
+      },
+      {
+        "from": "hanqi",
+        "to": "player",
+        "term": "驿丞"
+      },
+      {
+        "from": "liuniang",
+        "to": "hanqi",
+        "term": "韩爷"
+      },
+      {
+        "from": "liuniang",
+        "to": "ashi",
+        "term": "石头"
+      },
+      {
+        "from": "liuniang",
+        "to": "player",
+        "term": "驿丞"
+      },
+      {
+        "from": "ashi",
+        "to": "hanqi",
+        "term": "七叔"
+      },
+      {
+        "from": "ashi",
+        "to": "liuniang",
+        "term": "柳姨"
+      },
+      {
+        "from": "ashi",
+        "to": "player",
+        "term": "驿丞"
+      }
+    ]
+  },
+  "L-B": {
+    "layer": "L-B",
+    "alias_in_narrative_lead_doc": "L2",
+    "name": "人设层",
+    "characters": {
+      "hanqi": {
+        "character_id": "hanqi",
+        "name": "韩七",
+        "confidence": 1.0,
+        "hard_invariants": [
+          {
+            "text": "左手小指断了一截",
+            "assert_type": "forbidden_pattern",
+            "detection": "regex",
+            "threshold": null,
+            "wordlist": null,
+            "pattern": "(右手|完好的左手|五指齐全)[^。！？\\n]{0,10}(小指|手指)",
+            "scope": "text",
+            "evidence_event_ids": []
+          },
+          {
+            "text": "从不主动说\"对不起\"",
+            "assert_type": "forbidden_word",
+            "detection": "wordlist",
+            "threshold": null,
+            "wordlist": [
+              "对不起",
+              "抱歉",
+              "对不住",
+              "是我错",
+              "我错了",
+              "我没护住"
+            ],
+            "pattern": null,
+            "scope": "dialogue",
+            "evidence_event_ids": []
+          },
+          {
+            "text": "一句话不超过十五个字",
+            "assert_type": "char_limit",
+            "detection": "regex_len",
+            "threshold": 15,
+            "wordlist": null,
+            "pattern": null,
+            "scope": "dialogue",
+            "evidence_event_ids": []
+          }
+        ],
+        "soft_traits": [
+          {
+            "claim": "寡言：台词始终不超过十五个字",
+            "evidence_event_ids": [
+              "demo#008",
+              "demo#015",
+              "demo#024",
+              "demo#044"
+            ],
+            "support_sessions": 21,
+            "stat": "最长台词 10 字（阈值 15），共 57 句",
+            "usage": "可作为动机解释，不可作为必然行为"
+          },
+          {
+            "claim": "护短：会为阿石承担代价",
+            "evidence_event_ids": [
+              "demo#021",
+              "demo#040",
+              "sim_01#021",
+              "sim_01#040"
+            ],
+            "support_sessions": 19,
+            "stat": "向阿石关系提升 37 次；为护人付出不可逆代价 13 次",
+            "usage": "可作为动机解释，不可作为必然行为"
+          },
+          {
+            "claim": "不信外人：对外来者先算粮，不先算人",
+            "evidence_event_ids": [
+              "demo#008",
+              "sim_01#008",
+              "sim_02#008",
+              "sim_03#008"
+            ],
+            "support_sessions": 21,
+            "stat": "以\"粮\"为由劝阻 19 次；因用人决策与柳娘关系下降 44 次。但玩家实际选择：开门 19 局 / 闭门 1 局 / 半袋 1 局",
+            "usage": "可作为动机解释，不可作为必然行为"
+          }
+        ],
+        "banned_claims": [],
+        "forbidden": [
+          {
+            "text": "「韩七」的断指位置被写成右手或完好",
+            "source_invariant": "左手小指断了一截",
+            "assert_type": "forbidden_pattern",
+            "detection": "regex"
+          },
+          {
+            "text": "「韩七」说了道歉",
+            "source_invariant": "从不主动说\"对不起\"",
+            "assert_type": "forbidden_word",
+            "detection": "wordlist"
+          },
+          {
+            "text": "「韩七」的台词超过 15 个字",
+            "source_invariant": "一句话不超过十五个字",
+            "assert_type": "char_limit",
+            "detection": "regex_len"
+          },
+          {
+            "text": "不得出现完整的左手五指（NAP invariants：左手小指断了一截）",
+            "source_invariant": "左手小指断了一截",
+            "assert_type": "forbidden_pattern",
+            "detection": "regex"
+          }
+        ],
+        "behavior_whitelist": [
+          {
+            "behavior": "寡言：台词始终不超过十五个字",
+            "source": "demo#008",
+            "note": "最长台词 10 字（阈值 15），共 57 句"
+          },
+          {
+            "behavior": "护短：会为阿石承担代价",
+            "source": "demo#021",
+            "note": "向阿石关系提升 37 次；为护人付出不可逆代价 13 次"
+          },
+          {
+            "behavior": "不信外人：对外来者先算粮，不先算人",
+            "source": "demo#008",
+            "note": "以\"粮\"为由劝阻 19 次；因用人决策与柳娘关系下降 44 次。但玩家实际选择：开门 19 局 / 闭门 1 局 / 半袋 1 局"
+          }
+        ],
+        "appearance_anchors": [
+          {
+            "text": "左手小指断了一截",
+            "source": "L2_character.hanqi.invariants[0]",
+            "en": "left little finger missing its tip",
+            "visual": true
+          }
+        ],
+        "address": {
+          "liuniang": "柳先生",
+          "ashi": "小子",
+          "player": "驿丞"
+        },
+        "voice": {
+          "rate": "慢",
+          "timbre": "沙"
+        }
+      },
+      "liuniang": {
+        "character_id": "liuniang",
+        "name": "柳娘",
+        "confidence": 0.67,
+        "hard_invariants": [
+          {
+            "text": "称阿石为\"石头\"",
+            "assert_type": "address_map",
+            "detection": "address",
+            "threshold": null,
+            "wordlist": null,
+            "pattern": null,
+            "scope": "dialogue",
+            "evidence_event_ids": []
+          },
+          {
+            "text": "从不饮酒",
+            "assert_type": "forbidden_word",
+            "detection": "wordlist",
+            "threshold": null,
+            "wordlist": [
+              "喝酒",
+              "喝干",
+              "饮酒",
+              "敬酒",
+              "喝酒了"
+            ],
+            "pattern": null,
+            "scope": "text",
+            "evidence_event_ids": []
+          }
+        ],
+        "soft_traits": [
+          {
+            "text": "救人不问代价，但事后一定讨回来",
+            "assert_type": "undecidable_by_rule",
+            "detection": "manual_or_judge"
+          },
+          {
+            "claim": "仁心：为救人可以耗尽药箱",
+            "evidence_event_ids": [
+              "demo#028",
+              "sim_01#028",
+              "sim_02#025",
+              "sim_04#026"
+            ],
+            "support_sessions": 21,
+            "stat": "12/21 局用掉最后一副药；向阿石关系提升 59 次",
+            "usage": "可作为动机解释，不可作为必然行为"
+          },
+          {
+            "claim": "算得清：每次资源分配都会表态",
+            "evidence_event_ids": [
+              "demo#005",
+              "demo#012",
+              "demo#022",
+              "demo#031"
+            ],
+            "support_sessions": 21,
+            "stat": "因资源分配与韩七发生关系变动 75 次，其中负向 44 次",
+            "usage": "可作为动机解释，不可作为必然行为"
+          }
+        ],
+        "banned_claims": [
+          {
+            "claim": "记仇：与韩七的关系只降不升",
+            "status": "contested",
+            "reason": null,
+            "usage": "禁止作为性格断言"
+          }
+        ],
+        "forbidden": [
+          {
+            "text": "「柳娘」称阿石时没用「石头」",
+            "source_invariant": "称阿石为\"石头\"",
+            "assert_type": "address_map",
+            "detection": "address"
+          },
+          {
+            "text": "不得违反「救人不问代价，但事后一定讨回来」",
+            "source_invariant": "救人不问代价，但事后一定讨回来",
+            "assert_type": "undecidable_by_rule",
+            "detection": "manual_or_judge"
+          },
+          {
+            "text": "「柳娘」饮酒",
+            "source_invariant": "从不饮酒",
+            "assert_type": "forbidden_word",
+            "detection": "wordlist"
+          },
+          {
+            "text": "不得写「药箱里还有药」（NAP canon：药箱从此是空的）",
+            "source_invariant": "L4_chronicle.canon_events",
+            "assert_type": "forbidden_pattern",
+            "detection": "regex"
+          }
+        ],
+        "behavior_whitelist": [
+          {
+            "behavior": "仁心：为救人可以耗尽药箱",
+            "source": "demo#028",
+            "note": "12/21 局用掉最后一副药；向阿石关系提升 59 次"
+          },
+          {
+            "behavior": "算得清：每次资源分配都会表态",
+            "source": "demo#005",
+            "note": "因资源分配与韩七发生关系变动 75 次，其中负向 44 次"
+          }
+        ],
+        "appearance_anchors": [],
+        "address": {
+          "hanqi": "韩爷",
+          "ashi": "石头",
+          "player": "驿丞"
+        },
+        "voice": {
+          "rate": "稳",
+          "timbre": "清"
+        }
+      },
+      "ashi": {
+        "character_id": "ashi",
+        "name": "阿石",
+        "confidence": 0.33,
+        "hard_invariants": [
+          {
+            "text": "紧张时摸后颈",
+            "assert_type": "forbidden_pattern",
+            "detection": "regex",
+            "threshold": null,
+            "wordlist": null,
+            "pattern": "阿石[^。！？\\n]{0,16}(不见人影|失踪|离开驿站|走掉)",
+            "scope": "text",
+            "evidence_event_ids": []
+          },
+          {
+            "text": "从不在人前哭",
+            "assert_type": "forbidden_pattern",
+            "detection": "regex",
+            "threshold": null,
+            "wordlist": null,
+            "pattern": "阿石[^。！？\\n]{0,16}(哭|流泪|掉泪|抽泣)",
+            "scope": "text",
+            "evidence_event_ids": []
+          }
+        ],
+        "soft_traits": [
+          {
+            "text": "口癖\"我能行\"",
+            "assert_type": "undecidable_by_rule",
+            "detection": "manual_or_judge"
+          },
+          {
+            "claim": "想被认可：主动请命承担危险任务",
+            "evidence_event_ids": [
+              "sim_01#010",
+              "sim_03#010",
+              "sim_05#010",
+              "sim_07#010"
+            ],
+            "support_sessions": 14,
+            "stat": "11/21 局主动上山；13 局在风雪中出战",
+            "usage": "可作为动机解释，不可作为必然行为"
+          }
+        ],
+        "banned_claims": [
+          {
+            "claim": "嘴硬：把\"我能行\"挂在嘴上",
+            "status": "untested",
+            "reason": "该口癖只出现在结果的叙述文本里，未作为对话事件记录 —— 需在 S0 埋点补充 dialogue 事件",
+            "usage": "禁止作为性格断言"
+          },
+          {
+            "claim": "怕黑：夜间不敢独处",
+            "status": "untested",
+            "reason": "0/21 局选择集体守夜；但日志中不存在\"夜间独处\"分支，该主张无法被本游戏检验",
+            "usage": "禁止作为性格断言"
+          }
+        ],
+        "forbidden": [
+          {
+            "text": "不得违反「口癖\"我能行\"」",
+            "source_invariant": "口癖\"我能行\"",
+            "assert_type": "undecidable_by_rule",
+            "detection": "manual_or_judge"
+          },
+          {
+            "text": "「阿石」消失了（紧张时摸后颈的锚点未兑现）",
+            "source_invariant": "紧张时摸后颈",
+            "assert_type": "forbidden_pattern",
+            "detection": "regex"
+          },
+          {
+            "text": "「阿石」在人前哭",
+            "source_invariant": "从不在人前哭",
+            "assert_type": "forbidden_pattern",
+            "detection": "regex"
+          },
+          {
+            "text": "不得写「口癖我能行」为渲染约束（该 claim 在 NAP 中 status=untested）",
+            "source_invariant": "L2_character.ashi.disputed",
+            "assert_type": "forbidden_pattern",
+            "detection": "regex"
+          }
+        ],
+        "behavior_whitelist": [
+          {
+            "behavior": "想被认可：主动请命承担危险任务",
+            "source": "sim_01#010",
+            "note": "11/21 局主动上山；13 局在风雪中出战"
+          }
+        ],
+        "appearance_anchors": [],
+        "address": {
+          "hanqi": "七叔",
+          "liuniang": "柳姨",
+          "player": "驿丞"
+        },
+        "voice": {
+          "rate": "快",
+          "timbre": "亮"
+        }
+      }
+    }
+  },
+  "L-C": {
+    "layer": "L-C",
+    "alias_in_narrative_lead_doc": "L3",
+    "name": "风格层",
+    "style_bible_id": "liuyi_snow_v1",
+    "hash": "sha256:ba0e0a30d9ac88366ba3147654b1a407",
+    "style_line": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+    "negatives_global": [
+      "blur",
+      "flicker",
+      "distorted face",
+      "warped limbs",
+      "deformed hands",
+      "extra fingers",
+      "low quality",
+      "artifacts",
+      "glitch",
+      "text overlay",
+      "watermark",
+      "modern objects",
+      "neon colors",
+      "cartoon or anime faces",
+      "electric light",
+      "electricity",
+      "modern signage",
+      "printed signage",
+      "contemporary clothing",
+      "glasses",
+      "wristwatch",
+      "plastic"
+    ],
+    "narrative_rules": [
+      "每个具体事件或物件必须在 NAP 的 canon / beat 原文 / behavior_evidence 里有出处，否则不得写入正文",
+      "每章至少 2 处必须来自 behavior_evidence 的行为细节",
+      "单一 POV 限知视角，禁止全知",
+      "环境描写不超过该段字数的 40%",
+      "引号句必须原样来自 allowed_dialogue，不得改字、不得新造"
+    ],
+    "voice_rules": {
+      "hanqi": {
+        "max_line_chars": 15,
+        "rate": "慢",
+        "timbre": "沙",
+        "no_apology": true,
+        "edge_tts_voice": "zh-CN-YunxiNeural"
+      },
+      "liuniang": {
+        "rate": "稳",
+        "timbre": "清",
+        "never_drinks": true,
+        "edge_tts_voice": "zh-CN-XiaoxiaoNeural"
+      },
+      "ashi": {
+        "rate": "快",
+        "timbre": "亮",
+        "max_lines_per_ep": 1,
+        "edge_tts_voice": "zh-CN-YunyangNeural"
+      }
+    }
+  },
+  "L-D": {
+    "layer": "L-D",
+    "alias_in_narrative_lead_doc": "L4",
+    "name": "产物层",
+    "render_contracts": {
+      "script_episode": {
+        "product": "script_episode",
+        "duration_sec": 90,
+        "hard_limits": {
+          "scenes_max": 3,
+          "characters_max": 4,
+          "shots_max": 20,
+          "dialogue_lines_max": 8,
+          "chars_max": 1800
+        },
+        "structure": [
+          {
+            "slot": "hook",
+            "window_sec": [
+              0,
+              3
+            ],
+            "must": [
+              "信息差",
+              "稀缺性"
+            ],
+            "evidence_required": true
+          },
+          {
+            "slot": "turn",
+            "window_sec": [
+              25,
+              45
+            ],
+            "must": [
+              "代价具象化"
+            ],
+            "evidence_required": true
+          },
+          {
+            "slot": "cliff",
+            "window_sec": [
+              75,
+              90
+            ],
+            "must": [
+              "至少两个未决变量"
+            ],
+            "evidence_required": true
+          }
+        ],
+        "dialogue_policy": {
+          "reuse_only": true,
+          "allow_new_lines": false,
+          "source": "L-A.allowed_dialogue"
+        },
+        "assertion_set": [
+          "A1",
+          "A2",
+          "A6",
+          "A7",
+          "A8"
+        ]
+      },
+      "novel_chapter": {
+        "product": "novel_chapter",
+        "duration_sec": null,
+        "hard_limits": {
+          "chars_min": 2500,
+          "chars_max": 3000,
+          "pov_count": 1,
+          "max_day": 4,
+          "paragraphs_max": 60
+        },
+        "structure": [
+          {
+            "slot": "entry",
+            "chars_max": 300,
+            "must": [
+              "角色在做一件有代价的具体事"
+            ]
+          },
+          {
+            "slot": "advance",
+            "chars_range": [
+              900,
+              1200
+            ],
+            "must": [
+              "每段含一个挂证据的选择"
+            ]
+          },
+          {
+            "slot": "cost",
+            "chars_range": [
+              600,
+              800
+            ],
+            "must": [
+              "不可逆事件的物证"
+            ]
+          },
+          {
+            "slot": "close",
+            "chars_range": [
+              400,
+              500
+            ],
+            "must": [
+              "落在账上，不落在感伤上"
+            ]
+          }
+        ],
+        "dialogue_policy": {
+          "reuse_only": true,
+          "allow_new_lines": false,
+          "source": "L-A.allowed_dialogue"
+        },
+        "assertion_set": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ]
+      },
+      "commentary_3min": {
+        "product": "commentary_3min",
+        "duration_sec": 180,
+        "hard_limits": {
+          "seg_seconds_max": 20,
+          "seg_chars_range": [
+            80,
+            100
+          ],
+          "segments_min": 9,
+          "segments_max": 10
+        },
+        "structure": [
+          {
+            "slot": "hook",
+            "window_sec": [
+              0,
+              3
+            ],
+            "must": [
+              "具体数量或具体损失"
+            ]
+          },
+          {
+            "slot": "increment",
+            "window_sec": [
+              3,
+              180
+            ],
+            "must": [
+              "每段一条信息增量"
+            ]
+          }
+        ],
+        "dialogue_policy": {
+          "reuse_only": true,
+          "allow_new_lines": false,
+          "source": "L-A.allowed_dialogue"
+        },
+        "assertion_set": [
+          "A7",
+          "A8",
+          "A9"
+        ]
+      },
+      "video_60s": {
+        "product": "video_60s",
+        "duration_sec": 58,
+        "hard_limits": {
+          "shots": 12,
+          "shot_seconds_max": 6,
+          "ratio": "9:16"
+        },
+        "structure": [
+          {
+            "slot": "hook",
+            "window_sec": [
+              0,
+              5
+            ],
+            "must": [
+              "稀缺性"
+            ]
+          },
+          {
+            "slot": "turn",
+            "window_sec": [
+              20,
+              38
+            ],
+            "must": [
+              "代价具象化"
+            ]
+          },
+          {
+            "slot": "cliff",
+            "window_sec": [
+              47,
+              58
+            ],
+            "must": [
+              "两个未决变量"
+            ]
+          }
+        ],
+        "dialogue_policy": {
+          "reuse_only": true,
+          "allow_new_lines": false,
+          "source": "L-A.allowed_dialogue"
+        },
+        "assertion_set": [
+          "A10",
+          "A11",
+          "A12",
+          "A13"
+        ],
+        "duration_note": "58s = 12 镜 4/5/6s 交替（visual-director §2.4 定稿表），留 2s 余量给合规标识段与转场缓冲；**不是** V4 Demo 的 12×5s=60s（全等长是硬伤 B）"
+      }
+    }
+  },
+  "character_anchor_cards": {
+    "hanqi": {
+      "id": "hanqi",
+      "name": "韩七",
+      "identity_lock": {
+        "immutable": [
+          {
+            "field": "anchor_0",
+            "value": "left little finger missing its tip",
+            "fail_mode": "手部崩坏/左右颠倒",
+            "assert_id": "A2.hanqi.appearance",
+            "severity": "blocker",
+            "nap_source": "L2_character.hanqi.invariants[0]"
+          },
+          {
+            "field": "right_hand_state",
+            "value": "第 3 镜之后右手垂落不可用",
+            "fail_mode": "把断手画在断手之前",
+            "assert_id": "S1.hanqi.right_hand_state",
+            "severity": "blocker",
+            "nap_source": "L4_chronicle.canon_events[1]"
+          }
+        ],
+        "tolerant": [
+          {
+            "field": "eye_color",
+            "value": "深褐",
+            "note": "低分辨率不可判定，不写进断言",
+            "nap_source": null
+          },
+          {
+            "field": "hair",
+            "value": null,
+            "note": "NAP 中无画幅内可判定的外观锚，不发明",
+            "nap_source": null
+          }
+        ]
+      },
+      "body": {
+        "height_cm": null,
+        "build": null,
+        "posture": null,
+        "note": "NAP v0.1 无体格字段 → 留空，不发明"
+      },
+      "wardrobe": {
+        "base": {
+          "id": "hanqi_base_01",
+          "layers": null,
+          "materials": null,
+          "colors": null,
+          "must_have": [],
+          "must_not_have": [],
+          "note": "NAP v0.1 无服装字段 → 留空。服装锚一旦凭空发明，就会成为第二个幻觉源（D15 同类问题）"
+        },
+        "variants": {}
+      },
+      "reference_pack": {
+        "id_images": [
+          "char_hanqi_front.png",
+          "char_hanqi_side.png",
+          "char_hanqi_back.png",
+          "char_hanqi_three_quarter.png"
+        ],
+        "ip_adapter_faceid": {
+          "weight": 0.8,
+          "note": "FaceID 权重 0.7–0.85，超过会 uncanny"
+        },
+        "lora": {
+          "file": null,
+          "status": "本阶段不训练（36 镜 < 100 张复用临界点）"
+        },
+        "note": "参考图必须用与生视频同一个模型生成（latent space 一致）"
+      },
+      "probes": {
+        "probe_set_id": "hanqi_v1",
+        "assertions": [
+          "A1.hanqi.persona",
+          "A2.hanqi.appearance"
+        ]
+      },
+      "confidence": 1.0,
+      "designation_en": "the lean man in the dark brown hemp courier coat",
+      "reference_marker": "@hanqi_ref"
+    },
+    "liuniang": {
+      "id": "liuniang",
+      "name": "柳娘",
+      "identity_lock": {
+        "immutable": [],
+        "tolerant": [
+          {
+            "field": "eye_color",
+            "value": "深褐",
+            "note": "低分辨率不可判定，不写进断言",
+            "nap_source": null
+          },
+          {
+            "field": "hair",
+            "value": null,
+            "note": "NAP 中无画幅内可判定的外观锚，不发明",
+            "nap_source": null
+          }
+        ]
+      },
+      "body": {
+        "height_cm": null,
+        "build": null,
+        "posture": null,
+        "note": "NAP v0.1 无体格字段 → 留空，不发明"
+      },
+      "wardrobe": {
+        "base": {
+          "id": "liuniang_base_01",
+          "layers": null,
+          "materials": null,
+          "colors": null,
+          "must_have": [],
+          "must_not_have": [],
+          "note": "NAP v0.1 无服装字段 → 留空。服装锚一旦凭空发明，就会成为第二个幻觉源（D15 同类问题）"
+        },
+        "variants": {}
+      },
+      "reference_pack": {
+        "id_images": [
+          "char_liuniang_front.png",
+          "char_liuniang_side.png",
+          "char_liuniang_back.png",
+          "char_liuniang_three_quarter.png"
+        ],
+        "ip_adapter_faceid": {
+          "weight": 0.8,
+          "note": "FaceID 权重 0.7–0.85，超过会 uncanny"
+        },
+        "lora": {
+          "file": null,
+          "status": "本阶段不训练（36 镜 < 100 张复用临界点）"
+        },
+        "note": "参考图必须用与生视频同一个模型生成（latent space 一致）"
+      },
+      "probes": {
+        "probe_set_id": "liuniang_v1",
+        "assertions": [
+          "A1.liuniang.persona",
+          "A2.liuniang.appearance"
+        ]
+      },
+      "confidence": 0.67,
+      "designation_en": "the woman in the dark blue cotton robe",
+      "reference_marker": "@liuniang_ref"
+    },
+    "ashi": {
+      "id": "ashi",
+      "name": "阿石",
+      "identity_lock": {
+        "immutable": [],
+        "tolerant": [
+          {
+            "field": "eye_color",
+            "value": "深褐",
+            "note": "低分辨率不可判定，不写进断言",
+            "nap_source": null
+          },
+          {
+            "field": "hair",
+            "value": null,
+            "note": "NAP 中无画幅内可判定的外观锚，不发明",
+            "nap_source": null
+          }
+        ]
+      },
+      "body": {
+        "height_cm": null,
+        "build": null,
+        "posture": null,
+        "note": "NAP v0.1 无体格字段 → 留空，不发明"
+      },
+      "wardrobe": {
+        "base": {
+          "id": "ashi_base_01",
+          "layers": null,
+          "materials": null,
+          "colors": null,
+          "must_have": [],
+          "must_not_have": [],
+          "note": "NAP v0.1 无服装字段 → 留空。服装锚一旦凭空发明，就会成为第二个幻觉源（D15 同类问题）"
+        },
+        "variants": {}
+      },
+      "reference_pack": {
+        "id_images": [
+          "char_ashi_front.png",
+          "char_ashi_side.png",
+          "char_ashi_back.png",
+          "char_ashi_three_quarter.png"
+        ],
+        "ip_adapter_faceid": {
+          "weight": 0.8,
+          "note": "FaceID 权重 0.7–0.85，超过会 uncanny"
+        },
+        "lora": {
+          "file": null,
+          "status": "本阶段不训练（36 镜 < 100 张复用临界点）"
+        },
+        "note": "参考图必须用与生视频同一个模型生成（latent space 一致）"
+      },
+      "probes": {
+        "probe_set_id": "ashi_v1",
+        "assertions": [
+          "A1.ashi.persona",
+          "A2.ashi.appearance"
+        ]
+      },
+      "confidence": 0.33,
+      "designation_en": "the lean sixteen-year-old stable boy",
+      "reference_marker": "@ashi_ref"
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "S01",
+      "index": 1,
+      "shot_index": 1,
+      "visual_evidence": [],
+      "time_in": 0,
+      "time_out": 5,
+      "duration_sec": 5,
+      "beat": "d4_fever",
+      "chapter_id": "ch04",
+      "beat_role": "hook",
+      "cause_type": "linear",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "shot_size": "大特写",
+      "cam_move": "固定，微手持呼吸感",
+      "visual_zh": "一只摊开的手掌，掌心三小截深褐色干根；手指在抖",
+      "must_show": [
+        "掌心恰好三截干根",
+        "手指在抖"
+      ],
+      "characters_in_frame": [
+        "liuniang"
+      ],
+      "prompt": "@liuniang_ref, the woman in the dark blue cotton robe, standing beside an old medicine cabinet with a paper packet on the table, extreme close-up, locked-off camera with faint handheld breathing, 灶火橙，全场唯一暖光源, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@liuniang_ref, the woman in the dark blue cotton robe",
+        "L-B_appearance": "",
+        "L-D_action": "standing beside an old medicine cabinet with a paper packet on the table, extreme close-up, locked-off camera with faint handheld breathing, 灶火橙，全场唯一暖光源, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, green herbal decoction, bright green liquid",
+      "references": [
+        "@liuniang_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d4_fever]",
+          "L4_chronicle.chapters[ch04]",
+          "L2_character.liuniang"
+        ],
+        "event_ids": [
+          "demo#034",
+          "demo#028",
+          "demo#005",
+          "demo#012",
+          "demo#022",
+          "demo#031"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#034]",
+          "L-B.characters.liuniang",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": []
+      },
+      "tts": {
+        "text": "药箱空了。",
+        "emotion": "sad",
+        "emotion_scale": 4,
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "source": "demo#034"
+      },
+      "bgm_cue": "A"
+    },
+    {
+      "shot_id": "S02",
+      "index": 2,
+      "shot_index": 2,
+      "visual_evidence": [],
+      "time_in": 5,
+      "time_out": 9,
+      "duration_sec": 4,
+      "beat": "d4_fever",
+      "chapter_id": "ch04",
+      "beat_role": "setup",
+      "cause_type": "linear",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "shot_size": "中景",
+      "cam_move": "缓推",
+      "visual_zh": "药柜前柳娘背影，药包放在案上未拆；墙上影子很大",
+      "must_show": [
+        "柳娘深蓝布袄",
+        "低挽发髻",
+        "墙上放大的影子"
+      ],
+      "characters_in_frame": [
+        "liuniang"
+      ],
+      "prompt": "@liuniang_ref, the woman in the dark blue cotton robe, standing beside an old medicine cabinet with a paper packet on the table, medium shot, slow dolly in, 灶火橙，全场唯一暖光源, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@liuniang_ref, the woman in the dark blue cotton robe",
+        "L-B_appearance": "",
+        "L-D_action": "standing beside an old medicine cabinet with a paper packet on the table, medium shot, slow dolly in, 灶火橙，全场唯一暖光源, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 帽子, 手套, green herbal decoction, bright green liquid",
+      "references": [
+        "@liuniang_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d4_fever]",
+          "L4_chronicle.chapters[ch04]",
+          "L2_character.liuniang"
+        ],
+        "event_ids": [
+          "demo#034",
+          "demo#028",
+          "demo#005",
+          "demo#012",
+          "demo#022",
+          "demo#031"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#034]",
+          "L-B.characters.liuniang",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": []
+      },
+      "tts": {
+        "text": "柳娘把最后一副药下了。她擦了半夜药箱。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "source": "demo#034"
+      },
+      "bgm_cue": "A"
+    },
+    {
+      "shot_id": "S03",
+      "index": 3,
+      "shot_index": 3,
+      "visual_evidence": [],
+      "time_in": 9,
+      "time_out": 14,
+      "duration_sec": 5,
+      "beat": "d4_fever",
+      "chapter_id": "ch04",
+      "beat_role": "turn",
+      "cause_type": "linear",
+      "state_in": "ashi.fever",
+      "state_out": "ashi.fever",
+      "shot_size": "近景",
+      "cam_move": "固定",
+      "visual_zh": "土炕上阿石的脸红得发亮，嘴唇干裂；柳娘手背贴额；前景带药锅，深褐近黑的药汁翻滚",
+      "must_show": [
+        "阿石左眉尾浅疤",
+        "嘴唇干裂",
+        "柳娘手背贴额",
+        "深褐近黑的药汁"
+      ],
+      "characters_in_frame": [
+        "ashi",
+        "liuniang"
+      ],
+      "prompt": "@ashi_ref, the lean sixteen-year-old stable boy, @liuniang_ref, the woman in the dark blue cotton robe, standing beside an old medicine cabinet with a paper packet on the table, close shot, locked-off camera, 灶火橙，全场唯一暖光源, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@ashi_ref, the lean sixteen-year-old stable boy, @liuniang_ref, the woman in the dark blue cotton robe",
+        "L-B_appearance": "",
+        "L-D_action": "standing beside an old medicine cabinet with a paper packet on the table, close shot, locked-off camera, 灶火橙，全场唯一暖光源, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 胡须, 绿色药汁, green herbal decoction, bright green liquid",
+      "references": [
+        "@ashi_ref",
+        "@liuniang_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d4_fever]",
+          "L4_chronicle.chapters[ch04]",
+          "L2_character.ashi",
+          "L2_character.liuniang"
+        ],
+        "event_ids": [
+          "demo#034",
+          "demo#028",
+          "demo#005",
+          "demo#012",
+          "demo#022",
+          "demo#031"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#034]",
+          "L-B.characters.ashi,liuniang",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": []
+      },
+      "tts": {
+        "text": "阿石烧到骨头里。柳娘的手背贴上他的额头。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "source": "demo#034"
+      },
+      "bgm_cue": "A"
+    },
+    {
+      "shot_id": "S04",
+      "index": 4,
+      "shot_index": 4,
+      "visual_evidence": [],
+      "time_in": 14,
+      "time_out": 18,
+      "duration_sec": 4,
+      "beat": "d2_wood",
+      "chapter_id": "ch02",
+      "beat_role": "setup",
+      "cause_type": "linear",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "shot_size": "中近景",
+      "cam_move": "固定，不切",
+      "visual_zh": "韩七站在门框外，半边身子在暗处；柳娘不回头",
+      "must_show": [
+        "韩七灰白短须",
+        "左手小指断一截",
+        "门框明暗分割"
+      ],
+      "characters_in_frame": [
+        "hanqi",
+        "liuniang"
+      ],
+      "prompt": "@hanqi_ref, the lean man in the dark brown hemp courier coat, @liuniang_ref, the woman in the dark blue cotton robe, left little finger missing its tip, standing under a wooden crossbeam in a snow-covered stable yard, medium close shot, locked-off camera, 雪地反光，无直射，灰白, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@hanqi_ref, the lean man in the dark brown hemp courier coat, @liuniang_ref, the woman in the dark blue cotton robe",
+        "L-B_appearance": "left little finger missing its tip",
+        "L-D_action": "standing under a wooden crossbeam in a snow-covered stable yard, medium close shot, locked-off camera, 雪地反光，无直射，灰白, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 两人对视, intact left hand, all five fingers",
+      "references": [
+        "@hanqi_ref",
+        "@liuniang_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d2_wood]",
+          "L4_chronicle.chapters[ch02]",
+          "L2_character.hanqi",
+          "L2_character.liuniang"
+        ],
+        "event_ids": [
+          "demo#017",
+          "demo#008",
+          "demo#015",
+          "demo#024",
+          "demo#044",
+          "demo#021",
+          "demo#040",
+          "demo#028",
+          "demo#005",
+          "demo#012",
+          "demo#022",
+          "demo#031"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#017]",
+          "L-B.characters.hanqi,liuniang",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": []
+      },
+      "tts": {
+        "text": "韩七站在门框外，半边身子在暗处。他要说话。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-YunxiNeural",
+        "source": "L4_chronicle.chapters[ch04].hook"
+      },
+      "bgm_cue": "A"
+    },
+    {
+      "shot_id": "S05",
+      "index": 5,
+      "shot_index": 5,
+      "visual_evidence": [],
+      "time_in": 18,
+      "time_out": 23,
+      "duration_sec": 5,
+      "beat": "d2_wood",
+      "chapter_id": "ch02",
+      "beat_role": "cliff",
+      "cause_type": "linear",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "shot_size": "大特写",
+      "cam_move": "微推",
+      "visual_zh": "驿丞的手按下药包；画面内不出现脸",
+      "must_show": [
+        "一只按在纸药包上的手",
+        "worn sleeve"
+      ],
+      "characters_in_frame": [],
+      "prompt": "standing under a wooden crossbeam in a snow-covered stable yard, extreme close-up, locked-off camera, 雪地反光，无直射，灰白, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "",
+        "L-B_appearance": "",
+        "L-D_action": "standing under a wooden crossbeam in a snow-covered stable yard, extreme close-up, locked-off camera, 雪地反光，无直射，灰白, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 驿丞的脸",
+      "references": [],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d2_wood]",
+          "L4_chronicle.chapters[ch02]"
+        ],
+        "event_ids": [
+          "demo#017"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#017]",
+          "L-B.characters.none",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": []
+      },
+      "tts": {
+        "text": "驿丞的手按下药包。画面里没有脸。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "source": "L4_chronicle.chapters[ch04].turn"
+      },
+      "bgm_cue": "A"
+    },
+    {
+      "shot_id": "S06",
+      "index": 6,
+      "shot_index": 6,
+      "visual_evidence": [
+        {
+          "evidence_type": "symbol",
+          "event_ids": [
+            "demo#017"
+          ],
+          "visible_cue": "马厩横梁上的裂痕（伏笔）",
+          "assert_id": "A1.beam.crack"
+        }
+      ],
+      "time_in": 23,
+      "time_out": 28,
+      "duration_sec": 5,
+      "beat": "d2_wood",
+      "chapter_id": "ch02",
+      "beat_role": "setup",
+      "cause_type": "reverse",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "shot_size": "全景",
+      "cam_move": "白闪后固定",
+      "visual_zh": "雪地过曝，后院马厩；仰角横梁。上一帧叠加 white flash 作闪回时间标记",
+      "must_show": [
+        "马厩横梁已有裂痕",
+        "过曝雪地",
+        "低机位仰角"
+      ],
+      "characters_in_frame": [],
+      "prompt": "standing under a wooden crossbeam in a snow-covered stable yard, medium shot, white flash then locked-off, 雪地反光，无直射，灰白, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "",
+        "L-B_appearance": "",
+        "L-D_action": "standing under a wooden crossbeam in a snow-covered stable yard, medium shot, white flash then locked-off, 雪地反光，无直射，灰白, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 直射阳光, 狼",
+      "references": [],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d2_wood]",
+          "L4_chronicle.chapters[ch02]"
+        ],
+        "event_ids": [
+          "demo#017"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#017]",
+          "L-B.characters.none",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": [
+          {
+            "evidence_type": "symbol",
+            "event_ids": [
+              "demo#017"
+            ],
+            "visible_cue": "马厩横梁上的裂痕（伏笔）",
+            "assert_id": "A1.beam.crack"
+          }
+        ]
+      },
+      "tts": {
+        "text": "雪把马厩埋了。柴堆见底，撑不到雪停。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "source": "L4_chronicle.chapters[ch02].hook"
+      },
+      "bgm_cue": "A"
+    },
+    {
+      "shot_id": "S07",
+      "index": 7,
+      "shot_index": 7,
+      "visual_evidence": [],
+      "time_in": 28,
+      "time_out": 33,
+      "duration_sec": 5,
+      "beat": "d2_wood",
+      "chapter_id": "ch02",
+      "beat_role": "turn",
+      "cause_type": "irreversible",
+      "state_in": "hanqi.right_hand_ok",
+      "state_out": "hanqi.right_hand_ok",
+      "shot_size": "中景",
+      "cam_move": "手持微晃",
+      "visual_zh": "韩七扛斧站在梁下，老马在画外打响鼻；呼吸可见",
+      "must_show": [
+        "斧扛在右肩",
+        "右手能握斧",
+        "呼出的白气"
+      ],
+      "characters_in_frame": [
+        "hanqi"
+      ],
+      "prompt": "@hanqi_ref, the lean man in the dark brown hemp courier coat, left little finger missing its tip, standing under a wooden crossbeam in a snow-covered stable yard, medium shot, handheld with slight shake, 雪地反光，无直射，灰白, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@hanqi_ref, the lean man in the dark brown hemp courier coat",
+        "L-B_appearance": "left little finger missing its tip",
+        "L-D_action": "standing under a wooden crossbeam in a snow-covered stable yard, medium shot, handheld with slight shake, 雪地反光，无直射，灰白, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 右手垂落, 右手抬起挥斧, intact left hand, all five fingers",
+      "references": [
+        "@hanqi_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d2_wood]",
+          "L4_chronicle.chapters[ch02]",
+          "L2_character.hanqi"
+        ],
+        "event_ids": [
+          "demo#017",
+          "demo#008",
+          "demo#015",
+          "demo#024",
+          "demo#044",
+          "demo#021",
+          "demo#040"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#017]",
+          "L-B.characters.hanqi",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": []
+      },
+      "tts": {
+        "text": "那根横梁是韩七亲手搭的。他自己动的手。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-YunxiNeural",
+        "source": "demo#017"
+      },
+      "bgm_cue": "B"
+    },
+    {
+      "shot_id": "S08",
+      "index": 8,
+      "shot_index": 8,
+      "visual_evidence": [
+        {
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#017"
+          ],
+          "visible_cue": "斧刃切进横梁（梁被劈开的那一刻）",
+          "assert_id": "A1.beam.split"
+        }
+      ],
+      "time_in": 33,
+      "time_out": 38,
+      "duration_sec": 5,
+      "beat": "d2_wood",
+      "chapter_id": "ch02",
+      "beat_role": "cost",
+      "cause_type": "irreversible",
+      "state_in": "hanqi.right_hand_ok",
+      "state_out": "hanqi.right_hand_ok",
+      "shot_size": "大特写",
+      "cam_move": "固定",
+      "visual_zh": "斧刃切进木梁，木屑飞起；只对斧刃做运动模糊",
+      "must_show": [
+        "斧刃有缺口",
+        "木屑飞起"
+      ],
+      "characters_in_frame": [
+        "hanqi"
+      ],
+      "prompt": "@hanqi_ref, the lean man in the dark brown hemp courier coat, left little finger missing its tip, standing under a wooden crossbeam in a snow-covered stable yard, extreme close-up, locked-off camera, 雪地反光，无直射，灰白, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@hanqi_ref, the lean man in the dark brown hemp courier coat",
+        "L-B_appearance": "left little finger missing its tip",
+        "L-D_action": "standing under a wooden crossbeam in a snow-covered stable yard, extreme close-up, locked-off camera, 雪地反光，无直射，灰白, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, clean new axe blade, unchipped blade edge, intact left hand, all five fingers",
+      "references": [
+        "@hanqi_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d2_wood]",
+          "L4_chronicle.chapters[ch02]",
+          "L2_character.hanqi"
+        ],
+        "event_ids": [
+          "demo#017",
+          "demo#008",
+          "demo#015",
+          "demo#024",
+          "demo#044",
+          "demo#021",
+          "demo#040"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#017]",
+          "L-B.characters.hanqi",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": [
+          {
+            "evidence_type": "event",
+            "event_ids": [
+              "demo#017"
+            ],
+            "visible_cue": "斧刃切进横梁（梁被劈开的那一刻）",
+            "assert_id": "A1.beam.split"
+          }
+        ]
+      },
+      "tts": {
+        "text": "斧刃有缺口。他一斧一斧劈开自己的梁。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-YunxiNeural",
+        "source": "demo#017"
+      },
+      "bgm_cue": "B"
+    },
+    {
+      "shot_id": "S09",
+      "index": 9,
+      "shot_index": 9,
+      "visual_evidence": [
+        {
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#026"
+          ],
+          "visible_cue": "手抖着从梁上取刀（不可逆事件的前兆）",
+          "assert_id": "A2.hanqi.hand_tremble"
+        }
+      ],
+      "time_in": 38,
+      "time_out": 43,
+      "duration_sec": 5,
+      "beat": "d3_wolves",
+      "chapter_id": "ch03",
+      "beat_role": "turn",
+      "cause_type": "irreversible",
+      "state_in": "hanqi.right_hand_ok",
+      "state_out": "hanqi.right_hand_ok",
+      "shot_size": "中景",
+      "cam_move": "手持",
+      "visual_zh": "韩七从梁上取下刀；手抖，刀掉一次又捡起",
+      "must_show": [
+        "从梁上取刀",
+        "手抖",
+        "刀掉落后捡起"
+      ],
+      "characters_in_frame": [
+        "hanqi"
+      ],
+      "prompt": "@hanqi_ref, the lean man in the dark brown hemp courier coat, left little finger missing its tip, standing in falling snow with a short blade, breath fogging, medium shot, handheld, 马灯孤光 + 十几对绿眼反光, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@hanqi_ref, the lean man in the dark brown hemp courier coat",
+        "L-B_appearance": "left little finger missing its tip",
+        "L-D_action": "standing in falling snow with a short blade, breath fogging, medium shot, handheld, 马灯孤光 + 十几对绿眼反光, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 右手已垂落, intact left hand, all five fingers, raising right hand, right hand gripping the axe",
+      "references": [
+        "@hanqi_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d3_wolves]",
+          "L4_chronicle.chapters[ch03]",
+          "L2_character.hanqi"
+        ],
+        "event_ids": [
+          "demo#026",
+          "demo#008",
+          "demo#015",
+          "demo#024",
+          "demo#044",
+          "demo#021",
+          "demo#040"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#026]",
+          "L-B.characters.hanqi",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": [
+          {
+            "evidence_type": "event",
+            "event_ids": [
+              "demo#026"
+            ],
+            "visible_cue": "手抖着从梁上取刀（不可逆事件的前兆）",
+            "assert_id": "A2.hanqi.hand_tremble"
+          }
+        ]
+      },
+      "tts": {
+        "text": "他从梁上取下刀。手抖，刀掉了一次又捡起。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-YunxiNeural",
+        "source": "demo#026"
+      },
+      "bgm_cue": "B"
+    },
+    {
+      "shot_id": "S10",
+      "index": 10,
+      "shot_index": 10,
+      "visual_evidence": [
+        {
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#026"
+          ],
+          "visible_cue": "刀刃上雪 + 右手垂着 + 血顺袖口滴落",
+          "assert_id": "A2.hanqi.hand"
+        }
+      ],
+      "time_in": 43,
+      "time_out": 47,
+      "duration_sec": 4,
+      "beat": "d3_wolves",
+      "chapter_id": "ch03",
+      "beat_role": "cost",
+      "cause_type": "irreversible",
+      "state_in": "hanqi.right_hand_ok",
+      "state_out": "hanqi.right_hand_limp",
+      "shot_size": "近景",
+      "cam_move": "固定",
+      "visual_zh": "刀刃上雪；右手垂着无力，血顺着袖口往下滴；雪地一道深色湿血痕",
+      "must_show": [
+        "右手垂着无力",
+        "血从右袖渗出滴落",
+        "雪地深色湿血痕",
+        "左手小指缺失（可见愈合残端）"
+      ],
+      "characters_in_frame": [
+        "liuniang"
+      ],
+      "prompt": "@liuniang_ref, the woman in the dark blue cotton robe, standing in falling snow with a short blade, breath fogging, close shot, locked-off camera, 马灯孤光 + 十几对绿眼反光, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@liuniang_ref, the woman in the dark blue cotton robe",
+        "L-B_appearance": "",
+        "L-D_action": "standing in falling snow with a short blade, breath fogging, close shot, locked-off camera, 马灯孤光 + 十几对绿眼反光, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 右手握刀, 右手抬起",
+      "references": [
+        "@liuniang_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d3_wolves]",
+          "L4_chronicle.chapters[ch03]",
+          "L2_character.liuniang"
+        ],
+        "event_ids": [
+          "demo#026",
+          "demo#028",
+          "demo#005",
+          "demo#012",
+          "demo#022",
+          "demo#031"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#026]",
+          "L-B.characters.liuniang",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": [
+          {
+            "evidence_type": "event",
+            "event_ids": [
+              "demo#026"
+            ],
+            "visible_cue": "刀刃上雪 + 右手垂着 + 血顺袖口滴落",
+            "assert_id": "A2.hanqi.hand"
+          }
+        ]
+      },
+      "tts": {
+        "text": "他出去四十分钟。回来时右手垂着，血往下滴。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-YunxiNeural",
+        "source": "demo#026"
+      },
+      "bgm_cue": "C"
+    },
+    {
+      "shot_id": "S11",
+      "index": 11,
+      "shot_index": 11,
+      "visual_evidence": [],
+      "time_in": 47,
+      "time_out": 52,
+      "duration_sec": 5,
+      "beat": "d5_last",
+      "chapter_id": "ch05",
+      "beat_role": "echo",
+      "cause_type": "parallel",
+      "state_in": "hanqi.right_hand_limp",
+      "state_out": "hanqi.right_hand_limp",
+      "shot_size": "中景",
+      "cam_move": "固定",
+      "visual_zh": "灶房一锅稀粥，四只碗，没有第五只；柳娘把碗里稠的拨给阿石",
+      "must_show": [
+        "恰好四只碗",
+        "不得出现第五只碗",
+        "柳娘把稠的拨给阿石"
+      ],
+      "characters_in_frame": [
+        "liuniang",
+        "ashi"
+      ],
+      "prompt": "@liuniang_ref, the woman in the dark blue cotton robe, @ashi_ref, the lean sixteen-year-old stable boy, standing beside a stove in a dark kitchen, steam rising, medium shot, locked-off camera, 将熄的灶火，粥面反光, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@liuniang_ref, the woman in the dark blue cotton robe, @ashi_ref, the lean sixteen-year-old stable boy",
+        "L-B_appearance": "",
+        "L-D_action": "standing beside a stove in a dark kitchen, steam rising, medium shot, locked-off camera, 将熄的灶火，粥面反光, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 第五只碗, 满碗",
+      "references": [
+        "@liuniang_ref",
+        "@ashi_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d5_last]",
+          "L4_chronicle.chapters[ch05]",
+          "L2_character.liuniang",
+          "L2_character.ashi"
+        ],
+        "event_ids": [
+          "demo#028",
+          "demo#005",
+          "demo#012",
+          "demo#022",
+          "demo#031"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#028]",
+          "L-B.characters.liuniang,ashi",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": []
+      },
+      "tts": {
+        "text": "一锅稀得能照见人影的粥。四个人分着喝。",
+        "emotion": "neutral",
+        "emotion_scale": 3,
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "source": "L4_chronicle.chapters[ch05].turn"
+      },
+      "bgm_cue": "C"
+    },
+    {
+      "shot_id": "S12",
+      "index": 12,
+      "shot_index": 12,
+      "visual_evidence": [
+        {
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#034"
+          ],
+          "visible_cue": "倒扣的空药箱（药箱从此是空的）",
+          "assert_id": "A1.medicine.empty"
+        }
+      ],
+      "time_in": 52,
+      "time_out": 58,
+      "duration_sec": 6,
+      "beat": "d5_last",
+      "chapter_id": "ch05",
+      "beat_role": "cliff",
+      "cause_type": "parallel",
+      "state_in": "hanqi.right_hand_limp",
+      "state_out": "hanqi.right_hand_limp",
+      "shot_size": "大特写",
+      "cam_move": "缓拉",
+      "visual_zh": "倒扣的空药箱，柳娘拿布擦；缓拉，窗外雪里两点绿眼反光",
+      "must_show": [
+        "药箱内部为空",
+        "布擦木箱",
+        "窗外两点绿光"
+      ],
+      "characters_in_frame": [
+        "liuniang"
+      ],
+      "prompt": "@liuniang_ref, the woman in the dark blue cotton robe, standing beside a stove in a dark kitchen, steam rising, extreme close-up, locked-off camera, 将熄的灶火，粥面反光, shallow depth of field, 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism",
+      "prompt_segments": {
+        "L-D_shot": "@liuniang_ref, the woman in the dark blue cotton robe",
+        "L-B_appearance": "",
+        "L-D_action": "standing beside a stove in a dark kitchen, steam rising, extreme close-up, locked-off camera, 将熄的灶火，粥面反光, shallow depth of field",
+        "L-C_style": "19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism"
+      },
+      "negative_prompt": "blur, flicker, distorted face, warped limbs, deformed hands, extra fingers, low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors, cartoon or anime faces, electric light, electricity, modern signage, printed signage, contemporary clothing, glasses, wristwatch, plastic, fifth person, crowd in background, character smiling, 药箱内有物件, 狼身",
+      "references": [
+        "@liuniang_ref"
+      ],
+      "shot_source": "visual-director:L5_scene_shots_v1.json",
+      "trace": {
+        "nap_fields": [
+          "L5_scene[d5_last]",
+          "L4_chronicle.chapters[ch05]",
+          "L2_character.liuniang"
+        ],
+        "event_ids": [
+          "demo#028",
+          "demo#005",
+          "demo#012",
+          "demo#022",
+          "demo#031",
+          "demo#034"
+        ],
+        "layer_refs": [
+          "L-A.canon[demo#028]",
+          "L-B.characters.liuniang",
+          "L-C.style_bible.style_line",
+          "L-D.render_contracts.video_60s"
+        ],
+        "nap_version": "0.2.0",
+        "director_evidence": [
+          {
+            "evidence_type": "event",
+            "event_ids": [
+              "demo#034"
+            ],
+            "visible_cue": "倒扣的空药箱（药箱从此是空的）",
+            "assert_id": "A1.medicine.empty"
+          }
+        ]
+      },
+      "tts": {
+        "text": "倒扣的空药箱。柳娘拿布擦。窗外雪里两点绿眼反光。",
+        "emotion": "sad",
+        "emotion_scale": 4,
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "source": "demo#034"
+      },
+      "bgm_cue": "C"
+    }
+  ],
+  "bgm_prompts": [
+    {
+      "cue": "A",
+      "window_sec": [
+        0,
+        25
+      ],
+      "emotion": "tense",
+      "prompt": "Form: 30-second instrumental underscore for a short-form video, single continuous arc, no intro build-up, starts immediately at low energy and rises to one hard peak at 12 seconds, then sustains and decays to near-silence at the end. One shot, no loop points. Instrumentation: felt piano (single note attacks, close-mic'd), bowed low strings (cello, viola) entering at 8 seconds, bowed metal scrape for texture, sub-bass sine pulse at 45 Hz, no drum kit, no cymbal, no plucked strings. Tempo: 66 BPM, rubato, no visible beat. Mood: clinical dread, not horror; restrained tension that tightens rather than startles; the feeling of counting remaining resources. Texture: early-1970s Nordic folk record, mono, tape saturation at 3.5x, thin and cold, close-mic'd foley presence, large empty room recorded close, no reverb tail longer than 0.8s. Avoid: no vocals, no choir, no bright major key, no triumphant brass, no riser sweeps, no EDM drop, no piano arpeggios, no glockenspiel, no whistle, no skippable intro.",
+      "source": "V7 04_声音与音乐层 §1.3 ①"
+    },
+    {
+      "cue": "B",
+      "window_sec": [
+        25,
+        40
+      ],
+      "emotion": "suspense",
+      "prompt": "Form: 30-second instrumental tension bed for a short-form video, pulse-driven with a repeating 4-beat cell that changes exactly once at 16 seconds, ends with a hard stop not a fade. Instrumentation: dry low woodblock or muted frame drum as pulse, upright bass playing short pizzicato notes on the off-beat, prepared piano with damped felt, one bowed metal object, no melodic lead instrument, no synth pads. Tempo: 88 BPM, straight, mechanically even on the pulse. Mood: impending, workmanlike dread; something is about to be cut; the tension of a decision being made by someone who has already decided. Texture: 1978 European crime-film score, mono, dry studio, close-mic'd percussion with room reflections, tape hiss, hard transients with no smoothing. Avoid: no vocals, no melodic hook, no warm pad, no strings swell, no taiko drum, no tribal percussion, no suspense-riser white noise, no horror sting hit, no single dramatic piano stab, no choir.",
+      "source": "V7 04_声音与音乐层 §1.3 ③"
+    },
+    {
+      "cue": "C",
+      "window_sec": [
+        40,
+        60
+      ],
+      "emotion": "release",
+      "prompt": "Form: 25-second instrumental outro for a short-form video, single sustained texture that thickens from three layers to five while getting quieter, ends unresolved on a bare low string, deliberately no resolution cadence. Instrumentation: low string quartet section (cello, viola, violin 2) playing long sustained bowed tones, one lonely English horn or low clarinet phrase, brushed low-level noise bed, no percussion. Tempo: 48 BPM, slow, the phrase slightly behind the beat. Mood: exhausted tenderness, aftermath of a cost already paid; not sadness, not comfort; the specific quiet of clearing a table after someone dies. Texture: 1990s Scandinavian chamber recording, small hall, high dynamic range, gentle tape hiss, no compression pumping, strings recorded with lots of bow noise. Avoid: no vocals, no humming, no piano chords, no major key, no resolution on the tonic, no bell, no music box, no celesta, no pad synth, no guitar, no \"beautiful moment\" swell.",
+      "source": "V7 04_声音与音乐层 §1.3 ②"
+    }
+  ],
+  "tts_track": [
+    {
+      "shot_id": "S01",
+      "text": "药箱空了。",
+      "emotion": "sad",
+      "emotion_scale": 4,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "speaker_char": "liuniang",
+      "source": "demo#034",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S02",
+      "text": "柳娘把最后一副药下了。她擦了半夜药箱。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "speaker_char": "liuniang",
+      "source": "demo#034",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S03",
+      "text": "阿石烧到骨头里。柳娘的手背贴上他的额头。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "speaker_char": "liuniang",
+      "source": "demo#034",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S04",
+      "text": "韩七站在门框外，半边身子在暗处。他要说话。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-YunxiNeural",
+      "speaker_char": "hanqi",
+      "source": "L4_chronicle.chapters[ch04].hook",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S05",
+      "text": "驿丞的手按下药包。画面里没有脸。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "speaker_char": "liuniang",
+      "source": "L4_chronicle.chapters[ch04].turn",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S06",
+      "text": "雪把马厩埋了。柴堆见底，撑不到雪停。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "speaker_char": "liuniang",
+      "source": "L4_chronicle.chapters[ch02].hook",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S07",
+      "text": "那根横梁是韩七亲手搭的。他自己动的手。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-YunxiNeural",
+      "speaker_char": "hanqi",
+      "source": "demo#017",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S08",
+      "text": "斧刃有缺口。他一斧一斧劈开自己的梁。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-YunxiNeural",
+      "speaker_char": "hanqi",
+      "source": "demo#017",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S09",
+      "text": "他从梁上取下刀。手抖，刀掉了一次又捡起。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-YunxiNeural",
+      "speaker_char": "hanqi",
+      "source": "demo#026",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S10",
+      "text": "他出去四十分钟。回来时右手垂着，血往下滴。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-YunxiNeural",
+      "speaker_char": "hanqi",
+      "source": "demo#026",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S11",
+      "text": "一锅稀得能照见人影的粥。四个人分着喝。",
+      "emotion": "neutral",
+      "emotion_scale": 3,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "speaker_char": "liuniang",
+      "source": "L4_chronicle.chapters[ch05].turn",
+      "is_fixture": true
+    },
+    {
+      "shot_id": "S12",
+      "text": "倒扣的空药箱。柳娘拿布擦。窗外雪里两点绿眼反光。",
+      "emotion": "sad",
+      "emotion_scale": 4,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "speaker_char": "liuniang",
+      "source": "demo#034",
+      "is_fixture": true
+    }
+  ],
+  "provenance": {
+    "nap_asset_id": "nap_liuyi_v01",
+    "nap_version": "0.2.0",
+    "log_hash": "sha256:49126fd58b8f58b60e107d61ffd18354",
+    "capture_method": "self_build",
+    "ai_label": {
+      "corner_badge": "本视频由 AI 生成",
+      "audio_prompt": "本视频配音由 AI 合成",
+      "product_video": "本视频由 AI 生成",
+      "accepted_phrases": [
+        "AI 生成",
+        "AI 合成",
+        "数字人出演",
+        "AI 辅助创作"
+      ],
+      "source": "V7/04_prompt_layers.json#L0_ai_label_canonical"
+    }
+  }
+}

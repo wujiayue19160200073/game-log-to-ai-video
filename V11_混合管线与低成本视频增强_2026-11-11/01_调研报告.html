@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V11 调研报告</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>V11 调研报告</h1><div class="meta">混合管线与低成本视频增强</div></div></header>
+<div class="wrap">
+<blockquote><p>配套：<code>00_版本说明.md</code>　｜　日期：2026-11-11　｜　层级：架构 + 成本 + 合规，非代码 证据纪律：项目内 <code><span class="tag t-blue">事实</span></code> 标注；本版新增的用户表述标 <code><span class="tag t-purple">推断</span></code>；未实测标 <code><span class="tag t-amber">待验证</span></code>。</p></blockquote>
+<hr>
+<h2>§0 摘要</h2>
+<p>用户提出一条以"最小成本生成最好视频"为目标的落地形态：本地录屏 → 条件上传 → 云端 360P 生成 → 抽卡/抽图（受众喜好筛选）→ 超分+升帧 → 公司剪辑精修。本版确认其省钱逻辑成立（承接 V5 超分），但<strong>核心修订</strong>是把 V5「帧率插值：放弃」按 V10 解禁条件重估为"条件性重开"，因为场景从"直播按秒计费"切换到了"自有资产后处理"。</p>
+<hr>
+<h2>§1 管线全景（文本视图）</h2>
+<pre><code>本地录屏(不依赖网络)
+   │  录屏即存 360P/低码率
+   ▼
+条件上传(游戏网络要求低才传云端)
+   │
+   ▼
+云端 360P 生成(最便宜的生成步)
+   │
+   ▼
+抽卡/抽图(从 AI 生成素材中筛&quot;大众喜欢&quot;的)
+   │
+   ▼
+超分 + 升帧(空间超分已做 / 时间补帧条件性重开)
+   │
+   ▼
+公司剪辑精修(human-in-loop)
+   │
+   ▼
+终稿视频(最小成本 · 最好观感)</code></pre>
+<blockquote><p>内联可视化见对话中的「混合管线与冲突点」图：绿=与已定决策一致，橙=待验证，红=撞 V5 已放弃结论（升帧节点）。</p></blockquote>
+<hr>
+<h2>§2 各环节与既有决策映射</h2>
+<div class="tw"><table><thead><tr><th>环节</th><th>与既有决策关系</th><th>状态</th></tr></thead><tbody><tr><td>本地录屏（不依赖网络）</td><td>与 V5「屏幕捕捉当 S0 可选输入层」同向，但强调"本地先存文件"</td><td>一致</td></tr><tr><td>条件上传（网络低才传）</td><td>与 V10「录屏上传 vs 端侧触发」同向；本版用"录屏即存 360P"压体积</td><td>延伸</td></tr><tr><td>云端 360P 生成</td><td>承接 V5「低分辨率生成」</td><td>一致</td></tr><tr><td>抽卡/抽图（受众喜好筛选）</td><td>与 V9「市场裂缝/真实用户反馈」同源；警惕爆款率陷阱</td><td>新增·待验证</td></tr><tr><td>超分+升帧</td><td>超分=V5 已做；升帧=V5 放弃→本版条件性重开</td><td>修正</td></tr><tr><td>公司剪辑精修</td><td>与 V9「人工占成本 64–87%」「视频当样品」同向</td><td>一致</td></tr></tbody></table></div>
+<hr>
+<h2>§3 核心修订：V5「帧率插值：放弃」→ 条件性重开</h2>
+<p>V5 放弃时间补帧的理由：<code>[事实·V5]</code> 模型帧率固定、按秒计费（直播/实时场景）。该理由的适用前提是<strong>输出帧率由平台/直播决定、且按时长计费</strong>。</p>
+<p>本版场景：生成的是<strong>自有视频资产</strong>，输出 fps 由自己控制，不进入"按秒计费"的直播链路。因此原结论的<strong>前提发生了变化</strong>——这正是 V10「暂缓分四类」要求"按解禁条件重估"的典型情形。</p>
+<p><strong>解禁条件（须全部满足才重开时间补帧）</strong>：</p>
+<ol><li><strong>场景隔离</strong>：补帧只用于已生成的静态/低帧素材的观感提升，不接入"实时在场/直播"链路（避免回到 V5 的按秒计费场景）。</li><li><strong>成本可观测</strong>：补帧模型的单位成本与授权已确认，且 360P生成+超分+补帧 总成本 &lt; 直接 1080p/60fps 生成成本（同质量口径）。</li><li><strong>授权清晰</strong>：所用补帧/超分模型在"商业分发终稿"场景的授权覆盖（V10 已强调数据不出境与授权）。</li></ol>
+<p>未同时满足则维持 V5「放弃」。本版不改写 V5 原文，仅在自有资产场景把结论降级为"条件性暂缓"。</p>
+<hr>
+<h2>§4 成本逻辑</h2>
+<p><strong>为什么 360P 粗筛 + 增强能省</strong>：生成是最贵的步（算力 × 分辨率 × 帧率）。把生成压到 360P，再用后处理拉质量，是 V5 已验证的"省约 80%"模式的延伸。</p>
+<p><strong>上传体积（承接 V10 §4.4）</strong>：全量 1080p H.264 8–30 Mbps = 3.6–13.5 GB/h。若录屏即存 360P（分辨率比 (360/1080)² ≈ 1/9，同质量码率近似同比例），体积降到约 0.4–1.5 GB/h，<strong>约 9–30× 降幅</strong>，达到 V10「全量上传划算」的带宽前提（上行 ≥ 码率 + 日传 &lt; 2h）。</p>
+<p><strong>增强成本（待实测）</strong>：超分（已做，低成本）；时间补帧成本取决于模型，须实测。判负线：若 360P生成 + 超分 + 补帧 总成本 ≥ 直接生成 1080p/60fps，则增强不划算（须同质量口径比，不可直接比不同分辨率）。</p>
+<hr>
+<h2>§5 抽卡 = 受众喜好筛选：含义与风险</h2>
+<p>用户原话："AI 生成的图片中选一些大众喜欢的素材"。即：从 AI 生成的图片/视频素材里，按"大众喜欢"（受众反馈/流行度）筛出用于终稿的素材。</p>
+<ul><li><strong>正向</strong>：这是一层市场信号过滤器，与 V9「市场裂缝是敢不敢交付」「需要第一个真实用户反馈」同源——比纯主观筛选更接近需求。</li><li><strong>风险</strong>：V5/V9 已用数据否定"看起来火 = 能回本"（AI 剧破亿率 0.47%、98.7% 不回本）。抽卡若被用作<strong>分发/变现决策</strong>而非<strong>素材筛选</strong>，会滑回 V1/V9 已否定的"卖流量"路径。边界：抽卡只用于<strong>交付/样品的素材优选</strong>，不替代 V9「到账 ≥5000 元首单」主指标。</li><li><strong>待验证</strong>："大众喜欢"的判定标准（人工标注 / 指标 / 平台数据）及其与回本的相关性，须实测，不得预设为正相关。</li></ul>
+<hr>
+<h2>§6 合规</h2>
+<ul><li><strong>《标识办法》不因"公司剪辑精修"豁免</strong>（V10 §7.1）：终稿若含 AI 生成内容（图片/视频由 AI 生成、再超分/补帧/剪辑），仍须显式+隐式标识与主动声明。剪辑是人工精修，不改变"AI 生成内容"的属性。</li><li><strong>授权</strong>：超分/补帧模型、AI 生成模型的商业分发授权须覆盖终稿场景（V10 已强调）。</li><li><strong>数据出境</strong>：若用境外视觉/生成模型，须满足数据不出境要求（V6/V10 已定：国内产品化换豆包等）。</li></ul>
+<hr>
+<h2>§7 待实测清单 + 判负线</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>判负线 / 触发</th></tr></thead><tbody><tr><td>360P生成+超分+补帧 vs 直接1080p/60fps 成本</td><td>增强总成本 ≥ 直接生成 → 放弃增强</td></tr><tr><td>补帧模型授权与成本</td><td>无清晰授权或成本超阈值 → 维持 V5 放弃</td></tr><tr><td>抽卡标准与回本相关性</td><td>无正相关证据 → 抽卡降为人工优选，不进分发决策</td></tr><tr><td>录屏即存 360P 的画质损失</td><td>丢高光信号导致抽卡/增强失效 → 录屏须保留关键帧原始质量</td></tr><tr><td>标识落点</td><td>终稿标识缺失 → 不得对外发布</td></tr></tbody></table></div>
+<hr>
+<h2>§8 来源</h2>
+<ul><li>V1–V10 既有文档（项目内 <code><span class="tag t-blue">事实</span></code>）。</li><li>用户 2026-11-11 口头表述（升帧两者都要 / 抽卡=受众喜好筛选 / 公司剪辑精修），<code><span class="tag t-purple">推断</span></code> 为结构化解读。</li><li>法规：《人工智能生成合成内容标识办法》2025-09-01 施行（V10 已回源）。</li></ul>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

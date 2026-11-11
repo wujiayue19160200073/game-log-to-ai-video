@@ -1,0 +1,31 @@
+{
+ "recipe_stages": [
+  {
+   "stage": 1,
+   "filter": "acompressor=threshold=-28dB:ratio=8:attack=1:release=30:makeup=1:detection=peak:link=maximum",
+   "purpose": "降低 crest factor 至 ≤13dB"
+  },
+  {
+   "stage": 2,
+   "filter": "volume=19.10dB",
+   "purpose": "线性提升至 I=-14 LUFS（纯增益，不改动态）"
+  },
+  {
+   "stage": 3,
+   "filter": "alimiter=limit=0.707:attack=5:release=50:level=disabled",
+   "purpose": "补真峰至 TP≤-1.0 dBTP"
+  }
+ ],
+ "measured_final": {
+  "I": -14.0,
+  "LRA": 4.0,
+  "TP": -1.1
+ },
+ "measured_source": {
+  "I": -22.3,
+  "LRA": 6.7,
+  "TP": -2.2,
+  "crest_db": 20.1
+ },
+ "ffmpeg": "C:/Users/admin/miniconda3/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe (v7.1)"
+}

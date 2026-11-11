@@ -1,0 +1,44 @@
+<Slide style={{
+  width: 1280, height: 720, padding: 60,
+  background: '#F7F4EC',
+  fontFamily: 'Microsoft YaHei, Helvetica, Arial, sans-serif',
+  display: 'flex', flexDirection: 'column', position: 'relative',
+}}>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 30, height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>史官 · SHIGUAN</Text>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>02 / 11</Text>
+  </Box>
+  <Box style={{ flexDirection: 'column', height: 600 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.2 }}>AI 让生成变便宜了，交付却没有变容易</Text>
+    <Box style={{ width: '100%', height: 1, background: '#A8843C', marginTop: 16, marginBottom: 32 }} />
+    <Box style={{ flexDirection: 'row', gap: 32, height: 480 }}>
+      <Box style={{ width: 300, background: '#1C1B19', borderRadius: 8, padding: 32, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 64, fontWeight: 'bold', color: '#F7F4EC', lineHeight: 1.2 }}>问题</Text>
+        <Text style={{ fontSize: 40, color: '#A8843C', lineHeight: 1.2 }}>01</Text>
+        <Text style={{ fontSize: 20, color: '#F7F4EC', lineHeight: 1.6 }}>不是不能生成，<br />是不敢交付。</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Box style={{ flexDirection: 'column', gap: 14 }}>
+          <Box style={{ flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>产能已经过剩</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>AI 短剧一分钟制作报价半年跌 90%+（V9）。<br />判断：追产能，等于追一个正在归零的变量。</Text>
+          </Box>
+          <Box style={{ width: '100%', height: 1, background: '#DCD5C4' }} />
+          <Box style={{ flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>实测暴露的缺口</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>V7 检查生成的剧本：16 句台词里 11 句无出处；<br />全剧最重的「断手」在 12 镜成片里没有画面。</Text>
+          </Box>
+          <Box style={{ width: '100%', height: 1, background: '#DCD5C4' }} />
+          <Box style={{ flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>真正的裂缝</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>V9 判断：企业卡在「敢不敢把 AI 输出直接交出去」。<br />口径：这是推断，尚未做一手客户访谈。</Text>
+          </Box>
+        </Box>
+        <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 20, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+          <Box style={{ width: 4, height: 40, background: '#B33A2B', borderRadius: 8 }} />
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B33A2B', lineHeight: 1.5 }}>我们卖的不是生成速度，是「第一次就能用」。</Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

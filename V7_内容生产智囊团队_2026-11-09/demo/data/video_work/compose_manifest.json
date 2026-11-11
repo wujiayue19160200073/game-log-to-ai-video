@@ -1,0 +1,23 @@
+{
+  "has_label": true,
+  "label_audio": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\ai_label_prompt.mp3",
+  "label_dur": 3.19,
+  "label_input_index": 4,
+  "vo_all": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\vo_all.mp3",
+  "bgm": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\bgm_bed.wav",
+  "vconcat": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\video_concat.mp4",
+  "srt": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\outputs\\成片_60秒.srt",
+  "af": "[1:a]volume=1.0[vo];[2:a]volume=0.079[bg];[vo][bg]amix=inputs=2:duration=longest:dropout_transition=0:normalize=0[mix];[4:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono[ap];[mix][ap]amix=inputs=2:duration=longest:dropout_transition=0:normalize=0[a]",
+  "inputs": [
+    "-i",
+    "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\video_concat.mp4",
+    "-i",
+    "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\vo_all.mp3",
+    "-i",
+    "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\bgm_bed.wav",
+    "-i",
+    "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\outputs\\成片_60秒.srt",
+    "-i",
+    "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\ai_label_prompt.mp3"
+  ]
+}

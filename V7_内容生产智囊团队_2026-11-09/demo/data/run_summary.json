@@ -1,0 +1,580 @@
+{
+  "mode": "fixture",
+  "elapsed_sec": 137.0,
+  "generated_at": "2026-11-09T09:22:11",
+  "nap_version": "0.2.0",
+  "frames": {
+    "generated_at": "2026-11-08T19:14:03.030Z",
+    "source": "Chrome 无头浏览器真实渲染（Page.captureScreenshot）",
+    "url": "file:///D:/MakeMoney/游戏-日志-ai视频-工作流/V4_数字资产管线_2026-10-18/demo/game/liuyi.html",
+    "seed": "20261018",
+    "script": [
+      "open",
+      "barn",
+      "fight",
+      "medicine",
+      "share"
+    ],
+    "decisions": [
+      "open",
+      "barn",
+      "fight",
+      "medicine",
+      "share"
+    ],
+    "frame_count": 11,
+    "event_count": 46,
+    "keep_console_panel": false,
+    "note": "每帧 = 真实 PNG + 同帧 DOM 文字；DOM 文字供 fixture 模式的视觉转文字使用"
+  },
+  "vision": {
+    "provider": "fixture:field_matrix",
+    "is_fixture": true,
+    "per_frame_fields": 7
+  },
+  "event_recall": {
+    "state": [
+      7,
+      7
+    ],
+    "relation": [
+      11,
+      11
+    ],
+    "decision": [
+      5,
+      5
+    ],
+    "overall": [
+      23,
+      23
+    ]
+  },
+  "prompt_pack": {
+    "shots": 12,
+    "trace_fields": 37,
+    "trace_event_ids": 70,
+    "bgm_prompts": 3,
+    "tts_lines": 12
+  },
+  "video": {
+    "path": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\outputs\\成片_60秒.mp4",
+    "bytes": 2802244,
+    "has_video_stream": true,
+    "has_audio_stream": true,
+    "duration_sec": 58.0,
+    "expected_sec": 58,
+    "duration_ok": true,
+    "frame_decoded": true,
+    "aigc_metadata_fields": [
+      "AIGC_CONTENT_TYPE",
+      "AIGC_LABEL_AUDIO",
+      "AIGC_LABEL_EXPLICIT",
+      "AIGC_LABEL_SOURCE",
+      "AIGC_MODEL_MODE",
+      "AIGC_PRODUCER",
+      "AIGC_SOURCE_TRACE"
+    ],
+    "aigc_metadata_count": 7,
+    "aigc_metadata_ok": false,
+    "ffmpeg": "9.0.2-essentials_build-www.gyan.dev",
+    "audio_label_check": {
+      "checked": true,
+      "mixed_in": true,
+      "reason": "成片前 3.19s 比不含提示音的参考轨响 3.40 dB，提示音已叠加进最终音轨",
+      "has_label": true,
+      "label_audio": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\ai_label_prompt.mp3",
+      "label_dur": 3.19,
+      "label_input_index": 4,
+      "mean_volume_with_label_db": -27.2,
+      "mean_volume_without_label_db": -30.6,
+      "delta_db": 3.4,
+      "threshold_db": 1.5
+    }
+  },
+  "regression": {
+    "passed": 45,
+    "failed": 0,
+    "not_executable": 55,
+    "pass_rate": 0.45,
+    "pass_rate_label": "[不可比]",
+    "assertions": 20,
+    "targets": 5,
+    "total_checks": 100,
+    "formal_exit_code": 0,
+    "counterexample_exit_code": 0,
+    "note": "skip 归入 not_executable 独立成桶；非 0 时 pass_rate 标 [不可比]。分母 = passed+failed+not_executable，不从分母剔除。"
+  },
+  "wording_ci": {
+    "assert_id": "W1.ai_wording",
+    "command": "python check_wording.py --root <V7根> --json",
+    "exit_code": 0,
+    "passed": true,
+    "stdout_parsed": true,
+    "layer1_blockers": [],
+    "layer1_checked_files": [
+      "04_prompt_layers.json",
+      "demo/assets/NAP_v0.2.json",
+      "demo/assets/prompt_pack_v0.1.json"
+    ],
+    "layer2_advisories": [
+      {
+        "type": "vague_term",
+        "file": "00_版本说明.html",
+        "line": 304,
+        "term": "AI 辅助",
+        "text": "<p>→ <strong>且 Layer 2 必须有豁免机制</strong>：项目根扫描会命中 V4 历史文档里的规则讨论文本（如「AI 辅助」出现在 V4 的合规说明段），这些是<strong>告警不是 fail</strong>——实测 Layer 1 零容忍通过、Layer 2 全部判为告警、整体结果「通过」。<strong>若没有豁免，真违规会被规",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "00_版本说明.md",
+        "line": 638,
+        "term": "AI 辅助",
+        "text": "→ **且 Layer 2 必须有豁免机制**：项目根扫描会命中 V4 历史文档里的规则讨论文本（如「AI 辅助」出现在 V4 的合规说明段），这些是**告警不是 fail**——实测 Layer 1 零容忍通过、Layer 2 全部判为告警、整体结果「通过」。**若没有豁免，真违规会被规则讨论的噪音淹没。**",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "00_版本说明.md",
+        "line": 919,
+        "term": "AI 辅助",
+        "text": "> 原实现 `--strict` 下 Layer 2 也失败——但 Layer 2 是全目录扫描，**V1–V6 历史文档必然包含被拒词作为\"规则讨论位\"的引用**（例：V4/01_调研报告.html 的\"AI 辅助\"出现在合规讨论段）。实测：项目根 123 文件 → strict 下必失败，**而其中 0 处是真违规**。",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "01_战略裁决与商业模式.html",
+        "line": 89,
+        "term": "数字人",
+        "text": "<div class=\"tw\"><table><thead><tr><th>#</th><th>条件</th><th>可执行的判定方式</th></tr></thead><tbody><tr><td><strong>C1</strong></td><td><strong>素材授权干净</strong></td><td>只许四种源：① 自研 ② 书面授权（含\"",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「数字人」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "01_战略裁决与商业模式.md",
+        "line": 102,
+        "term": "数字人",
+        "text": "| **C4** | **AI 标识 + 备案 + 声音/肖像合规** | 显式+隐式双标识、发布页主动勾选（未勾选无法发布）；微短剧先备案后上线、每集显著标注 AI；数字人全程持续显示标识、建模须自然人**单独同意** |",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「数字人」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "01_战略裁决与商业模式.md",
+        "line": 291,
+        "term": "数字人",
+        "text": "| NAP 登记/存证（数字人版权服务中心） | ✅ 保留 | 制度基础设施已就位，对接即可 |",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「数字人」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "01_战略裁决与商业模式.md",
+        "line": 894,
+        "term": "AI 辅助",
+        "text": "| **13b** | **AI 音乐的各平台接受度不一** —— 抖音/TikTok ✅ 接受但**强制标注**（2026-06-14 起），通用 Sounds 库**仅限个人使用**，商业内容必须用 Commercial Music Library；汽水音乐 ⚠️ **不认可纯 AI 为\"原创\"**，但接受\"AI 辅助 + 人工深度二创\"，**官方工具「",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "04_声音与音乐层.md",
+        "line": 1261,
+        "term": "AI 辅助",
+        "text": "- **AI 音乐平台分发授权（2026-10-08 核验；smartlinksapp.com 汇编 8 家流媒体 + 11 家发行商，逐条附源）**：TikTok 要求披露 + 通用 Sounds 库仅限个人使用（商业内容须用 Commercial Music Library）｜汽水音乐不认可纯 AI 为\"原创\"，但接受\"AI 辅助 + 人工深度二创\"，官",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "05_管线设计.html",
+        "line": 127,
+        "term": "AI 辅助",
+        "text": "<p><strong>已完成的部分</strong>：narrative-lead 曾对全库执行 <code>grep -r</code>，确认\"AI 辅助生成\"等被拒词 <strong>0 残留</strong>（全目录含 <code>.json</code> 与子目录）。 <strong>未完成的部分</strong>：该检查<strong>尚未固化为可",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "05_管线设计.html",
+        "line": 132,
+        "term": "AI 辅助",
+        "text": "&quot;AI 辅助&quot; 单独出现 → 合法但列入「需人工确认」档，不自动通过",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "05_管线设计.html",
+        "line": 133,
+        "term": "AI 辅助",
+        "text": "封闭枚举原则：禁止清单只禁列举项，&quot;AI 辅助生成&quot;不在列举内 → 合法",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "05_管线设计.md",
+        "line": 189,
+        "term": "AI 辅助",
+        "text": "**已完成的部分**：narrative-lead 曾对全库执行 `grep -r`，确认\"AI 辅助生成\"等被拒词 **0 残留**（全目录含 `.json` 与子目录）。",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "05_管线设计.md",
+        "line": 197,
+        "term": "AI 辅助",
+        "text": "\"AI 辅助\" 单独出现 → 合法但列入「需人工确认」档，不自动通过",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "05_管线设计.md",
+        "line": 198,
+        "term": "AI 辅助",
+        "text": "封闭枚举原则：禁止清单只禁列举项，\"AI 辅助生成\"不在列举内 → 合法",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 153,
+        "term": "AI 辅助",
+        "text": "&quot;needs_manual_review&quot;: [&quot;AI 辅助生成&quot;],  // 合法（不在封闭禁止清单内），但部分平台细则可能不认 → 需人工确认",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 154,
+        "term": "AI 辅助",
+        "text": "// ⚠️ team-lead 2026-11-09 裁决：禁止清单按封闭枚举理解，&quot;AI 辅助生成&quot; 不在列举内 → 合法；",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 163,
+        "term": "AI 辅助",
+        "text": "&quot;order_matters&quot;: &quot;⚠️ 顺序必须是 manual_review → rejected → allowed。&#x27;AI 辅助生成&#x27; 含被拒词 &#x27;AI 辅助&#x27;，若先查 rejected 会误判为 fail&quot;,",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 163,
+        "term": "AI 辅助",
+        "text": "&quot;order_matters&quot;: &quot;⚠️ 顺序必须是 manual_review → rejected → allowed。&#x27;AI 辅助生成&#x27; 含被拒词 &#x27;AI 辅助&#x27;，若先查 rejected 会误判为 fail&quot;,",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 190,
+        "term": "AI 辅助",
+        "text": "&quot;_source_rule&quot;: &quot;⚠️ 权威源唯一 = 契约 `04_prompt_layers.json` 的 `L0_ai_label_canonical`。**禁止从 V4 的 NAP_v0.1.json 或任何历史资产复制 ai_label**（V4 源文件仍含被拒词 &#x27;AI 辅助生成&#x27;，复制即复发）",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 441,
+        "term": "AI 辅助",
+        "text": "<p>本项目 100% 落入第 17 条第一款（智能写作文本生成 ＋ 合成人声 ＋ 人物图像／视频生成 ＋ 其他），<strong>不存在\"我只是 AI 辅助所以不用标\"的空间</strong>。<strong>故三档判定逻辑不变、顺序仍不可反，但归档时不得把三档写成\"法规要求\"，也不得把 <code>needs_manual_review</code> 档",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 441,
+        "term": "AI 辅助",
+        "text": "<p>本项目 100% 落入第 17 条第一款（智能写作文本生成 ＋ 合成人声 ＋ 人物图像／视频生成 ＋ 其他），<strong>不存在\"我只是 AI 辅助所以不用标\"的空间</strong>。<strong>故三档判定逻辑不变、顺序仍不可反，但归档时不得把三档写成\"法规要求\"，也不得把 <code>needs_manual_review</code> 档",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 443,
+        "term": "AI 辅助",
+        "text": "<p>narrative-lead 实测发现：<code>promptpack.py</code> 原先整段复制 <code>ai_label</code>，而源在 <strong>V4 的 <code>NAP_v0.1.json</code></strong>（该文件仍含被拒词「AI 辅助生成」）→ <strong>产物被修好了、源头没修，下次跑管线会原样",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 458,
+        "term": "AI 辅助",
+        "text": "<p>全库 <code>grep -r \"AI 辅助生成\"</code> 仍会命中 <strong>2 处</strong>，<strong>且应当命中</strong>：</p>",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 462,
+        "term": "AI 辅助",
+        "text": "<div class=\"tw\"><table><thead><tr><th>#</th><th>依据</th></tr></thead><tbody><tr><td>1</td><td><strong>它不在渲染链路上</strong> —— 渲染取 <code>compliance.badge_text()</code> / <code>audio_pro",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.html",
+        "line": 462,
+        "term": "AI 辅助",
+        "text": "<div class=\"tw\"><table><thead><tr><th>#</th><th>依据</th></tr></thead><tbody><tr><td>1</td><td><strong>它不在渲染链路上</strong> —— 渲染取 <code>compliance.badge_text()</code> / <code>audio_pro",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 241,
+        "term": "AI 辅助",
+        "text": "\"needs_manual_review\": [\"AI 辅助生成\"],  // 合法（不在封闭禁止清单内），但部分平台细则可能不认 → 需人工确认",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 242,
+        "term": "AI 辅助",
+        "text": "// ⚠️ team-lead 2026-11-09 裁决：禁止清单按封闭枚举理解，\"AI 辅助生成\" 不在列举内 → 合法；",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 251,
+        "term": "AI 辅助",
+        "text": "\"order_matters\": \"⚠️ 顺序必须是 manual_review → rejected → allowed。'AI 辅助生成' 含被拒词 'AI 辅助'，若先查 rejected 会误判为 fail\",",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 251,
+        "term": "AI 辅助",
+        "text": "\"order_matters\": \"⚠️ 顺序必须是 manual_review → rejected → allowed。'AI 辅助生成' 含被拒词 'AI 辅助'，若先查 rejected 会误判为 fail\",",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 278,
+        "term": "AI 辅助",
+        "text": "\"_source_rule\": \"⚠️ 权威源唯一 = 契约 `04_prompt_layers.json` 的 `L0_ai_label_canonical`。**禁止从 V4 的 NAP_v0.1.json 或任何历史资产复制 ai_label**（V4 源文件仍含被拒词 'AI 辅助生成'，复制即复发）。管线侧一律经 `demo/pipeline/co",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 673,
+        "term": "AI 辅助",
+        "text": "- **必须先查 `needs_manual_review`**：因为「AI 辅助生成」含被拒词「AI 辅助」，若先查 rejected 会误判为 fail。**但按封闭枚举原则它合法**（不在禁止清单内），所以应落在 `manual_review` 而不是 `fail`。**这条顺序错了就会把合法文案判成违规。**",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 673,
+        "term": "AI 辅助",
+        "text": "- **必须先查 `needs_manual_review`**：因为「AI 辅助生成」含被拒词「AI 辅助」，若先查 rejected 会误判为 fail。**但按封闭枚举原则它合法**（不在禁止清单内），所以应落在 `manual_review` 而不是 `fail`。**这条顺序错了就会把合法文案判成违规。**",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 689,
+        "term": "AI 辅助",
+        "text": "> 本项目 100% 落入第 17 条第一款（智能写作文本生成 ＋ 合成人声 ＋ 人物图像／视频生成 ＋ 其他），**不存在\"我只是 AI 辅助所以不用标\"的空间**。**故三档判定逻辑不变、顺序仍不可反，但归档时不得把三档写成\"法规要求\"，也不得把 `needs_manual_review` 档解释成\"法规给了 AI 辅助豁免\"。** 详见 §2.15.4",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 689,
+        "term": "AI 辅助",
+        "text": "> 本项目 100% 落入第 17 条第一款（智能写作文本生成 ＋ 合成人声 ＋ 人物图像／视频生成 ＋ 其他），**不存在\"我只是 AI 辅助所以不用标\"的空间**。**故三档判定逻辑不变、顺序仍不可反，但归档时不得把三档写成\"法规要求\"，也不得把 `needs_manual_review` 档解释成\"法规给了 AI 辅助豁免\"。** 详见 §2.15.4",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 693,
+        "term": "AI 辅助",
+        "text": "narrative-lead 实测发现：`promptpack.py` 原先整段复制 `ai_label`，而源在 **V4 的 `NAP_v0.1.json`**（该文件仍含被拒词「AI 辅助生成」）→ **产物被修好了、源头没修，下次跑管线会原样回来**。",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 720,
+        "term": "AI 辅助",
+        "text": "全库 `grep -r \"AI 辅助生成\"` 仍会命中 **2 处**，**且应当命中**：",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 733,
+        "term": "AI 辅助",
+        "text": "| 3 | **§2.9 的判定语义已把它归入 `manual_review` 档而非 `fail`** —— 封闭枚举下「AI 辅助生成」不在禁止清单内，故合法但需人工确认。**它含被拒词「AI 辅助」，但那是 V4 的历史表述，不是我们的用词** |",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 733,
+        "term": "AI 辅助",
+        "text": "| 3 | **§2.9 的判定语义已把它归入 `manual_review` 档而非 `fail`** —— 封闭枚举下「AI 辅助生成」不在禁止清单内，故合法但需人工确认。**它含被拒词「AI 辅助」，但那是 V4 的历史表述，不是我们的用词** |",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 979,
+        "term": "AI 辅助",
+        "text": "1. **现行法规与国标里没有\"AI 辅助\"这个术语，也没有对\"AI 辅助\"的明确豁免** —— 真实分界是第 17 条第一款（强制显著标识）vs 第一款之外（仅需提供标识功能并提示使用者）。vision-compliance-research 的核查成立，**接受**。",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 979,
+        "term": "AI 辅助",
+        "text": "1. **现行法规与国标里没有\"AI 辅助\"这个术语，也没有对\"AI 辅助\"的明确豁免** —— 真实分界是第 17 条第一款（强制显著标识）vs 第一款之外（仅需提供标识功能并提示使用者）。vision-compliance-research 的核查成立，**接受**。",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 981,
+        "term": "AI 辅助",
+        "text": "3. **本项目 100% 落入第 17 条第一款**（智能写作文本生成 ＋ 合成人声 ＋ 人物图像／视频生成 ＋ 其他），**不存在\"我只是 AI 辅助所以不用标\"的空间** —— 这从法规层进一步支撑 team-lead 的第九条保守轨裁决与 R22 默认带显式标识。",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 1056,
+        "term": "虚拟人",
+        "text": "| **小红书** | **必须**（2026-06-03 起早于新规 11 天上线；2026-08-07 升级为笔记→账号双层） | 笔记发布时勾选\"AI生成\"；**若账号本身是 AI 虚拟人形象运营，须在 我→编辑主页→职业→AI创作者→AI虚拟人 开启标签** | 未主动标识被识别为 AI 虚拟人账号 → 含限流在内的分级处置；2026 日均打标笔记超",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「虚拟人」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 1056,
+        "term": "虚拟人",
+        "text": "| **小红书** | **必须**（2026-06-03 起早于新规 11 天上线；2026-08-07 升级为笔记→账号双层） | 笔记发布时勾选\"AI生成\"；**若账号本身是 AI 虚拟人形象运营，须在 我→编辑主页→职业→AI创作者→AI虚拟人 开启标签** | 未主动标识被识别为 AI 虚拟人账号 → 含限流在内的分级处置；2026 日均打标笔记超",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「虚拟人」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 1056,
+        "term": "虚拟人",
+        "text": "| **小红书** | **必须**（2026-06-03 起早于新规 11 天上线；2026-08-07 升级为笔记→账号双层） | 笔记发布时勾选\"AI生成\"；**若账号本身是 AI 虚拟人形象运营，须在 我→编辑主页→职业→AI创作者→AI虚拟人 开启标签** | 未主动标识被识别为 AI 虚拟人账号 → 含限流在内的分级处置；2026 日均打标笔记超",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「虚拟人」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 1708,
+        "term": "数字人",
+        "text": "| 中央网信办 2026-09-02 清朗行动公告（**截至目前累计**清理违法违规信息 561 万余条、查处账号 4.9 万余个、处置违规网站与应用程序 2400 余个；典型案例含\"打造 AI 数字人虚假宣传带货误导老年人\"；新增第 7 类\"AI 产品服务和应用程序违规\"；平台侧累计发布治理公告 46 期） | **R20**、风险 10 | https:",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「数字人」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 1709,
+        "term": "虚拟人",
+        "text": "| 小红书 2026-08-07 AI 治理规则升级（笔记→账号、AI 虚拟人标签路径、主动标识不影响流量、日均打标 30 万条） | R17、§3.1 | http://mp.weixin.qq.com/s?__biz=MzA3NjI0NzYyNA==&mid=2650578776&idx=1&sn=8d2d6d4868227665a21bf1f36435",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「虚拟人」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 1738,
+        "term": "AI 辅助",
+        "text": "| **《互联网信息服务深度合成管理规定》第 17 条**（第一款五类强制显著标识、前提\"可能导致公众混淆或者误认\"；第二款\"提供前款规定之外的…应当提供显著标识功能并提示使用者\"） | **§2.15.4**、§2.9、R7 | https://www.gov.cn/zhengce/zhengceku/2022-12/12/content_5731431.",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "06_合规与自媒体分发.md",
+        "line": 1808,
+        "term": "AI 辅助",
+        "text": "| **V7.14** | **2026-11-09** | **① 新增 §2.11「全库扫描的合法豁免：`derived_from` 溯源字段」**：全库 `grep -r \"AI 辅助生成\"` 会命中 2 处（`NAP_v0.2.json` 与 `prompt_pack_v0.1.json` 的 `provenance.ai_label.derived",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      },
+      {
+        "type": "vague_term",
+        "file": "demo/assets/NAP_v0.2.json",
+        "line": 64,
+        "term": "AI 辅助",
+        "text": "\"source_explicit\": \"本内容由 AI 辅助生成；人物与情节源自《七日·柳驿》玩家行为日志\",",
+        "severity": "advisory",
+        "reason": "抖音规范只认四个完整条目；「AI 辅助」单独出现按未标注违规处理。若这是发布文案请改；若这是讨论规则请在行内加规则说明词以豁免本检查。"
+      }
+    ],
+    "layer2_scanned_files": 60,
+    "stderr_tail": ""
+  },
+  "audio_label_check": {
+    "checked": true,
+    "mixed_in": true,
+    "reason": "成片前 3.19s 比不含提示音的参考轨响 3.40 dB，提示音已叠加进最终音轨",
+    "has_label": true,
+    "label_audio": "D:\\MakeMoney\\游戏-日志-ai视频-工作流\\V7_内容生产智囊团队_2026-11-09\\demo\\data\\video_work\\ai_label_prompt.mp3",
+    "label_dur": 3.19,
+    "label_input_index": 4,
+    "mean_volume_with_label_db": -27.2,
+    "mean_volume_without_label_db": -30.6,
+    "delta_db": 3.4,
+    "threshold_db": 1.5
+  },
+  "fixture_notice": "fixture 模式下：四产物正文为本地确定性模板（非模型输出）；画面为真实抓帧 + 本地渲染信息层（非 AI 生成视频画面）；配音为 edge-tts 真实合成但无商用授权；BGM 为 ffmpeg 程序合成占位音床（非 AI 音乐模型输出）。"
+}

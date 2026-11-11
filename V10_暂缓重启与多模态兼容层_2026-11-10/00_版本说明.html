@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V10 版本说明｜暂缓项的条件化重启与多模态兼容层</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>V10 版本说明｜暂缓项的条件化重启与多模态兼容层</h1><div class="meta">承接 V1–V9 · 推翻/修正了什么 · R1–R13 修订登记 · 八条结论</div></div></header>
+<div class="wrap">
+<blockquote><p>日期：2026-11-10　｜　承接：V1–V9（<strong>当前版本 V9 不作废</strong>） 本版性质：<strong>方向性修正 + 分类调研</strong>，不产出可运行代码、不新建契约、不新建 demo。 触发原因：机主指出前几版把「条件未到的暂缓」写成了「不做」，且在零用户阶段堆了过重的工程量。</p></blockquote>
+<hr>
+<h2>一、这一版回答什么问题</h2>
+<p>用户在 2026-11-10 给出一段方向性纠偏，包含三类指令：</p>
+<ol><li><strong>重新定性</strong>：四个被判「不做」的方向，不是否决，是<strong>等条件到了再升级</strong>。</li><li><strong>压缩工程量</strong>：零用户阶段做六人全链路、契约、断言、多份重文档，「太困难、开发量太大」，要求「综合整体考虑」，并直接指出「你这个 AI 有些时候考虑得有点狭义了」。</li><li><strong>指认当下真正想做的内核</strong>：一个<strong>模型无关的多模态兼容层</strong> —— 识别屏幕内容 → 采集 → 转成可用于写小说 / 剧本 / 生成视频提示词的结构化素材；另一形态是<strong>本地录屏上传、云端分析</strong>。并要求把 DeepSeek 多模态、超大上下文、实时 token 成本、5090 普及后本地部署这些都查一遍，「分类总结或者是分析下市场」，且「弥补一下我思考中的（盲区）」。</li></ol>
+<p>按用户「组建一个超过三个月角度都准确的、各行各业的资深智囊团队，弥补思考盲区」的要求，本版组建 <strong>7 个跨行业席位</strong>（中间件 CTO / 云推理架构师 / 半导体分析师 / 平台商业负责人 / 早期 GTM 合伙人 / IP 律师 / 生成式 AI 合规负责人），分行业取证并<strong>互相纠错</strong>；报告把它们归并进五个主题，结论汇总在 <code>01_调研报告.md</code> §0.1。席位之间出现 3 处数字冲突与 2 处路线冲突，均由组长登记并裁决（见 <code>01</code> §3.1 / §4.2 / §8.4），不静默取一。</p>
+<hr>
+<h2>二、承接了什么（这些结论继续有效，不改写）</h2>
+<div class="tw"><table><thead><tr><th>来自</th><th>承接的结论</th><th>本版为什么仍要用</th></tr></thead><tbody><tr><td><strong>V1</strong></td><td>采集第三方游戏数据涉及腾讯 EULA、800 万判赔、技术中立抗辩不适用；AI 内容卖流量单位经济为负</td><td>法律与经济事实没变，变的是<strong>它们的定性</strong>（见三 R1）</td></tr><tr><td><strong>V5</strong></td><td>屏幕能还原多少状态，由 <strong>UI 信息密度</strong>决定（密集 67.4% / 稀疏 23.0%），不由模型能力决定；<code>dwell_ms</code> 恒不可观测</td><td>这是「多模态兼容层」的<strong>天花板</strong>：模型再强也读不出画面上不存在的信息</td></tr><tr><td><strong>V6</strong></td><td>读 11 帧 ¥0.05，成本不是瓶颈；选型依据是 ① OCR 准确度 ② 能否输出置信度 ③ 数据是否出网，不是价格</td><td>成本与选型口径仍成立；<strong>候选集需要更新</strong>（见三 R3）</td></tr><tr><td><strong>V7</strong></td><td>成本瓶颈是<strong>人工</strong>不是 API（人工占 64–87%，API 占 13–36%）</td><td>这是「开发量太大」这条批评的量化依据：省 token 不解决主要成本</td></tr><tr><td><strong>V8</strong></td><td>不找万能模型、加一层；输入层 C1–C4 四条准入；《拟人化互动办法》与 AI 标识边界</td><td>兼容层必须继承 C1–C4 与 V/D/X 三态口径，不另立一套</td></tr><tr><td><strong>V9</strong></td><td>单人 / 每周 10–20h / 资金 &lt;5 万 / 12 个月；能力通缩、分发垄断；12 个月只验证一件事</td><td><strong>V9 仍是当前版本</strong>，本版不推翻它，且用户对工程量的批评把它加严了</td></tr></tbody></table></div>
+<hr>
+<h2>三、推翻 / 修正了什么</h2>
+<blockquote><p>项目约定：被推翻的结论保留原文措辞，便于复盘「当初为什么判断错」。V1–V9 的任何文件本版都不改动。</p></blockquote>
+<h3>R1【定性纠正 · 本版最重要】「不做」→「条件性暂缓」，且必须按解禁条件分四类</h3>
+<p><strong>原判断（V5/MEMORY 措辞）</strong>：「采集第三方游戏日志：<strong>不做</strong>」「AI 内容卖流量：<strong>不做</strong>」「小说平台分发：<strong>不做</strong>」「本地部署……本项目目前都不满足 → 现在不要碰」。</p>
+<p><strong>用户纠正</strong>：都不是不做，是「市场没打开前先暂时搁到，留到以后版本升级」「留到未来的规划上去」「本地部署也不是不做，只是目前大部分用户显卡老旧」。</p>
+<p><strong>接受纠正，但补一层用户话里混在一起的东西</strong>：这四项<strong>不是同一类「暂缓」</strong>，解禁条件完全不同。把它们统一归因为「市场没打开」，会把法律红线降级成排期问题，是危险的模糊。</p>
+<div class="tw"><table><thead><tr><th>方向</th><th>解禁条件类型</th><th>靠「市场打开」能解禁吗</th><th>重启必须满足</th></tr></thead><tbody><tr><td>采集第三方游戏日志</td><td><strong>法律 / 授权型</strong></td><td>❌ <strong>不能</strong></td><td>取得厂商书面授权、或平台开放官方数据 API、或法规/判例变化。市场再大也不能做</td></tr><tr><td>抓抖音视频再加工</td><td><strong>法律 / 平台规则型</strong>（2026-04 暗水印入码流）</td><td>❌ <strong>不能</strong></td><td><strong>永久红线</strong>，不列入暂缓</td></tr><tr><td>小说平台分发</td><td><strong>商业时机 / 单位经济型</strong></td><td>✅ 可以</td><td>平台 AI 内容政策、分成规则、拒签率出现可观测变化（阈值见 <code>01_调研报告.md</code> §3）</td></tr><tr><td>AI 内容卖流量</td><td><strong>商业时机 / 单位经济型</strong></td><td>✅ 可以</td><td>爆款率 / 千次播放收益 / 单篇回本率越过临界点</td></tr><tr><td>本地部署</td><td><strong>硬件 / 成本交叉点型</strong></td><td>✅ 可以（但取决于成本，不是市场）</td><td>显存普及率 + 本地 vs API 成本交叉点 + 数据不出网要求（阈值见 <code>01_调研报告.md</code> §5）</td></tr></tbody></table></div>
+<p><code><span class="tag t-blue">事实·本轮回源</span></code> 这一分类不是文字游戏：V1 对第三方日志采集的否定理由是<strong>腾讯 EULA 与生效裁判</strong>，不是「市场没打开」。因此「搁置」这个动作是对的，<strong>但理由要改</strong>，否则未来版本会误以为销量起来就能解禁。</p>
+<h3>R2【方法论纠正】我此前「狭义」在哪里 —— 组长自省</h3>
+<p>用户指出「考虑得有点狭义」，具体落在四处，如实登记：</p>
+<ol><li><strong>只做静态时点判断，没有条件轴</strong>。V1–V9 全在回答「<strong>此刻</strong>能不能做」，从没写过「<strong>什么条件下结论会翻转</strong>」。于是「现在不划算」被压缩成「不做」，把时间变量弄丢了。</li><li><strong>只从技术与合规两维切，缺用户轴</strong>。九版里没有一版的主问题是「第一个用户从哪来」。零用户阶段，这恰恰是唯一该先答的问题。</li><li><strong>把 V9 的资源约束当永恒</strong>。单人 10–20h/周、&lt;5 万，是<strong>当期约束</strong>不是物理定律；硬件、模型单价、平台政策都在变，结论却没有配套的重启触发线。</li><li><strong>把「不做」写成句号，而不是带触发条件的 IF</strong>。可证伪性要求给临界点数字，前几版只对「成立」的方向给了数字，对「不成立」的方向没给「什么时候重新评估」。</li></ol>
+<p><code><span class="tag t-blue">事实</span></code> 相应的工程量问题也成立：V7 实测人工占 64–87%，而我在零用户阶段继续追加契约、断言集、反例自测、版本说明、demo、HTML —— 这些<strong>全都换不来第一个用户反馈</strong>。本版据此给自己加一条硬约束（见五）。</p>
+<h3>R3【事实更新】DeepSeek 已经有官方视觉能力，V6 的候选集与「境内合规」判断要更新</h3>
+<p><code><span class="tag t-blue">事实·官方文档</span></code> 组长 2026-11-10 回源 <code>api-docs.deepseek.com/guides/vision</code> 与 <code>/quick_start/pricing</code>：</p>
+<ul><li>当前模型名 <strong><code>deepseek-flash</code></strong>（版本 <code>DeepSeek-V4.1-Flash-1017</code>）<strong>原生接受图像输入</strong>，官方明确写可用于「describe pictures, <strong>read text from screenshots</strong>, analyze charts」—— <strong>直接回答了用户的点名提问：能读屏幕截图</strong>。</li><li>旧的 <code>deepseek-v4-flash-vision-exp</code> <strong>已退役</strong>（retired），请求由最新 Flash 承接并按 Flash 计价；<code>deepseek-v4-pro</code> 官方标注 <strong>Vision: Not supported</strong>。</li><li>传图三种方式（base64 / 外链 / Files API），兼容 <strong>OpenAI Chat Completions、Responses、Anthropic Messages</strong> 三种格式；支持 <strong>Json Output</strong> 与 Tool Calls。</li><li>图像 resize 到约 1300×1300，<strong>单图 token 上限 1024</strong>；<code>detail=low</code> 降到 512×512。</li><li>上下文 <strong>1M token</strong>、最大输出 <strong>384K</strong>；输入 cache-miss 峰/谷 <code>$0.30 / $0.15</code> 每 1M token，<strong>cache hit 便宜 50 倍</strong>（<code>$0.006 / $0.003</code>），输出 <code>$1.2 / $0.6</code>；谷值时段为峰值半价。</li></ul>
+<p>⚠️ <code><span class="tag t-amber">待验证</span></code> 检索中同时出现一篇<strong>第三方 fan-run 指南</strong>（<code>deepseek.ai/blog/...</code>，页面自述「not affiliated with DeepSeek」）与 2026-08 媒体稿，写的是「仅 <code>deepseek-v4-flash-vision-exp</code> 支持图像、单图上限 <strong>384</strong> token、resize 到 800×800、1 元/百万 token」。<strong>与官方现行文档冲突</strong>（384 vs 1024、800² vs 1300²、旧模型未退役、人民币 vs 美元）。按项目「官方域名优先」纪律，<strong>一律以 <code>api-docs.deepseek.com</code> 为准，第三方口径不采信</strong>，此处留痕说明为什么不能拿旧新闻做架构决策。</p>
+<p>→ 对用户当下想做的兼容层，这条事实的含义是：<strong>境内、便宜、OpenAI 兼容、能读截图文字</strong>四个条件同时满足了，它是比 V6 默认的 Gemini（数据出境）更贴合境内合规的候选。但 V6 的三条选型依据里，<strong>「游戏 UI 上的 OCR 准确率」与「能否输出置信度」DeepSeek 官方均未给出</strong> → <code><span class="tag t-red">未查到</span></code>，仍须实测，不能因为便宜就选定。</p>
+<h3>R4【事实纠正】「上下文几 G / 几百 G / 1T → 云端被淘汰」这个推演不成立</h3>
+<p><code><span class="tag t-blue">事实·官方文档</span></code> 上下文的计量单位是 <strong>token</strong>，不是字节；当前商用最大窗口是 <strong>1M–10M token 量级</strong>（DeepSeek-Flash 1M，官方页可查），不是 GB/TB。<code><span class="tag t-purple">推断</span></code> 用户设想的「几百 G / 1T」若按 ~2 byte/token 折算，需要 10¹¹–10¹² token，超出现有商用窗口 5–6 个数量级。</p>
+<p><code><span class="tag t-amber">待验证</span></code> 更关键的是方向反了：第三方技术综述普遍指出，注意力计算随长度<strong>平方级</strong>增长、KV cache 随长度<strong>线性</strong>增长（Llama-3.1-8B 128K 上下文约需 16GB 显存），且存在 Lost-in-the-Middle / context rot 退化 —— <strong>上下文越大，越依赖云端的集中显存与算力，越不可能搬到消费级本地</strong>。</p>
+<p><code>[推断·本轮实算]</code> 把用户的直觉量化成可证伪数字（按上述 16GB/128K 线性外推，仅 8B 小模型的 KV cache）：</p>
+<div class="tw"><table><thead><tr><th>场景</th><th>token 量</th><th>相对官方 1M 窗口</th><th>KV cache 显存</th></tr></thead><tbody><tr><td>1 局 20 分钟 @1FPS 抽帧</td><td>1,228,800</td><td><strong>1.23 倍（已装不下）</strong></td><td>—</td></tr><tr><td>1 小时 @1FPS 抽帧</td><td>3,686,400</td><td><strong>3.69 倍</strong></td><td>—</td></tr><tr><td>1 小时 @变化触发 10%</td><td>368,640</td><td>0.37 倍（装得下）</td><td>—</td></tr><tr><td>1M token 上下文</td><td>1,000,000</td><td>1 倍</td><td>≈ <strong>125 GB</strong></td></tr><tr><td>10M token（当前最大宣称档）</td><td>10,000,000</td><td>10 倍</td><td>≈ <strong>1,250 GB</strong></td></tr><tr><td>用户设想的 1 GB / 1 TB「上下文」</td><td>≈ 5.4×10⁸ / 5.5×10¹¹</td><td>537 倍 / 55 万倍</td><td>—</td></tr></tbody></table></div>
+<p>→ <strong>两个结论</strong>：① 即便 5090 级 32GB 显存，也装不下 1M 上下文的 KV cache（≈125GB，且这还只是 8B 模型）；② 真正让「一局游戏」塞得进窗口的不是等上下文变大，而是<strong>端侧变化触发</strong>把 3600 帧压到 360 帧（V8 已有此设计）。因此「本地部署因上下文变大而淘汰云端」不成立，方向相反。详见 <code>01_调研报告.md</code> §4。</p>
+<h3>R5【事实纠正 · 保留未知】「EU10090」查到近似对象，但不猜定</h3>
+<p><code><span class="tag t-red">未知·待确认</span></code> 未查到名为「EU10090」的正式型号。检索中最接近的是 <strong>AMD Radeon RX 10090 XT</strong>（RDNA 5 / UDNA 旗舰，泄露规格 36GB GDDR7、384-bit、对标 RTX 6090、预计 2027 年）。<strong>所有来源均为泄露与预测，无 AMD 官方发布页</strong> → <code><span class="tag t-amber">待验证</span></code>，不得当既定事实用。请机主确认口述指的是否为该卡，或另有指代。</p>
+<h3>R6【修正 V9 的读法】「三条路全被否」是<strong>当期约束下</strong>被否，不是永久否</h3>
+<p>V9 §1.1 写「路径 A（做内容卖流量）与自建 AI 产品两条路，在境内对个人主体同时被法规排除」。V9 自己的措辞是「<strong>12 个月内不会松</strong>」的硬红线，本就是时限判断。本版把它显式化：<strong>其中「个人不能面向公众提供生成式 AI 服务」属主体资格/备案型约束（须能力或主体变化），「内容卖流量」属单位经济型（须收益参数越过临界点）</strong>。两者重启条件不同，V9 结论在 12 个月窗口内继续有效。</p>
+<h3>R7【修正 V6】「现在不要碰本地部署」→ 改为带触发条件的暂缓</h3>
+<p>V6 原文：「本地部署只在两个条件下才值得：数据绝对不能出网 / 要微调……本项目目前两个条件都不满足 → 现在不要碰本地部署」。这本来就是<strong>条件句</strong>，被长期记忆压缩成了「不做」。本版恢复其条件结构，并追加第三类触发：<strong>硬件/成本交叉点</strong>（5090 级显存普及、API 单价、连续使用强度），阈值见 <code>01_调研报告.md</code> §5。</p>
+<h3>R8【法规依据修正 · 方向对、依据错】V9 与 V8 各有一处依据要换</h3>
+<p><code><span class="tag t-blue">事实·法规原文</span></code> 组长 2026-11-11 独立回源两部办法：</p>
+<ol><li><strong>V9「个人做 AI 产品被法规排除」依据错</strong>：《生成式人工智能服务管理暂行办法》第 22 条（二）定义「提供者」为「利用生成式 AI 技术提供服务的<strong>组织、个人</strong>」—— 法规<strong>没有按主体排除个人</strong>；第 2 条第三款排除的是「<strong>未向境内公众提供</strong>」这一<strong>行为</strong>。「个人不能备案」目前只有社区 / 代办机构 / 律所口径 <code><span class="tag t-amber">待验证</span></code>，不是法规明文。→ V9 结论在「单人、内用、不向公众提供」场景下仍成立，<strong>理由要改</strong>。</li><li><strong>兼容层与陪伴层在法规上是两件事</strong>：《拟人化互动服务管理暂行办法》第 2 条明文排除「智能客服、知识问答、工作助手、学习教育、科学研究等<strong>不涉及持续性的情感互动</strong>的服务」。机主当下想做的「读屏幕 → 结构化素材 → 提示词」不含持续性情感互动，<code><span class="tag t-purple">推断</span></code> 大概率不落入该办法；V8 的实时陪伴 / 拟人人格才落入。→ <strong>V8 Step 0 的适用范围可从「整个项目」收窄到「陪伴层」</strong>（须法务确认）。</li><li><strong>V8「训练数据单独同意」被放大</strong>：拟人化办法第 16 条只要求「<strong>属于用户敏感个人信息的交互数据</strong>」用于模型训练须单独同意，不是全部训练数据。</li></ol>
+<p>⚠️ <strong>一次组长自我纠错，如实留痕</strong>：起草时我一度准备写「项目文档把条款号记错」。回源后确认 —— <strong>V8 引用「第 22 条」指拟人化办法的安全评估条款，V9 引用「第 22 条」指生成式办法的提供者定义，两处各自正确</strong>。错的不是原文，是压缩 / 概括时丢了「哪一部法规」的来源标签（与 V8 K1 同类）。V1–V9 一律不改。</p>
+<h3>R9【判例依据换锚】「800 万判赔」是一审，不是生效裁判</h3>
+<p><code>[事实·法院裁判·一审]</code> 广州知识产权法院 2021-04-26 判抖音火山版停止直播《王者荣耀》并赔腾讯 800 万，人民日报人民号 / 中青在线 / 新浪财经 / 网易<strong>均写明「一审判决」</strong>；二审与生效状态 <code><span class="tag t-red">未查到</span></code>。一审判词中的「游戏连续画面著作权归开发商」「直播不构成合理使用」仍有风险参考价值，但<strong>不能称生效裁判</strong>。</p>
+<p><code>[事实·法院裁判·生效]</code> 真正应挂的依据是《梦幻西游 2》直播案：广东高院 <strong>2019-12-10 二审驳回上诉、维持原判</strong>，华多公司赔网易 <strong>2000 万</strong>；国家版权局 <code>ncac.gov.cn</code> 载明「并非单纯提供网络技术服务，构成直接侵权」「不符合著作权法第二十二条权利限制情形，不能认定为合理使用」，北京知识产权公共信息服务平台明示「已作为人民法院案例库参考案例入库」。</p>
+<p>→ V1 的「技术中立抗辩不适用」<strong>结论方向不变，依据换锚</strong>。V1 原文不改，本条只作留痕。</p>
+<h3>R10【显存论据校准】「≈125GB」是单点值，不是 8B 定值</h3>
+<p>〔<code>silicon-analyst</code> + <code>infra-architect</code> 联合校准〕KV 公式 <code>2·L·H_kv·d_h·E·T</code> 随架构变化：FP8 ≈64 / FP16-GQA8 ≈128–144 / MHA ≈512 / 4 KV 头 ≈32 GiB → <strong>全区间 32–512 GiB</strong> <code><span class="tag t-purple">推断</span></code>；用 MLA 的 DeepSeek 系约 68.6 GiB，<strong>125GB 反而高估</strong>。</p>
+<p>→ <strong>结论方向不变，论据换挂</strong> ① prefill 注意力随 T² ② 名义 1M ≠ 有效 1M（NoLiMa 32K 时 12 个模型有 10 个跌破短基线 50%）③ 32GB 卡 BF16 上限 ≈18 万 token（1M 的 1/5.6）。<strong>判负线</strong>：8B 级 <strong>VLM</strong> 混合线性/稀疏注意力被<strong>第三方独立复现</strong>在 32GB 卡跑通 1M → 显存理由作废。⚠️ 被反复引用的 MiniCPM-SALA 9B「5090 跑通 1M」是<strong>纯文本 LLM、非 VLM</strong>、厂商自评、第三方复现 <code><span class="tag t-red">未查到</span></code>，不得据此说端侧 VLM 已能处理游戏屏幕。</p>
+<h3>R11【事实纪律新增】官方页自身也会版本漂移</h3>
+<p>〔<code>middleware-cto</code> 自纠 + <code>infra-architect</code> 对齐〕「单图 ≤384 token / ≈800×800」与「1024 token / ≈1300×1300」<strong>出自同一个官方域名 <code>api-docs.deepseek.com/guides/vision</code> 的两个不同时间快照</strong>（搜索索引旧快照 vs 实时抓取），两版互冲突且<strong>都不是第三方站</strong>，不能套用 R3 的「第三方一律剔除」。</p>
+<p>→ <strong>裁决</strong>：工作口径取实时抓取版，但 1M 窗口溢出时间改 <strong>16–43 分钟区间</strong>、单帧成本改 <strong>¥0.0013–0.0040</strong>、所有依赖数字标 <code><span class="tag t-amber">待验证</span></code>。<strong>纪律补一条：官方页也要记快照日期；实时抓取优先；同一 URL 两版冲突时按区间表述，不二选一。</strong> R3 剔除的 fan-run 站与媒体稿仍属非官方域名，规则不变 —— 两者性质不同。</p>
+<h3>R12【成本口径修正】50× 缓存价差是纸面值，且峰价在白天</h3>
+<p><code><span class="tag t-blue">事实·官方文档</span></code> 缓存为 64-token 粒度、官方明说「尽力而为、不保证命中」、须从第 0 token 起同前缀、数小时至数天清空。若变化触发做成<strong>每帧独立请求</strong>，命中率塌到 0 → ¥0.72/h 打回 ¥7.2/h（10×），再叠峰价 ×2，<strong>估算与实测差可达 20×</strong>。另：峰值时段 UTC 01–04 / 06–10 = <strong>北京时间 09–12 / 14–18</strong>，正是白天，「晚上跑批处理省钱」是错的。</p>
+<p>→ 〔<code>infra-architect</code>〕三档月成本（变化触发 10%、谷/峰）：轻 1h/日 <strong>¥22/¥43</strong>、中 3h/日 <strong>¥65/¥130</strong>、重 8h/日 <strong>¥173/¥346</strong>；全帧重度 <strong>¥1,728/¥3,456</strong>。<strong>判负线：月账单 &gt;¥300</strong>。验证动作须埋 <code>prompt_cache_hit_tokens</code>，命中 &lt;70% 即止损。→ §4.1 的 ¥7–14/h 应读作「无缓存命中的峰值上界」，不是典型值。</p>
+<h3>R13【路线裁决 + 标识补正】两处结论冲突，以及参赛物料的当下必做项</h3>
+<p>按 V7 的 R-F 纪律，<strong>不静默取一、不折中</strong>，登记并裁决（详见 <code>01_调研报告.md</code> §8.4）：</p>
+<div class="tw"><table><thead><tr><th>冲突</th><th>两方</th><th>裁决</th></tr></thead><tbody><tr><td>3 个月要不要写「≤1 文件 ≤500 行的真实 VLM 最小内核」</td><td><code>middleware-cto</code>（做） vs <code>gtm-partner</code>（0 行新代码）</td><td><strong>采纳 0 行</strong>。机主「开发量太大」是最高优先级直接指令 + V7 人工占成本 64–87% + 零用户阶段唯一稀缺是非熟人真反馈。最小内核降为 <strong>F1 未来候选</strong>，重启触发线＝到账 ≥5000 首单且客户书面要求复用</td></tr><tr><td>公开分发算不算获客</td><td><code>platform-biz</code>（算，7 天内 ≥1 条非熟人具体反馈） vs <code>gtm-partner</code>（不算，公开入口是判负条件）</td><td><strong>两席说的不是同一件事</strong>：gtm 的「开放入口」指开放可自由使用的 <strong>AI 服务入口</strong>（§2 适用边界），不是「发一条短视频」。§5.3 保留为 0 成本曝光实验，但<strong>降为辅证</strong>；主过关指标改为「<strong>≥1 笔到账 ≥5000 元首单 + 写出付款方签字人职务</strong>」。公开发布须本人先确认 + 先完成标识补正</td></tr></tbody></table></div>
+<p><strong>参赛物料补正由「未来分支」改为「当下必做」</strong>：<code><span class="tag t-blue">事实·法规原文</span></code>《AI 生成合成内容标识办法》2025-09-01 已施行，标识义务压在「服务提供者 + 用户发布主动声明 + 传播平台」全链条，<strong>不因参赛 / 免费 / 未上线 / 自用 / 未备案而豁免</strong>。<code>参赛物料_史官_2026-11-10/</code> 的 A3 海报、11 页 PPT、提交内容总表须补显式 + 隐式标识与主动声明；<code><span class="tag t-red">未查到</span></code> 赛事提交是否构成「向境内公众提供」的官方明文，须法务确认。→ 清单见 <code>01</code> §7.1；<strong>本版不擅自改动已交付物料、不代提交、不发布</strong>。另：<code>beian.cac.gov.cn</code> 2026-11-09 已有「手机端侧生成式 AI 服务已备案」公告 → <strong>端侧 ≠ 免备案</strong> <code><span class="tag t-amber">待验证</span></code>。</p>
+<hr>
+<h2>四、本版八条结论</h2>
+<blockquote><p>完整的「成立 / 不成立 / 不知道」三栏表、市场分析、盲区补齐与最小可行路径在 <code>01_调研报告.md</code>；此处只列会被后续版本引用的裁决。</p></blockquote>
+<div class="tw"><table><thead><tr><th>#</th><th>结论</th><th>证据级别</th></tr></thead><tbody><tr><td>1</td><td>四项「不做」改为<strong>条件性暂缓</strong>，其中第三方游戏日志采集是<strong>法律/授权型</strong>，不能靠市场解禁；抓抖音再加工仍是永久红线</td><td><code><span class="tag t-blue">事实·本轮回源</span></code> + <code><span class="tag t-purple">推断·非法律定性</span></code></td></tr><tr><td>2</td><td>零用户阶段<strong>先拿第一个用户反馈</strong>，不上全链路工程；本版据此不写任何实现代码</td><td><code><span class="tag t-blue">事实</span></code>（用户对工程量的批评）+ V7 人工成本实测</td></tr><tr><td>3</td><td>用户想做的「多模态兼容层」<strong>已有成熟现成方案</strong>（OpenAI 兼容格式 + LiteLLM / OpenRouter 类网关），不需要自己造一套；真正该自己做的只有「屏幕帧 → V/D/X + confidence + evidence」的领域规则</td><td><code><span class="tag t-amber">待验证</span></code>（中间件席位已核实「传输/路由层商品化」，但游戏 HUD 上无公开评测，见 <code>01</code> §3.2）</td></tr><tr><td>4</td><td>DeepSeek 现已能读屏幕截图且境内可用，是兼容层的一个合格候选；但游戏 UI 上的 OCR 准确率与置信度输出 <code><span class="tag t-red">未查到</span></code>，<strong>不能仅凭价格选定</strong></td><td><code><span class="tag t-blue">事实·官方文档</span></code> + <code><span class="tag t-red">未查到</span></code></td></tr><tr><td>5</td><td>「超大上下文淘汰云端」不成立，方向相反；「实时 token 贵」在 1 FPS 全帧下成立、在变化触发下不成立（实算见 <code>01</code> §4）</td><td><code><span class="tag t-purple">推断</span></code>（基于官方单价实算）</td></tr><tr><td>6</td><td>本地部署的重启判据必须是<strong>可观测数字</strong>（显存占比 / 成本交叉点 / 数据不出网硬约束），不能写「等 5090 普及」；且「数据不出网」才是唯一不可替代的硬理由，成本 / 延迟 / 普及率都不是</td><td><code><span class="tag t-purple">推断</span></code> + 七席调研阈值</td></tr><tr><td>7</td><td>七席之间 <strong>3 处数字冲突 + 2 处路线冲突</strong>已全部裁决：0–3 月<strong>不写一行新代码</strong>，主过关指标是「到账 ≥5000 元首单 + 签字人职务」，公开分发降为辅证</td><td>组长裁决（R10 / R11 / R13，<code>01</code> §8.4）</td></tr><tr><td>8</td><td>「市场打开」对 <strong>A 类（法律）与 B 类（单位经济）都不是真触发</strong>；B 类的真触发是单位经济转正，D 类的真触发是主体 / 备案能力变化</td><td><code><span class="tag t-blue">事实·法规原文</span></code> + <code><span class="tag t-purple">推断</span></code>（<code>01</code> §5.1 / §6.5）</td></tr></tbody></table></div>
+<hr>
+<h2>五、本版明确不做的事（对用户「开发量太大」的直接回应）</h2>
+<ul><li>❌ 不写新代码、不建新 demo、不建新契约 / 断言集 / registry。</li><li>❌ 不新开「六人智囊团队」式全链路工程，不重做 V8 在场层。</li><li>❌ 不做真实屏幕捕捉、不调真实模型 API、不上传任何录屏、不碰第三方游戏画面。</li><li>❌ 不对外发布任何内容（红线：对外行为须本人先确认）。</li><li>✅ 只产出<strong>两份文档</strong>（<code>00_版本说明</code> / <code>01_调研报告</code>，各 <code>.md</code> + <code>.html</code>）与索引、记忆更新。</li><li>✅ 给每个暂缓方向一条<strong>可判定重启线</strong>和一条<strong>止损线</strong>，让「以后再说」变成可执行的 IF。</li></ul>
+<hr>
+<h2>六、修订登记（唯一 owner：本文件）</h2>
+<div class="tw"><table><thead><tr><th>ID</th><th>修正对象</th><th>一句话</th></tr></thead><tbody><tr><td>R1</td><td>V1/V5/MEMORY 的「不做」</td><td>改为条件性暂缓，并按解禁条件分四类</td></tr><tr><td>R2</td><td>组长方法论</td><td>承认静态时点判断、缺用户轴、缺重启触发线，属「狭义」</td></tr><tr><td>R3</td><td>V6 候选集</td><td>DeepSeek 已有官方视觉能力；第三方旧口径与官方冲突，不采信</td></tr><tr><td>R4</td><td>用户推演</td><td>上下文单位是 token；大上下文反而更依赖云端</td></tr><tr><td>R5</td><td>用户口述术语</td><td>「EU10090」<code><span class="tag t-red">未知·待确认</span></code>，最接近 RX 10090 XT（泄露，未发布）</td></tr><tr><td>R6</td><td>V9 读法</td><td>「三条路被否」是 12 个月当期约束，不是永久</td></tr><tr><td>R7</td><td>V6 本地部署</td><td>恢复条件句结构，补第三类硬件/成本触发条件</td></tr><tr><td>R8</td><td>V9 / V8 法规依据</td><td>「个人被排除」是按<strong>行为</strong>不是按主体；兼容层与陪伴层在法规上是两件事；「训练数据单独同意」被放大。另登记组长一次自我纠错（两部办法的第 22 条）</td></tr><tr><td>R9</td><td>V1 判例依据</td><td>800 万判赔是<strong>一审</strong>，依据换锚到《梦幻西游 2》案 2000 万<strong>生效裁判</strong>；结论方向不变</td></tr><tr><td>R10</td><td>V10 显存论据</td><td>「≈125GB」是单点值（全区间 32–512 GiB）；论据换挂 T² prefill + 有效窗口 + 32GB 上限 18 万 token，并给判负线</td></tr><tr><td>R11</td><td>事实纪律</td><td>官方页自身会版本漂移（同一 URL 两版快照）；记快照日期、实时抓取优先、冲突按区间不二选一</td></tr><tr><td>R12</td><td>成本口径</td><td>50× 缓存价差是纸面值、命中率可塌到 0、峰价在白天；补三档月成本与 ¥300/月判负线</td></tr><tr><td>R13</td><td>路线裁决 + 标识补正</td><td>裁决两处席位冲突（0 行新代码 / 公开分发降辅证）；参赛物料 AI 标识补正由未来分支改为当下必做，本版不擅改已交付文件</td></tr></tbody></table></div>
+<hr>
+<h2>七、未完成 / 须确认</h2>
+<ol><li><strong>须机主确认</strong>：「EU10090」的准确指代；本版按 <code><span class="tag t-red">未知·待确认</span></code> 处理。</li><li><strong>须法务确认</strong>：① 兼容层 / 陪伴层分别是否落入《生成式 AI 服务管理暂行办法》第 2 条 / 第 17 条与《拟人化互动服务管理暂行办法》第 2 条（两者适用范围不同，见 R8）；② 赛事提交 / 路演 / 静态物料是否构成「向境内公众提供」<code><span class="tag t-red">未查到</span></code>。本版<strong>不作法律定性</strong>。</li><li><strong>须实测</strong>：DeepSeek / Gemini / 豆包在<strong>游戏 UI 截图</strong>（艺术字体、小字号、数值密集、半透明 HUD）上的 OCR 准确率与「看起来对但错」率 —— V6 已把它列为最大未知项，至今未做。</li><li><strong>须本人确认后执行</strong>：<code>参赛物料_史官_2026-11-10/</code> 的 AI 显式 / 隐式标识与主动声明补正（清单见 <code>01</code> §7.1）。本版<strong>不改已交付文件、不代提交、不发布</strong>。</li><li><strong>未决事实</strong>：<code>api-docs.deepseek.com/guides/vision</code> 两版快照孰为现行；V4.1-Flash 架构参数与实测缓存命中率；《王者荣耀》800 万案二审 / 生效状态。全部 <code><span class="tag t-red">未查到</span></code> / <code><span class="tag t-amber">待验证</span></code>，汇总见 <code>01</code> §11。</li><li><strong>仍未做</strong>：真屏幕捕捉、真模型调用、真到账首单、真对外发布。骨架与 demo 能跑 ≠ 有用户。</li></ol>
+<hr>
+<p>*V10　|　2026-11-10 起稿 / 2026-11-11 定稿　|　组长（team-lead）主写；七席跨行业智囊团队提供分行业取证与互相纠错，组长独立回源核对关键官方事实并裁决 5 处冲突*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

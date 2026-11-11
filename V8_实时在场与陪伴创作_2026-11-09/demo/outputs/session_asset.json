@@ -1,0 +1,175 @@
+{
+  "session_id": "fixture_session_01",
+  "scope_id": "scope_v8_fixture_01",
+  "mode": "fixture",
+  "grade": "[待验证] 结构自检产物，非真实玩家数据",
+  "events": [
+    {
+      "event_id": "v8#f02",
+      "source": "screen_observation+player_confirm",
+      "player_confirmed": true,
+      "evidence_frames": [
+        "f01",
+        "f02"
+      ],
+      "new_observations": [
+        {
+          "field": "hud.粮",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "粮=5.0（HUD 直读）"
+        },
+        {
+          "field": "hud.柴",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "柴=7.0（HUD 直读）"
+        },
+        {
+          "field": "hud.药",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "药=3.0（HUD 直读）"
+        },
+        {
+          "field": "hud.人心",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "人心=6.0（HUD 直读）"
+        },
+        {
+          "field": "scene.node",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "day=1 node=d1_knock phase=result（叙事区可见）"
+        },
+        {
+          "field": "state_change.粮",
+          "vdx": "D",
+          "confidence": 0.55,
+          "evidence_text": "粮 8.0 -> 5.0（前后两帧 HUD 相减）"
+        },
+        {
+          "field": "state_change.人心",
+          "vdx": "D",
+          "confidence": 0.55,
+          "evidence_text": "人心 5.0 -> 6.0（前后两帧 HUD 相减）"
+        },
+        {
+          "field": "decision.dwell_ms",
+          "vdx": "X",
+          "confidence": 1.0,
+          "evidence_text": "X：画面上没有停留时长"
+        },
+        {
+          "field": "decision.option.id",
+          "vdx": "X",
+          "confidence": 1.0,
+          "evidence_text": "X：屏幕只有文案，没有选项 ID"
+        },
+        {
+          "field": "irreversible.what",
+          "vdx": "X",
+          "confidence": 1.0,
+          "evidence_text": "X：不可逆的因果细节画面上没有"
+        }
+      ],
+      "v7_target_ref": "v7#L1_facts.events",
+      "evidence_type_ref": "v7#L5_scene.visual_evidence_schema.evidence_type.enum",
+      "label_ref": "v7#L0_ai_label_canonical"
+    },
+    {
+      "event_id": "v8#f04",
+      "source": "screen_observation+player_confirm",
+      "player_confirmed": true,
+      "evidence_frames": [
+        "f03",
+        "f04"
+      ],
+      "new_observations": [
+        {
+          "field": "hud.粮",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "粮=5.0（HUD 直读）"
+        },
+        {
+          "field": "hud.柴",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "柴=11.0（HUD 直读）"
+        },
+        {
+          "field": "hud.药",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "药=3.0（HUD 直读）"
+        },
+        {
+          "field": "hud.人心",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "人心=6.0（HUD 直读）"
+        },
+        {
+          "field": "scene.node",
+          "vdx": "V",
+          "confidence": 0.95,
+          "evidence_text": "day=2 node=d2_wood phase=result（叙事区可见）"
+        },
+        {
+          "field": "state_change.柴",
+          "vdx": "D",
+          "confidence": 0.55,
+          "evidence_text": "柴 7.0 -> 11.0（前后两帧 HUD 相减）"
+        },
+        {
+          "field": "decision.dwell_ms",
+          "vdx": "X",
+          "confidence": 1.0,
+          "evidence_text": "X：画面上没有停留时长"
+        },
+        {
+          "field": "decision.option.id",
+          "vdx": "X",
+          "confidence": 1.0,
+          "evidence_text": "X：屏幕只有文案，没有选项 ID"
+        },
+        {
+          "field": "irreversible.what",
+          "vdx": "X",
+          "confidence": 1.0,
+          "evidence_text": "X：不可逆的因果细节画面上没有"
+        }
+      ],
+      "v7_target_ref": "v7#L1_facts.events",
+      "evidence_type_ref": "v7#L5_scene.visual_evidence_schema.evidence_type.enum",
+      "label_ref": "v7#L0_ai_label_canonical"
+    }
+  ],
+  "metrics": {
+    "fact_yield": 0.667,
+    "fact_yield_grade": "[待验证] fixture 结构值，不等于真实玩家数据",
+    "player_confirm_rate": 0.4,
+    "online_api_cost_per_session": null,
+    "online_api_cost_grade": "[未知·需实测] 本机无 API key，未调用任何模型",
+    "not_executable": 0
+  },
+  "downstream": "V7 的 S0-S7 离线管线 + 六人 agent 团队（剧本/小说/音乐/短视频/长视频）",
+  "no_auto_publish": true,
+  "no_auto_publish_reason": "用户级红线：对外行为必须本人先确认",
+  "compliance_flags": {
+    "ai_identity_disclosure": true,
+    "training_use_separate_consent": false,
+    "third_party_share": false,
+    "copy_delete_options_required": true,
+    "session_duration_reminder_seconds": 7200,
+    "minor_intimate_relation_banned": true,
+    "exit_path_required": true,
+    "safety_assessment_required_before_launch": true,
+    "algorithm_filing_required": true,
+    "no_engagement_maximization": true,
+    "interaction_ui_continuous_label": true,
+    "source": "人工智能拟人化互动服务管理暂行办法（2026-07-15 施行） + GB 45438-2025 §5.6"
+  }
+}

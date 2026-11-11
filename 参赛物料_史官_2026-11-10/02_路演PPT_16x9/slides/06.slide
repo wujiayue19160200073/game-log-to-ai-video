@@ -1,0 +1,56 @@
+<Slide style={{
+  width: 1280, height: 720, padding: 60,
+  background: '#F7F4EC',
+  fontFamily: 'Microsoft YaHei, Helvetica, Arial, sans-serif',
+  display: 'flex', flexDirection: 'column', position: 'relative',
+}}>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 30, height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>史官 · SHIGUAN</Text>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>06 / 11</Text>
+  </Box>
+  <Box style={{ flexDirection: 'column', height: 600 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.2 }}>能跑的跑通了，没做的也写清楚了</Text>
+    <Box style={{ width: '100%', height: 1, background: '#A8843C', marginTop: 16, marginBottom: 28 }} />
+    <Box style={{ flexDirection: 'row', gap: 32, height: 480 }}>
+      <Box style={{ width: 360, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Box style={{ flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 88, fontWeight: 'bold', color: '#B33A2B', lineHeight: 1.1 }}>10/10</Text>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1C1B19' }}>断言全过，not_executable = 0</Text>
+          <Text style={{ fontSize: 16, color: '#6B665C', lineHeight: 1.5 }}>口径：这是在场层断言自检，不是项目 first_pass_rate。</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>¥0.05</Text>
+            <Text style={{ fontSize: 16, color: '#6B665C' }}>11 帧读屏 API 成本（V6 实算）</Text>
+          </Box>
+          <Box style={{ flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>95 → 5 → 2</Text>
+            <Text style={{ fontSize: 16, color: '#6B665C' }}>V/D/X 观测 → 高光候选 → 会话资产，fact_yield = 0.667</Text>
+          </Box>
+          <Box style={{ flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>12 项</Text>
+            <Text style={{ fontSize: 16, color: '#6B665C' }}>前端回归断言全过（verify_live.js）</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>真：链路、契约、断言、四路提示词包</Text>
+          <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>双击 index.html 即可玩；11 帧 → 95 条 V/D/X（V55/D7/X33）→ 导出 JSON。</Text>
+        </Box>
+        <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>桩：视觉理解与陪伴话术</Text>
+          <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>P2 是 fixture 桩；话术是规则模板，不是模型输出，界面已明确标注。</Text>
+        </Box>
+        <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>未做：真屏捕、真模型、语音、对外发布</Text>
+          <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>模型接入点已预留（window.PresenceModel.reply），但前置条件尚未满足。</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingTop: 6 }}>
+          <Box style={{ width: 4, height: 40, background: '#B33A2B', borderRadius: 8 }} />
+          <Text style={{ fontSize: 18, color: '#B33A2B', fontWeight: 'bold', lineHeight: 1.5 }}>这不是「已上线」，是评委可亲手双击的能力储备。</Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

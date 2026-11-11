@@ -1,0 +1,27 @@
+<Slide style={{
+  width: 1280, height: 720, padding: 60,
+  background: '#F7F4EC',
+  fontFamily: 'Microsoft YaHei, Helvetica, Arial, sans-serif',
+  display: 'flex', flexDirection: 'column', position: 'relative',
+}}>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 30, height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>史官 · SHIGUAN</Text>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>08 / 11</Text>
+  </Box>
+  <Box style={{ flexDirection: 'column', height: 600 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.2 }}>唯一成立的位置：给单个部门做小单</Text>
+    <Box style={{ width: '100%', height: 1, background: '#A8843C', marginTop: 16, marginBottom: 20 }} />
+    <Box style={{ flexDirection: 'column', height: 498, justifyContent: 'center', gap: 28 }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 16 }}>
+        <Text style={{ fontSize: 88, fontWeight: 'bold', color: '#B33A2B', lineHeight: 1.1 }}>8000–30000</Text>
+        <Text style={{ fontSize: 24, color: '#1C1B19', lineHeight: 1.5 }}>元 / 单</Text>
+      </Box>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.5 }}>决策人是老板本人，不走招标（V9）</Text>
+      <Text style={{ fontSize: 20, color: '#6B665C', lineHeight: 1.6 }}>≥50 万的项目全部被集成商拿走，个人概率约等于 0。<br />内容发行 / 做 AI 产品 / 流量变现，三条路对个人主体同时被排除。</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <Box style={{ width: 4, height: 44, background: '#B33A2B', borderRadius: 8 }} />
+        <Text style={{ fontSize: 18, color: '#B33A2B', fontWeight: 'bold', lineHeight: 1.5 }}>12 个月只验证：单价 ≥5000 元、复购 ≥1 次。跑不出就换行业，不降价。</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

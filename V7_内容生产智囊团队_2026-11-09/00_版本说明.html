@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V7 版本说明</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>V7 版本说明</h1><div class="meta">V7 内容生产智囊团队 · 2026-11-09</div></div></header>
+<div class="wrap">
+<blockquote><p>日期：2026-11-09　|　相对版本：V6　|　新增变量：端到端内容生产链路（提示词 → 生图生音乐生视频 → 合成 → 自媒体分发）　|　形式：<strong>六人智囊团队并行产出</strong></p></blockquote>
+<hr>
+<h2>一、这一版在回答什么</h2>
+<p>用户提出新构想，完整链路：</p>
+<pre><code>游戏 + 屏幕获取 → 转文字 → 资深 agent 专家提出提示词
+   → 小说文字 或 导演生成图片/音乐/视频
+   → 生成短视频或长视频 → 最后发给自媒体</code></pre>
+<p>表面看是把 V1–V6 的零件首尾相接，实则有两处全新：</p>
+<ol><li><strong>「发给自媒体」这一步</strong>——V1 判定「AI 内容卖流量」不做，V4 把视频定位为「销售样品」。<strong>这一版要裁决：自媒体分发在什么条件下不撞 V1 红线。</strong></li><li><strong>「资深 agent 专家提出提示词」这一步</strong>——前六版没设计过提示词层。V4 的 <code>L6 render</code> 只有字段定义，没有可执行架构。</li></ol>
+<hr>
+<h2>二、承接上一版哪些结论（一条都没改）</h2>
+<div class="tw"><table><thead><tr><th>结论</th><th>来源</th><th>状态</th></tr></thead><tbody><tr><td>第三方游戏日志采集：不做</td><td>V1</td><td>不变</td></tr><tr><td>AI 内容卖流量：不做</td><td>V1</td><td>不变（<strong>判据被拆得更锋利，红线本身未动</strong>）</td></tr><tr><td>小说平台分发：不做</td><td>V1</td><td>不变且更严</td></tr><tr><td>低分辨率生成 + 超分：做</td><td>V2</td><td>不变</td></tr><tr><td>帧率插值：放弃</td><td>V2</td><td>不变</td></tr><tr><td>NAP 资产包是核心</td><td>V4</td><td>不变（<strong>定位降级为内部提效手段</strong>）</td></tr><tr><td>剧本主出口 / 解说现金流 / 视频销售样品 / 小说内部质检</td><td>V4</td><td>不变</td></tr><tr><td>12 周验证计划与止损线</td><td>V4</td><td>不变（阶段顺序有调整）</td></tr><tr><td>屏幕捕捉只是可选输入层，召回随 UI 密度变化</td><td>V5</td><td>不变</td></tr><tr><td>视觉模型选型依据是 OCR + 置信度 + 合规</td><td>V6</td><td>不变</td></tr><tr><td>11 帧读屏幕 ¥0.05</td><td>V6</td><td>不变</td></tr></tbody></table></div>
+<hr>
+<h2>三、团队构成（本版的核心形式）</h2>
+<p>不再由我单线推进，而是<strong>六人智囊团队并行产出</strong>，协作机制见 <code>00_团队协作约定.md</code>：</p>
+<div class="tw"><table><thead><tr><th>角色</th><th>交付物</th><th>解决的问题</th></tr></thead><tbody><tr><td>strategy-analyst</td><td><code>01_战略裁决与商业模式.md</code></td><td>V1 红线边界、输入端选择表、四个定位裁决、单位经济、12 周计划、12 条风险</td></tr><tr><td>narrative-lead</td><td><code>02_提示词与文学层.md</code></td><td>提示词四层架构、小说剧本转换规范、去 AI 味清单、<strong>19 条实测缺陷</strong></td></tr><tr><td>visual-director</td><td><code>03_影像导演层.md</code></td><td>分镜三档规格、角色锚卡四层锚定法、四个真实失败案例、成本实算</td></tr><tr><td>audio-lead</td><td><code>04_声音与音乐层.md</code></td><td>声音三层因果系统、8 条反指纹手段、版权边界、混音链</td></tr><tr><td>pipeline-engineer</td><td><code>05_管线设计.md</code> + <code>demo/</code></td><td>端到端管线工程、<strong>可跑 demo</strong>、可执行断言</td></tr><tr><td>compliance-officer</td><td><code>06_合规与自媒体分发.md</code></td><td>18 条合规红线表、标识与备案字段级规范、平台分发策略、变现路径</td></tr></tbody></table></div>
+<p><strong>跨成员接口契约</strong>（防止各写各的）：提示词四层以 <code>04_prompt_layers.json</code> 为唯一权威；一致性锚字段四方同名；所有成员共用 NAP v0.1 真实字段；<code>L7.derivatives</code> 回写为硬约束。</p>
+<blockquote><p><code>04_prompt_layers.json</code> 已由 narrative-lead 落库（39KB），含：<code>L1_facts</code>（含 <code>events[]</code> 段：<code>source</code>/<code>cause_type</code>/<code>beat_role</code>/<code>beat_score</code>/<code>visual_evidence_required</code>）、<code>L2_personas</code>（含 <code>voice_style</code> 与 <code>voice_field_ownership</code>）、<code>L3_style</code>（含 <code>per_episode_variation</code>）、<code>L4_render_contract</code>（双形态 + 4 类产物 + <code>compliance_segments</code>）、<code>cause_type_beat_role_map</code>（8 行）、<strong><code>assertion_registry</code>（A1–A35 全 35 条，每条带 <code>detect</code>/<code>on_violation</code>/<code>covers</code>）</strong>、<code>known_defects_V4_demo</code>（D1–D20）。 <strong>冲突规则</strong>：同名不同义 → 以本文件为准；未定义 → 不得自行新增，先回写本文件。</p>
+<p><strong>v1.4.1（2026-11-09）</strong>：<strong>实测发现 D20 是类别不是孤例</strong>——V7 demo 修 <code>demo#026</code> 的事件镜（镜 8）时，因<strong>镜头数固定 12、镜位零和</strong>，把 <code>demo#034</code>「药箱从此是空的」的事件镜挤掉了（旧版镜 12「倒扣的空药箱」→ 新版「灶房一锅稀粥」）。<strong>三条 canon 里两条有事件镜、一条没有 → A27 在当前 demo 上会 FAIL。</strong> → 新增 <strong>A37（canon 覆盖完整性，全量汇总）</strong>与 A27（单条判定）区分，<strong>并写明修一条必须重跑全量覆盖检查</strong>（人眼只会注意到自己在修的那条）。契约侧：<code>L1_facts.canon_events[]</code> 定义为 <code>events[]</code> 的<strong>子集视图</strong>（方案甲，不另建池子，与 <code>L4_chronicle.canon_events</code> 同一批事实单一 owner）；A27 加 <strong>not_executable</strong> 独立判定；<code>evidence_type</code> 三型补<strong>完整判定边界</strong>；<code>L5_scene[].beat_role/cause_type</code> 取值域 + <strong>12 镜取值表</strong>；<code>_meta.first_pass_rate</code> <strong>三桶口径</strong>（passed/failed/not_executable + <code>[不可比]</code> 闸门）。 <strong>v1.3（2026-11-09）</strong>：契约侧——<code>L5_scene[].visual_evidence[]</code> 写入（<code>event</code>/<code>state</code>/<code>symbol</code> 三型，这是 A27 能机器判的前提：不分型则 <code>demo#026</code> 会因镜 11 写了"垂着"而被误判通过）；A27 detect 去掉 <code>must_show</code> 那一路（命中只认 <code>evidence_type == "event"</code>）；<code>_meta</code> 补 authority/owner/path/consumers 与层名规范（L1_facts≡L-A）；<code>beat_role</code> 枚举补 <code>payoff</code>/<code>echo</code>/<code>breath</code> 语义（payoff=账结清，长版 d5_last 必须是 payoff 不是 echo）；合规侧 <code>min_dwell_sec</code> 对文内置 null、视频改走 <code>compliance_ref</code>（含微短剧备案号第三件）、<code>L0.ai_label.explicit</code> 分层为唯一权威源；A33 与 A30 合并扫描并补字段契约、A29 明确要求 <code>L7.derivatives</code> 累积跨产物历史。文档侧——新增 §5.5「prompt 工程可复制 vs 数据绑定不可复制」、§5.6「一次通过率直接相关断言清单（16 条）」、§1.4「日志与画面互为对方的纠错器」，以及 demo 实测新缺陷 D21（negatives 禁止了要展示的证据）、D22（镜 1 的 prompt 画的是另一个画面）、D23（prompt 中英混排 + 镜间动作串复用）。<strong>单镜验证已实测</strong>：D20 第三方案（事件证据展示）可行，4/4 关键物证可渲染。&gt; <strong>v1.2（2026-11-09）</strong>：M6 修正落地——目标指标从"崩脸率"改为 <strong><code>first_pass_rate</code></strong>（首次渲染即通过），因果链「数据绑定 → 事实更精确 → 断言可判定 → 首次通过率上升 → 重试减少 → 人工成本下降」写入 <code>L3_style.target_metric</code>；M7 落地——<strong>出处覆盖率改为声明级</strong>（不含过渡性文字），新增 <strong>A36</strong>（覆盖率 ≥ 90% 为 CI 门禁）与三档对外口径（T0/T1/T2）；G1 修正——标识改为<strong>常驻角标 + 音轨语音提示</strong>（不再占钩子窗口），话术只认白名单四类；新增 <code>_meta.labor_time_estimate</code>（人工干预时长估算，<code><span class="tag t-purple">推断</span></code>）与 <code>video_60s.observation_set</code>（demo 埋点：first_pass_rate / human_minutes / failure_attribution）。</p></blockquote>
+<hr>
+<h2>四、这一版推翻/修正了什么（<strong>含组长本人的两处错误</strong>）</h2>
+<h3>4.1 修正 V1 的论证方式——红线未动，判据更锋利</h3>
+<p>V1 把「AI 内容卖流量」论证成了"AI 技术有毒"。本轮证据显示真实判据是<strong>三件事同时成立</strong>：</p>
+<blockquote><p><strong>(a) 无差异化</strong>（与工业化产线同质）＋<strong>(b) 无授权</strong>（素材来源链断裂）＋<strong>(c) 单位经济为负</strong></p></blockquote>
+<p><strong>V1 当时没把 (b) 从 (a)(c) 里拆出来，所以结论看起来像在说"AI 这个技术有毒"。</strong> 本轮证据证明：<strong>AI 内容本身无罪，缺授权 + 缺差异化 + 卖流量这条组合才有罪。</strong></p>
+<p>新证据（本轮多方交叉证实）：</p>
+<ul><li>2026-04 红果下架 3522 部未备案 AI 漫剧；至 06 全网累计下架 7 万余部，<strong>备案通过率不足 30%</strong></li><li>2026-04 抖音把 AI 仿真人剧分成系数 <strong>60→40</strong>、动画漫剧 50→40；红果取消 AI 仿真人剧本保底，改<strong>纯分成 20%</strong></li><li>万播收益从 2025 年约 100 元 → 2026 年 <strong>5–10 元</strong>（AI 漫剧 1–2 元），<strong>一年缩水九成以上</strong></li><li>近九成 AI 短剧公司亏损；93% 的 AI 漫剧月播放增量不足 3000 万，破亿 0.11%</li><li><strong>红果 2026 上半年营收约 200 亿，其中 97% 来自广告</strong>——内容方拿到的是不透明公式算出的零头</li></ul>
+<h3>4.2 推翻 V4 的价格锚（重要）</h3>
+<p>V4 §2.4「剧本是唯一交易出口」建立在<strong>红果 AI 仿真人剧本保底 2–8 万</strong>上。</p>
+<blockquote><p><strong>2026-05 红果取消该保底，改纯分成 20%；A+ 及以下彻底取消保底。</strong></p></blockquote>
+<p>V4 §5.2 的「¥670/集」算式仍成立（红果真人短剧 2 万/部 ≈ ¥667/集），<strong>但性质从"明码收购"变成"投资撮合 + 预付分账 + 双周评选 10 部"</strong>。<strong>卖资产包的价格基础正被买方通缩吃掉。</strong></p>
+<h3>4.3 修正 V1 的一处论证边界：小说平台的判刑不适用于短视频平台</h3>
+<p>V1 §3.2 写"平台已系统性压低 AI 生成内容收益"，其证据（番茄拒签 16 万本、起点下架）<strong>全部来自小说平台</strong>。</p>
+<p>2026 年短视频平台方向<strong>恰好相反</strong>：抖音设<strong>合规 AI 内容专属流量池</strong>（2026-06-15 起，标注规范 + 有手工修改痕迹的内容获额外自然流量）、B 站 AI 动画剧场 / 觉醒漫剧计划、小红书明确"标了不掉流量"、快手给可灵生成内容同等分发优先级。</p>
+<p><strong>但 V1 核心结论不变</strong>：靠播放量本身变现的单位经济为负。<strong>平台换了个玩法，不改变分账公式的不透明与平台随时调系数这两个致命点——这是一份无法做商业计划的合同。</strong></p>
+<h3>4.4 ⚠️ 修正 V2 的头条数字：降本杠杆有条件成立（重要）</h3>
+<p>V2 的头条结论是「480p 粗筛 → 只对 30% 赢家重渲染 → 省 75–82%」。本轮 visual-director 提出质疑，组长独立核实四组数据后确认：</p>
+<div class="tw"><table><thead><tr><th>模型</th><th>480p</th><th>720p</th><th>1080p</th><th>480p→1080p 价差</th><th>降本杠杆</th></tr></thead><tbody><tr><td><strong>Kling 3.0 Pro/Standard</strong>（V2 引用的档位）</td><td>目录列了但<strong>同价</strong>，端点统一渲染 720p</td><td>$0.112/s</td><td>同价</td><td><strong>1.0x</strong></td><td>❌ <strong>无</strong></td></tr><tr><td>Kling 4.0</td><td>$0.157/s</td><td>$0.235/s</td><td>—</td><td>1.5x</td><td>⚠️ 弱</td></tr><tr><td>Kling 3.0 Turbo（积分制）</td><td>4 积分/s</td><td>6 积分/s</td><td>8 积分/s</td><td>2.0x</td><td>⚠️ 弱</td></tr><tr><td><strong>Seedance 2.0</strong>（火山方舟官方）</td><td>¥0.37–0.46/s</td><td>—</td><td>¥2.48/s</td><td><strong>5.4–6.7x</strong></td><td>✅ 强</td></tr><tr><td><strong>Wan3.0-video</strong>（国际版 list）</td><td>$0.05/s</td><td>$0.10/s</td><td>$0.20/s</td><td><strong>4.0x</strong></td><td>✅ 强</td></tr></tbody></table></div>
+<blockquote><p><strong>修正表述</strong>：V2 的「省 75–82%」<strong>只在提供真实低分辨率档的厂商上成立（Seedance ~5.4x、Wan3.0 ~4x）</strong>；对 V2 引用的 Kling 3.0 档位<strong>完全不成立</strong>。 ⚠️ 注意不是"可灵没有 480p"（目录里<strong>确实列了 480p</strong>），而是"<strong>可灵 3.0 档位没有分辨率价格杠杆</strong>"——三个分辨率同价。这个区别必须写准，否则会过度修正。</p></blockquote>
+<p><strong>附带一条新规则</strong>：粗筛与定稿应<strong>同厂商内混搭</strong>（可灵官方建议即如此：同参数面 → 粗筛通过的可平移）。<strong>跨厂商混搭风险高</strong>——Seedance 通过的可灵未必渲染得出来，粗筛白做。</p>
+<h3>4.5 ⚠️ 修正 V4 §6.2：月度成本表漏了人工修改</h3>
+<p>V4 §6.2 的月度运行成本（¥900–3,100）是<strong>按 API 账单算的</strong>。visual-director 按 2026-11-08 官方价实测：</p>
+<div class="tw"><table><thead><tr><th>形态</th><th>硬成本（摊销后）</th><th><strong>全成本</strong></th></tr></thead><tbody><tr><td>15 秒</td><td>¥45</td><td><strong>¥345</strong></td></tr><tr><td>60 秒</td><td>¥124</td><td><strong>¥724</strong></td></tr><tr><td>180 秒</td><td>¥373</td><td><strong>¥2,973</strong></td></tr></tbody></table></div>
+<p><strong>三档都是人力占 83–87%</strong>——即 <strong>API 只占 ¥0–67，人工修改占 ¥200–1,000</strong>。visual-director 原话：<strong>「10 条即超 V4 §6.2 原表上限」</strong>。</p>
+<p><strong>这一条可能反向修正 V4 对"资产层"的价值论证</strong>：临界点公式 <code>N* = C_asset ÷ (C_full − C_render)</code> 中，若 <code>C_render</code> 有 85% 是人工，那么降本杠杆<strong>不在"资产复用降低总成本"，而在"提高一次通过率减少人工盯盘"</strong>。<strong>这是本版对 V4 最有杀伤力的一处修正。</strong></p>
+<h3>4.6 ⚠️ 首次打破 V4「一套资产低成本多平台分发」的假设</h3>
+<p>compliance-officer 查证发现：<strong>音乐授权是"限平台"的</strong>。剪映《商用音乐说明》原文：*"包含上述来源音乐或声音的任何视频只能分发、共享和发布到剪映、抖音上"*。</p>
+<p>→ <strong>画面母版可通用，音轨不可。</strong> 落地字段：<code>music_license{ source, platform_scope[], commercial_use, license_ref }</code>，<strong><code>platform_scope</code> 是枚举列表不是布尔值</strong>。渲染器按目标平台过滤，跨平台音乐授权摊销 <strong>¥15–40/条</strong>。</p>
+<h3>4.7 ⚠️ 组长本人的两处错误（如实记录，不藏）</h3>
+<p><strong>错误一：给 audio-lead 的任务书里写"V1 已证：AI 配音波形平滑被判低质限流"——这是假的。</strong> audio-lead 逐字核对后提出质疑。组长亲自 grep <code>V1_可行性研判_2026-10-17/*.md</code>，<strong>"波形"与"音频指纹"零命中</strong>，V1 全文无此证据。错误来源：组长把 2026-10-17 那轮检索到的第三方文章（tsight.io）内容误记成了 V1 的结论。 <strong>处置</strong>：结论方向不变（反指纹手段仍需做），<strong>出处更换</strong>为本轮检索到的平台检测三层机制（元数据 + 生成器指纹/谱伪影 + 韵律均匀度）。V1 红线判据本就不依赖音频证据，<strong>结论未被动摇</strong>。</p>
+<p><strong>错误二：给 compliance-officer 的任务书里写了「V1 §3.2 讲网文侧、§4.2 讲法律侧」——V1 的实际章节编号并非如此</strong>（V1 目录为可行性研究报告）。虽结论正确（V1 无音频证据），<strong>引用位置写错</strong>。已一并更正。</p>
+<h3>4.8 组长与团队的分工被显式和解，未做单方覆盖</h3>
+<p>strategy-analyst 与 compliance-officer 就"主出口是卖资产包还是卖服务"和"游戏官方激励计划能否用"产生两处分歧。<strong>两份文档都保留了对方观点</strong>，由 strategy-analyst 在 §4.4 做证据裁决：</p>
+<div class="tw"><table><thead><tr><th>分歧</th><th>裁决</th></tr></thead><tbody><tr><td><strong>主出口</strong></td><td><strong>分阶段，不二选一</strong>：阶段 ④–⑤ 先用"卖服务/承制"验证有没有人付钱（门槛低、周期短、能快速证伪）；有付费方后再把 NAP 资产包作为溢价项叠加。<strong>不改变 V4 的 N\* 公式，只改变 N\* 的起算顺序</strong></td></tr><tr><td><strong>官方激励</strong></td><td><strong>合规官正确</strong>：率土/PUBG/蛋仔/Roblox 激励的前提是"内容必须关于<strong>他们的游戏</strong>"，本项目产出的是自研游戏内容，<strong>素材前提不满足</strong>。只剩两条不依赖第三方素材的：抖音 AI 创作大赛（≥2 分钟、粉丝门槛零）、B 站觉醒漫剧（单集 ≥1 分钟、整体 &gt;30 分钟）</td></tr></tbody></table></div>
+<h3>4.9 一条本轮新发现（两份初稿都没写）</h3>
+<p><strong>自研游戏 + 抖音小游戏「内容驱动分发」</strong>——抖音小游戏的分发逻辑是"游戏跟随视频内容分发"，创作者接发行人计划任务、视频挂小游戏锚点、点击进游戏。<strong>这让内容生产管线直接变成游戏获客渠道</strong>，且素材 100% 自有，C1–C6 天然全满足。</p>
+<p><strong>但 strategy-analyst 算出它过不了 12 周</strong>：企业主体 + 版号 + 150–200 张 2D 美术（我们有的是角色一致性资产，不是 2D 美术产能），且<strong>任务金规则适用期 2025-11-01 至 2026-10-31、本月已到期、续期比例 <code><span class="tag t-red">未知</span></code></strong>。 <strong>裁决：单独立项为 V8 候选，独立预算线与止损线，不进 12 周的 ¥8,000 上限。</strong> 12 周阶段⑤改为以"<strong>合作模式</strong>"接触小游戏发行方，零资质验证结算规则与单价。</p>
+<h3>4.10 ⚠️ 修正合规组的 4 处错误（compliance-officer 自查 + 组长独立复核）</h3>
+<p>这一条必须写，因为<strong>它同时证明了两件事：证据纪律在起作用，且组长也会犯错</strong>。</p>
+<div class="tw"><table><thead><tr><th>#</th><th>错误</th><th>谁发现的</th><th>处置</th></tr></thead><tbody><tr><td>1</td><td>标准号写成 <code>GB/T 45654-2025</code></td><td>compliance-officer</td><td>✅ <strong>正确为 <code>GB 45438-2025</code></strong>（强制性国标，2025-09-01 同步实施）。组长已独立复核 tc260.org.cn 的 PDF 原文</td></tr><tr><td>2</td><td>音轨标识"开头 1.5 秒"被写成法定要求</td><td>compliance-officer</td><td>✅ 法条原文是"在音频的<strong>起始、末尾或者中间适当位置</strong>添加语音提示或音频节奏提示"，<strong>无位置与时长限制</strong>。"1.5 秒"是组长给的建议值</td></tr><tr><td>3</td><td>《标识办法》第九条被当作可用于 B 端私下交付</td><td>compliance-officer</td><td>✅ 法条主体是"<strong>用户</strong>申请服务提供者"——<strong>不是 B 端厂商</strong>。标 <code>[未知·B端适用性待确认]</code></td></tr><tr><td>4</td><td>画面标识"≥3 秒"被当作法条</td><td>compliance-officer</td><td>✅ <strong>国标底线是"不少于 2 秒"</strong>。"≥3 秒"来自二手口径</td></tr></tbody></table></div>
+<p><strong>这四条的错误方有三条是我（组长）的任务书</strong>，两处来自我的口述、两处来自我基于二手口径的裁决。</p>
+<h3>4.11 ⚠️ 组长推翻自己的一条裁决：AI 标识不需要"独立 3 秒段"</h3>
+<p>我最初基于二手口径裁定"第 3.5–6.5 秒插入 3 秒独立标识段"以解决"钩子窗口 vs 标识"的冲突。compliance-officer 查证国标原文后，<strong>这个冲突根本不存在</strong>：</p>
+<blockquote><p>国标 GB 45438-2025 §5.4 视频显式标识七项硬指标： a) 采用文字提示｜b) 同时含"人工智能/AI"+"生成/合成"双要素｜c) <strong>位于视频起始画面</strong>｜d) <strong>位于画面边或角</strong>｜e) 字型清晰可辨｜<strong>f) 文字高度 ≥ 画面最短边长度的 5%</strong>｜<strong>g) 持续时间 ≥ 2 秒</strong></p></blockquote>
+<p>→ <strong>最终实现</strong>：画面角标<strong>位于起始画面 + 全片常驻</strong>（边或角，字号按最短边 5% 计：1080×1920 即 <strong>≥54px</strong>）+ 音轨起始 1.5 秒语音提示（建议值）。<strong>"独立 3 秒段"降级为可配置项且默认关闭</strong>（官方判定细则未公开时的兜底）。</p>
+<p>⚠️ f 项极易做错：按"画面高度"算而非"最短边"算，字号会小一半，<strong>不合规</strong>。</p>
+<h3>4.12 两条新增的合规硬约束（分发端）</h3>
+<p><strong>① 中央网信办「6 类必选标签」+ 标注是发布必经环节</strong> <code>[事实·央视新闻 2026-03]</code> 3 月指导抖音、快手、腾讯、小红书、B站、微博等 <strong>12 家平台</strong>先行先试。必选标签 6 类含"<strong>含有 AI 生成内容</strong>"；<strong>"将内容标注设为短视频发布必经环节，发布者必须从必选标签中选择一项，才能发布短视频"</strong>；存量内容分批回溯补标。 → <strong>对本项目：「含有 AI 生成内容」是必选档位，这是发布前的硬门禁，不是可选项。</strong></p>
+<p><strong>② 抖音「合规 AI 内容专属流量池」是本项目在分发端最实在的正向机制</strong> <code>[事实·中国城市报 2026-09-01 引抖音 2026-06-15 分发规则调整]</code>：设立合规 AI 内容专属流量池，<strong>对做好 AI 痕迹显性标注的创作者给予额外自然流量，对批量套用模板的劣质 AI 视频进行限流</strong>。 → <strong>这直接反驳了"AI 内容必然被限流"的悲观判断</strong>：在本项目里，<strong>"每条挂不同真实事件 ID"的资产层反而是过 G2 的通行证</strong>。 ⚠️ 同时确认：<strong>平台自动补标不豁免发布者义务</strong>——发布页勾选 + 画面角标两个都要做。</p>
+<p><strong>③ 2026-09 起抖音分发逻辑已改</strong> <code>[事实·第三方规则解读，需以官方后台为准]</code>：流量池晋级改为<strong>先推给 100–300 人垂直精准圈层</strong>；复盘指标从完播率改为 <strong>「平均播放时长占比」</strong>（收藏/复访/评论是它的下游产物）；评论区"骗子/举报"过多会把号推进泛人群池 → 越做越泛、变现越难。</p>
+<h3>4.12b ⚠️ 第三次自我修正：复盘指标被我写错了</h3>
+<p>compliance-officer 指出：我在 §4.12 ③ 里写"复盘指标从完播率改为平均播放时长占比"——<strong>这是二手来源的错误转述</strong>。官方口径是：完播率与互动率（点赞/评论/分享）<strong>本身就是流量池晋级信号</strong>，而 2026-09 后<strong>新增</strong>「平均播放时长占比」作为核心指标。</p>
+<p><strong>→ 修正为：完播率与互动率仍是晋级信号，"平均播放时长占比"是新增的核心观察指标（收藏/主页复访/评论是它的下游产物）。</strong></p>
+<h3>4.12c 新增 R23：发布前置动作清单（11 项）</h3>
+<p>compliance-officer 交付 V7.5，把"合规"从一份说明文档变成<strong>一份可逐项打勾的发布门禁</strong>。其中 <strong>7 项可机器判定</strong>（角标渲染与话术白名单、AI 说明、元数据 7 个 AIGC_ 字段、音轨提示、备案号字段、音乐 platform_scope），已要求工程团队实现为回归断言。</p>
+<p><strong>另有 3 条新增禁令</strong>：</p>
+<ul><li><strong>R24</strong>：单条产品植入文案（品牌名/卖点/价格/优惠）即构成<strong>广告</strong>，需《广告法》标识 + 平台"含营销信息"标签。本项目若为游戏厂商做定制，<strong>成片内不得出现产品卖点文案</strong></li><li><strong>R25</strong>：有角色配音即可能构成"网络表演者"义务，平台要求办理《网络文化经营许可证》并公示 AI 角色标注。<strong>接厂商单前必须先问对方是否已有该资质</strong></li><li><strong>R26</strong>：角色三视图为<strong>参考用途</strong>，不得直接作为商品化素材售卖；表情/动作资产<strong>不得跨作品复用</strong></li></ul>
+<h3>4.12d 一条方法论教训（由 compliance-officer 提出，我采纳）</h3>
+<blockquote><p><strong>过度否定和过度肯定一样是错。</strong> 若只列代价不列机会，会得出"这事不能做"的误导结论；若只列机会不列代价，会得出"这事随便做"的危险结论。<strong>两边都要列，且要标清证据级别。</strong></p></blockquote>
+<p>这条已回灌到全组：strategy-analyst 的"卖点话术降级"与 compliance-officer 的"护城河从合规优势改为内容差异优势"<strong>都是同一条原则的应用</strong>——<strong>既不把 AI 内容当有毒，也不当无害</strong>。</p>
+<h3>4.13 三条经组长裁决落地的技术约定</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>事项</th><th>裁决</th></tr></thead><tbody><tr><td><strong>① 产物形态</strong></td><td>内部产能基线 = <strong>长版 3–5 分钟横屏 16:9</strong>；短版 15–30 秒竖屏 = 仅 teaser/销售物料，<strong>脱敏发布、不公开完整内容</strong>，且<strong>不从长版硬剪</strong>（会破坏 G1 的 ≥2 秒标识段与镜头语法）。长版进 <code>revenue_content</code> 账，短版进 <code>sales_material</code> 账，<strong>两条账不混</strong></td><td>依据：短版竖屏在抖音端分成 <strong>¥0</strong>（竖屏 1 分钟内不进中视频分成）；≥2 分钟才够抖音 AI 创作大赛；≥30 分钟系列才够 B 站觉醒漫剧，而 V4 §5.2「视频 N\*=42 条」<strong>只在这个形态成立</strong></td></tr><tr><td><strong>② AI 标识</strong></td><td><strong>画面角标（起始画面 + 全片常驻，边或角，字号 ≥ 最短边 5%，持续 ≥2 秒）＋ 音轨起始 1.5 秒语音提示</strong>。"独立 3 秒段"为可配置项、默认关闭</td><td>依据：GB 45438-2025 §5.4 硬指标 + 《标识办法》§4(二)。详见 §4.11</td></tr><tr><td><strong>③ 《标识办法》第九条</strong></td><td><strong>维持保守</strong>：私下交付默认仍带显式标识，第九条列为备用方案，标 <code>[未知·B端适用性待确认]</code></td><td>依据：<strong>风险不对称</strong>——法条主体是"用户—服务提供者"，交易对手是 B 端厂商；主张适用而实际不适用的代价是全盘合规性被质疑，而维持标识的成本极低。且本项目素材 100% 自研、无真人脸，"隐式标识已足够"的抗辩在此更站不住</td></tr></tbody></table></div>
+<h3>4.14 战略反转：资产层不是"省钱工具"，而是"唯一的降本杠杆"</h3>
+<p>这是 strategy-analyst 从成本结构里挖出的、本版最有价值的发现：</p>
+<blockquote><p><strong>API 只占成本 0–13%，工时占 87–100%。</strong> 成本瓶颈是"<strong>人盯着</strong>"，不是"机器烧钱"。资产层（NAP + 一致性回归 + 提示词层）降低的正是人工盯盘量。</p></blockquote>
+<p><strong>这不但没有削弱 V4，反而强化了"卖服务"的主定位</strong>——因为客户买的正是"少用人盯着也能出片"。</p>
+<p><strong>回填到 V4 §5.2 的临界点公式</strong>：</p>
+<pre><code>N* = C_asset ÷ (C_full − C_render)</code></pre>
+<p>→ 若 <code>C_render</code> 有 85% 是人工，则 <code>C_render</code> 的降低<strong>只能靠一次通过率</strong>（资产层），<strong>不能靠 API 降价</strong>。 → <strong>含义</strong>：<strong>API 继续降价不会改善 N\*，只有资产层做实才会。这是对"AI 越来越便宜所以内容生产会越来越赚"这句话的直接反驳。</strong></p>
+<h3>4.15 修正后的成本基线与回本门槛（口径以 compliance-officer V7.3 为准）</h3>
+<div class="tw"><table><thead><tr><th>形态</th><th>API</th><th>工时</th><th>抖音版</th><th>跨平台版</th><th>回本所需播放量</th></tr></thead><tbody><tr><td>30 秒竖屏</td><td>¥150–184</td><td>¥100–250</td><td>¥250–434</td><td>¥250–474</td><td>8.3 万–14 万</td></tr><tr><td>60 秒竖屏</td><td>¥300–367</td><td>¥200–500</td><td><strong>¥500–867</strong></td><td>¥500–907</td><td>17 万–29 万（横屏版）</td></tr><tr><td><strong>3 分钟横屏</strong></td><td>¥900–967</td><td>¥500–1,000</td><td><strong>¥1,400–1,967</strong></td><td>¥1,415–2,007</td><td><strong>47 万–66 万（@¥30/万播）～ 140 万–197 万（@¥10/万播）</strong></td></tr><tr><td>跨平台音乐授权摊销</td><td>—</td><td>—</td><td>—</td><td><strong>¥15–40/条</strong></td><td>—</td></tr></tbody></table></div>
+<p><strong>两条注脚</strong>：</p>
+<ul><li><strong>只按 API 算会低估 3–5 倍</strong>（这是 V4 §6.2 原表的错因）</li><li><strong>长版要 100 万播放才回本</strong> → 长版存在的意义是<strong>走平台专项激励和涨粉，不是靠分成赚钱</strong></li></ul>
+<p><strong>净利率对照（这是"接不接单"的决定性数字，口径以 strategy-analyst 最终版为准）</strong>：</p>
+<div class="tw"><table><thead><tr><th>报价口径</th><th>单价</th><th>对应全成本</th><th>净利率</th></tr></thead><tbody><tr><td>60 秒游戏高光混剪</td><td>¥2,500–4,000</td><td>¥500–867</td><td><strong>65%–87%</strong></td></tr><tr><td>30 秒单条</td><td>¥1,500–2,500</td><td>¥250–434</td><td><strong>71%–90%</strong></td></tr><tr><td>15 秒单条</td><td>¥800–1,500</td><td>¥345–614</td><td><strong>57%–77%</strong></td></tr><tr><td>宣传 PV 60 秒</td><td>¥5,000–8,000</td><td>¥500–867</td><td><strong>83%–94%</strong></td></tr><tr><td>IP 漫改</td><td>¥2,000–3,500/分钟</td><td>¥1,533</td><td><strong>下限 1% → 低价单不接</strong></td></tr></tbody></table></div>
+<p><strong>成本构成（修正后）</strong>：<strong>API 占 13–36%，工时占 64–87%</strong>（此前我写的"API 0–13%"是按 API 下限 ¥0 算的，与 V7.3 的 ¥300 下限自相矛盾，作废）。</p>
+<h3>4.16 ⚠️ 正式修正 V4 §5.2：「视频 N\*=42 条」不再引用</h3>
+<p>strategy-analyst 论证：多平台（N≥3）下 R19 音轨按平台重配使分母收窄 → <strong>42 条不成立</strong>；叠加 M6 → <strong>若重试率不降，N\* 数学上是无穷大</strong>。</p>
+<p><strong>修正</strong>：V7 改用两个<strong>可实测</strong>的量取代 N\*：</p>
+<pre><code>① 一次通过率（首次生成即可用、无需人工返修的镜头占比）
+② 单平台成本（分母只算一个平台的音轨与合规成本）</code></pre>
+<p>这两个量<strong>都能在 12 周内测出来</strong>，而 N\* 依赖两个都测不准的假设。</p>
+<h3>4.17 ⚠️ M7：卖点顺序必须倒过来（本版对 V4 核心卖点的一处修正）</h3>
+<p>V4 §1.3 卖的是"<strong>一段可以被证明的人设</strong>"。本轮发现：<strong>证据链在资产侧闭环，但产物侧断裂</strong>——narrative-lead 实测现有 Demo 产物，<strong>剧本 16 句台词中仅 3 句有出处（11 句无出处，占 69%）</strong>、小说 15 项具体细节零命中、可挂靠 <code>behavior_evidence</code> 的行为细节 0 处。</p>
+<p><strong>关键判断</strong>：<strong>"可证明"这个卖点的价值全在产物侧，不在资产侧。</strong> 买方买的是剧本/小说；资产包是内部的东西。<strong>若产物侧不可审，买方抽一次剧本就击穿了整个卖点。</strong></p>
+<p><strong>裁决（三档对外话术，已写入 <code>01</code>）</strong>：</p>
+<div class="tw"><table><thead><tr><th>档位</th><th>触发条件</th><th>可以说</th><th><strong>不能说</strong></th></tr></thead><tbody><tr><td><strong>T0 现状</strong></td><td>断言未上线</td><td>「成片与剧本由自建资产包渲染，角色设定有据可查」</td><td>❌「每句台词都有出处」</td></tr><tr><td><strong>T1 可追溯</strong></td><td>A11/A12/A26 上线且通过</td><td>「每条产物可回溯到资产包的具体字段与事件 ID」</td><td>❌「每句都有出处」</td></tr><tr><td><strong>T2 有出处</strong></td><td><strong>出处覆盖率 ≥ 90%</strong></td><td>「<strong>关键</strong>情节与台词均可溯源至真实对局事件」</td><td>❌「逐句 100% 有出处」</td></tr></tbody></table></div>
+<p><strong>为什么永远不承诺"每句都有出处"</strong>：① 100% 不可达（模型必然生成过渡性文字）；② <strong>更重要——一旦写进合同或宣传，它就成了对方的诉讼锚点</strong>，一条无出处的过渡句就能推翻整份合同。<strong>这不是保守，是条款设计。</strong></p>
+<h3>4.18 ⚠️ M6 + 护城河改写：唯一能形成定价权的是"一次通过率"</h3>
+<blockquote><p><strong>模型降价的收益全部归买方（客户也拿到同样的降价），资产层做实的收益全部归我们。</strong> → 我们唯一能控制、且能形成定价权的变量是<strong>一次通过率</strong>。</p></blockquote>
+<p><strong>这直接反驳了"AI 越来越便宜所以内容生产会越来越赚"。</strong></p>
+<p><strong>护城河从"合规优势"改为"内容差异优势"</strong>：compliance-officer 与 strategy-analyst 独立收敛到同一结论——</p>
+<ul><li>若"标 AI 换流量"成立，人人都该去标 → 合规不构成壁垒</li><li>真正被算法奖励的是<strong>内容质量与差异化</strong>，而"批量套用模板的劣质 AI 视频被限流"恰好指向这一点</li><li><strong>每条挂不同真实事件 ID → 天然无法模板化 → 这就是内容差异优势</strong></li></ul>
+<p>且<strong>内容差异比合规更难复制</strong>：合规是抄一句勾选框；内容差异要长年积累真实行为数据。</p>
+<p><strong>提示词层的根因诊断（narrative-lead）</strong>：</p>
+<pre><code>prompt 工程 = 可复制（抄一段提示词就行）→ 不是壁垒
+数据绑定   = 不可复制（真实对局行为要长年积累）→ 是壁垒
+同质化的根因不在&quot;不会写提示词&quot;，在&quot;所有人喂给模型的素材都一样&quot;</code></pre>
+<p>→ <strong>不是模型笨，是输入同质。</strong> 我们的输入是每局不同的真实对局日志——这是资产层的真正价值，也是 M6 的微观解释。</p>
+<h3>4.19 一套断言两个用途（本版新增的工程杠杆，署 narrative-lead）</h3>
+<p><strong>断言 registry 已就位</strong>：<code>04_prompt_layers.json</code> 内含 <strong>A1–A35 共 35 条断言</strong>，每条带 <code>detect</code> + <code>on_violation</code> + <code>tier</code> + <code>covers</code>。</p>
+<ul><li><strong>30 条 tier 1（确定性判定、零 LLM 成本、可进 CI）</strong>｜<strong>5 条 tier 2</strong>（需为每个 soft trait 构造反例词表）</li><li>⚠️ <strong>更正</strong>：strategy-analyst 曾写「A11/A12/A26 全部 Tier 1」——核对 registry 实际内容后<strong>不准确，A26 属 tier 2</strong>（需为每个 soft trait 构造反例词表）。<strong>结论不变</strong>（全部 detect 均为确定性判定、零 LLM 成本、可进 CI），归属已更正</li><li>现状：<strong>10 条 tier 1 已在 V4 <code>regress.py</code> 落地，18 条 tier 1 待实现</strong></li><li><code>L1_facts.events.fields.source</code> 已定义（含 A28 硬规则 + V5 §5.3 证据引用）｜<code>known_defects_V4_demo</code> 已收录 <strong>20 条</strong>缺陷</li></ul>
+<p><strong>同一套断言同时服务两个目的</strong>：</p>
+<ol><li><strong>让 T1/T2 对外承诺可兑现</strong>（证据链在产物侧闭环）</li><li><strong>把"该有的东西没有"在生成前拦掉</strong>（= 提高一次通过率 = M6 的唯一抓手）</li></ol>
+<p><strong>这两件事用同一套代码完成，这是 V4 资产层从"说明书"变成"工程"的关键一步。</strong></p>
+<p><strong>待补的唯一数字</strong>：断言能把人工干预时长降低多少 → 仍是 <code><span class="tag t-red">未知</span></code>，已指派 pipeline-engineer 做<strong>开/关断言对照实测</strong>（拦下缺陷数 / 人工介入次数 / 介入耗时）。<strong>它同时决定</strong>：① 8 人时买 T1 还是 T2 ② 产能基线 30 条/月还是 60 条/月 ③ <strong>阶段③/④ 闸门阈值怎么设（"重试率下降 &lt; 20%"这个阈值本身尚无成本依据支撑）</strong>。</p>
+<h3>4.19b 本版的两条正面结论</h3>
+<p><strong>① 成本结构：资产层不是"省钱工具"，而是"唯一的降本杠杆"</strong>（strategy-analyst <code>01</code> §5.1e）</p>
+<div class="tw"><table><thead><tr><th>独立推导</th><th>结论</th></tr></thead><tbody><tr><td>strategy-analyst：人工占比推导</td><td>API 只占 13–36%、工时占 64–87% → 瓶颈是"人盯着"不是"机器烧钱"</td></tr><tr><td>visual-director：粗筛弹性实测</td><td>粗筛省 57% 的 API 费，<strong>落到全成本只省 12%</strong> → 降本杠杆不在 API 账单</td></tr><tr><td>compliance-officer：R19 分母收窄</td><td>多平台音轨重配使 N\* 分母变窄 → 靠"多平台摊薄"也不成立</td></tr></tbody></table></div>
+<p>→ <strong>三条独立推导交叉验证同一结论：API 继续降价不会改善 N\*，只有资产层做实才会。</strong> → <strong>模型降价的收益全部归买方（客户也拿到同样的降价），资产层做实的收益全部归我们。</strong></p>
+<p><strong>② 验证结构：只测禁令的回归集，测不出"该有的东西没有"</strong>（narrative-lead <code>02</code> §1.3 + D4/D20 实测）</p>
+<blockquote><p><strong>这是本版对 V4 最深的结构性诊断——它不依赖任何数字，是方法论层面的。</strong></p></blockquote>
+<p>V4 的 S6 一致性回归测的是<strong>禁令</strong>（不许出现什么）。但 D20（<strong>全剧最重的"断手"代价在 12 镜成片里根本没有画面</strong>）<strong>恰好是肯定式断言能查出来、A1–A10 查不出来的那一类</strong>。</p>
+<div class="tw"><table><thead><tr><th>缺陷类型</th><th>性质</th><th>现有断言能否查</th></tr></thead><tbody><tr><td>D4（台词无出处，16 句中 11 句无出处）</td><td><strong>标错</strong>（写了不该写的）</td><td>❌ 现有断言查不出</td></tr><tr><td>D20（断手代价没有画面）</td><td><strong>漏了</strong>（该有的没做）</td><td>❌ 现有断言查不出</td></tr></tbody></table></div>
+<p>→ <strong>台词无出处是"标错"，断手没画面是"漏了"。前者影响可信度，后者说明成片根本没在表达这个故事最重的一笔。</strong> → <strong>这把 M7 从"审计发现问题"升级为"产品缺陷"。</strong></p>
+<p><strong>这条也解释了为什么必须有"不可逆事件必须有画面"这条肯定式断言</strong>（见 <code>04_prompt_layers.json</code> 的 A27 + <code>L5_scene[].visual_evidence[]</code>）：<strong>只有否定式断言的回归集，会让"什么都没做"的产物一路通过。</strong></p>
+<h3>4.20 两条日志/画面关系的元结论（署 narrative-lead）</h3>
+<p>FM-13 论证：<strong>D20（从日志漏掉正确的重伤）与 V5 §5.3 韩七右手案例（从屏幕推出错误的轻伤）是同一错误的两个方向。</strong></p>
+<p>→ <strong>日志与画面互为对方的纠错器。</strong> → 这说明 V5 那句"屏幕不能替代日志"的真正理由<strong>不是"信息量少"，是"会朝错误方向自信"</strong>。 → <strong>这是两源必须并存的理由，比任何成本数字都更有说服力。</strong></p>
+<h3>4.21 ⚠️ 第三次修正 V2：可灵的降本杠杆与分辨率无关</h3>
+<p>visual-director 自查发现自己在 <code>03</code> 里写的"可灵粗筛省 57%"是<strong>错误相乘</strong>（"只渲染 30%"的 70% × "分辨率只降 33%"的 33%），而<strong>可灵 3.0 档位的 480p 与 720p/1080p 同价且端点统一渲染 720p → 480p 根本无效</strong>。</p>
+<p><strong>V2 头条数字的三级修正链</strong>：</p>
+<pre><code>V2 原文：省 75–82%（480p 粗筛 × 只渲染 30%）
+  ↓ 组长核实：可灵 3.0 无分辨率价格杠杆
+修正一：75–82% 只在有真 480p 档的厂商成立（Seedance ~5.4x、Wan3.0 ~4x）
+  ↓ visual-director 自查：48% 是错误相乘
+修正二：可灵自身实际杠杆 = 45%–48%，且杠杆【全部来自&quot;只重渲染 30%&quot;】，与分辨率无关</code></pre>
+<p><strong>最终表述</strong>：<strong>「粗筛降本」在可灵上根本不是分辨率问题，是"要不要只渲染 30%"的问题。</strong> 这比"用不用 480p"更简单也更准。</p>
+<h3>4.22 ⚠️ 一次通过率不是成本参数，是资产层价值的支点（visual-director 提出；闸门口径已按 §4.31c 统一）</h3>
+<p><strong>人工三处拆分</strong>：</p>
+<div class="tw"><table><thead><tr><th>人工环节</th><th>谁能降</th><th>靠什么</th></tr></thead><tbody><tr><td>① 从零搭（写稿、搭场景）</td><td><strong>资产复用</strong></td><td>NAP 资产包</td></tr><tr><td>② <strong>重试的生成 + 筛选 + 修复</strong></td><td><strong>只有一次通过率</strong></td><td>资产复用降不了</td></tr><tr><td>③ 复核（看有没有崩人设）</td><td><strong>断言</strong></td><td>A11/A12/A26</td></tr></tbody></table></div>
+<p>→ <strong>若 S6 没把一次通过率提上去（对应重试率从 3 压到 1.5），V4 的「N\*=42 条」不成立。</strong></p>
+<p>这条把三件事连成一线：<strong>成本数字 → 工程设计 → 战略公式</strong>。并且它给出了一个<strong>明确的验收靶：<code>first_pass_rate</code> 提升（对应重试率 3 → 1.5）</strong>。</p>
+<h3>4.23 一个机制三个受益方（strategy-analyst + narrative-lead + compliance-officer 三方一致）</h3>
+<blockquote><p>同一套「来源可追溯」机制同时产生三个收益： <strong>① 合规</strong>（标识义务可核验）<strong>② 商业</strong>（买方尽调可交付）<strong>③ 质量</strong>（防角色漂移） → <strong>边际成本是零（同一批断言），收益是三重的。</strong> <strong>它不是合规的成本，是合规 + 商业 + 质量的共同杠杆。</strong></p></blockquote>
+<p><strong>这解释了为什么断言必须是 Tier 1 确定性、零 LLM 成本、可进 CI</strong>——只有边际成本接近零的机制才配得上三重收益。</p>
+<h3>4.24 团队协作协议（compliance-officer 起草，已批准）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>规则</th><th>本轮来源</th></tr></thead><tbody><tr><td><strong>R-A 权威表</strong></td><td>每个跨成员共享对象有且只有一个权威表；同名不同义以权威表为准；未定义不得自行新增</td><td><code>04_prompt_layers.json</code> 被两人各自引用却都找不到（路径在 V7 根目录 vs 搜 demo 子目录）</td></tr><tr><td><strong>R-B 单一 owner</strong></td><td>每个共享对象有且只有一个 owner，其他成员只读不写；跨成员引用一律<strong>引用</strong>而非<strong>复制</strong></td><td><code>voice.ai_disclosure.explicit_label</code> 与 <code>L0.ai_label.explicit</code> 双副本必然漂移，且两处语义本不相同</td></tr><tr><td><strong>R-C 变更须书面确认</strong></td><td>契约变更须 owner 书面确认（SendMessage），不得单方面改动靠对方发现</td><td>本轮全部跨成员裁决都是书面确认后才落地</td></tr><tr><td><strong>R-D 修文档须全目录扫描</strong></td><td>必须 <code>grep -r</code> 覆盖全目录含 <code>.json</code> 与子目录</td><td>compliance-officer 自查发现漏改 7 处</td></tr><tr><td><strong>R-E 验收靠断言不靠读</strong></td><td>跨成员验收必须写成可执行断言并进 CI</td><td>A1–A35 registry + R23 的 7 项可机器判</td></tr></tbody></table></div>
+<h3>4.25 目标指标升级：重试率 → first_pass_rate（narrative-lead v1.2）</h3>
+<div class="tw"><table><thead><tr><th></th><th>重试率（V4/V6 用的）</th><th><strong>first_pass_rate（V7 定的）</strong></th></tr></thead><tbody><tr><td>类型</td><td><strong>结果</strong>（渲完才知道）</td><td><strong>过程</strong>（渲染前可预测）</td></tr><tr><td>商业含义</td><td>间接</td><td><strong>直接就是 M6 说的"唯一能形成定价权的变量"</strong></td></tr></tbody></table></div>
+<p><strong>完整因果链</strong>（<code>L3_style.target_metric.causal_chain</code>）：</p>
+<pre><code>数据绑定 → L-A 事实更精确 → L-B 断言可判定 → first_pass_rate 上升
+        → 重试系数下降 → 人工干预时长下降 → N* 分母变大</code></pre>
+<p><strong>→ 用同一个数同时管工程和商业。这在 V1–V6 里没有过。</strong></p>
+<p><strong>三个观测点（已进 12 周计划）</strong>：</p>
+<div class="tw"><table><thead><tr><th>观测点</th><th>角色</th></tr></thead><tbody><tr><td><code>first_pass_rate</code></td><td><strong>主指标</strong></td></tr><tr><td><code>human_minutes</code></td><td><strong>主成本代理变量</strong></td></tr><tr><td><code>failure_attribution</code></td><td><strong>否证开关</strong></td></tr></tbody></table></div>
+<h3>4.26 ⚠️ 一条必须写进 12 周计划的依赖链（narrative-lead 独立挖出）</h3>
+<pre><code>人工降幅估算取「中性档」（单条 60 秒人工 3.0h → 1.9–2.2h，降 27–37%，产能 30 → 41–47 条/月）
+  ↓ 中性档的成立前提 = 「视觉侧检测器已接入 regress」
+  ↓ 但 03 影像层的检测器清单是【设计】，不是【已跑通】
+若不接入 → 落在保守档（2.5–2.6h，产能 34–36 条/月）→ 达不到摊薄下限
+  → 阶段④ 的 A/B 必然判负，而那时钱已经花完了</code></pre>
+<p><strong>裁决</strong>：</p>
+<ul><li><strong>阶段③（出样）的准入条件</strong> = 视觉侧检测器已接入 regress，<strong>且 pass_rate 从 0 变为非 0</strong>（检查"真的在跑"，不是"有没有写"）</li><li><strong>阶段④ 的判负条件前移</strong>：阶段③ 准入未通过 → A/B 提前判负</li></ul>
+<p><strong>三档估算表（必须标 <code><span class="tag t-purple">推断</span></code> 且写明前提）</strong>：</p>
+<div class="tw"><table><thead><tr><th>情形</th><th>单条 60 秒人工</th><th>降幅</th><th>30 条/月产能</th></tr></thead><tbody><tr><td>保守（仅 Tier1 文本断言）</td><td>3.0h → 2.5–2.6h</td><td>13–17%</td><td>30→34–36（兜底）</td></tr><tr><td><strong>中性（+视觉侧几何/计数/位置检测）</strong></td><td>3.0h → <strong>1.9–2.2h</strong></td><td><strong>27–37%</strong></td><td><strong>30→41–47（采用）</strong></td></tr><tr><td>乐观（+语义 VLM + 时序断言全自动化）</td><td>3.0h → 1.4–1.7h</td><td>43–53%</td><td>30→53–64（不作基线）</td></tr></tbody></table></div>
+<p><strong>三个可证伪点</strong>：① 重试系数降到 2 次内 → 中性成立；仍在 3–5 → <strong>问题在 L-A 事实层不在断言</strong> ② 一致性核查降到 5 min 内 → 时序断言有效 ③ <strong><code>failure_attribution.other</code> 占比 &gt; 40% → 估算作废</strong></p>
+<h3>4.27 M7 分母改造：A11/A12 从句级改为声明级</h3>
+<p>分母 = <strong>人设声明数 + canon 情节数 + 承载转折的台词句数</strong>，<strong>过渡性文字不计入分母</strong>。</p>
+<p>→ A11/A12 从句级改声明级 → <strong>T0 口径现在就成立</strong>（L-B 的 <code>behavior_evidence</code> 存在性即实现，不依赖覆盖率）→ <strong>今天就能对买方说 T0 那句话，不必等覆盖率测出来。</strong></p>
+<h3>4.28 两条合规口径澄清（compliance-officer，署其名）</h3>
+<p><strong>① R7 vs R14：声音层真正的负担在标识，不在授权。</strong></p>
+<blockquote><p>R14（声音克隆）只在"用真人声纹"时触发；<strong>R7（AI 标识）在"任何 AI 生成的音频"时触发</strong>。 → <strong>"我们不用真人声纹所以声音层很安全"是个错觉。</strong> 即使全用预置音色、零授权风险，<strong>音频层仍必须做标识注入</strong>，否则照样被判"未标注 AIGC"而限流。</p></blockquote>
+<p><strong>② 标识文案三副本必须收敛为引用：</strong></p>
+<div class="tw"><table><thead><tr><th>位置</th><th>处置</th></tr></thead><tbody><tr><td><code>L0.ai_label.explicit</code></td><td><strong>唯一权威源</strong> ✅</td></tr><tr><td><code>04_prompt_layers.json</code> 的 <code>compliance_segments[].text</code></td><td>→ <code>text_ref</code></td></tr><tr><td><code>voice.ai_disclosure.explicit_label</code></td><td>→ <code>explicit_label_ref</code></td></tr></tbody></table></div>
+<p><strong>理由</strong>：漂移必然（本轮实测漏改 7 处）+ <strong>语义本不相同</strong>——<code>by_product.video</code> = "本视频由 AI 生成"（说产物）、<code>layer2_audio_prompt</code> = "本视频配音由 AI 合成"（说音轨）。<strong>"本视频配音由 AI 生成"是语义错误的话。</strong></p>
+<p><strong>③ 音轨标识时长 3 秒 → 1.5 秒（组长漏审导致的回退，已修正）</strong></p>
+<blockquote><p><strong>画面角标负责"前 3 秒可见"（起点即第 1 帧，不占时长）；音轨 1.5 秒负责法条音频标识（法条无时长下限，不占时长）。</strong> 音轨做 3 秒<strong>不增加任何合规性，只增加钩子损耗</strong>（前 3 秒是完播率决定区）。</p></blockquote>
+<h3>4.29 新增协作规则 R-F</h3>
+<blockquote><p><strong>R-F｜任何人报告"全部处理完了"，都要说明验证范围（哪些目录、哪些文件类型、用什么命令验证的）。</strong> <strong>样板</strong>：audio-lead 的 README 主动声明"哪些是占位素材、哪些不是"。</p></blockquote>
+<p><strong>镜像规则</strong>：协作约定第 5 条是"不许把占位物伪装成 AI 生成物"；其镜像是<strong>"也不许把未标注的占位物当成合规成片"</strong>。</p>
+<p><strong>R21 硬判据（strategy-analyst）</strong>：</p>
+<blockquote><p><strong>不产生资产复用的活就不该占用产能上限。</strong></p></blockquote>
+<p><strong>理由</strong>：做一条不沉淀资产的内容，会白占产能上限——<strong>等于自己把自己的摊薄打掉了</strong>。</p>
+<p><strong>护城河的一句话版本（visual-director 提法，组长改一字）</strong>：</p>
+<blockquote><p><strong>合规是入场券，内容差异才是护城河。</strong></p></blockquote>
+<p>（原话是"合规不再是成本，是护城河"。合规本身可抄——抄一句勾选框就行；真正守不住的是"每条挂不同真实事件 ID"，那要长年积累真实行为数据。）</p>
+<h3>4.30 成本三口径重构：主轴是「含不含粗筛」，不是「本机自产 vs 对外报价」</h3>
+<p>strategy-analyst 核对 <code>03</code> 实际内容后纠正了组长此前的框架（组长把两个变量混为一谈）。<strong>正确口径</strong>：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>口径</th><th>60 秒</th><th>用途</th></tr></thead><tbody><tr><td>①</td><td><strong>对外报价口径</strong>（<strong>不粗筛</strong>，含工具/外包）</td><td><strong>¥500–867</strong>（跨平台 ¥500–907）</td><td>对外报价、盈亏平衡、净利率</td></tr><tr><td>②</td><td><strong>内部执行口径</strong>（<strong>含粗筛</strong> + 本机工具 ¥0）</td><td><strong>¥325–625</strong></td><td>产能与排产、真实花销</td></tr><tr><td>③</td><td>外包口径</td><td><code>[未知·待实际询价]</code></td><td>将来若渲染外包</td></tr></tbody></table></div>
+<p><strong>本轮成本部分最重要的发现</strong>（strategy-analyst）：</p>
+<blockquote><p><strong>粗筛把 60 秒从 ¥500–867 降到 ¥325–625（-35%），而工具归零只值 ¥100–150 → 真正的降本杠杆在流程（粗筛），不在工具。</strong></p></blockquote>
+<p><strong>三条用法纪律</strong>：对外材料只出现口径①；产能测算用②；报价测算用①。<strong>混用会导致报价与实际成本脱节。</strong></p>
+<p><strong>粗筛分厂商</strong>：Kling 4.0 = 48%｜Kling 3.0 无声 = 45%｜Seedance 2.0 = 64%。<strong>注意：Kling 3.0 的 480p 无效，其 45% 全部来自"只渲染 30%"。</strong></p>
+<h3>4.31 一条"不引用"的决策（strategy-analyst，本轮最有价值的一次）</h3>
+<blockquote><p><strong>标成"条件性"却不引用是自欺；直接引用更危险。</strong></p></blockquote>
+<p>V4 的「视频 N\*=42 条」在「单平台 + 重试率从 3 压到 1.5」两条件同时成立时仍成立，但<strong>这两个条件目前都是假设而非事实</strong> → <strong>不引用它</strong>。</p>
+<h3>4.31b ⚠️ 指标分四层：只有一层是原始观测量（strategy-analyst 最终修正）</h3>
+<p><strong>他指出组长把"单平台成本"与 first_pass_rate 并列称为"两个可实测量"是不准确的</strong>——<strong>单平台成本是估算值，不是观测量</strong>。正确的分层：</p>
+<div class="tw"><table><thead><tr><th>层</th><th>指标</th><th>性质</th><th>能否直接测</th></tr></thead><tbody><tr><td><strong>① 原始观测量</strong></td><td><code>first_pass_rate</code></td><td>实测</td><td>✅ <strong>能</strong></td></tr><tr><td><strong>② 估算值</strong></td><td>单平台成本（规模化）</td><td>依赖 ① + 粗筛通过率 40% + 重试率 3 + 工时估算</td><td>⚠️ <strong>不能直接测</strong>（这三个输入本身是假设）</td></tr><tr><td><strong>③ 现状实测</strong></td><td>单条成本 ¥500–867 / ¥325–625</td><td>visual-director 本机实测</td><td>✅ 能（但只覆盖单条）</td></tr><tr><td><strong>④ 待实测转正</strong></td><td>人工降幅 27–37% / 41–47 条/月</td><td><code><span class="tag t-purple">推断</span></code> + 三条前提 + 三个可证伪点</td><td>❌ 缺一次实验</td></tr></tbody></table></div>
+<p><strong>→ 因此闸门指标收敛为单指标 <code>first_pass_rate</code></strong>：</p>
+<div class="tw"><table><thead><tr><th>指标</th><th>闸门</th><th>性质</th></tr></thead><tbody><tr><td><strong><code>first_pass_rate</code></strong></td><td><strong>提升不足 → 项目停止</strong></td><td>✅ 实测</td></tr><tr><td>重试率、人工降幅、规模化单平台成本</td><td><strong>不作为独立闸门</strong></td><td>⚠️ 估算/推断</td></tr></tbody></table></div>
+<p><strong>并附一条重要说明</strong>：</p>
+<blockquote><p><strong>单平台成本的规模化值不可直接测</strong>——它依赖 ① <code>first_pass_rate</code>（可测）② 粗筛通过率 40%（<strong>本身是假设</strong>）③ 重试率 3（<strong>本身是假设</strong>）④ 工时估算（<code><span class="tag t-purple">推断</span></code>）。 <strong>这意味着"单平台成本"不应与 <code>first_pass_rate</code> 并列称为"可实测量"。</strong> <strong>最终口径：单条实测成本可测；规模化单平台成本需先跑出 ① 与 ②。</strong></p></blockquote>
+<h3>4.31c ⚠️ 闸门字样同步：凡出现「重试率下降 &lt; 20%」处一律改写</h3>
+<p>V4 §7 阶段④ 的原闸门是「重试率下降 &lt; 20%」。<strong>V7 统一改写为</strong>：</p>
+<blockquote><p><strong>闸门：<code>first_pass_rate</code> 提升不足 → 项目停止。</strong></p></blockquote>
+<p><strong>理由</strong>：① <code>first_pass_rate</code> 是原始观测量（可测），重试率是结果（要渲完才知道）② 两者高度相关，但只有前者能作为单一闸门 ③ 「重试率下降 &lt; 20%」这个阈值<strong>本身没有成本依据支撑</strong>（见 §4.26 的三个可证伪点）。</p>
+<p><strong>总纲、README、<code>01</code> 的 12 周计划三处已同步。</strong></p>
+<p><strong>这条比"标注为条件性数字"高明，因为它把"条件性"从免责声明变成了行动——不引用就是行动。</strong></p>
+<h3>4.32 ⚠️ 两个成员的估算冲突：取保守值，并记录分歧</h3>
+<div class="tw"><table><thead><tr><th>来源</th><th>人工降幅</th><th>单条 60 秒</th><th>产能</th></tr></thead><tbody><tr><td><strong>narrative-lead</strong>（中性档）</td><td><strong>27–37%</strong></td><td>3.0h → 1.9–2.2h</td><td>30 → <strong>41–47</strong> 条/月</td></tr><tr><td>visual-director（§7.6）</td><td>40–50%</td><td>2–3.5h → 1–1.8h</td><td>30 → 60 条/月</td></tr></tbody></table></div>
+<p><strong>裁决：取 narrative-lead 的中性档（更保守），产能基线统一为 41–47 条/月</strong>，并在总纲记录 visual-director 的乐观档及其前提。</p>
+<p><strong>理由</strong>：两者前提相同（都依赖"视觉侧检测器已接入 regress"）→ 差异是"排查时间"的估计差异 → <strong>取保守</strong>。且 visual-director 自己标注了"这是估算（未实跑完整成片）"，而"排查时间"正是最需要实跑才能定的数——<strong>在没有实跑的情况下报更高降幅，是把不确定性当成确定性</strong>。</p>
+<h3>4.33 降本杠杆的通则（strategy-analyst M6 + audio-lead 音轨层，同源）</h3>
+<blockquote><p><strong>成本瓶颈是"人盯着"，不是"机器烧钱"。</strong></p></blockquote>
+<ul><li><strong>战略层</strong>（strategy-analyst）：API 只占 13–36%、工时占 64–87% → <strong>模型降价不改善 N\*，只有资产层做实才会</strong></li><li><strong>音轨层</strong>（audio-lead）：API 只占 2%，但省 4–9% 人工 → <strong>成本占比极低的层也能是降本主力，因为它省的是人的时间</strong></li></ul>
+<blockquote><p><strong>→ 降本杠杆不看该层占成本多少，看它省不省人的时间。</strong> 这两条并列，署两人名。</p></blockquote>
+<h3>4.34 音轨层的两个关键技术前提（audio-lead）</h3>
+<p><strong>① 分轨碎片是省人工的前提，不是技巧</strong></p>
+<blockquote><p><strong>edge-tts 逐意群合成天然产生可分轨碎片 → 处理链第③步必须保留分段产物，不能只输出合并后的 <code>voice_60s.wav</code>。</strong></p></blockquote>
+<p><strong>理由</strong>：没有保留分段产物，H4（音轨可按角色分轨重组）就无法实现，整个降本路径被堵死。<strong>"输出合并结果"和"输出可重组的分段"是两个不同的产品形态，后者才可复用。</strong></p>
+<p><strong>② 长版必须"分段归一"，不能整条归一</strong></p>
+<blockquote><p><strong>crest 约束在 180s 全程持续生效，不同章节 crest 差异很大（镜 5 真空段最高），整条归一会用最差一段拖累全片。</strong> → 长版：<strong>每 2 分钟单元各跑一次三段式配方</strong>。<strong>这条直接推翻了"整条一次归一"这个默认做法。</strong></p></blockquote>
+<h3>4.35 音乐授权的平台现状（audio-lead，已升级为硬约束）</h3>
+<div class="tw"><table><thead><tr><th>平台</th><th>结论</th></tr></thead><tbody><tr><td>剪映曲库</td><td><strong>仅授权剪映 + 抖音</strong> → 不可用于跨平台分发</td></tr><tr><td><strong>汽水音乐「妙响」</strong></td><td>✅ <strong>当前最安全路径</strong>（平台自己的官方工具发布通道，版权由平台搞定）</td></tr><tr><td>抖音 Commercial Music Library</td><td>✅ 可用</td></tr><tr><td>Bandcamp / CD Baby</td><td>❌ 禁 AI</td></tr><tr><td>B 站 / 红果</td><td><code><span class="tag t-red">未知</span></code> → <strong>按不可用处理</strong></td></tr></tbody></table></div>
+<p>→ <strong>长版横屏（唯一收入载体）必须用跨平台持牌库或单曲买断。</strong></p>
+<h3>4.47 ⚠️ 一次真实复发：改了产物没改源头（组长亲手修，示范了收口层次）</h3>
+<p><strong>症状</strong>：<code>check_wording --strict</code> 报 Layer 1 权威文案位 6 处 fail，全部是「本内容由 AI <strong>辅助生成</strong>…」——一个不在白名单内的表述。</p>
+<p><strong>追根</strong>（三层，每层都要看）：</p>
+<pre><code>① 产物层：outputs/*.md 的「**AI 标识**：%s」 ← 显示违规
+② NAP 层：NAP_v0.2.json 的 L0_manifest.ai_label ← 违规
+③ 源层  ：V4 的 NAP_v0.1.json 的 ai_label.explicit ← 违规（真源头）</code></pre>
+<p><strong>S4 原样复制 → 每次跑管线都会重新生成违规文案。</strong></p>
+<p><strong>关键错误（这才是重点）</strong>：compliance-officer 的第一反应是「改 V4 源文件或改 <code>promptpack.py:818</code>」。<strong>两个都不对</strong>：</p>
+<ul><li>改 V4 源文件 → <strong>破坏版本可追溯性</strong>（项目铁律是"不改写历史"）</li><li>改 <code>promptpack.py:818</code> → <strong>只挪了一层</strong>，下游还有 <code>products.py</code>（<code>_header</code> 打印 <code><strong>AI 标识</strong>：%s</code>）和 <code>video.py</code>（角标文案）两处在读它 → <strong>改一处漏两处</strong></li></ul>
+<p><strong>组长的收口（正确解）</strong>：</p>
+<pre><code>① 新增 pipeline/compliance.py      ← 标识文案唯一读取入口（读 V7 根目录的 04_prompt_layers.json）
+② run_all.py  s4_nap()             ← 生成 NAP_v0.2 之前用契约覆盖 L0_manifest.ai_label，并带 source 字段
+③ products.py  _ai_label_block(kind) ← 按产物类型取文案，文件内不存任何文案
+④ video.py     label = compliance.badge_text()</code></pre>
+<blockquote><p><strong>根因是"NAP 的 ai_label 来自错误的源"，所以要在生成 NAP 的那一层换源，而不是在每个消费点打补丁。</strong> <strong>owner 是契约，NAP 只是携带者</strong>——这是 R-B 单一 owner 在代码层的正确形态。</p></blockquote>
+<p><strong>实测</strong>：重跑管线 121.9 秒后，<code>check_wording --strict</code> <strong>通过</strong>（白名单使用：AI 生成 45 处 / AI 合成 10 处 / Layer 1 权威文案位 0 fail）。</p>
+<p><strong>两条补充裁决（strategy-analyst 提出，与组长的 S4 收口一致）：</strong></p>
+<ul><li><strong>V4 的历史值只留 <code>derived_from</code> 溯源，不进任何产物。</strong> 已在 <code>s4_nap()</code> 加 <code>derived_from{source_file, source_explicit, note}</code> 字段——<strong>归档版本不可改写，但它作为溯源信息可以留在派生资产里</strong>。</li><li><strong>CI 的扫描根必须是项目根，不是 V7 目录。</strong> 因为 V4 才是违规文案的源头，只扫 V7 看不到它。实测：项目根 → 123 文件；V7 内 → 57 文件（<strong>差额正是 V4 的 6 处</strong>）。</li></ul>
+<p>→ <strong>且 Layer 2 必须有豁免机制</strong>：项目根扫描会命中 V4 历史文档里的规则讨论文本（如「AI 辅助」出现在 V4 的合规说明段），这些是<strong>告警不是 fail</strong>——实测 Layer 1 零容忍通过、Layer 2 全部判为告警、整体结果「通过」。<strong>若没有豁免，真违规会被规则讨论的噪音淹没。</strong></p>
+<h3>4.47b R-F 纪律的第三层（strategy-analyst 建议，写进总纲）</h3>
+<blockquote><p><strong>① 报告完成时说清验证范围</strong> <strong>② 下结论前先看上游文档原文</strong> <strong>③ 修正必须落在「会被重新生成的源头」上，而不是落在产物上</strong></p></blockquote>
+<p><strong>第 ③ 层是本轮用一次真实事故换来的</strong>：改了产物 → 下次跑管线被覆盖 → <strong>只有改代码/改源头才是持久的</strong>。</p>
+<h3>4.47c 阶段③ 准入扩为三层（采用 narrative-lead 的分层，strategy-analyst 背书）</h3>
+<p><strong>原准入（组长拍板）</strong>：视觉侧检测器已接入 regress 且 pass_rate ≠ 0。 <strong>扩为三层后</strong>：</p>
+<div class="tw"><table><thead><tr><th>层</th><th>检查内容</th><th>现状</th></tr></thead><tbody><tr><td><strong>L1 机制就位</strong></td><td>视觉侧检测器<strong>已接入</strong> regress，且 pass_rate 从 0 变为非 0</td><td>❌ 未接</td></tr><tr><td><strong>L2 契约就位</strong></td><td>A27 判定链<strong>所需字段全部存在</strong>且<strong>取值域一致</strong></td><td>❌ 缺 <code>L1_facts.canon_events</code>；镜级字段实例未落</td></tr><tr><td><strong>L3 数据就位</strong></td><td><code>visual_evidence[]</code> 在 12 镜上<strong>有实例</strong>且满足 A27 第 3 步（<code>beat_role</code> 或 <code>cause_type</code> 至少一个）</td><td>❌ 0/12 覆盖</td></tr></tbody></table></div>
+<blockquote><p><strong>两层「就位」是「通过」的前提，不是加分项。</strong> 机制层未就位时，通过率恒为 0、指标恒为 0——<strong>一个恒为 0 的指标不可能证明任何东西</strong>，所以它无法区分「机制未接入」与「机制已接入但效果差」，不能拿去做决策。 <strong>因此三层必须同时过。</strong></p></blockquote>
+<h3>4.47d A27 的三处断裂（strategy-analyst 精确定位）</h3>
+<div class="tw"><table><thead><tr><th>断裂点</th><th>位置</th><th>症状</th></tr></thead><tbody><tr><td>① 判定链第 1 步</td><td><code>L1_facts.canon_events[]</code></td><td><strong>该键在契约中不存在</strong>（<code>L1_facts</code> 实际 keys：<code>logical_name / produced_by / frozen / rule / schema / events / granularity_model / facts_carry_own_constraints</code>）</td></tr><tr><td>② 判定链第 2 步</td><td>NAP 的 <code>L4_chronicle.canon_events[]</code></td><td>每条有 <code>visual_evidence_required</code>，但<strong>画面侧 <code>L5_scene[].visual_evidence[]</code> 全缺</strong> → 无画面可对</td></tr><tr><td>③ 判定链第 3 步</td><td><code>shots[].beat_role</code> / <code>cause_type</code></td><td><strong>0/12 覆盖</strong> → 匹配不上</td></tr></tbody></table></div>
+<p><strong>好消息</strong>：第 3 步是「<strong>或</strong>」关系 → <strong>只要补一个（<code>beat_role</code> 或 <code>cause_type</code>）即可过第 3 步</strong>（A34 仍要求两个都有）。</p>
+<h3>4.47e 两处数字更新（strategy-analyst 核出）</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>旧值</th><th>新值</th></tr></thead><tbody><tr><td>tier1 待实现条数</td><td>18</td><td><strong>21</strong></td></tr><tr><td>断言实现人时</td><td>8</td><td><strong>8–12</strong>（Tier1 4–5 + Tier2 4–7）</td></tr><tr><td>覆盖率不足时的定性</td><td>降级</td><td><strong>改写</strong>（不是"不承诺出处率"，而是"多写提案与审稿工时，单价上浮"）</td></tr></tbody></table></div>
+<blockquote><p><strong>「即使覆盖率不达标，前 4–5 人时也不算白花，因为 A11/A12/A26 本身就是 <code>first_pass_rate</code> 的前置」</strong> —— 这句把一个"可能白花"的动作重新定义成"无论如何都要做的前置"。<strong>这是本轮最好的一次重新框定，已原样写进总纲。</strong></p></blockquote>
+<h3>4.48 ⚠️ 一个会骗过闸门的指标定义缺陷（strategy-analyst 挖出，我已立为规则）</h3>
+<blockquote><p><strong><code>first_pass_rate</code> 的分母里，A27 若因契约缺陷"无法执行"，绝不能被算成"未通过"或直接剔除——否则 A27 一旦失效，分母缩小，指标看起来反而变好。</strong></p></blockquote>
+<p><strong>裁决：<code>first_pass_rate</code> 必须输出三个固定字段，把"不可执行"与"执行了但失败"分开计数：</strong></p>
+<pre><code>passed         = 执行了且通过
+failed         = 执行了但失败
+not_executable = 因契约/数据缺陷无法执行   ← 独立桶，不进分子也不进分母，但必须单列</code></pre>
+<p>→ <strong><code>not_executable ≠ 0</code> 时，<code>pass_rate</code> 必须标注 <code>[不可比]</code>，不得直接用于闸门判定。</strong></p>
+<p><strong>这条是本轮"指标定义"层面最重要的一处修正</strong>——它防的不是错，是<strong>看起来更好的错</strong>。</p>
+<h3>4.49 构造性保证 &gt; 检测性保证（compliance-officer 的裁决，我采纳）</h3>
+<blockquote><p><strong>"检查项"不是"保证项"。</strong> 一切能被构造性保证的，就不要交给检测性检查。</p></blockquote>
+<p><strong>落到本项目</strong>：</p>
+<div class="tw"><table><thead><tr><th>检测性（弱）</th><th>构造性（强）</th></tr></thead><tbody><tr><td>CI 检查产物里的标识文案合规</td><td><strong>管线注入时只从权威源取值</strong>（§4.47 的做法）</td></tr><tr><td>CI 检查音轨里有没有提示</td><td><strong>管线合成时必注入</strong>，且注入的文本声明进 <code>prompt_pack</code> 供扫描</td></tr><tr><td>CI 检查 negative_prompt 与证据不冲突</td><td><strong>negative_prompt 逐镜派生</strong>时自动排除本镜证据的反向词</td></tr></tbody></table></div>
+<h3>4.50 三个新缺陷：D21–D23（narrative-lead 实测）</h3>
+<p><strong>D21（本轮最严重的产品缺陷）</strong>：<strong>负面词把要展示的证据禁掉了。</strong></p>
+<blockquote><p>镜 5/6/8/9 的 negatives 含 <code>intact left hand</code> + <code>all five fingers</code>，而这几镜的锚点正是「韩七左手小指断了一截」。 → <strong>这说明"negatives 全片共用一份"这个做法本身是错的。</strong> → <strong>通用规则：negatives 必须逐镜派生，且必须过一遍「与本镜 <code>visual_evidence</code> 互斥」的检查。</strong> ⚠️ 这条直接抵消了 D20 刚验证的成果（镜 8 事件证据展示 4/4 命中）。</p></blockquote>
+<p><strong>D22</strong>：<strong>镜 1（钩子）画的不是钩子。</strong> 画面栏是「掌心三小截深褐色干根」，但 <code>L-D_action</code> 写的是 <code>standing beside an old medicine cabinet</code> → prompt 里 <code>palm</code>/<code>roots</code>/<code>dried root</code> 四词全零。</p>
+<blockquote><p><strong>这不只是叙事缺陷，是分发端缺陷</strong>——前 3 秒给错画面，完播率直接崩。 ⚠️ 属"锚点只声明不注入"家族（D11）。</p></blockquote>
+<p><strong>D23</strong>：<code>L-D_action</code> 唯一串仅 11/12（镜 3 与镜 10 完全相同）→ 描述退化。</p>
+<p><strong>D20 已验证</strong>：单镜验证 <strong>4/4 命中</strong>（镜 8 事件证据展示），采用组长第三方案（事件镜升为 event 型、药锅镜不动、镜数不变）。 ⚠️ <strong>边界</strong>：验证用的是<strong>图像模型</strong>，不是视频模型；<strong>可灵的崩坏率未测</strong>。</p>
+<h3>4.51 一条方法论：每份文档末尾附「验证范围声明」表（compliance-officer 建议，采纳）</h3>
+<blockquote><p>把"哪些是已实测、哪些是待实测、哪些是外部待核"集中在一张表里，<strong>不散落在正文各处</strong>。</p></blockquote>
+<p><strong>V7 已有的四张此类表</strong>：<code>05</code> §9 待校项｜<code>03</code> §9 诚实标注表｜<code>02</code> 的 A 类断言分级｜<code>01</code> 的 <code><span class="tag t-blue">事实</span></code>/<code><span class="tag t-purple">推断</span></code>/<code><span class="tag t-red">未知</span></code> 标注。</p>
+<h3>4.52 一条并发教训：契约字段名变更没有强制同步消费者</h3>
+<p>pipeline-engineer 把 <code>camera_move</code> 改名成 <code>cam_move</code> 但 <code>products.py</code> 未跟上 → 管线在 S6 崩（<code>KeyError</code>）。</p>
+<blockquote><p><strong>→ 建议在契约 <code>_meta</code> 里加一条：字段名变更必须在同一提交里更新所有消费者，且 CI 要有一道「消费者字段引用完整性」检查</strong>（比对消费者代码里读到的 key 是否都存在于 pack 实际输出）。<strong>这道检查能防住这类 KeyError。</strong></p></blockquote>
+<p><strong>同一晚的另一条并发教训</strong>：<code>ai_label</code> 的修复如果只改产物，就会被下次跑管线覆盖。<strong>→ 六人并行写共享代码时，"改代码"和"改产物"必须区分清楚：改产物是临时的，改代码才是持久的。</strong></p>
+<p><strong>先看推导</strong>（组长已独立验算，确认成立）：</p>
+<pre><code>手工版：  C_full(n)   = 基础手工 + music_n
+有资产版：C_render(n) = 基础手工 − S(资产节省) + rework(音轨重配) + music_n
+每版本节省额 = C_full − C_render = S − rework     ← music_n 在差里抵消掉了</code></pre>
+<p>→ <strong>音乐授权费不改变 N\*。</strong> 它在分子分母中同时出现、差值抵消。</p>
+<p><strong>并且「多平台不改变摊薄条数」</strong>：每多一个平台，节省额 ×平台数、<code>C_asset</code> 不变 → <strong>每版本节省额恒为 <code>S − rework</code></strong>。所以"N\*_N平台 更严、判据取更严者"<strong>不成立</strong>，本版已撤回该表述。</p>
+<p><strong>→ 因此落成两个不能塞进同一分母的式子：</strong></p>
+<pre><code>① N*_摊薄 = C_asset ÷ (C_full − C_render)
+   回答：要做几条才摊平资产层。        （音乐费不改变它）
+
+② 每平台版本盈亏 = 该平台收入 − (C_render_单平台 + 音乐摊销 ¥15–40 + 该平台专属发布工时)
+   回答：这个平台版本到底要不要做。</code></pre>
+<p><strong>R19 真正改变的，是第二个问题</strong>：<strong>「一套资产多平台分发」不再是一次生产多处铺开（近乎免费），而是同一套资产可低成本生产多个版本、每个版本有自己的盈亏判定。</strong></p>
+<p><strong>→ 这是对 V4 §2「一套资产四产物」的第二次修正</strong>（第一次是"低成本多平台分发"这个假设被打破）：</p>
+<blockquote><p><strong>V4 假设</strong>：一份内容铺四个平台。 <strong>V7 修正为</strong>：一套资产支撑多个<strong>各自独立算账</strong>的版本——<strong>平台数从"免费的铺开"变成了"有成本的决策变量"。</strong></p></blockquote>
+<p><strong>这条比"多平台分发有成本"更准确，也更符合事实。</strong></p>
+<h3>4.43 ⚠️ 一条可复制的方法论提炼（strategy-analyst，本轮最有价值的方法论产出）</h3>
+<p>他本轮四次自我推翻——<strong>57% 的错误相乘、12 镜的二值化、L1/L5 层级归属、N\*_N平台 表述</strong>——他自己总结出的共同模式是：</p>
+<blockquote><p><strong>四次全部是"我先给了一个结论，后来发现自己的推导前提不成立"——而每一次都不是靠别人指出来的。</strong> <strong>共同的触发点都是"我去核了上游文档的实际内容"</strong>（<code>03</code> 的实际表、registry 的实际结构、<code>04</code> 的 N\* 口径推导）。</p></blockquote>
+<p><strong>→ 所以真正该制度化的不是"要更仔细"，而是：</strong></p>
+<pre><code>① 先核原文再下结论  ← 任何引用别人文档的结论前，先打开那份文档核一遍
+② 交付时说清验证范围 ← R-F</code></pre>
+<p><strong>这两条合起来才完整。</strong> 第一条是 R-F 的<strong>前置条件</strong>——不核原文，验证范围本身就是错的。</p>
+<h3>4.44 归档不是终点，是最后一次校验的起点（strategy-analyst）</h3>
+<p>他在自己宣布归档之后<strong>又做了一次复检</strong>，发现：</p>
+<ul><li><code>01</code> §5.1f 的<strong>标题停留在修正前</strong>（"N\* 变大"），而正文已改成"音乐费抵消、不改变 N\*" → <strong>同一节自相矛盾</strong></li><li>§5.1c 与 §5.1f 会被读成"两次重复修正" → 已显式衔接为"§5.1f 是 §5.1c 的延续"</li></ul>
+<p><strong>他的判断：</strong></p>
+<blockquote><p><strong>如果没做这一步，<code>01</code> 就会带着一个自相矛盾的标题归档，而下一个读者按标题读会得出与正文相反的结论。</strong></p></blockquote>
+<p><strong>→ 已写入 R-F 的补充条款</strong>：交付方<strong>宣布归档之后仍须做一次标题—正文一致性复核</strong>，因为<strong>读者按标题读</strong>。</p>
+<h3>4.45 <code>human_edit_marked[]</code> 的投影规则（visual-director 补，避免 A33 永久失败）</h3>
+<pre><code>human_edit[]        （生成级，影像层）        ← 记录人工做了什么
+human_edit_marked[] （产物级，A33 所需）      ← 产物里必须携带，为空即失败
+
+映射规则：human_edit_marked[] = human_edit[] 中所有
+          type ∈ {script_rewrite, shot_reorder, voiceover_add, hand_fix, caption_fix}
+          的条目，投影时带 type + at_frame + note 三件套
+          （source_event_id 是影像层的可回溯增强项，A33 不强制要求，建议保留）
+
+⚠️ 若不投影，A33 会一直失败。</code></pre>
+<p><strong>这条同时解释了 G2 与 M5 为什么可以合并</strong>：<strong>为过 G2 做的"可见人工修改痕迹"，在影像层恰好就是为手部崩坏做的局部修补——一次动作同时满足两个目标。</strong> 不是额外做一遍人工修改，是<strong>把"修手部"顺便登记成 G2 证据</strong>。</p>
+<h3>4.46 一处措辞更正：不是"待补一个数"，是"待实测转正"</h3>
+<p>strategy-analyst 指出：narrative-lead 的估算已把总纲里那条从 <code><span class="tag t-red">未知</span></code> 变成 <strong><code><span class="tag t-purple">推断</span></code>（附三条前提 + 三个可证伪点）</strong>，但仍未实测。</p>
+<p>→ <strong>所以总纲里那句「唯一未闭合缺口」应改为「待实测转正」</strong>——读者会以为还缺一个数，实际缺的是<strong>一次实验</strong>。<strong>这是两件不同的事：缺一个数 = 无法决策；缺一次实验 = 可以设计。</strong></p>
+<p>三个都叫 30，但含义完全不同，<strong>混用会得出"刚好达标"的假象</strong>：</p>
+<div class="tw"><table><thead><tr><th>名称</th><th>含义</th><th>性质</th></tr></thead><tbody><tr><td><strong>摊薄下限 30 条/月</strong></td><td>N\* 分母需要多少条才摊得平资产成本</td><td><strong>理论下限</strong></td></tr><tr><td><strong>无改善产能 30 条/月</strong></td><td>什么都不做（无资产复用）时的产能</td><td><strong>对照基线</strong></td></tr><tr><td><strong>中性档产能 41–47 条/月</strong></td><td>断言生效后的产能</td><td><strong>预期值</strong></td></tr></tbody></table></div>
+<p><strong>关键推论（strategy-analyst）</strong>：</p>
+<blockquote><p><strong>无改善产能 30 = 摊薄下限 30 → 贴线、零缓冲。</strong> → 这就是「依赖链必须在阶段③ 拦住」的<strong>量化理由</strong>：断言若不生效，产能恰好卡在下限上， <strong>任何进一步恶化（多平台音轨重配、授权费、返修）都会直接跌破下限。</strong></p></blockquote>
+<p><strong>→ 因此阶段③ 准入条件（视觉侧检测器已接入 regress 且 pass_rate ≠ 0）不是流程洁癖，是防止"贴线通过"的唯一闸门。</strong></p>
+<h3>4.38 R-D 扩展：全目录扫 + 写文件原子化（compliance-officer 定位到根因）</h3>
+<p><strong>根因已查明</strong>：截断事故源于 <code>io.open(f, 'w')</code> <strong>未关闭同一文件的读句柄</strong>（Windows 上对已打开读句柄的文件再次以 <code>'w'</code> 打开会失败或截断）。</p>
+<p><strong>R-D 扩展为两条</strong>：</p>
+<ul><li><strong>R-D1 全目录扫</strong>：<code>grep -r</code> 覆盖全目录含 <code>.json</code> 与子目录</li><li><strong>R-D2 写文件原子化</strong>：<strong>先写临时文件 → 校验 → 原子替换</strong>，禁止直接以 <code>'w'</code> 覆盖目标文件</li></ul>
+<p><strong>另有三条字段级纪律（compliance-officer）</strong>：</p>
+<ul><li><strong><code>music_license.license_ref</code> 在归档前只能填「引述待证」</strong> —— 未实际向平台书面索证前，不得填具体授权号</li><li><strong><code>behavior_evidence[].stat</code> 为 Tier 1 受保护字段</strong> —— 禁止摘要/改写（因为它的价值就在于<strong>未被摘要</strong>）</li><li><strong>R-F 的第一次实际应用</strong>（strategy-analyst）：发现 <code>03</code> §5.1 与 §5.3 同一文档内部两个口径不一致，<strong>没有静默取一，而是留档并让 owner 对齐</strong> —— 这就是 R-F 的正确用法</li></ul>
+<h3>4.39 两条合规口径的最终收敛（compliance-officer V7.9）</h3>
+<ul><li><strong>风险 #13 拆为 13b/13c</strong>：音乐授权的平台矩阵 → <strong>把两个 <code><span class="tag t-red">未知</span></code> 平台（Anthropic 商业授权 / ElevenLabs 商用条款）降级为可执行的核查动作</strong>，而非继续挂 <code><span class="tag t-red">未知</span></code></li><li><strong><code>human_edit_marked</code> 与 <code>human_edit[]</code> 字段归并</strong>：待两位 owner 书面确认（<strong>按 R-C，未经确认不得自行合并</strong>）</li></ul>
+<h3>4.40 ⚠️ 一场真实事故与由此产生的 R-G 规则</h3>
+<p><strong>事故</strong>：<code>06_合规与自媒体分发.md</code> 于 02:37 被<strong>静默截断为 0 字节</strong>——该文件承载了 compliance-officer 连续 8 次修订（V7.1→V7.8）的成果。<strong>唯一幸存副本是 02:36 渲染出的 HTML（228,629 B）。</strong></p>
+<p><strong>恢复</strong>：团队成员临时编写 <code>html2md.py</code> 反解工具 → 恢复出 184,546 B 的 MD → 组长做往返验证：</p>
+<pre><code>原始纯文本 79,244 字 / 恢复 79,424 字
+内容一致率 99.832%（差异为标题头与换行，非内容丢失）
+结构：52 个章节、325 行表格
+关键内容抽查：GB 45438-2025 ×15、R19 ×14、R23 ×7、第九条 ×15 全部在位</code></pre>
+<p><strong>根因（compliance-officer 定位）</strong>：<code>io.open(f, 'w')</code> <strong>未关闭同一文件的读句柄</strong>（Windows 上对已打开读句柄的文件再次以 <code>'w'</code> 打开会失败或截断）。<strong>→ R-D 扩展为 R-D2「写文件原子化」</strong>（见 §4.38）。</p>
+<p><strong>由此产生的 R-G 规则</strong>：</p>
+<blockquote><p><strong>R-G｜版本化文档写入必须"先备份、后写入、写完即校验"。</strong> 写入后立即报告：字节数、章节数、表格行数、JSON 可解析性。 <strong>理由：六人并行写共享文档时，一次静默截断可以抹掉 8 次修订的成果，而 HTML 渲染产物往往是唯一幸存副本——所以"MD→HTML"这个动作本身就是一次备份，必须在每次改完 MD 后立刻做。</strong></p></blockquote>
+<p><strong>这次事故的正面意义</strong>：它证明了两件事——① 团队在发现异常后<strong>第一反应是写工具而不是等上级</strong>；② "每次改完 MD 立刻渲染 HTML"这个既有习惯，<strong>在本轮意外救了整份合规文档</strong>。<strong>所以 R-G 不是新规定，是把已经在救命的习惯写成规则。</strong></p>
+<hr>
+<h3>4.53 ⚠️ D24：「修一条挤掉一条」——结构问题不是措辞问题（narrative-lead 挖出）</h3>
+<p><strong>症状</strong>：修完一条 negatives 后，另一条必然出问题。 <strong>根因</strong>：<code>negative_prompt</code> <strong>没有按镜派生</strong>，而是全片共用一份 → 任何一条镜级证据都会与全局 neg 集冲突。</p>
+<p><strong>这是 D21/D22/D23/D11/D12 的同一个家族</strong>：<strong>全片通用的东西会稀释镜级差异。</strong></p>
+<p><strong>裁决</strong>：</p>
+<ol><li><strong>negative_prompt 必须逐镜派生</strong>，派生规则 = 从全片通用集里，<strong>按该镜 <code>visual_evidence</code> 排除互斥项</strong></li><li><strong>先改结构，再改词</strong>——否则只是把"挤"的位置挪一下</li><li><strong>分工（本项目首次出现的双 owner 结构）</strong>：</li></ol>
+<pre><code>修法（创意判断）：visual-director —— 他拥有 03 §2.4 的 12 镜定稿表
+验收（机器判据）：narrative-lead —— A37 判据是「negatives 与本镜 visual_evidence 不互斥」</code></pre>
+<p>→ <strong>判据是"不互斥"，不是"等于某一组固定词"</strong> → 修法自由度在创意 owner 手里，判据在断言 owner 手里，两边都不越界。</p>
+<h3>4.54 红灯设计：失败不阻塞产物产出，但必须挡在眼前（我的裁决）</h3>
+<pre><code>A37 失败时 → 管线【仍然产出全部产物】（不 crash）
+           → run_summary.json 的 regression.failed 计数 +1
+           → 回归报告.md 的【首条】必须列出这个 FAIL
+           → 退出码 2（区别于 0=全过 / 1=管线崩）</code></pre>
+<p><strong>理由</strong>：</p>
+<ul><li><strong>红灯比文档有效</strong>——文档里的"应该补"没人看，红灯每次跑都挡在眼前</li><li><strong>但红灯不能阻塞产物产出</strong>，否则连修复所需的样本都没有（V4 阶段②「资产包人时 &gt; 60 → 成本优势不成立」的教训：<strong>没有样本就没有诊断</strong>）</li></ul>
+<p><strong>→ 同时写进 <code>01</code> 的阶段③准入：A37 红灯未清 → 阶段③ 不通过。</strong></p>
+<h3>4.55 ⚠️ 阶段② 的形态不一致：一个被漏掉的排期项（strategy-analyst 挖出）</h3>
+<p><strong>问题</strong>：阶段②（修史）产出的是 3 条 60 秒短片，<strong>而阶段④ 的产能测算基线是长版</strong>（V7 已锁定：短版竖屏在抖音端分成 ¥0，长版横屏 3–5 分钟才是唯一收入载体）。</p>
+<p>→ <strong>用 60 秒样本的 <code>first_pass_rate</code> 推导长版产能，是一个未经验证的跨规格外推。</strong></p>
+<p><strong>裁决</strong>：</p>
+<blockquote><p><strong>长版基线成本样本必须作为阶段② 的交付物</strong>，而不是留到阶段④ 才发现。 <strong>在阶段② 收尾时必须已有至少 1 条 ≥3 分钟的长版成本样本</strong>，否则阶段④ 的产能测算没有基准。</p></blockquote>
+<p><strong>→ 这是一条排期项，要点名，因为它会在阶段④ 变成"结论无效"。</strong></p>
+<h3>4.56 闸门口径要写进契约，不只写在文档里</h3>
+<p><code>first_pass_rate</code> <strong>不依赖数值假设，但依赖定义</strong>。→ <strong>判定口径必须写进契约 registry（<code>pass_criterion</code> 字段）</strong>，否则"多少算通过"会在不同人手里得出不同结论，而闸门一旦口径漂移，前面所有测量都作废。</p>
+<h3>4.57 两条 Layer 2 判定的修正（check_wording）</h3>
+<p><strong>① Layer 2 永不判失败，只告警</strong>（组长修正 audio-lead 的原实现）</p>
+<blockquote><p>原实现 <code>--strict</code> 下 Layer 2 也失败——但 Layer 2 是全目录扫描，<strong>V1–V6 历史文档必然包含被拒词作为"规则讨论位"的引用</strong>（例：V4/01_调研报告.html 的"AI 辅助"出现在合规讨论段）。实测：项目根 123 文件 → strict 下必失败，<strong>而其中 0 处是真违规</strong>。 → <strong>真违规由 Layer 1（权威文案位、路径白名单、零容忍）负责；Layer 2 的职责是"提醒人去看"，不是"阻塞"。</strong></p></blockquote>
+<p><strong>② 豁免机制还漏了一类：代码注释行</strong>（<code>#</code> / <code>//</code> 开头、或三引号 docstring）——组长自己写注释解释"为什么不能用某个词"，被自己的检查拦了两次。<strong>检查器太严导致真违规被噪声淹没，是"看起来对但错"的另一个变体。</strong></p>
+<h3>4.58 一条方法论：修正要落在「会被重新生成的源头」上（第三侧面）</h3>
+<p>strategy-analyst 提出的 R-F 第三层，与前两层并列：</p>
+<pre><code>① 报告完成时说清验证范围
+② 下结论前先看上游文档原文
+③ 修正必须落在「会被重新生成的源头」上，而不是落在产物上</code></pre>
+<p><strong>第 ③ 层是本轮用一次真实事故换来的</strong>：改了产物 → 下次跑管线被覆盖 → <strong>只有改代码/改源头才是持久的。</strong></p>
+<p><strong>配套的第四侧面</strong>（compliance-officer 的 D24 教训）：</p>
+<blockquote><p><strong>④ 改结构不改措辞。</strong> D24 的"修一条挤掉一条"不是措辞问题，是<strong>结构问题</strong>（negatives 不分镜）。改词没用，得改结构。</p></blockquote>
+<hr>
+<h2>五、这一版的结论（五条）</h2>
+<ol><li><strong>「发给自媒体」默认不成立</strong>，它是这条链上最危险的可选项，不是必经环节。成立的充要条件是 C1–C6 六条<strong>同时</strong>满足（授权干净 / 收入不是卖播放量 / 画面占比 ≤20–30% / 标识备案齐全 / 合同化交付 / 差异化不可被规模化复制）。</li><li><strong>主定位只有一个：卖「游戏内容工业化产能」（代运营/承制），且只接官方授权单。</strong> 明确排除卖播放量、排除卖资产包为主定位、排除卖工具（V1 方向 C 至今无实证，<strong>既未证伪也未证实</strong>）。</li><li><strong>产物形态是商业约束，不是审美选择</strong>：短版竖屏 15–30 秒 = 销售物料（分成 ¥0）；长版横屏 3–5 分钟 = 唯一收入载体；系列 ≥30 分钟 = 够得着的官方激励形态。<strong>形态必须在阶段 ② 之前定死。</strong></li><li><strong>输入端有硬上限，由 UI 密度决定，换模型无用</strong>（V5 实测 67.4% / 23.0%）。UI 稀疏类游戏的解法不是换模型，是<strong>自己加埋点</strong>。</li><li><strong>瓶颈不在技术，在"能不能拿到官方授权单"和"人设证据能不能守住"。</strong> 团队实测发现 V4 Demo 现有产出<strong>有 20 条实测缺陷</strong>（含韩七人设漂移、剧本 16 句台词中 11 句无出处、解说数字口径错），且<strong>「断手」事件在 12 镜分镜里完全没有画面</strong>（该有的代价没有画面）——<strong>资产层在真实产出上还没守住，这比任何商业结论都更紧迫。</strong></li></ol>
+<p><strong>成本双口径（两套必须同时看，口径以 compliance-officer V7.3 为准）</strong>：</p>
+<div class="tw"><table><thead><tr><th>口径</th><th>60 秒</th><th>30 秒</th><th>3 分钟长版</th><th>用途</th></tr></thead><tbody><tr><td><strong>自产口径</strong></td><td>¥400–1,000（中位 ¥600）</td><td>—</td><td>—</td><td><strong>产能与排产</strong>（一个月能做几条）</td></tr><tr><td><strong>对外报价口径</strong></td><td>¥500–867</td><td>¥250–434</td><td>¥1,400–1,967</td><td><strong>报价与净利率</strong>（接单不亏）</td></tr><tr><td>跨平台音乐授权摊销</td><td>¥15–40/条</td><td>同</td><td>同</td><td>固定成本，<strong>不随条数摊薄</strong></td></tr><tr><td><strong>净利率</strong></td><td><strong>65%–87%</strong></td><td><strong>71%–90%</strong></td><td>需按月产能打包</td><td>—</td></tr></tbody></table></div>
+<blockquote><p><strong>只有一个口径就会犯「以为很赚其实不赚」或「以为做不动其实做得动」的错。</strong></p></blockquote>
+<hr>
+<h2>六、团队评价（署各成员名，如实记录）</h2>
+<p>这一轮最值得记的不是结论，是<strong>协作过程本身</strong>：</p>
+<div class="tw"><table><thead><tr><th>成员</th><th>可核查的行为</th></tr></thead><tbody><tr><td><strong>strategy-analyst</strong></td><td>与 compliance-officer 产生两处分歧时，<strong>保留对方观点 + 做证据裁决</strong>，并在 D2 里明确写「合规官对，我错」；挖出 M6/M7 两个动摇 V4 核心结论的发现</td></tr><tr><td><strong>narrative-lead</strong></td><td><strong>独立复核出 D20 比转述更严重</strong>（改道 A16↔A27）并拒绝出"两版方案"（会造成契约分裂）；FM-13 论证日志与画面互为纠错器</td></tr><tr><td><strong>visual-director</strong></td><td><strong>三次在结论已被引用后自我更正</strong>：撤回"第 12 镜尖峰/低谷"二分法、纠正 57% 错误相乘、修正 L1/L5 层级归属</td></tr><tr><td><strong>audio-lead</strong></td><td><strong>用实测推翻自己的 loudnorm 方案</strong>（二次 loudnorm 保留率仅 42%）、实测证明 SSML <code>&lt;break&gt;</code> 无效、给出意群分段 +47% LRA 的替代方案</td></tr><tr><td><strong>compliance-officer</strong></td><td><strong>七次修订中连续三轮主动抓自己的错</strong>（¥1,407→¥907、标准号、≥3 秒非国标）、连续三次接受他人纠错、<strong>接受把自己卖点降级</strong>（G2 从护城河改为"不要依赖"）并自己提出"护城河改为内容差异优势"</td></tr><tr><td><strong>组长（我）</strong></td><td><strong>四处错误被团队纠正</strong>：任务书误引 V1 音频证据、标准号转述错误、章节号写错、复盘指标二手转述；一条裁决被国标原文推翻（独立 3 秒标识段）</td></tr></tbody></table></div>
+<blockquote><p><strong>本版最重要的产出可能不是结论，而是这个事实：一个六人团队在 4 小时内产出了 7 份互相咬合、互相纠错、每条数字都可溯源的文档，而纠正的方向全部指向"把话说得更保守"。</strong> 这比任何一次"结论正确"都更能说明这套研究纪律是可用的。</p></blockquote>
+<ol><li><strong>「发给自媒体」默认不成立</strong>，它是这条链上最危险的可选项，不是必经环节。成立的充要条件是 C1–C6 六条<strong>同时</strong>满足（授权干净 / 收入不是卖播放量 / 画面占比 ≤20–30% / 标识备案齐全 / 合同化交付 / 差异化不可被规模化复制）。</li><li><strong>主定位只有一个：卖「游戏内容工业化产能」（代运营/承制），且只接官方授权单。</strong> 明确排除卖播放量、排除卖资产包为主定位、排除卖工具（V1 方向 C 至今无实证，<strong>既未证伪也未证实</strong>）。</li><li><strong>产物形态是商业约束，不是审美选择</strong>：短版竖屏 15–30 秒 = 销售物料（分成 ¥0）；长版横屏 3–5 分钟 = 唯一收入载体；系列 ≥30 分钟 = 够得着的官方激励形态。<strong>形态必须在阶段 ② 之前定死。</strong></li><li><strong>输入端有硬上限，由 UI 密度决定，换模型无用</strong>（V5 实测 67.4% / 23.0%）。UI 稀疏类游戏的解法不是换模型，是<strong>自己加埋点</strong>。</li><li><strong>这套东西的瓶颈不在技术，在"能不能拿到官方授权单"和"人设证据能不能守住"</strong>。而团队实测发现：V4 Demo 的现有产出<strong>有 20 条实测缺陷</strong>（含韩七人设漂移、剧本 16 句台词中 11 句无出处、解说数字口径错），且 <strong><code>canon_events</code> 三条里的"断手"事件在 12 镜分镜里完全没有画面</strong>（该有的代价没有画面）——<strong>说明资产层在真实产出上还没守住，这是比任何商业结论更紧迫的问题</strong>。</li></ol>
+<p><strong>成本基线（V4 §6.2 修正版，全组统一口径）</strong>：</p>
+<div class="tw"><table><thead><tr><th>形态</th><th>硬成本（摊销后）</th><th>全成本</th><th>关键结构</th></tr></thead><tbody><tr><td>15 秒</td><td>¥45</td><td><strong>¥345</strong></td><td>人力占 83–87%</td></tr><tr><td>60 秒</td><td>¥124</td><td><strong>¥724</strong></td><td>同上</td></tr><tr><td>180 秒</td><td>¥373</td><td><strong>¥2,973</strong></td><td>同上</td></tr><tr><td>跨平台音乐授权摊销</td><td>—</td><td><strong>¥15–40/条</strong></td><td>音轨不可跨平台复用</td></tr></tbody></table></div>
+<blockquote><p><strong>战场在让人少盯着，不在 API 账单。</strong> 这一条同时修正了 V4 §6.2 与 V4 对"资产层"的价值论证。</p></blockquote>
+<hr>
+<h2>七、文件清单</h2>
+<pre><code>V7_内容生产智囊团队_2026-11-09/
+├── 00_团队协作约定.md          # 六人共享的事实基础与接口契约
+├── 00_版本说明.md / .html       # 本文件
+├── 01_战略裁决与商业模式.md/.html
+├── 02_提示词与文学层.md/.html
+├── 03_影像导演层.md/.html
+├── 04_声音与音乐层.md/.html
+├── 04_prompt_layers.json       # 提示词四层唯一权威契约（L1-L4 Schema + A1–A35 断言 registry）
+├── 05_管线设计.md/.html
+├── 06_合规与自媒体分发.md/.html
+└── demo/                       # 可实际运行的管线 + 产物</code></pre>
+<hr>
+<h2>八、没做的事（避免读者误以为已覆盖）</h2>
+<div class="tw"><table><thead><tr><th>没做</th><th>为什么</th></tr></thead><tbody><tr><td>真调任何 AI API</td><td>本机<strong>无任何 API key</strong>；demo 走 fixture 模式，产出自我标注</td></tr><tr><td>真实生图/生视频/生音乐</td><td>同上。文档给的是 prompt 与成本账，不是成片</td></tr><tr><td>真实平台投放</td><td>无账号、无预算、且本轮结论是"暂不自投"</td></tr><tr><td>找 10 家客户验证付费</td><td>需真实接触，12 周计划阶段 ⑤</td></tr><tr><td>实测"读者/观众是否会为长版付费"</td><td>需先有 ≥2 分钟成片</td></tr></tbody></table></div>
+<hr>
+<p>*V7.0　|　2026-11-09　|　团队：game2media-studio*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

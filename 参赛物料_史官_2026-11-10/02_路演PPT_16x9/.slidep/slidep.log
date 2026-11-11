@@ -1,0 +1,50 @@
+=== boot pid=15684 ts=2026-11-10 23:01:02.448 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js create 史官_路演.pptx ===
+[2026-11-10 23:01:02.447] [INFO ] [pid=15684] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+=== boot pid=1140 ts=2026-11-10 23:02:02.586 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/01.slide ===
+[2026-11-10 23:02:02.585] [INFO ] [pid=1140] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:02:02.631] [INFO ] [pid=1140] [slide-version] fileId=FA8E091D version=0 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=16928 ts=2026-11-10 23:06:08.937 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/02.slide ===
+[2026-11-10 23:06:08.936] [INFO ] [pid=16928] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:06:08.986] [INFO ] [pid=16928] [slide-version] fileId=FA8E091D version=1 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=15688 ts=2026-11-10 23:06:18.157 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/03.slide ===
+[2026-11-10 23:06:18.156] [INFO ] [pid=15688] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:06:18.205] [INFO ] [pid=15688] [slide-version] fileId=FA8E091D version=2 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=30248 ts=2026-11-10 23:06:27.025 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/04.slide ===
+[2026-11-10 23:06:27.024] [INFO ] [pid=30248] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:06:27.078] [INFO ] [pid=30248] [slide-version] fileId=FA8E091D version=3 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=34268 ts=2026-11-10 23:07:39.750 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/04.slide --page-index 3 ===
+[2026-11-10 23:07:39.749] [INFO ] [pid=34268] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:07:39.794] [INFO ] [pid=34268] [slide-version] fileId=FA8E091D version=4 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=14364 ts=2026-11-10 23:07:49.687 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/05.slide ===
+[2026-11-10 23:07:49.686] [INFO ] [pid=14364] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:07:49.734] [INFO ] [pid=14364] [slide-version] fileId=FA8E091D version=5 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=15376 ts=2026-11-10 23:07:59.258 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/06.slide ===
+[2026-11-10 23:07:59.257] [INFO ] [pid=15376] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:07:59.312] [INFO ] [pid=15376] [slide-version] fileId=FA8E091D version=6 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=19328 ts=2026-11-10 23:08:33.816 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/04.slide --page-index 3 ===
+[2026-11-10 23:08:33.815] [INFO ] [pid=19328] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:08:33.862] [INFO ] [pid=19328] [slide-version] fileId=FA8E091D version=7 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=12320 ts=2026-11-10 23:09:34.159 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/04.slide --page-index 3 ===
+[2026-11-10 23:09:34.158] [INFO ] [pid=12320] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:09:34.203] [INFO ] [pid=12320] [slide-version] fileId=FA8E091D version=8 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=33936 ts=2026-11-10 23:11:55.596 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/07.slide ===
+[2026-11-10 23:11:55.595] [INFO ] [pid=33936] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:11:55.647] [INFO ] [pid=33936] [slide-version] fileId=FA8E091D version=9 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=19768 ts=2026-11-10 23:12:04.269 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/08.slide ===
+[2026-11-10 23:12:04.268] [INFO ] [pid=19768] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:12:04.324] [INFO ] [pid=19768] [slide-version] fileId=FA8E091D version=10 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=9724 ts=2026-11-10 23:12:12.823 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/09.slide ===
+[2026-11-10 23:12:12.822] [INFO ] [pid=9724] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:12:12.870] [INFO ] [pid=9724] [slide-version] fileId=FA8E091D version=11 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=24592 ts=2026-11-10 23:12:25.346 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/09.slide ===
+[2026-11-10 23:12:25.345] [INFO ] [pid=24592] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:12:25.393] [INFO ] [pid=24592] [slide-version] fileId=FA8E091D version=11 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=12140 ts=2026-11-10 23:12:48.779 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/09.slide ===
+[2026-11-10 23:12:48.778] [INFO ] [pid=12140] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:12:48.828] [INFO ] [pid=12140] [slide-version] fileId=FA8E091D version=11 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=33884 ts=2026-11-10 23:12:57.675 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/10.slide ===
+[2026-11-10 23:12:57.674] [INFO ] [pid=33884] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:12:57.734] [INFO ] [pid=33884] [slide-version] fileId=FA8E091D version=12 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx
+=== boot pid=35880 ts=2026-11-10 23:13:06.396 cwd=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9 argv=C:\Users\admin\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 史官_路演.pptx --dsl-file slides/11.slide ===
+[2026-11-10 23:13:06.396] [INFO ] [pid=35880] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-10 23:13:06.453] [INFO ] [pid=35880] [slide-version] fileId=FA8E091D version=13 filePath=D:\MakeMoney\游戏-日志-ai视频-工作流\参赛物料_史官_2026-11-10\02_路演PPT_16x9\史官_路演.pptx

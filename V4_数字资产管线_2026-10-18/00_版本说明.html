@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V4 版本说明：这一版改了什么</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>V4 版本说明：这一版改了什么</h1><div class="meta">日期：2026-10-18　|　新增变量：AI 数字资产　|　含 Demo 实测后的两处修正</div></div></header>
+<div class="wrap">
+<p><strong>日期</strong>：2026-10-18 <strong>本版新增变量</strong>：用户原始构想里多了四个字 —— <strong>"AI 数字资产"</strong>。</p>
+<p>前三次研究都把它当成"素材多多益善"，这一次把它当成<strong>独立的计价层</strong>插在"日志"和"四个产物"之间。结果不是"结论变好了"，是<strong>结构变了</strong>。</p>
+<hr>
+<h2>一、改了什么</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>V3（前版）</th><th>V4（本版）</th><th>依据</th></tr></thead><tbody><tr><td>交付物</td><td>难度曲线/涌现点报告</td><td><strong>NAP 叙事资产包</strong></td><td>快看 IP 授权负责人："唯有建立自有角色四视图、表情与动作库、场景与光影资产，才能把抽卡式生产变为搭积木的标准化产线"</td></tr><tr><td>计价单位</td><td>项目制 / 月费</td><td><strong>每资产包 / 每次复用</strong></td><td>数字人版权服务中心已提供登记项（三视图、表情动作库），资产成为可核验客体</td></tr><tr><td>主出口</td><td>难度曲线报告</td><td><strong>剧本</strong>（N\*=13 集即回本）</td><td>抖音集团短剧版权中心：AI 仿真人剧本保底 2–8 万 + 20% 分成</td></tr><tr><td>视频的定位</td><td>内容产品</td><td><strong>销售样品</strong>（成本记销售费用）</td><td>60 秒视频成本 ≈ ¥380，10 万播放收入 ¥100–300，单条必亏</td></tr><tr><td>小说的定位</td><td>内容产品</td><td><strong>内部质检</strong>（检验资产自洽性）</td><td>番茄拒签 AI 书 16 万本，出口已关闭</td></tr><tr><td>成败判据</td><td>有没有客户付费</td><td><strong>重试率是否下降 &gt; 20%</strong></td><td>资产化的全部价值在边际成本，不在内容单价</td></tr></tbody></table></div>
+<h2>二、没改什么（重要的部分）</h2>
+<ol><li><strong>第三方游戏日志不能碰</strong> —— 且司法更严：上海嘉定法院明确"不适用技术中立抗辩"。</li><li><strong>AI 内容卖流量为负</strong> —— AI 剧 400 亿市场，爆款率仍 0.47%，日均上线 1500 部。</li><li><strong>480p 粗筛 → 定稿重渲染</strong> —— V2 的结论被完整采纳为管线默认策略。</li><li><strong>自研游戏不能当现金流</strong> —— 独立游戏中位收入 $1,728。</li></ol>
+<h2>三、这一版最不受欢迎的发现</h2>
+<p><strong>买方在通缩。</strong></p>
+<ul><li>短剧单集稿酬：2000–5000 → <strong>800–2000 元，跌超 70%</strong></li><li>剧本在产业链成本占比：<strong>10%</strong></li><li>有声录书时薪：800 → <strong>50 元</strong></li><li>AI 有声收购价上限：<strong>7.9 元/万字</strong></li></ul>
+<p>一个正在用 AI 换人工的行业，<strong>不会买"资产"，只会买"更便宜的人工"</strong>。所以 V4 否定了"把资产卖给短剧/漫剧制作方"这条看起来最顺的路 —— 需求是真的，预算不是。</p>
+<p><strong>这直接决定了两件事</strong>：</p>
+<ul><li>对外只能卖给<strong>有定价权的一侧</strong>（IP 方、游戏厂商），不卖给打价格战的一侧；</li><li>对内必须用<strong>解说</strong>（唯一当月为正的出口）养活资产建设，别指望资产立刻变现。</li></ul>
+<h2>四、这一版最可执行的产出</h2>
+<p>一个公式：</p>
+<pre><code>N* = C_asset ÷ (C_full − C_render)</code></pre>
+<p>回本所需的内容条数。四个出口的实算结果（详见调研报告 §5）：</p>
+<div class="tw"><table><thead><tr><th>出口</th><th>N\*</th><th>结论</th></tr></thead><tbody><tr><td>剧本</td><td>13 集</td><td>✅ 第一部剧就回本</td></tr><tr><td>小说</td><td>5.3 部</td><td>⚠️ 账面成立，但买家为 0</td></tr><tr><td>AI 视频</td><td>42 条</td><td>⚠️ 必须系列化</td></tr><tr><td>解说</td><td>1,600 条</td><td>❌ 永远回不了本，应零资产化运营</td></tr></tbody></table></div>
+<p><strong>这个公式的意义</strong>：把"AI 数字资产"从一句口号，变成一个可以被证伪的数。如果阶段 ④ 的 A/B 显示重试率没降下来，<code>C_render</code> 就没变，N\* 仍然巨大 —— 那时应该停，而不是加码。</p>
+<h2>五、文件清单</h2>
+<div class="tw"><table><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody><tr><td><code>01_调研报告.md</code> / <code>.html</code></td><td>六个部分：承接表 → 问题重定义 → 五出口行情 → 数字资产制度基础设施 → 价值链定位 → 临界点公式 → 成立/不成立/未知</td></tr><tr><td><code>02_项目设计书.md</code> / <code>.html</code></td><td>项目定义 → 一底座四出口 → NAP Schema（字段级）→ 六段管线 S0–S6 → 四产物验收规格 → 成本定价 → 12 周验证 → 风险合规</td></tr><tr><td><code>demo/</code></td><td><strong>可玩 Demo + 已跑通的六段管线</strong>，含四产物与两份报告</td></tr><tr><td><code>../README.md</code></td><td>四版索引与阅读建议</td></tr></tbody></table></div>
+<hr>
+<h2>六、补记（2026-10-18 深夜）：Demo 跑完后，设计书被改了两处</h2>
+<p>我按 <code>02_项目设计书.md</code> §7 的阶段 ①–③ 真做了一个游戏（《七日·柳驿》），跑了 21 局日志、产出 NAP 与四产物。结果推翻了自己写的一条东西。</p>
+<h3>修正 1：S3 不是"选章节"，是"排候选"</h3>
+<p>设计书原文写的是「S3 戏剧性筛选：编年史 → 章节」。实测戏剧分：</p>
+<div class="tw"><table><thead><tr><th>章</th><th>节点</th><th>分数</th></tr></thead><tbody><tr><td>1</td><td><code>d4</code> 最后一副药</td><td><strong>0.795</strong></td></tr><tr><td>2</td><td><code>d2</code> 拆梁</td><td>0.650</td></tr><tr><td>3</td><td><code>d3</code> 断手</td><td>0.525</td></tr><tr><td>4</td><td><code>d1</code> 叩门</td><td>0.450</td></tr><tr><td>5</td><td><code>d5</code> 分粮</td><td><strong>0.200</strong></td></tr></tbody></table></div>
+<p><code>d5</code>（第五夜分粮）分数最低，但它是全剧唯一的情感收束点。<strong>纯结构打分测得到"冲突/代价/不可逆"，测不到"积累的兑现"。</strong></p>
+<p><strong>改为</strong>：S3 只负责排序候选，S5 负责定结构。机器管"哪几场值得放大"，人管"哪一场收尾"。</p>
+<h3>修正 2：<code>confidence</code> 必须成为角色准入阈值</h3>
+<p>S4 的取证结果：</p>
+<div class="tw"><table><thead><tr><th>角色</th><th>confidence</th><th>为什么</th></tr></thead><tbody><tr><td>韩七</td><td>1.00</td><td>三条主张都被多局日志支持，最长台词 10 字（阈值 15）</td></tr><tr><td>柳娘</td><td>0.67</td><td>「记仇」被推翻——21 局中只有 2 局关系单调不增（10%）</td></tr><tr><td>阿石</td><td>0.33</td><td>「嘴硬」「怕黑」在本游戏中<strong>无法检验</strong>（没有对应分支，没有 dialogue 事件）</td></tr></tbody></table></div>
+<p>直接后果：<strong>小说 POV 不能给阿石</strong>（0.33 的角色没有可信内心）。设计书原来只写了"behavior_evidence 是差异化的核心"，现在要加一条硬规则：<strong>confidence &lt; 0.5 的角色只能当配角，不能当 POV、不能进预告片、不能做卖点。</strong></p>
+<h3>一条没被推翻、但也没被验证的</h3>
+<p>设计书 §4 S6 声称"有资产后重试率从 5 降到 2.5"。<strong>这次完全没验证到</strong>——Demo 只跑到文本侧回归，没有真实视频渲染。这条依旧是假设，而且是整个商业模型压着的那条假设。</p>
+<p>详见 <code>demo/report/工作流验证报告.md</code>。</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

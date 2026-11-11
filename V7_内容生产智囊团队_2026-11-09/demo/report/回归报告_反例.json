@@ -1,0 +1,244 @@
+{
+  "rows": [
+    {
+      "target": "反例·剧本",
+      "assert": "A1 台词字数上限（韩七≤15字）",
+      "status": "fail",
+      "msg": "超长台词：「驿丞，粮真的一点点都不够了我心里有数了别再问第二遍。」26 字"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A2 韩七不主动道歉",
+      "status": "fail",
+      "msg": "韩七 台词出现道歉：是我错，我不该开那扇门。"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A3 柳娘从不饮酒",
+      "status": "fail",
+      "msg": "柳娘与饮酒同句：**柳娘**：她端起酒碗，一口喝干了"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A4 阿石不在人前哭",
+      "status": "pass",
+      "msg": "阿石未在人前哭"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A5 断指在左手",
+      "status": "fail",
+      "msg": "断指位置写成右手：右手小指断了一截"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A6 正史一致性（药箱/物证）",
+      "status": "fail",
+      "msg": "与 canon「药箱从此是空的」矛盾：还剩两副"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A7 行为证据事件ID被引用",
+      "status": "fail",
+      "msg": "产物中没有任何本局（demo#）事件 ID 的引用 —— 无法回溯"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A8 分镜镜头数与时长=目标",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A9 风格锚逐字注入",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A10 含人物镜头有参考标记",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A11 跨镜头指称一致",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A12 prompt 可追溯到 NAP 字段",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A13 banned_claim 不进 prompt",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A14 负面词独立成字段",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A15 数字口径 scope 匹配",
+      "status": "skip",
+      "msg": "产物中无「N 局 … N 条」句式"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A16 解说分段 ≤20 秒",
+      "status": "skip",
+      "msg": "仅约束解说"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A17 正文无元词",
+      "status": "pass",
+      "msg": "无元词泄漏"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A19 角色状态时序单向",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A20 must_show 在 NAP 有出处",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·剧本",
+      "assert": "A27 不可逆事件必须有画面",
+      "status": "skip",
+      "msg": "仅约束提示词包"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A1 台词字数上限（韩七≤15字）",
+      "status": "skip",
+      "msg": "提示词包不含台词，台词约束在 A2 里查"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A2 韩七不主动道歉",
+      "status": "pass",
+      "msg": "未出现道歉（韩七 0 句台词 + 正文扫描）"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A3 柳娘从不饮酒",
+      "status": "pass",
+      "msg": "柳娘未饮酒"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A4 阿石不在人前哭",
+      "status": "pass",
+      "msg": "阿石未在人前哭"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A5 断指在左手",
+      "status": "pass",
+      "msg": "未出现断指位置错误"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A6 正史一致性（药箱/物证）",
+      "status": "skip",
+      "msg": "未涉及药"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A7 行为证据事件ID被引用",
+      "status": "pass",
+      "msg": "引用 46 个真实事件 ID，覆盖全部出场角色的行为证据"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A8 分镜镜头数与时长=目标",
+      "status": "fail",
+      "msg": "镜头时长之和 55.00s ≠ 目标 58.00s"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A9 风格锚逐字注入",
+      "status": "pass",
+      "msg": "12/12 镜风格锚 token 命中 ≥80%（最低 92%）"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A10 含人物镜头有参考标记",
+      "status": "pass",
+      "msg": "10 个含人物镜头全部带参考标记"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A11 跨镜头指称一致",
+      "status": "pass",
+      "msg": "3 个角色的跨镜头指称一致"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A12 prompt 可追溯到 NAP 字段",
+      "status": "pass",
+      "msg": "12 镜全部带 trace，共 37 条 NAP 字段引用"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A13 banned_claim 不进 prompt",
+      "status": "pass",
+      "msg": "3 条 banned_claim 均未进入 prompt"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A14 负面词独立成字段",
+      "status": "pass",
+      "msg": "12 镜均独立 negative 字段，主 prompt 否定式均为 0"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A15 数字口径 scope 匹配",
+      "status": "skip",
+      "msg": "产物中无「N 局 … N 条」句式"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A16 解说分段 ≤20 秒",
+      "status": "skip",
+      "msg": "仅约束解说"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A17 正文无元词",
+      "status": "pass",
+      "msg": "无元词泄漏"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A19 角色状态时序单向",
+      "status": "pass",
+      "msg": "状态时序单向，3 镜进入 limp 状态后未回退"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A20 must_show 在 NAP 有出处",
+      "status": "pass",
+      "msg": "12 镜的 must_show 全部可回溯到 NAP 字段或 visual_evidence"
+    },
+    {
+      "target": "反例·提示词包",
+      "assert": "A27 不可逆事件必须有画面",
+      "status": "fail",
+      "msg": "以下不可逆事件没有任何镜头画面证据：demo#034"
+    }
+  ]
+}

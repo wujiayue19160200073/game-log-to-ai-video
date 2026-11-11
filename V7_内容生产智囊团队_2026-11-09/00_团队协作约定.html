@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>00_团队协作约定</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>00_团队协作约定</h1><div class="meta">V7 内容生产智囊团队 · 2026-11-09</div></div></header>
+<div class="wrap">
+<blockquote><p>建立时间：2026-11-09　|　团队：game2media-studio　|　组长：team-lead</p></blockquote>
+<h2>一、团队构成与分工</h2>
+<div class="tw"><table><thead><tr><th>角色</th><th>名字</th><th>交付物</th><th>文件</th></tr></thead><tbody><tr><td>首席战略与商业模式分析官</td><td>strategy-analyst</td><td>战略裁决与商业模式</td><td><code>01_战略裁决与商业模式.md</code></td></tr><tr><td>文学总编 / 提示词系统架构师</td><td>narrative-lead</td><td>提示词与文学层</td><td><code>02_提示词与文学层.md</code></td></tr><tr><td>影像导演 / 视觉生产总监</td><td>visual-director</td><td>影像导演层</td><td><code>03_影像导演层.md</code></td></tr><tr><td>声音总监 / 音频生产负责人</td><td>audio-lead</td><td>声音与音乐层</td><td><code>04_声音与音乐层.md</code></td></tr><tr><td>技术架构师 / 管线工程师</td><td>pipeline-engineer</td><td>管线设计 + 可跑 demo</td><td><code>05_管线设计.md</code> + <code>demo/</code></td></tr><tr><td>合规官 / 平台分发负责人</td><td>compliance-officer</td><td>合规与自媒体分发</td><td><code>06_合规与自媒体分发.md</code></td></tr><tr><td>组长（统稿与裁决）</td><td>team-lead</td><td>版本说明 + 总纲</td><td><code>00_版本说明.md</code></td></tr></tbody></table></div>
+<h2>二、六人共享的事实基础</h2>
+<p>以下结论已在 V1–V6 用可核查证据确立，<strong>默认成立，不得推翻</strong>；确需修正必须给出<strong>更强的可核查证据</strong>并显式声明：</p>
+<div class="tw"><table><thead><tr><th>结论</th><th>来源</th></tr></thead><tbody><tr><td>采集第三方商业游戏日志 = 违法（腾讯 7.3(4)、网易协议、800 万判赔、4 倍惩罚赔偿）</td><td>V1</td></tr><tr><td>AI 内容批量卖流量 = 单位经济为负（破亿率 0.47%、回本率 &lt;1.3%）</td><td>V1</td></tr><tr><td>小说平台分发 = 不做（番茄拒签 16 万本、起点下架）</td><td>V1</td></tr><tr><td>低分辨率生成 + 超分 = 成立且省 75–82%；帧率插值 = 不成立</td><td>V2</td></tr><tr><td>核心资产是 NAP 资产包；<code>behavior_evidence</code> + <code>invariants</code> 是护城河</td><td>V4</td></tr><tr><td>剧本 = 唯一主出口；小说 = 内部质检；解说 = 现金流；视频 = 销售样品</td><td>V4</td></tr><tr><td>屏幕捕捉 = 可选输入层，召回率是 UI 密度的函数（67.4% / 23.0%）</td><td>V5</td></tr><tr><td>视觉模型选型依据是 OCR 准确度 + 置信度 + 数据合规，不是价格</td><td>V6</td></tr><tr><td>11 帧读屏幕 API 成本 ¥0.05，不要为读屏幕换机器</td><td>V6</td></tr></tbody></table></div>
+<h2>三、跨成员接口约定（避免各写各的）</h2>
+<pre><code>                    ┌──────────────────────┐
+   strategy-analyst │ 商业模式裁决 + 红线边界 │──→ 约束所有人的取舍
+                    └──────────┬───────────┘
+                               │ 定位（卖什么、不卖什么）
+        ┌──────────────────────┼──────────────────────┐
+        ▼                      ▼                      ▼
+  narrative-lead         visual-director          audio-lead
+  提示词四层架构    ←─── 一致性锚契约 ───→    音频三层
+        │                      │                      │
+        └──────────────────────┼──────────────────────┘
+                               ▼
+                    pipeline-engineer
+                    （按契约实现 + 跑通 demo）
+                               │
+                               ▼
+                    compliance-officer
+                    （对成品做合规与分发判定）</code></pre>
+<p><strong>关键接口契约</strong>：</p>
+<ol><li><strong>narrative-lead 定义提示词四层</strong>（L-A 事实 / L-B 人设 / L-C 风格 / L-D 产物），<strong>visual-director 与 pipeline-engineer 都按这四层实现</strong>，不得各造一套。</li><li><strong>一致性锚（invariants）是唯一跨环节契约</strong>：角色锚卡由 narrative-lead 定义字段、visual-director 定义如何注入 prompt、pipeline-engineer 定义如何断言、compliance-officer 定义如何在发布物上体现。<strong>四方字段名必须一致。</strong></li><li><strong>所有成员共用 NAP v0.1 的真实字段</strong>（<code>V4/demo/assets/NAP_v0.1.json</code>），不得虚构字段。</li><li><strong>L7.derivatives 回写是硬约束</strong>：每个产物都要能追溯到 NAP 的具体字段与事件 ID。</li></ol>
+<h2>四、证据纪律（沿用《求是研究法》）</h2>
+<ul><li>每条陈述标级：<code><span class="tag t-blue">事实</span></code>（附来源文件/链接）/ <code><span class="tag t-purple">推断</span></code>（附推导链）/ <code>[假设]</code> / <code><span class="tag t-red">未知</span></code></li><li><strong>禁止编造数据</strong>。查不到就写 <code><span class="tag t-red">未知</span></code></li><li><strong>平台规则、模型价格必须查 2026 年 11 月的最新口径</strong>，注明查询日期</li><li>单案例、平台宣传、n=1 自述收益必须标 <code><span class="tag t-amber">待验证</span></code> 并说明样本偏差</li><li>结论必须可证伪：给临界点数字和止损线</li></ul>
+<h2>五、交付纪律</h2>
+<div class="tw"><table><thead><tr><th>要求</th><th>说明</th></tr></thead><tbody><tr><td><strong>不许伪造运行结果</strong></td><td>pipeline-engineer 的每个数字要么来自实际运行输出，要么标 <code><span class="tag t-purple">推断</span></code></td></tr><tr><td><strong>不许把占位物伪装成 AI 生成物</strong></td><td>fixture 模式产出的帧图、音频必须显式标注</td></tr><tr><td><strong>不许把占位物伪装成合规成片</strong></td><td>未注入标识的样本只能叫「工程验证样本」，必须在 README 声明</td></tr><tr><td><strong>不许把 fixture 模式的"模型输出"当真实模型输出</strong></td><td>必须在文档里列出「fixture 下哪些步骤是编造的」</td></tr><tr><td><strong>R-F｜报告"全部处理完了"必须说明验证范围</strong></td><td>哪些目录、哪些文件类型。样板：audio-lead 的 README 声明"哪些是占位素材、哪些不是"</td></tr><tr><td>文档用 Markdown 表格组织</td><td>不用空话套话</td></tr><tr><td>每份文档末尾附<strong>证据来源清单</strong>（分级标注）</td><td></td></tr></tbody></table></div>
+<h2>五之二、跨成员协作协议（compliance-officer 起草，组长批准）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>规则</th><th>本轮的真实来源</th></tr></thead><tbody><tr><td><strong>R-A 权威表</strong></td><td>每个跨成员共享对象有且只有一个权威表；同名不同义以权威表为准；未定义不得自行新增</td><td><code>04_prompt_layers.json</code> 被两人各自引用却都找不到（一个在 V7 根目录、一个搜 demo 子目录）</td></tr><tr><td><strong>R-B 单一 owner</strong></td><td>每个共享对象有且只有一个 owner，其他成员只读不写；跨成员引用一律<strong>引用</strong>而非<strong>复制</strong></td><td><code>voice.ai_disclosure.explicit_label</code> 与 <code>L0.ai_label.explicit</code> 双副本必然漂移，且两处语义本不相同</td></tr><tr><td><strong>R-C 变更须书面确认</strong></td><td>契约变更须 owner 书面确认（SendMessage），不得单方面改动靠对方发现</td><td>本轮全部跨成员裁决都是书面确认后才落地</td></tr><tr><td><strong>R-D 修文档须全目录扫描</strong></td><td>必须 <code>grep -r</code> 覆盖全目录含 <code>.json</code> 与子目录</td><td>compliance-officer 自查发现漏改 7 处；修正后"被拒词"全库 0 残留（规则的第一次正向验证）</td></tr><tr><td><strong>R-E 验收靠断言不靠读</strong></td><td>跨成员验收必须写成可执行断言并进 CI</td><td>A1–A35 registry + R23 的 7 项可机器判</td></tr><tr><td><strong>R-F 报告完成须说明验证范围</strong></td><td>见上节</td><td>compliance-officer 自承"用了'已完成'这个词，但没定义完成"</td></tr><tr><td><strong>R-G 版本化文档写入须"先备份、后写入、写完即校验"</strong></td><td>写入后立即报告字节数 / 章节数 / 表格行数 / JSON 可解析性。<strong>"MD→HTML"这个动作本身就是一次备份，每次改完 MD 必须立刻做</strong></td><td><strong>本轮真实事故</strong>：<code>06_合规与自媒体分发.md</code> 于 02:37 被静默截断为 0 字节，8 次修订的成果一度只剩 HTML 副本；靠团队成员临时写的 <code>html2md.py</code> 反解才救回（往返一致率 99.832%）</td></tr></tbody></table></div>
+<p><strong>权威表清单</strong>：</p>
+<div class="tw"><table><thead><tr><th>对象</th><th>权威位置</th><th>owner</th><th>消费方</th></tr></thead><tbody><tr><td>断言 registry + 提示词四层</td><td><code>V7_.../04_prompt_layers.json</code></td><td>narrative-lead</td><td>02/03/05 + demo/pipeline</td></tr><tr><td>12 镜最终顺序</td><td><code>03_影像导演层.md</code> §2.4</td><td>visual-director</td><td>04/05 + demo</td></tr><tr><td>标识文案</td><td><code>NAP.L0.ai_label.explicit</code></td><td>compliance-officer</td><td>全部（只引用）</td></tr><tr><td>合规红线与发布清单</td><td><code>06_合规与自媒体分发.md</code></td><td>compliance-officer</td><td>05 + demo</td></tr><tr><td>商业模式与 12 周计划</td><td><code>01_战略裁决与商业模式.md</code></td><td>strategy-analyst</td><td>全部</td></tr><tr><td>声音三层与混音配方</td><td><code>04_声音与音乐层.md</code></td><td>audio-lead</td><td>05 + demo</td></tr></tbody></table></div>
+<h2>六、环境事实（已实测，2026-11-09）</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>状态</th></tr></thead><tbody><tr><td>Python</td><td>PATH → WorkBuddy 内置 3.13.12；<strong>miniconda 3.13.13 可用</strong>（<code>C:/Users/admin/miniconda3/python.exe</code>）</td></tr><tr><td>Node</td><td>v22.22.2</td></tr><tr><td><strong>ffmpeg</strong></td><td>✅ <strong>可用</strong>：<code>C:\Users\admin\miniconda3\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v7.1.exe</code>（v7.1，含 libx264/aac）</td></tr><tr><td>GPU</td><td>GTX 1650 <strong>4GB</strong> → 本地跑不了 Qwen3-VL-8B（需 ~6GB）</td></tr><tr><td>API key</td><td><strong>一个都没有</strong>（无 ARK/GEMINI/OPENAI/ANTHROPIC/QWEN 等）</td></tr><tr><td>PIL / edge-tts / pyttsx3 / torch</td><td>PATH python 中均<strong>不可用</strong>；miniconda 待测</td></tr></tbody></table></div>
+<p><strong>因此</strong>：demo 必须双模式——<code>--mode live</code>（需 key）与 <code>--mode fixture</code>（无 key 可跑全链路），且 fixture 必须自我标注。</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

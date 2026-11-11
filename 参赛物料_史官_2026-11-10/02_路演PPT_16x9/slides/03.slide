@@ -1,0 +1,57 @@
+<Slide style={{
+  width: 1280, height: 720, padding: 60,
+  background: '#F7F4EC',
+  fontFamily: 'Microsoft YaHei, Helvetica, Arial, sans-serif',
+  display: 'flex', flexDirection: 'column', position: 'relative',
+}}>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 30, height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>史官 · SHIGUAN</Text>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>03 / 11</Text>
+  </Box>
+  <Box style={{ flexDirection: 'column', height: 600 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.2 }}>我们先把自己写的假设推翻了两次</Text>
+    <Box style={{ width: '100%', height: 1, background: '#A8843C', marginTop: 16, marginBottom: 24 }} />
+    <Box style={{ flexDirection: 'column', height: 484, justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'column', gap: 12 }}>
+        <Box style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start' }}>
+          <Box style={{ width: 170, flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 16, color: '#A8843C' }}>2026-10-18</Text>
+            <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1C1B19' }}>V4</Text>
+          </Box>
+          <Box style={{ width: 12, height: 12, borderRadius: 6, background: '#B33A2B', marginTop: 10 }} />
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>人设不是写出来的，是机制跑出来的</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>自研 demo 跑 21 局：「柳娘·记仇」仅 2 局成立（10%）；戏剧性打分选得出最剧烈的 d4（0.795），选不出最该收尾的 d5（0.200）。</Text>
+          </Box>
+        </Box>
+        <Box style={{ width: '100%', height: 1, background: '#DCD5C4' }} />
+        <Box style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start' }}>
+          <Box style={{ width: 170, flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 16, color: '#A8843C' }}>2026-11-09</Text>
+            <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1C1B19' }}>V7</Text>
+          </Box>
+          <Box style={{ width: 12, height: 12, borderRadius: 6, background: '#B33A2B', marginTop: 10 }} />
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>「可证明」这个卖点在产物侧断裂</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>16 句台词 11 句无出处；最重的代价「断手」在 12 镜成片里根本没有画面。对外话术被迫分成 T0 / T1 / T2 三档。</Text>
+          </Box>
+        </Box>
+        <Box style={{ width: '100%', height: 1, background: '#DCD5C4' }} />
+        <Box style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start' }}>
+          <Box style={{ width: 170, flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 16, color: '#A8843C' }}>2026-11-09</Text>
+            <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1C1B19' }}>V9</Text>
+          </Box>
+          <Box style={{ width: 12, height: 12, borderRadius: 6, background: '#B33A2B', marginTop: 10 }} />
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>问题被改写了</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>不再问「怎么让玩家边玩边赚钱」，改问「怎么让一段游玩过程，变成第一次就能用的东西」。</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ background: '#1C1B19', borderRadius: 8, padding: 20, flexDirection: 'row', alignItems: 'center' }}>
+        <Text style={{ fontSize: 20, color: '#F7F4EC', lineHeight: 1.5 }}>十轮研究里最值钱的，不是做出来的 demo，是被否掉的那些路。</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

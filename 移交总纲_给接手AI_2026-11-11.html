@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移交总纲 · 给接手 AI</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>移交总纲 · 给接手 AI</h1><div class="meta">游戏-日志-AI视频-工作流 · 项目全貌与开发交接</div></div></header>
+<div class="wrap">
+<blockquote><p><strong>这份文档是什么</strong>：把 <code>D:/MakeMoney/游戏-日志-ai视频-工作流/</code> 整个项目压缩成一份<strong>可独立阅读的交接说明</strong>。另一台电脑上的 AI 助手读完本文档 → 再读本机的项目文件 → 即可接手工作，<strong>不需要机主在旁解释背景</strong>。 <strong>生成日期</strong>：2026-11-11 ｜ <strong>项目路径（原机）</strong>：<code>D:/MakeMoney/游戏-日志-ai视频-工作流/</code> <strong>文档口径</strong>：沿用本项目惯例——<code><span class="tag t-blue">事实</span></code> 已核实 · <code><span class="tag t-purple">推断</span></code> 合理推测 · <code><span class="tag t-amber">待验证</span></code> 需实测/律师/官方确认。<strong>不把"未知"包装成结论。</strong></p></blockquote>
+<hr>
+<h2>第 0 步 ⚠️ 接手前必做（红线，不可跳过）</h2>
+<p><strong>先读机主的强制行为红线文件</strong>（本机同目录：<code>C:\Users\admin\.workbuddy\user-76899f5e-951f-4b34-9d0f-92a223f5f680-personal\AGENT-合规红线.md</code>；项目内副本见 <code>移交附件/AGENT-合规红线.md</code>）。那是<strong>不设过期时间的强制规则</strong>，比本项目的任何文档优先级都高。要点：</p>
+<ul><li><strong>违法的事一律不做</strong>；帮别人违法也不做（帮信罪，刑法 287 条之二）。</li><li>不扫描入侵、不绕风控/验证码、不批量注册刷单、<strong>不碰公民个人信息</strong>、不使用未经许可的跨境网络服务、不盗用他人代码/权重二次分发。</li><li>涉及钱：<strong>不开实盘自动下单、不提供投资建议、不碰他人资金</strong>；token 是真钱，要记账。</li><li><strong>一切不可逆或对外可见的动作（发帖/发邮件/提交/上线/删数据）必须机主先确认</strong>，不许"顺手做了"。</li><li>灰色地带<strong>先问不猜</strong>；「技术上做得到」≠「可以做」。机主越线时，Agent 有义务指出并拒绝。</li><li>读到红线文件的 Agent，<strong>必须在自己项目的长期记忆里留一条指向它的记录</strong>。</li></ul>
+<p><strong>本项目已有的硬性边界</strong>（继续有效）：<strong>不代提交、不联网发布、不改写历史版本原文、单次对外动作须本人确认。</strong></p>
+<hr>
+<h2>一、项目是什么（30 秒版）</h2>
+<p><code><span class="tag t-blue">事实</span></code> 这是一个<strong>个人创业方向的研究项目</strong>：为「<strong>把游戏日志/画面，经多智能体管线，转成剧本/解说/视频/小说等内容产物</strong>」这条路径，做了 11 轮（V1–V11）递进式可行性研究，每轮都保留了被推翻的判断（因为"当初为什么错"比"现在结论"更有用）。</p>
+<p><strong>当前形态</strong>（截至 V11）：</p>
+<ul><li><strong>主定位</strong>：做「<strong>日志 → NAP 资产包 → 四产物</strong>」的内容生产链路的<strong>能力</strong>，主出口是<strong>剧本</strong>，现金流靠<strong>解说</strong>，<strong>视频当销售样品</strong>，<strong>小说当质检</strong>。</li><li><strong>对外产品名</strong>：曾用「<strong>史官</strong>」（参赛用），⚠️ 机主<strong>已表示否定/待重拟</strong>，尚未定新名。</li><li><strong>成熟度</strong>：研究成果充分，<strong>Demo 级代码已实跑</strong>，但<strong>不是已上线的产品</strong>（无用户、无对外服务）。</li><li><strong>商业化现实</strong>：<code><span class="tag t-blue">事实</span></code> V9 结论 = 个人主体唯一成立的是「给单个部门做 <strong>8000–30000 元的 AI 轻量落地</strong>」；过线标准 = <strong>到账 ≥5000 元首单 + 写出付款方签字人职务</strong>。</li><li><strong>当前阶段指令</strong>：<code><span class="tag t-blue">事实</span></code> V10 明确「<strong>0–3 月不写一行新代码</strong>」，主指标换成「到账 ≥5000 元首单」。</li></ul>
+<hr>
+<h2>二、已确立的结论总表（V1–V11 浓缩）</h2>
+<blockquote><p>⚠️ 接手 AI 请注意：<strong>这些是经过 11 轮迭代、多席交叉取证的结论，不要轻易推翻</strong>；若你有新证据要推翻，请<strong>新增一版（V12）并在开头列明"推翻哪条、依据是什么"</strong>，而不是直接改旧版。</p></blockquote>
+<div class="tw"><table><thead><tr><th>版本</th><th>核心结论（可直接引用的判定）</th></tr></thead><tbody><tr><td><strong>V1</strong></td><td>❌ 采集<strong>第三方</strong>游戏日志违法（腾讯 7.3(4)、800 万判赔、不适用技术中立抗辩）；❌ AI 内容卖流量单位经济为负（AI 短剧回本率 &lt;1.3%）。</td></tr><tr><td><strong>V2</strong></td><td>✅ 低分辨率生成 + 后期超分成立（省 75–82%）；❌ 帧率插值不成立（模型帧率固定、按秒计费）→ <strong>后被 V11 条件性修正</strong>。</td></tr><tr><td><strong>V3</strong></td><td>⚠️ 转向 B 端「日志→叙事/QA 工具」，卖降本不卖增收；前置瓶颈是 B 端触达。</td></tr><tr><td><strong>V4</strong></td><td>✅ 资产化成立但有临界点 N\*；✅ <strong>剧本是唯一"快回本+有买家"的出口</strong>；❌ 买方在通缩，不能卖给制作方。给了公式 <code>N* = C_asset ÷ (C_full − C_render)</code>（后被 V7 停用，改用 first_pass_rate）。</td></tr><tr><td><strong>V5</strong></td><td>❌ 屏幕捕捉<strong>不能替代日志</strong>（信息集不互相包含）；⚠️ 只能当"画面注脚"，且仅自有/授权游戏合法；实测：UI 信息密度高时召回 <strong>67.4%</strong>、稀疏时 <strong>23.0%</strong>，丢的全是状态与因果。<strong>"它有用的地方你不需要它，你需要的地方它没用。"</strong></td></tr><tr><td><strong>V6</strong></td><td>✅ 读屏幕的成本不是问题（11 帧 API ¥0.05，比租 4090 便宜 10 倍）；⚠️ 选型依据是 <strong>OCR 准确度</strong>（Gemini 89.96% vs Claude 61.2%）+ 能否输出置信度 + 数据是否出网，不是价格。</td></tr><tr><td><strong>V7</strong></td><td>⚠️ <strong>「发给自媒体」默认不成立</strong>（需 C1–C6 六条同时满足）；主定位=卖「游戏内容工业化产能」，只接官方授权单；<strong>产物形态是商业约束</strong>（短版竖屏分成 ¥0、长版横屏是唯一收入载体）；<strong>成本瓶颈是人工不是 API</strong>（API 13–36%、工时 64–87%）；<strong>"可证明"卖点在产物侧断裂</strong>（V4 剧本 16 句台词 11 句无出处）。</td></tr><tr><td><strong>V8</strong></td><td>⚠️ 不找"万能模型"，加一层<strong>在场层</strong>；⚠️ <strong>最硬约束是《人工智能拟人化互动服务管理暂行办法》</strong>（五部门令第 21 号，<strong>2026-07-15 已施行</strong>：安全评估+算法备案+"正在与 AI 互动"提示+连续 2 小时提醒+不得诱导沉迷）；✅ 边玩边产出资产成立，<strong>边玩边变现不成立</strong>；准入收紧为 C1–C4 四条（授权书须覆盖录屏+AI 理解+二创+商业分发）。</td></tr><tr><td><strong>V9</strong></td><td>⚠️ <strong>"迎合时代"不是追能力，是站到能力过剩后仍稀缺的位置</strong>；❌ 内容分成/接单/可追溯/过审按件 四条路全被数据否掉；✅ <strong>唯一成立：给单个部门做 8000–30000 元的 AI 轻量落地</strong>；全年只盯<strong>首稿通过率与改稿轮次</strong>。</td></tr><tr><td><strong>V10</strong></td><td>🔄 四条"不做"改为<strong>"条件性暂缓"</strong>，按解禁条件分四类（第三方日志=<strong>法律/授权型</strong>，市场打开也不解禁；抓抖音再加工=<strong>永久红线</strong>；小说分发/AI内容流量=<strong>单位经济型</strong>；本地部署=<strong>硬件/成本交叉点型</strong>）。✅ <code>deepseek-flash</code> 已原生支持读屏幕截图 <code><span class="tag t-blue">事实·官方文档</span></code>。❌ "大上下文淘汰云端"方向反了。<strong>本版不写一行代码</strong>；<strong>参赛物料 AI 标识补正列为当下必做</strong>（不因参赛/免费豁免，剪辑不豁免）。</td></tr><tr><td><strong>V11</strong></td><td>🔄 <strong>修正 V5"帧率插值：放弃"为"条件性重开"</strong>（场景从直播按秒计费切到自有资产后处理）；✅ 360P 粗筛+超分省钱；✅ 录屏即存 360P 把上传体积压 9–30×；⚠️ 抽卡=受众喜好筛选须防爆款率陷阱（破亿率 0.47%、98.7% 不回本）；公司剪辑精修=human-in-loop。</td></tr></tbody></table></div>
+<p><strong>已确立的商业判断（不可动摇）</strong>：</p>
+<ul><li>采集第三方游戏日志：<strong>不做</strong>。 ｜ AI 内容卖流量：<strong>不做</strong>。 ｜ 小说平台分发：<strong>不做</strong>（番茄拒签 16 万本）。</li><li>抓抖音视频再加工：<strong>绝对不做</strong>（2026-04 暗水印写入码流，官方明示二次录屏 100% 违规）。</li><li>低分辨率生成+超分：<strong>做</strong>。 ｜ 屏幕捕捉：<strong>不做独立赛道</strong>，只当 S0 可选输入层。</li></ul>
+<hr>
+<h2>三、项目目录地图（哪些是核心 / 哪些可忽略）</h2>
+<p><code><span class="tag t-blue">事实</span></code> 项目共 <strong>47 MB</strong>，其中 <strong>42 MB 是 V7 的音频素材（wav）</strong>——即<strong>核心文档+代码仅约 5 MB</strong>。</p>
+<h3>3.1 核心研究文档（必须带走）</h3>
+<pre><code>README.md                                  # 版本索引 + 11 版结论地图（最先读）
+V1_可行性研判_2026-10-17/                   # 各版本 .md/.html 双份
+V2_技术专题_2026-10-17/
+V3_方案设计_2026-10-17/
+V4_数字资产管线_2026-10-18/                 # 含 02_项目设计书（NAP Schema + 六段管线）
+V5_屏幕捕捉评估_2026-10-21/                 # 含 02_验证实验 + exp/ 实验脚手架
+V6_视觉模型选型_2026-11-09/
+V7_内容生产智囊团队_2026-11-09/             # 六份分工文档 + 04_prompt_layers.json【唯一权威表】
+V8_实时在场与陪伴创作_2026-11-09/           # 02_presence_contract.json【在场层唯一权威表】
+V9_下一个方向_2026-11-09/
+V10_暂缓重启与多模态兼容层_2026-11-10/
+V11_混合管线与低成本视频增强_2026-11-11/</code></pre>
+<h3>3.2 可运行资产（Demo / 代码，建议带走）</h3>
+<pre><code>V4_数字资产管线_2026-10-18/demo/            # 真跑过的管线：game/liuyi.html + pipeline/ + outputs/ + report/
+V5_屏幕捕捉评估_2026-10-21/exp/             # 屏幕可观测性实验（capture_frames.js + field_matrix.py + frames.json）
+V7_内容生产智囊团队_2026-11-09/demo/        # pipeline/providers.py（模型无关适配层）+ outputs/成片_60秒.mp4
+V8_实时在场与陪伴创作_2026-11-09/demo/      # presence/（P0-P5 骨架）+ live/index.html（双击可玩）
+.build/md2html.py                          # 【工具】MD→HTML 转换器（下面 §5 有用法）</code></pre>
+<h3>3.3 参赛与专题（建议带走）</h3>
+<pre><code>参赛物料_史官_2026-11-10/                   # 提交总表/海报/PPT/进程规划/获奖评估/评委问答预案
+法律专题_玩家高光数据权属与免责_2026-11-11/  # ⚠️ 只有 01_一手原文摘录.md，02/03 待整合
+素材库_精彩游戏瞬间_2026-11-09/             # 素材参考
+.workbuddy/memory/                         # 项目长期记忆与每日日志（接手 AI 必读）</code></pre>
+<h3>3.4 可忽略 / 可按需裁剪（体积大头）</h3>
+<pre><code>V7_.../demo/audio_probe/*.wav              # 音频试听素材（约 30MB，非核心）
+V7_.../demo/data/video_work/*.wav          # 4.9MB 背景音
+V7_.../demo/outputs/_validation/*.png      # 1.9MB 生成图中间产物
+.build/__pycache__/ .build/_deprecated/    # 缓存与弃用脚本</code></pre>
+<hr>
+<h2>四、可运行资产清单（怎么跑）</h2>
+<p><code><span class="tag t-blue">事实</span></code> 以下是<strong>真实可跑</strong>的（不是文档描述）：</p>
+<div class="tw"><table><thead><tr><th>资产</th><th>怎么跑</th><th>说明</th></tr></thead><tbody><tr><td><code>V4/demo/game/liuyi.html</code></td><td>双击即开</td><td>《七日·柳驿》可玩 demo（自有 IP，无版权问题）</td></tr><tr><td><code>V4/demo/pipeline/run_all.py</code></td><td><code>python run_all.py</code></td><td>S1–S6 六段管线；产出剧本/小说/解说/分镜</td></tr><tr><td><code>V5/exp/field_matrix.py</code></td><td><code>python field_matrix.py</code></td><td>字段级可观测性矩阵（11 帧 + 5 组消融）</td></tr><tr><td><code>V7/demo/pipeline/providers.py</code></td><td>被 run_all 调用</td><td><strong>模型无关适配层</strong>：<code>build('live')</code> 切真模型 / <code>build('fixture')</code> 离线；<strong>live 已内置国产通道</strong>（豆包 Seedance 视频、豆包 TTS 语音，走 <code>ark.cn-beijing.volces.com</code>，数据不出境）<code><span class="tag t-blue">事实</span></code></td></tr><tr><td><code>V8/demo/live/index.html</code></td><td>双击即开</td><td>边玩边产出四路提示词包（前端已跑通，陪伴话术仍是规则模板）</td></tr><tr><td><code>V8/demo/presence/run_all.py</code></td><td><code>python run_all.py</code></td><td>在场层 P0-P5 离线自检（10 条断言全过）</td></tr><tr><td><code>.build/md2html.py</code></td><td>见 §5</td><td>项目文档专用渲染工具</td></tr></tbody></table></div>
+<p><strong>live 模式的唯一缺口</strong> <code><span class="tag t-blue">事实</span></code>：视觉层原用 Gemini（<code>generativelanguage.googleapis.com</code>，截图会出镜），与本项目"数据不出境"立场冲突 → 按 V6 既定方案换<strong>国产视觉</strong>（豆包 Seed-2.0-Mini）即可补上。<strong>结论：史官"接真模型"不是重构，是切开关+加 key。</strong></p>
+<hr>
+<h2>五、项目专用工具与工作纪律（接手 AI 必须遵守）</h2>
+<h3>5.1 文档渲染工具 <code>.build/md2html.py</code></h3>
+<p>用法：<code>python .build/md2html.py &lt;in.md&gt; &lt;out.html&gt; "&lt;H1标题&gt;" "&lt;header 副标题&gt;"</code> 输出项目同款浅色卡片样式 HTML（与既有报告一致）。 ⚠️ 注意：header 参数里<strong>避免 <code>&lt;br&gt;</code> 与过长多行</strong>（曾触发沙箱报错）。</p>
+<h3>5.2 文档组织约定（机主明确要求，必须遵守）</h3>
+<ul><li><strong>按版本分文件夹</strong>：<code>V{n}_{主题}_{日期}/</code>，不同内容版本不混放。</li><li>每版固定两份文档：<code>00_版本说明</code>（承接/推翻清单）+ <code>01_调研报告</code>，<strong>各产出 <code>.md</code> 与 <code>.html</code></strong>；需项目设计书的加 <code>02_项目设计书</code>。</li><li>根目录<strong>只放 <code>README.md</code></strong>（版本索引+结论地图），不放散落报告。</li><li><strong>不改写历史</strong>：新版开头必须列出"承接上一版哪些结论、推翻哪些"，保留原判断以便复盘。</li><li>新版本须在 <code>00_版本说明</code> 的「三、推翻/修正了什么」显式列出对上一版的修正，并在 README 索引表加一行 + 「一句话看懂 N 版的关系」补一条。</li></ul>
+<h3>5.3 写作风格要求（机主偏好「实事求是」）</h3>
+<ul><li>每个数字标注证据级别：<code><span class="tag t-blue">事实</span></code> <code><span class="tag t-purple">推断</span></code> <code><span class="tag t-amber">待验证</span></code> <code><span class="tag t-red">未知</span></code>。</li><li>明确区分"成立 / 不成立 / 不知道"三栏，<code><span class="tag t-red">未知</span></code> <strong>不得包装成结论</strong>。</li><li>单案例、平台宣传、n=1 实测必须标 <code><span class="tag t-amber">待验证</span></code> 并说明幸存者偏差。</li><li>结论要能<strong>证伪</strong>：给临界点数字和止损线，不给"很有前景"。</li></ul>
+<hr>
+<h2>六、当前待办（接手 AI 可以做的开发任务）</h2>
+<blockquote><p>⚠️ 注意 V10 的指令是「0–3 月不写一行新代码」——所以<strong>动手前先问机主本次要推进哪一项</strong>，别自作主张大改。</p></blockquote>
+<div class="tw"><table><thead><tr><th>#</th><th>任务</th><th>类型</th><th>前置条件</th></tr></thead><tbody><tr><td>1</td><td><strong>法律专题落盘</strong>：把 <code>法律专题_.../</code> 的 6 席底稿整合为 <code>02_权属分析.md</code> + <code>03_免责协议草案.md</code>（现只有 <code>01_一手原文摘录.md</code>）</td><td>文档</td><td>底稿须取回；标注"草案·非法律意见书·须执业律师确认"</td></tr><tr><td>2</td><td><strong>参赛 demo 切 live + 国产视觉</strong>：把视觉 provider 从 Gemini 换成豆包 Seed-2.0-Mini，实现全链路数据不出境</td><td>代码</td><td>需机主提供国产 API key；须先实测</td></tr><tr><td>3</td><td><strong>预录视频输入适配器</strong>：加 ffmpeg 抽帧 → 观测层（V11 路线），让"先录好的视频"能当输入</td><td>代码</td><td>机主已确认方向；小时级扩展</td></tr><tr><td>4</td><td><strong>V11 实测清单</strong>：360P+超分+补帧 vs 直接生成成本对比、补帧模型授权、抽卡标准与回本相关性、低码率录屏画质损失、标识落点</td><td>实验</td><td>均带判负线，须实测</td></tr><tr><td>5</td><td><strong>参赛物料收尾</strong>：AI 标识补正（V10 §7.1）、海报/PPT 改 hackathon 版、「史官」改名</td><td>文档</td><td><strong>均须本人确认</strong></td></tr><tr><td>6</td><td><strong>废旧资产二次腾飞大叙事</strong>：落地为文件（用户已表达，尚未成文）</td><td>文档</td><td>待机主确认是否据此改对外叙事</td></tr><tr><td>7</td><td><strong>V6 悬置实验</strong>：游戏 UI OCR 准确率 + "看起来对但错"率实测（¥0.05、一小时，V5 11 帧 + field_matrix.py）</td><td>实验</td><td>未完成</td></tr></tbody></table></div>
+<p><strong>紧急时间线</strong>（参赛相关，<code><span class="tag t-blue">事实</span></code>）：线上报名截至 <strong>2026-11-15 22:00</strong>、作品提交截至 <strong>2026-11-18 22:00</strong>、线下赛 <strong>11-20~22</strong>（国家会展中心·上海虹桥）。</p>
+<hr>
+<h2>七、迁移与打包建议（怎么把这项目带到另一台电脑）</h2>
+<p><code><span class="tag t-blue">事实</span></code> 项目总 <strong>47 MB</strong>，<strong>完全不需要纠结</strong>——任一 U 盘 / 网盘 / 微信文件传输都能带走。</p>
+<p><strong>方案 A（推荐，全量带走）</strong>：直接压缩整个 <code>游戏-日志-ai视频-工作流</code> 文件夹拷贝到目标电脑。</p>
+<ul><li>若嫌大：删掉 <code>V7/demo/audio_probe/</code>、<code>V7/demo/data/video_work/</code>、<code>V7/demo/outputs/_validation/</code>、<code>.build/__pycache__/</code>、<code>.build/_deprecated/</code>，可减到约 <strong>10 MB 以内</strong>（核心文档与代码全保留）。</li></ul>
+<p><strong>方案 B（只带"可读交接包"）</strong>：只拷贝本文档 + <code>README.md</code> + 全部 <code>V*/00_版本说明.*</code> 与 <code>V*/01_调研报告.*</code> + <code>.workbuddy/memory/</code>。适合只想让 AI 先读懂再决定。</p>
+<p><strong>给目标电脑 AI 的启动指令（可直接粘贴）</strong>：</p>
+<blockquote><p>你接手一个研究项目。请依次读：① <code>移交总纲_给接手AI_2026-11-11.md</code>（本文档）② <code>AGENT-合规红线.md</code> ③ <code>README.md</code> ④ <code>.workbuddy/memory/MEMORY.md</code> 与最近的每日日志。读完先向我复述"这个项目是什么、当前阶段、有什么纪律"，再做任何事。<strong>不要改写 V1–V11 的历史文档；有异议请另开 V12 并写明推翻依据。</strong></p></blockquote>
+<hr>
+<h2>八、声明</h2>
+<ul><li>本文档为<strong>交接说明</strong>，不新增任何结论；所有判定均引自 V1–V11 原文，证据级别同原文档。</li><li>商业概率/区间为情景估计，非承诺；合规结论为<strong>草案·非法律意见书·须执业律师确认</strong>。</li><li>项目内所有"不做"大多是<strong>条件性暂缓</strong>（<strong>唯一永久红线：抓抖音视频再加工</strong>），重启须过 V10 §2 解禁条件与 §9 三时间带触发线。</li></ul>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,344 @@
+{
+  "_meta": {
+    "file": "02_presence_contract.json",
+    "version": "1.0.0",
+    "date": "2026-11-09",
+    "owner": "team-lead",
+    "authority": "在场层 P0-P5 的唯一权威表。V7 契约已有的对象一律以 ref 引用，不在本文件复制（V7 R-B 单一 owner）。",
+    "ref_syntax": "<alias>#<dot.path>，alias 只能是 v7 或 self",
+    "v7_contract": "../V7_内容生产智囊团队_2026-11-09/04_prompt_layers.json",
+    "v5_frames": "../V5_屏幕捕捉评估_2026-10-21/exp/frames.json",
+    "vdx_source": "../V5_屏幕捕捉评估_2026-10-21/exp/field_matrix.py",
+    "evidence_grading": {
+      "levels": ["事实", "推断", "待验证", "未知"],
+      "rule": "每条结论必须标注级别；未知项不得包装成结论；单案例与厂商宣传一律降级为待验证"
+    },
+    "honest_boundary": [
+      "本契约定义的是在场层的字段与断言，不是已跑通的实时系统",
+      "fixture 模式产出的一切数字都是结构自检结果，不代表真实模型能力",
+      "真屏幕捕捉、真语音、真模型调用均需用户显式授权与 API key，本版未做"
+    ]
+  },
+
+  "refs": {
+    "persona_source": "v7#L2_personas",
+    "persona_invariants": "v7#L2_personas.schema.hard_invariants",
+    "persona_banned_claims": "v7#L2_personas.schema.banned_claims",
+    "persona_voice_style": "v7#L2_personas.schema.voice_style",
+    "facts_target": "v7#L1_facts",
+    "facts_events": "v7#L1_facts.events",
+    "canon_events": "v7#L1_facts.canon_events",
+    "evidence_type_enum": "v7#L5_scene.visual_evidence_schema.evidence_type.enum",
+    "gate_metric": "v7#_meta.first_pass_rate",
+    "three_buckets": "v7#_meta.first_pass_rate.three_buckets",
+    "comparability_gate": "v7#_meta.first_pass_rate.comparability_gate",
+    "label_canonical": "v7#L0_ai_label_canonical",
+    "label_resolvable_paths": "v7#L0_ai_label_canonical._canonical_path.resolvable_paths",
+    "vdx_definition": "self#observation.vdx_definition"
+  },
+
+  "capture_scope": {
+    "inherits_from": "V5 §7：屏幕捕捉不是独立赛道，只能是 S0 的可选输入层",
+    "required_conditions": [
+      {"id": "C1", "text": "自有或已获授权的游戏", "on_fail": "在场层整体不启动"},
+      {"id": "C2", "text": "该游戏无可用日志接口", "on_fail": "在场层整体不启动；应改用日志"},
+      {"id": "C3", "text": "本局只需要画面级信息（不需要 dwell_ms / 内部状态 / 因果链）", "on_fail": "在场层整体不启动；画面给不了这些信息"},
+      {"id": "C4", "text": "授权书明确覆盖『录屏 + AI 画面理解 + 二创 + （如有的）商业分发』", "on_fail": "在场层整体不启动；仅口头『自有/授权』不足以覆盖"}
+    ],
+    "eula_evidence": {
+      "grade": "[平台规则]",
+      "finding": "腾讯《游戏许可及服务协议》§4.2 明文：不得未经腾讯许可以任何方式录制、直播或向他人传播腾讯游戏内容；§7.1 商业性使用或信息网络传播须事先书面同意。米哈游 HoYoLAB 允许非商业个人二创但不视为法律意义上的许可；Valve 视频政策要求 non-commercial 且禁止单独分发游戏资产。",
+      "implication": "C1『自有/授权游戏』必须与 C4 同时成立。『授权』要落到具体授权书的条款范围，不是一句口头声明。",
+      "court_cases": "广州知识产权法院《王者荣耀》直播案判赔 800 万元；深圳中院短视频案判赔 60 万元并驳回合理使用抗辩——法院认定连续动态画面为类电作品、权属归厂商，玩家二创含原画面仍可能侵权。"
+    },
+    "defaults": {
+      "region": null,
+      "region_required": true,
+      "persist_frames": false,
+      "record_audio": false,
+      "audio_enabled": false,
+      "retention_seconds": 0,
+      "excluded_surfaces": ["telemetry", "debug_panel", "other_windows"]
+    },
+    "constructive_guarantee": "规则落在捕捉层而不是文档：不显式指定窗口区域就不出帧；不显式开启就不录音；游戏内遥测/调试面板在裁剪阶段被排除。违反时代码自动拒绝，不依赖使用者自觉。",
+    "why_exclude_telemetry": "V5 已证明：右栏遥测流是日志的镜像。若把它读进来，所谓『画面级理解』就变成变相采集日志，越过 V5 划定的合法边界。"
+  },
+
+  "observation": {
+    "vdx_definition": {
+      "V": "直接可读：屏幕上写着同样的值",
+      "D": "需跨帧推断：屏幕上没有，但可由前后帧唯一确定",
+      "X": "不可观测：屏幕上没有对应信号，或存在多解"
+    },
+    "required_fields": ["frame_id", "scope_id", "field", "vdx", "confidence", "evidence_text"],
+    "allowed_vdx": ["V", "D", "X"],
+    "confidence_note": "fixture 模式的 confidence 是占位假设，不是模型输出，标 [待验证]",
+    "low_confidence_route": "只把低置信帧升级到高价视觉模型（V6 §6 Step 4：GLM-4.6V）；不整批升级",
+    "forbidden_evidence_source": "capture_scope.defaults.excluded_surfaces",
+    "trigger_implementation_note": {
+      "grade": "[推断]",
+      "fact": "[未查到] 主流商用/官方方案原生支持『只在画面变化时触发』；工程上普遍用固定跳帧 FRAME_SKIP_RATIO 或 post-decode latest-wins queue（第三方实测整理，非官方承诺）",
+      "this_project": "P1 的变化触发是**自建层**（fixture 用画面文本签名模拟，非真图像帧差），不是现成能力。不得在文档里写成『平台支持』",
+      "official_frame_rate": "[事实·官方文档] Gemini Live 视频输入为离散 JPEG 帧 1 FPS、768×768，可用 media_resolution 调 low/medium/high 权衡 token 与延迟",
+      "official_video_agent": "[事实·官方文档] gemini-3.8-live 能力表明确 Agentic video understanding: Not supported、Computer use: Not supported —— 持续视频流的 agent 级理解当下无官方现成能力",
+      "dedup_note": "本块曾因并发写入出现两个同名键，json.load 会静默取最后一个、丢掉 official_video_agent。按 V7 R-B 单一 owner 合并为一处，字段名不再有 official_1fps / not_official / this_version 三套别名"
+    }
+  },
+
+  "persona": {
+    "source_ref": "v7#L2_personas",
+    "rule": "陪伴模型只决定『怎么说』，不决定『人设是什么』。人设只能从 source_ref 读，不得由模型自由生成或临时编造。",
+    "chat_log_default": "仅内存，不落盘，会话结束即丢弃",
+    "audio_default": "关闭；语音涉及声纹等敏感个人信息，须逐次显式授权、本地处理、不留存",
+    "why": "人格一致性是 V7 契约已解决的工程问题（hard_invariants / banned_claims / voice_style）。另立一张角色卡会造成双 owner，两个真值源必然漂移。"
+  },
+
+  "highlight": {
+    "auto_finalize": false,
+    "player_confirmed_default": false,
+    "required_fields": ["candidate_id", "evidence_frames", "confidence", "player_confirmed", "reason"],
+    "reason": "『精彩』是主观判断，且 V5 已证明画面推不出因果。玩家点一次确认，是本层成本最低的 ground truth 标注，同时也是别人抄不走的输入。",
+    "no_auto_publish": "确认只进入资产化，绝不触发对外发布（用户级红线：对外行为必须本人先确认）"
+  },
+
+  "assetize": {
+    "target_ref": "v7#L1_facts.events",
+    "projection_rule": "只投影到 L1_facts.events[] 的字段形状；不写 canon、不写标识文案、不复制 V7 契约中已有的字段值。只存新观测值与 ref。",
+    "label_ref": "v7#L0_ai_label_canonical",
+    "downstream": "V7 的 S0-S7 离线管线与六人 agent 团队（小说 / 音乐 / 短视频 / 长视频）",
+    "why_not_copy": "V7 R-B：同一事实只能有一个 owner。在场层是生产者，不是第二份契约。"
+  },
+
+  "metrics": {
+    "primary_ref": "v7#_meta.first_pass_rate",
+    "gate_rule": "first_pass_rate 提升不足 → 项目停止（V7 README 口径，V8 不变）",
+    "required_output_fields": ["first_pass_rate", "human_minutes", "failure_attribution"],
+    "new_metrics": {
+      "fact_yield": {
+        "definition": "最终进入 L1_facts.events[] 的互动轮数 / 总互动轮数",
+        "why": "判定『拟人美好』是否真的产生产品价值。若接近 0，陪伴层只是聊天玩具，不产生不可复制的输入",
+        "grade": "推断"
+      },
+      "online_api_cost_per_session": {
+        "definition": "单局在场层的 API + 语音账单",
+        "why": "V7 的『人工占 64-87%』是离线批量口径，实时层的 API 成本随在线时长线性增长，不能直接搬用",
+        "grade": "未知·需实测"
+      },
+      "player_confirm_rate": {
+        "definition": "被玩家确认的高光候选 / 全部候选",
+        "why": "衡量高光判定的误报率；过低说明『精彩』判定规则不可用",
+        "grade": "推断"
+      }
+    },
+    "three_buckets_ref": "v7#_meta.first_pass_rate.three_buckets",
+    "comparability_gate_ref": "v7#_meta.first_pass_rate.comparability_gate"
+  },
+
+  "falsifiers": [
+    {
+      "id": "F1",
+      "condition": "连续 20 局 fact_yield < 0.05",
+      "action": "砍掉陪伴人格层，只保留 P1/P2/P4 的素材提取",
+      "grade": "推断·阈值待实测校准"
+    },
+    {
+      "id": "F2",
+      "condition": "实时帧字段召回率 < V5 理想上界 × 0.6（完整界面 <40.4%，稀疏界面 <13.8%）",
+      "action": "实时看屏幕不成立，退回『玩家主动截图 + 手动标记』",
+      "grade": "推断·阈值待实测校准"
+    },
+    {
+      "id": "F3",
+      "condition": "单局在场层成本 > V7 单条产物人工成本 × 0.2",
+      "action": "实时层吃掉产能收益，判负",
+      "grade": "推断·阈值待实测校准"
+    }
+  ],
+
+  "assertions": {
+    "P1": {
+      "name": "全部 ref 路径可解析",
+      "detect": "递归收集契约中所有 alias#dot.path 字符串，逐段解析；任一断裂即 failed",
+      "on_violation": "禁止生成任何产物。理由：V7 A39 已证明不可解析的引用会静默失效，取不到值却不报错"
+    },
+    "P2": {
+      "name": "捕捉范围四条件闸门（C1–C4）",
+      "detect": "capture_scope.required_conditions 列出的全部条件（C1/C2/C3/C4）均为 true 且 region 非空才允许启动；条件清单从契约动态读取，代码不写死条数",
+      "on_violation": "在场层整体不启动"
+    },
+    "P3": {
+      "name": "隐私默认值",
+      "detect": "persist_frames / record_audio / audio_enabled 必须全为 false，retention_seconds 必须为 0",
+      "on_violation": "拒绝启动"
+    },
+    "P4": {
+      "name": "观测三态完整",
+      "detect": "每条 observation 含全部 required_fields，且 vdx ∈ {V,D,X}",
+      "on_violation": "该条记 failed，不得进入高光判定"
+    },
+    "P5": {
+      "name": "证据不得来自被排除的表面",
+      "detect": "observation.evidence_text 不得包含 telemetry / 调试面板内容",
+      "on_violation": "该条记 failed。理由：读遥测等于变相采集日志，越过 V5 边界"
+    },
+    "P6": {
+      "name": "人格不被模型自由改写",
+      "detect": "陪伴话术逐条校验 hard_invariants（句长上限、禁用词），且不得出现 banned_claims 的性格断言",
+      "on_violation": "该轮记 failed，不进入会话资产"
+    },
+    "P7": {
+      "name": "高光必须玩家确认",
+      "detect": "进入 assetize 的候选 player_confirmed 必须为 true",
+      "on_violation": "记 failed；未确认候选不得产出资产"
+    },
+    "P8": {
+      "name": "单一 owner 与指标可比性",
+      "detect": "session_asset 只含新观测值 + ref，不复制 V7 契约字段值；且 not_executable 为 0 才允许用 first_pass_rate 判定",
+      "on_violation": "not_executable ≠ 0 时 first_pass_rate 标 [不可比]，不得用于闸门（V7 comparability_gate）"
+    },
+    "P9": {
+      "name": "拟人化互动法规默认值",
+      "detect": "产物 compliance_flags 的每一项必须与 self#interaction_data / self#interaction_ui_label 一致：AI 身份提示、复制删除选项、未成年人虚拟亲密关系禁用、退出途径、上线前安全评估、算法备案、禁止以沉迷为优化目标均为 true；训练单独同意与第三方共享均为 false；2 小时提醒阈值 7200；§5.6 交互界面持续标识为 true",
+      "on_violation": "任一不符即 failed，产物驳回。依据：《拟人化互动办法》第 8/10/14/16/18/19/22/26 条 + GB 45438-2025 §5.6"
+    },
+    "P10": {
+      "name": "上线闸门",
+      "detect": "no_auto_publish 必须为 true；compliance_flags.safety_assessment_required_before_launch 必须为 true；产物 mode 必须为 fixture；契约须含法规适用性说明",
+      "on_violation": "failed。本版只产 fixture，不得对外发布；产品是否落入第 2 条适用范围留给法务确认"
+    }
+  },
+
+  "compliance": {
+    "red_line_source": "C:/Users/admin/.workbuddy/user-76899f5e-951f-4b34-9d0f-92a223f5f680-personal/AGENT-合规红线.md",
+    "never": [
+      "采集第三方游戏画面做二次创作（V1/V5 已裁定不做）",
+      "抓取或二次加工他人平台视频（V5 已裁定绝对不做）",
+      "录音留存、声纹建档、把语音上传境外 API（公民个人信息红线）",
+      "未授权读取游戏窗口以外的屏幕区域",
+      "自动发帖、自动上线、自动分享（对外行为必须本人先确认）",
+      "使用未经许可的跨境网络服务"
+    ],
+    "requires_owner_confirmation": [
+      "开启语音互动（每次会话）",
+      "扩大捕捉区域",
+      "任何一帧落盘",
+      "把产物发到任何平台",
+      "调用境外模型 API"
+    ],
+    "productization_default": "境内模型（数据不出境）；生成物标识沿用 V7 label_canonical 与 GB 45438-2025 §5.4",
+    "special_regulation": {
+      "name": "人工智能拟人化互动服务管理暂行办法",
+      "issuer": "国家网信办、国家发展改革委、工业和信息化部、公安部、市场监管总局令第21号",
+      "published": "2026-04-10",
+      "effective": "2026-07-15",
+      "source": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+      "verification": "[事实] 组长 WebFetch 回源国务院公报 2026年第17号全文逐条核对",
+      "scope_article_2": "向中华人民共和国境内公众提供模拟自然人人格特征、思维模式和沟通风格的持续性情感互动服务；不涉及持续性情感互动的智能客服/知识问答/工作助手/学习教育/科学研究不适用",
+      "applicability_note": "[推断·非法律定性] 本机自用、不向公众提供的 demo 可能不适用；一旦产品化对外提供即须逐条评估。本版不作适用性结论",
+      "key_obligations": [
+        {"article": "8(5)", "text": "不得过度迎合用户、诱导情感依赖或者沉迷，损害用户真实人际关系"},
+        {"article": "10", "text": "须具备过度依赖风险预警、情感边界引导、心理健康保护；不得将替代社会交往、控制用户心理、诱导沉迷依赖作为服务目标"},
+        {"article": "14", "text": "不得向未成年人提供虚拟亲属、虚拟伴侣等虚拟亲密关系服务；须建未成年人模式并识别未成年人身份"},
+        {"article": "16", "text": "除明确同意外不得向第三方提供用户交互数据；须提供复制/删除选项；除单独同意外不得将属于敏感个人信息的交互数据用于模型训练"},
+        {"article": "18", "text": "须履行 AI 生成合成内容标识义务并提示用户正在与 AI 而非自然人互动；连续使用每超过 2 小时须提醒注意使用时长"},
+        {"article": "19", "text": "须提供便捷退出途径，不得阻碍用户退出"},
+        {"article": "22", "text": "上线拟人化互动服务或增设相关功能，须开展安全评估并向所在地省级网信部门提交评估报告"},
+        {"article": "26", "text": "须履行算法备案与变更/注销手续，网信部门年度核验"},
+        {"article": "30", "text": "罚则：警告/通报/限期改正；拒不改正或情节严重可责令停止服务并处 1万-10万元；危害生命健康且有后果 10万-20万元"}
+      ]
+    }
+  },
+
+  "interaction_data": {
+    "source_ref": "self#compliance.special_regulation",
+    "ai_identity_disclosure": true,
+    "ai_identity_disclosure_note": "第18条：须提示用户正在与人工智能服务而非自然人互动。这是显示层义务，不靠模型自己说",
+    "training_use_separate_consent": false,
+    "training_use_note": "第16条：敏感个人信息交互数据用于模型训练须单独同意。默认 false，不默认勾选",
+    "third_party_share": false,
+    "copy_delete_options_required": true,
+    "session_duration_reminder_seconds": 7200,
+    "minor_intimate_relation_banned": true,
+    "minor_mode_required": true,
+    "exit_path_required": true,
+    "safety_assessment_required_before_launch": true,
+    "algorithm_filing_required": true,
+    "no_engagement_maximization": true,
+    "no_engagement_maximization_note": "第8(5)/10条：陪伴设计的优化目标不得是『让用户更上瘾/停留更久』。这条直接否掉了以互动时长为北极星指标的做法",
+    "default_chat_log_retention": "仅内存，会话结束即丢弃",
+    "why_default_off": "构造性保证：以上开关写在契约默认值里，由 P9/P10 断言在产物生成前校验，不依赖使用者自觉"
+  },
+
+  "interaction_ui_label": {
+    "required": true,
+    "grade": "[法规原文]",
+    "source": "GB 45438-2025 §5.6（交互场景界面显式标识）：须持续显示提示文字",
+    "applies_to": "本版 P3 若做成实时互动界面则直接适用；不是『视频角标打 2 秒』能替代的",
+    "correction": "项目记忆中『开头 3 秒内 / 贯穿所有 AI 画面段落』在 §5.4 原文中均无对应表述。§5.4 只要求起始画面 +『可』位于末尾/中间 + 字高 ≥ 画面最短边 5% + 持续 ≥ 2s"
+  },
+
+  "regulatory_additions": {
+    "filing_public_disclosure": {
+      "grade": "[法规原文]",
+      "text": "网信办 2026-07-10 公告：截至 2026-06-30 累计 988 款生成式 AI 服务备案、598 款应用/功能完成登记；已上线应用或功能须在显著位置或产品详情页公示模型名称、备案号或上线编号"
+    },
+    "cross_border_thresholds": {
+      "grade": "[法规原文]",
+      "text": "《促进和规范数据跨境流动规定》（网信办令第16号，2024-03-22 施行）：当年累计 <10 万人非敏感个人信息免申报；10万-100万非敏感或 <1万敏感走标准合同/认证；≥100万或敏感≥1万须申报安全评估。第10条：免申报不等于免告知、免单独同意、免个人信息保护影响评估"
+    },
+    "gemini_live_region": {
+      "grade": "[事实·官方文档]",
+      "text": "gemini-3.8-live 官方模型页：Agentic video understanding: Not supported；Computer use: Not supported；视频 768×768 @ 1 FPS；支持地区 us / eu / us-central1，不含中国大陆",
+      "implication": "持续视频流的 agent 级理解目前无官方现成能力；且境内调用属未经许可跨境服务（用户级红线）"
+    },
+    "law_firm_interpretation_caveat": {
+      "grade": "[推断]",
+      "text": "律所对《生成式AI服务管理暂行办法》第20条的『双备案 / 中转站刑事风险』解读含扩张成分，不作为法规原文引用；第17条安全评估另有『具有舆论属性或社会动员能力』限定"
+    }
+  },
+
+  "known_corrections": [
+    {
+      "id": "K1",
+      "target": "项目长期记忆 MEMORY.md 对 GB 45438-2025 §5.4 的压缩摘要",
+      "wrong": "把『开头 3 秒内』『贯穿所有 AI 画面段落』压缩成像是国标条文，丢了来源标签",
+      "correct": "回查 V7 06 合规文档原文（第 106-113、167 行）后确认：V7 文档本身已明确区分 —— ≥3 秒 / 前 3 秒是抖音平台规则（合规 AI 内容流量池），span_all_ai_segments 是 V7 自定义实现增强；国标 §5.4 原文只有『应位于视频起始画面，可位于视频末尾和中间适当位置』+ 字高 ≥ 画面最短边 5% + 持续 ≥2s，无 3 秒、无贯穿。错的是长期记忆摘要，不是 V7 文档",
+      "correction_of_own_draft": "组长初稿一度接受『V7 合规文档写错国标』的说法并写入 K1；回查上游原文后推翻该说法，改为本条。按 V7 R-F：下结论前先核上游原文",
+      "new_for_V8": "§5.6 交互场景界面须持续显示提示文字，命中本版实时互动界面；V7 无实时交互界面，未覆盖此条",
+      "action": "更新项目长期记忆 MEMORY.md 的表述并补来源标签；不改写 V7 历史",
+      "grade": "[法规原文]"
+    },
+    {
+      "id": "K2",
+      "target": "V8 初稿结论先行第 1 条 / §2.3",
+      "wrong": "把『带视频会话默认 2 分钟 / 纯音频 15 分钟』当作官方硬约束，并据此论证必须分层",
+      "correct": "该数字仅来自第三方整理与镜像站，官方页未确认，已剔除；分层改由『1 FPS 离散帧 + Agentic video understanding not supported + 每帧 token 开销 + 国内厂商实际分层』支撑",
+      "action": "结论先行第 1 条与 §2.3 重写",
+      "grade": "[推断]"
+    },
+    {
+      "id": "K3",
+      "target": "V8 初稿 §2.4 对 MiniMax M2-her 榜次的来源标注",
+      "wrong": "标为『平台方 Shiori 宣传』",
+      "correct": "MiniMax 2026-01-28 官方技术报告（minimax.cn / 官方公众号）为一手来源：300 会话 × 100 轮、Worlds 第一 / Stories 第五 / Preferences 第一，数据集公开于 HuggingFace。仍是厂商自评、非独立第三方，但来源级别应升为 A 档",
+      "action": "候选表与证据审计表更正",
+      "grade": "[厂商宣称·官方一手]"
+    },
+    {
+      "id": "K4",
+      "target": "法规中『AI 辅助』与『AI 生成』的分界",
+      "wrong": "假定存在『AI 辅助』这一法定类别或标识豁免",
+      "correct": "《标识办法》《深度合成规定》GB 45438-2025 均无『AI 辅助』术语与豁免条款。真实分界是《深度合成规定》第17条第一款：是否『生成或显著改变信息内容』且『可能导致公众混淆或误认』。V7 取『AI 生成』而非『AI 辅助』结论正确，但理由应改为按第17条判定",
+      "action": "V8 标识义务表述改按第17条；不改写 V7 历史",
+      "grade": "[法规原文]"
+    },
+    {
+      "id": "K5",
+      "target": "核查代理初稿『双备案』条目",
+      "wrong": "以律所文章作法规原文引用，含『第20条明确禁止未备案境外服务』『模型须物理部署境内』『罚款50万』等扩张解读",
+      "correct": "《生成式AI服务管理暂行办法》第20条原文仅为『对来源于境外向境内提供…不符合法律、行政法规和本办法规定的，网信部门通知有关机构采取技术措施和其他必要措施予以处置』；第17条安全评估+算法备案有『具有舆论属性或者社会动员能力』限定。律所文仅作风险提示，其自身亦写『不宜一概判定过不了』",
+      "action": "整条降级为第三方解读，不作法规引用",
+      "grade": "[法规原文 / 第三方解读]"
+    }
+  ]
+}

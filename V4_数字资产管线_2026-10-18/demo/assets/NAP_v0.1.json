@@ -1,0 +1,723 @@
+{
+  "L0_manifest": {
+    "asset_id": "nap_liuyi_v01",
+    "name": "柳驿·三人",
+    "version": "0.1.0",
+    "build": "0.1.0",
+    "created_at": "2026-10-18",
+    "source_build": "liuyi@0.1.0",
+    "license": {
+      "scope": "self",
+      "territory": "CN",
+      "term": "perpetual",
+      "exclusivity": "exclusive"
+    },
+    "provenance": {
+      "capture_method": "self_build",
+      "log_hash": "sha256:49126fd58b8f58b60e107d61ffd18354",
+      "consent_ref": "N/A（自研游戏，无第三方玩家数据）",
+      "sessions_aggregated": 21,
+      "events_total": 902
+    },
+    "ai_label": {
+      "explicit": "本内容由 AI 辅助生成；人物与情节源自《七日·柳驿》玩家行为日志",
+      "implicit": {
+        "c2pa": "pending",
+        "metadata_key": "nap_liuyi_v01"
+      }
+    },
+    "registration": "未登记（本地存证见 provenance.log_hash）"
+  },
+  "L1_world": {
+    "title": "七日·柳驿",
+    "rules": [
+      "五日之内必须撑到雪停",
+      "离开驿站视为放弃驿丞身份"
+    ],
+    "timeline": "第一夜 → 第五夜",
+    "factions": [
+      "柳驿",
+      "山中狼群",
+      "外来流民"
+    ]
+  },
+  "L2_character": {
+    "hanqi": {
+      "id": "hanqi",
+      "name": "韩七",
+      "age": 52,
+      "role": "驿卒",
+      "traits": [
+        "寡言",
+        "护短",
+        "不信外人"
+      ],
+      "address": {
+        "liuniang": "柳先生",
+        "ashi": "小子",
+        "player": "驿丞"
+      },
+      "voice": {
+        "rate": "慢",
+        "timbre": "沙"
+      },
+      "invariants": [
+        "左手小指断了一截",
+        "从不主动说\"对不起\"",
+        "一句话不超过十五个字"
+      ],
+      "behavior_evidence": [
+        {
+          "claim": "寡言：台词始终不超过十五个字",
+          "support_sessions": 21,
+          "status": "strong",
+          "stat": "最长台词 10 字（阈值 15），共 57 句",
+          "event_refs": [
+            {
+              "event_id": "demo#008",
+              "session": "demo",
+              "what": "韩七：驿丞，粮不够。"
+            },
+            {
+              "event_id": "demo#015",
+              "session": "demo",
+              "what": "韩七：梁是我搭的。我拆。"
+            },
+            {
+              "event_id": "demo#024",
+              "session": "demo",
+              "what": "韩七：火别灭。"
+            },
+            {
+              "event_id": "demo#044",
+              "session": "demo",
+              "what": "韩七：来。"
+            }
+          ]
+        },
+        {
+          "claim": "护短：会为阿石承担代价",
+          "support_sessions": 19,
+          "status": "strong",
+          "stat": "向阿石关系提升 37 次；为护人付出不可逆代价 13 次",
+          "event_refs": [
+            {
+              "event_id": "demo#021",
+              "session": "demo",
+              "what": "阿石↔韩七 +2（-2→0，关系翻转）"
+            },
+            {
+              "event_id": "demo#040",
+              "session": "demo",
+              "what": "阿石↔韩七 +1（0→1，关系翻转）"
+            },
+            {
+              "event_id": "sim_01#021",
+              "session": "sim_01",
+              "what": "阿石↔韩七 +2（-2→0，关系翻转）"
+            },
+            {
+              "event_id": "sim_01#040",
+              "session": "sim_01",
+              "what": "阿石↔韩七 +1（0→1，关系翻转）"
+            }
+          ]
+        },
+        {
+          "claim": "不信外人：对外来者先算粮，不先算人",
+          "support_sessions": 21,
+          "status": "strong",
+          "stat": "以\"粮\"为由劝阻 19 次；因用人决策与柳娘关系下降 44 次。但玩家实际选择：开门 19 局 / 闭门 1 局 / 半袋 1 局",
+          "event_refs": [
+            {
+              "event_id": "demo#008",
+              "session": "demo",
+              "what": "韩七：驿丞，粮不够。"
+            },
+            {
+              "event_id": "sim_01#008",
+              "session": "sim_01",
+              "what": "韩七：驿丞，粮不够。"
+            },
+            {
+              "event_id": "sim_02#008",
+              "session": "sim_02",
+              "what": "韩七：驿丞，粮不够。"
+            },
+            {
+              "event_id": "sim_03#008",
+              "session": "sim_03",
+              "what": "韩七：驿丞，粮不够。"
+            }
+          ]
+        }
+      ],
+      "disputed": [],
+      "confidence": 1.0,
+      "views": {
+        "front": "char_hanqi_front.png",
+        "side": "char_hanqi_side.png",
+        "back": "char_hanqi_back.png",
+        "three_quarter": "char_hanqi_three_quarter.png"
+      },
+      "expressions": [
+        "中性",
+        "喜",
+        "怒",
+        "哀",
+        "惊",
+        "惧",
+        "厌",
+        "思",
+        "疲",
+        "痛",
+        "嘲",
+        "决"
+      ],
+      "actions": [
+        "行走",
+        "战斗",
+        "受伤",
+        "交谈",
+        "沉默",
+        "拾取",
+        "回望",
+        "倒下"
+      ]
+    },
+    "liuniang": {
+      "id": "liuniang",
+      "name": "柳娘",
+      "age": 34,
+      "role": "随驿医女",
+      "traits": [
+        "仁心",
+        "记仇",
+        "算得清"
+      ],
+      "address": {
+        "hanqi": "韩爷",
+        "ashi": "石头",
+        "player": "驿丞"
+      },
+      "voice": {
+        "rate": "稳",
+        "timbre": "清"
+      },
+      "invariants": [
+        "称阿石为\"石头\"",
+        "救人不问代价，但事后一定讨回来",
+        "从不饮酒"
+      ],
+      "behavior_evidence": [
+        {
+          "claim": "仁心：为救人可以耗尽药箱",
+          "support_sessions": 21,
+          "status": "strong",
+          "stat": "12/21 局用掉最后一副药；向阿石关系提升 59 次",
+          "event_refs": [
+            {
+              "event_id": "demo#028",
+              "session": "demo",
+              "what": "在「第四日 · 热」选择：用掉最后一副药"
+            },
+            {
+              "event_id": "sim_01#028",
+              "session": "sim_01",
+              "what": "在「第四日 · 热」选择：用掉最后一副药"
+            },
+            {
+              "event_id": "sim_02#025",
+              "session": "sim_02",
+              "what": "在「第四日 · 热」选择：用掉最后一副药"
+            },
+            {
+              "event_id": "sim_04#026",
+              "session": "sim_04",
+              "what": "在「第四日 · 热」选择：用掉最后一副药"
+            }
+          ]
+        },
+        {
+          "claim": "算得清：每次资源分配都会表态",
+          "support_sessions": 21,
+          "status": "strong",
+          "stat": "因资源分配与韩七发生关系变动 75 次，其中负向 44 次",
+          "event_refs": [
+            {
+              "event_id": "demo#005",
+              "session": "demo",
+              "what": "韩七↔柳娘 -2（1→-1，关系翻转）"
+            },
+            {
+              "event_id": "demo#012",
+              "session": "demo",
+              "what": "韩七↔柳娘 -1（-1→-2）"
+            },
+            {
+              "event_id": "demo#022",
+              "session": "demo",
+              "what": "韩七↔柳娘 +1（-2→-1）"
+            },
+            {
+              "event_id": "demo#031",
+              "session": "demo",
+              "what": "韩七↔柳娘 -1（-1→-2）"
+            }
+          ]
+        }
+      ],
+      "disputed": [
+        {
+          "claim": "记仇：与韩七的关系只降不升",
+          "support_sessions": 21,
+          "status": "contested",
+          "stat": "2/21 局中该关系单调不增（10%）",
+          "event_refs": [
+            {
+              "event_id": "demo#005",
+              "session": "demo",
+              "what": "韩七↔柳娘 -2（1→-1，关系翻转）"
+            },
+            {
+              "event_id": "demo#012",
+              "session": "demo",
+              "what": "韩七↔柳娘 -1（-1→-2）"
+            },
+            {
+              "event_id": "demo#031",
+              "session": "demo",
+              "what": "韩七↔柳娘 -1（-1→-2）"
+            },
+            {
+              "event_id": "sim_01#005",
+              "session": "sim_01",
+              "what": "韩七↔柳娘 -2（1→-1，关系翻转）"
+            }
+          ]
+        }
+      ],
+      "confidence": 0.67,
+      "views": {
+        "front": "char_liuniang_front.png",
+        "side": "char_liuniang_side.png",
+        "back": "char_liuniang_back.png",
+        "three_quarter": "char_liuniang_three_quarter.png"
+      },
+      "expressions": [
+        "中性",
+        "喜",
+        "怒",
+        "哀",
+        "惊",
+        "惧",
+        "厌",
+        "思",
+        "疲",
+        "痛",
+        "嘲",
+        "决"
+      ],
+      "actions": [
+        "行走",
+        "战斗",
+        "受伤",
+        "交谈",
+        "沉默",
+        "拾取",
+        "回望",
+        "倒下"
+      ]
+    },
+    "ashi": {
+      "id": "ashi",
+      "name": "阿石",
+      "age": 16,
+      "role": "马夫学徒",
+      "traits": [
+        "胆大",
+        "想被认可",
+        "怕黑"
+      ],
+      "address": {
+        "hanqi": "七叔",
+        "liuniang": "柳姨",
+        "player": "驿丞"
+      },
+      "voice": {
+        "rate": "快",
+        "timbre": "亮"
+      },
+      "invariants": [
+        "口癖\"我能行\"",
+        "紧张时摸后颈",
+        "从不在人前哭"
+      ],
+      "behavior_evidence": [
+        {
+          "claim": "想被认可：主动请命承担危险任务",
+          "support_sessions": 14,
+          "status": "strong",
+          "stat": "11/21 局主动上山；13 局在风雪中出战",
+          "event_refs": [
+            {
+              "event_id": "sim_01#010",
+              "session": "sim_01",
+              "what": "在「第二日 · 柴」选择：让阿石上山"
+            },
+            {
+              "event_id": "sim_03#010",
+              "session": "sim_03",
+              "what": "在「第二日 · 柴」选择：让阿石上山"
+            },
+            {
+              "event_id": "sim_05#010",
+              "session": "sim_05",
+              "what": "在「第二日 · 柴」选择：让阿石上山"
+            },
+            {
+              "event_id": "sim_07#010",
+              "session": "sim_07",
+              "what": "在「第二日 · 柴」选择：让阿石上山"
+            }
+          ]
+        }
+      ],
+      "disputed": [
+        {
+          "claim": "嘴硬：把\"我能行\"挂在嘴上",
+          "status": "untested",
+          "reason": "该口癖只出现在结果的叙述文本里，未作为对话事件记录 —— 需在 S0 埋点补充 dialogue 事件",
+          "stat": "该口癖只出现在结果的叙述文本里，未作为对话事件记录 —— 需在 S0 埋点补充 dialogue 事件"
+        },
+        {
+          "claim": "怕黑：夜间不敢独处",
+          "status": "untested",
+          "reason": "0/21 局选择集体守夜；但日志中不存在\"夜间独处\"分支，该主张无法被本游戏检验",
+          "stat": "0/21 局选择集体守夜；但日志中不存在\"夜间独处\"分支，该主张无法被本游戏检验"
+        }
+      ],
+      "confidence": 0.33,
+      "views": {
+        "front": "char_ashi_front.png",
+        "side": "char_ashi_side.png",
+        "back": "char_ashi_back.png",
+        "three_quarter": "char_ashi_three_quarter.png"
+      },
+      "expressions": [
+        "中性",
+        "喜",
+        "怒",
+        "哀",
+        "惊",
+        "惧",
+        "厌",
+        "思",
+        "疲",
+        "痛",
+        "嘲",
+        "决"
+      ],
+      "actions": [
+        "行走",
+        "战斗",
+        "受伤",
+        "交谈",
+        "沉默",
+        "拾取",
+        "回望",
+        "倒下"
+      ]
+    }
+  },
+  "L3_relation": [
+    {
+      "a": "hanqi",
+      "b": "liuniang",
+      "strength": -1,
+      "timeline": [
+        {
+          "before": 1,
+          "after": -1,
+          "flipped": true,
+          "eid": "demo#005"
+        },
+        {
+          "before": -1,
+          "after": -2,
+          "flipped": false,
+          "eid": "demo#012"
+        },
+        {
+          "before": -2,
+          "after": -1,
+          "flipped": false,
+          "eid": "demo#022"
+        },
+        {
+          "before": -1,
+          "after": -2,
+          "flipped": false,
+          "eid": "demo#031"
+        },
+        {
+          "before": -2,
+          "after": -1,
+          "flipped": false,
+          "eid": "demo#039"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "a": "ashi",
+      "b": "hanqi",
+      "strength": 1,
+      "timeline": [
+        {
+          "before": 0,
+          "after": -2,
+          "flipped": true,
+          "eid": "demo#013"
+        },
+        {
+          "before": -2,
+          "after": 0,
+          "flipped": true,
+          "eid": "demo#021"
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "flipped": true,
+          "eid": "demo#040"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "a": "ashi",
+      "b": "liuniang",
+      "strength": 5,
+      "timeline": [
+        {
+          "before": 2,
+          "after": 3,
+          "flipped": false,
+          "eid": "demo#006"
+        },
+        {
+          "before": 3,
+          "after": 5,
+          "flipped": false,
+          "eid": "demo#030"
+        },
+        {
+          "before": 5,
+          "after": 5,
+          "flipped": false,
+          "eid": "demo#041"
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "L4_chronicle": {
+    "chapters": [
+      {
+        "id": "ch01",
+        "node": "d1_knock",
+        "day": 1,
+        "theme": "收留与代价",
+        "score": 0.45,
+        "dramatic_rank": 4,
+        "hook": "雪从午后就没停。驿站的窗纸被风顶得一下一下往里鼓。",
+        "turn": "门开了。",
+        "cliff": "柴堆见底了。按这个烧法，撑不到雪停。",
+        "option": "open",
+        "option_label": "开门，把人让进来"
+      },
+      {
+        "id": "ch02",
+        "node": "d2_wood",
+        "day": 2,
+        "theme": "拆梁",
+        "score": 0.65,
+        "dramatic_rank": 2,
+        "hook": "柴堆见底了。按这个烧法，撑不到雪停。",
+        "turn": "韩七自己动的手。",
+        "cliff": "雪把山里的东西都逼下来了。",
+        "option": "barn",
+        "option_label": "拆马厩"
+      },
+      {
+        "id": "ch03",
+        "node": "d3_wolves",
+        "day": 3,
+        "theme": "断手",
+        "score": 0.525,
+        "dramatic_rank": 3,
+        "hook": "雪把山里的东西都逼下来了。",
+        "turn": "他出去了四十分钟。",
+        "cliff": "阿石烧起来了。不是冻伤的那种烧，是从骨头里往外透的热。",
+        "option": "fight",
+        "option_label": "让韩七出去"
+      },
+      {
+        "id": "ch04",
+        "node": "d4_fever",
+        "day": 4,
+        "theme": "最后一副药",
+        "score": 0.795,
+        "dramatic_rank": 1,
+        "hook": "阿石烧起来了。不是冻伤的那种烧，是从骨头里往外透的热。",
+        "turn": "药下去两个时辰，热退了一点。",
+        "cliff": "雪小了。按老人的说法，明天午时前后能开出一条路。",
+        "option": "medicine",
+        "option_label": "用掉最后一副药"
+      },
+      {
+        "id": "ch05",
+        "node": "d5_last",
+        "day": 5,
+        "theme": "分粮",
+        "score": 0.2,
+        "dramatic_rank": 5,
+        "hook": "雪小了。按老人的说法，明天午时前后能开出一条路。",
+        "turn": "一锅稀得能照见人影的粥，四个人分着喝了。",
+        "cliff": "雪停了。",
+        "option": "share",
+        "option_label": "把余粮全煮了"
+      }
+    ],
+    "canon_events": [
+      {
+        "event_id": "demo#017",
+        "day": 2,
+        "what": "马厩被拆，老马当夜冻死",
+        "semantic": "马厩被拆，老马当夜冻死"
+      },
+      {
+        "event_id": "demo#026",
+        "day": 3,
+        "what": "韩七右手筋被咬断，此后不能再拉弓",
+        "semantic": "韩七右手筋被咬断，此后不能再拉弓"
+      },
+      {
+        "event_id": "demo#034",
+        "day": 4,
+        "what": "药箱从此是空的",
+        "semantic": "药箱从此是空的"
+      }
+    ],
+    "pov_candidates": [
+      "hanqi",
+      "liuniang",
+      "ashi"
+    ],
+    "dramatic_ranking": [
+      {
+        "node": "d4_fever",
+        "score": 0.795
+      },
+      {
+        "node": "d2_wood",
+        "score": 0.65
+      },
+      {
+        "node": "d3_wolves",
+        "score": 0.525
+      },
+      {
+        "node": "d1_knock",
+        "score": 0.45
+      },
+      {
+        "node": "d5_last",
+        "score": 0.2
+      }
+    ]
+  },
+  "L5_scene": [
+    {
+      "node": "d1_knock",
+      "loc": "柳驿正堂 / 门内",
+      "light": "一盏油灯，冷蓝夜色从门缝渗入",
+      "shot": "固定中景，门闩特写切入",
+      "note": "门缝的光比人重要"
+    },
+    {
+      "node": "d2_wood",
+      "loc": "后院马厩",
+      "light": "雪地反光，无直射，灰白",
+      "shot": "低机位仰拍横梁，斧落时手持微晃",
+      "note": "斧头落下时不要切走"
+    },
+    {
+      "node": "d3_wolves",
+      "loc": "外栏 / 雪地",
+      "light": "马灯孤光 + 十几对绿眼反光",
+      "shot": "大远景压夜空，接刀锋特写",
+      "note": "绿眼只给反光，不给实体"
+    },
+    {
+      "node": "d4_fever",
+      "loc": "药柜前 / 土炕",
+      "light": "灶火橙，全场唯一暖光源",
+      "shot": "过肩双人，切阿石面部大特写",
+      "note": "全片唯一暖光在这里"
+    },
+    {
+      "node": "d5_last",
+      "loc": "灶房",
+      "light": "将熄的灶火，粥面反光",
+      "shot": "俯拍一锅粥，缓推至四只碗",
+      "note": "四个碗，不要拍第五个"
+    }
+  ],
+  "L6_render": {
+    "hanqi": {
+      "prompt_template": "韩七，52岁，驿卒，寡言、护短、不信外人；外观锚点：左手小指断了一截",
+      "negative": "不得违反：左手小指断了一截；从不主动说\"对不起\"；一句话不超过十五个字",
+      "refs": {
+        "lora": "lora_hanqi_v0.1.safetensors",
+        "seed": 20261018,
+        "ip_adapter": "char_hanqi_34.png"
+      },
+      "assertions": [
+        "左手小指断了一截",
+        "从不主动说\"对不起\"",
+        "一句话不超过十五个字"
+      ]
+    },
+    "liuniang": {
+      "prompt_template": "柳娘，34岁，随驿医女，仁心、记仇、算得清；外观锚点：称阿石为\"石头\"",
+      "negative": "不得违反：称阿石为\"石头\"；救人不问代价，但事后一定讨回来；从不饮酒",
+      "refs": {
+        "lora": "lora_liuniang_v0.1.safetensors",
+        "seed": 20261018,
+        "ip_adapter": "char_liuniang_34.png"
+      },
+      "assertions": [
+        "称阿石为\"石头\"",
+        "救人不问代价，但事后一定讨回来",
+        "从不饮酒"
+      ]
+    },
+    "ashi": {
+      "prompt_template": "阿石，16岁，马夫学徒，胆大、想被认可、怕黑；外观锚点：口癖\"我能行\"",
+      "negative": "不得违反：口癖\"我能行\"；紧张时摸后颈；从不在人前哭",
+      "refs": {
+        "lora": "lora_ashi_v0.1.safetensors",
+        "seed": 20261018,
+        "ip_adapter": "char_ashi_34.png"
+      },
+      "assertions": [
+        "口癖\"我能行\"",
+        "紧张时摸后颈",
+        "从不在人前哭"
+      ]
+    }
+  },
+  "L7_derivatives": []
+}

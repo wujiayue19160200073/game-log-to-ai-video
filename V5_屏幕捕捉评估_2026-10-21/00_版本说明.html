@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V5 版本说明：屏幕捕捉这一版改了什么</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>V5 版本说明：屏幕捕捉这一版改了什么</h1><div class="meta">日期：2026-10-21　|　相对版本：V4　|　结论：不新增赛道，只新增一个可选输入层</div></div></header>
+<div class="wrap">
+<blockquote><p>日期：2026-10-21　|　相对版本：V4　|　新增变量：本地离线屏幕捕捉　|　结论：<strong>不新增赛道，只新增一个可选输入层</strong></p></blockquote>
+<hr>
+<h2>一、这一版在回答什么</h2>
+<p>用户在 V4 之后提了一个新设想，拆开是七环：</p>
+<pre><code>①本地离线屏幕捕捉 → ②关键提点文档 → ③（或抓抖音视频）
+   → ④生成小说/剧本 → ⑤上番茄/起点 → ⑥转AI视频提示词 → ⑦抖音爆款变现</code></pre>
+<p>这一版要判的是：<strong>这七环里，哪一环是真的新的，哪一环是我们已经用证据堵死过的。</strong></p>
+<hr>
+<h2>二、承接上一版哪些结论（一条都没改）</h2>
+<div class="tw"><table><thead><tr><th>结论</th><th>来源</th><th>状态</th></tr></thead><tbody><tr><td>第三方游戏日志采集：不做</td><td>V1</td><td>不变</td></tr><tr><td>AI 内容卖流量：不做</td><td>V1</td><td>不变</td></tr><tr><td>小说平台分发：不做</td><td>V1</td><td>不变</td></tr><tr><td>剧本是唯一交易出口</td><td>V4</td><td>不变</td></tr><tr><td>低成本生成 + 超分：做</td><td>V2</td><td>不变</td></tr><tr><td>资产多局聚合、产物单局渲染</td><td>V4</td><td>不变</td></tr></tbody></table></div>
+<p><strong>原因</strong>：屏幕捕捉改的是<strong>输入端</strong>，而 V1/V4 判死的都在<strong>需求端和变现端</strong>。输入变了，需求不会变。</p>
+<hr>
+<h2>三、推翻/修正了什么</h2>
+<h3>3.1 V4 报告里"日志 → 资产"的链路被发现有水分</h3>
+<p>为做本次实验去 grep <code>run_all.py</code>，发现：</p>
+<div class="tw"><table><thead><tr><th>发现</th><th>性质</th></tr></thead><tbody><tr><td><code>alive</code> / <code>severity</code> / <code>branch</code> / <code>turn</code> / <code>ending</code> / <code>prior_decisions</code> 在日志里存在，但管线<strong>一次都没读过</strong></td><td>记录冗余，非缺陷</td></tr><tr><td><code>dwell_ms</code> 只被透传到渲染简报，<strong>从未参与戏剧性打分</strong></td><td>同上</td></tr><tr><td><code>hint</code> 同时存在于游戏元数据和日志副本，管线读元数据</td><td><strong>两个 owner，会漂移，应收敛</strong></td></tr></tbody></table></div>
+<p><strong>结论修正</strong>：V4 说"日志字段完备"没错，但<strong>"字段完备"不等于"管线真的用"</strong>。以后不能再拿"日志里记了 X"当作"X 影响了产物"的证据。</p>
+<h3>3.2 我自己预设的判定线，被自己的实验部分否定</h3>
+<p>上一轮我给了三条判定线，其中一条是"事件召回 &lt; 60% → 这条路死"。</p>
+<p>实测结果：</p>
+<ul><li>A0（UI 信息密度高）：<strong>67.4%</strong> → 过线</li><li>A3（UI 稀疏，≈3A 游戏）：<strong>23.0%</strong> → 远低于线</li></ul>
+<p><strong>我原本预设召回率是一个固定值，可以一刀判生死。实际它是一个随 UI 信息密度变化的函数。</strong></p>
+<p>判定线没错，错的是问题问法。正确的是："<strong>对什么游戏</strong>行"，而不是"行不行"。</p>
+<p>这条写进 <code>02_验证实验.md</code> §4.4，没有藏。</p>
+<hr>
+<h2>四、新增了什么</h2>
+<h3>4.1 一个新方法：用"理想 OCR 上界"代替跑不动的模型</h3>
+<p>本机 GTX 1650 只有 4GB 显存，跑不了需 6GB 的 Qwen3-VL-8B。</p>
+<p>与其硬跑一个不可信的数字，改用推理：<strong>理想 OCR 是真 VLM 的理论上界</strong>，上界不够则实测必然不够。</p>
+<p>这是一次方法上的取舍，有代价（测不到"真模型会错多少"），也有好处（结论不可被"你模型太小"反驳）。</p>
+<h3>4.2 一个新数字：召回率随 UI 密度变化的曲线</h3>
+<div class="tw"><table><thead><tr><th>界面形态</th><th>召回率</th><th>核心字段</th></tr></thead><tbody><tr><td>选项带代价 + 资源关系数值</td><td>67.4%</td><td>11/13</td></tr><tr><td>无代价文案无数值（≈3A）</td><td>23.0%</td><td>5/13</td></tr><tr><td>只剩叙事正文</td><td>19.6%</td><td>3/13</td></tr></tbody></table></div>
+<p><strong>这一条比任何单一结论都有用</strong>：它让"屏幕捕捉值不值得做"变成一个可以按游戏类型查表的问题。</p>
+<h3>4.3 一组新的可复核工具</h3>
+<p><code>exp/capture_frames.js</code> + <code>exp/field_matrix.py</code>：0 依赖、0 成本、固定种子可复现。换一个游戏时，只要改抓帧脚本，矩阵部分直接复用。</p>
+<hr>
+<h2>五、这一版的结论（三句话）</h2>
+<ol><li><strong>屏幕捕捉不能替代日志</strong>：两者信息集不互相包含，V4 管线横跨日志和游戏元数据两个源。</li><li><strong>它能当画面的注脚，不能当结构的来源</strong>：镜头、构图、动作可以；代价、因果、犹豫时长不行。</li><li><strong>它不是新赛道，是一个可选输入层</strong>，且只在自有/授权游戏上有法律空间。</li></ol>
+<hr>
+<h2>六、文件清单</h2>
+<pre><code>V5_屏幕捕捉评估_2026-10-21/
+├── 00_版本说明.md / .html      # 本文件
+├── 01_调研报告.md / .html      # 七环判定 + 法律边界 + 技术门槛 + 定位
+├── 02_验证实验.md / .html      # 实验方法、结果、缺陷、下一步
+└── exp/
+    ├── capture_frames.js       # 用真实 DOM 渲染抓 11 帧屏幕快照
+    ├── field_matrix.py         # 字段级可观测性矩阵 + 消融 + 人工核对
+    ├── frames.json             # 屏幕帧 + 同源日志（46 事件）
+    └── results.json            # 矩阵结果</code></pre>
+<hr>
+<h2>七、没做的事（避免读者误以为已覆盖）</h2>
+<div class="tw"><table><thead><tr><th>没做</th><th>为什么</th></tr></thead><tbody><tr><td>真跑视觉语言模型</td><td>本机显存不足，硬跑数据不可信</td></tr><tr><td>真跑一个 3A 游戏的录屏</td><td>无授权素材；用"关掉 UI 元素"模拟，已在实验 §6 标为高严重度缺陷</td></tr><tr><td>测画面描述质量（镜头/构图/美术）</td><td>那才是屏幕捕捉唯一明确的价值，本版<strong>未验证</strong></td></tr><tr><td>做任何采集程序</td><td>定位未确认前不写代码，避免"先造工具再找理由"</td></tr></tbody></table></div>
+<hr>
+<p>*V5.0　|　2026-10-21*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>屏幕捕捉能还原多少日志：V5 验证实验</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>屏幕捕捉能还原多少日志：V5 验证实验</h1><div class="meta">实验日期：2026-10-21　|　对象：《七日·柳驿》定稿局 46 事件 / 11 帧屏幕　|　方法：理想 OCR 上界 + 消融 + 逐条人工核对</div></div></header>
+<div class="wrap">
+<blockquote><p><strong>结论一句话</strong>：在"UI 把状态写在屏幕上"的游戏里能还原 <strong>67.4%</strong>，在"只有字幕和血条"的游戏里只剩 <strong>23.0%</strong>。而 13 类核心字段中，状态与因果类在后者<strong>全部归零</strong>。</p></blockquote>
+<hr>
+<h2>1. 实验目标与预设判定线</h2>
+<p>上一轮我给出的判定线是三条，现在照原样拿来对：</p>
+<div class="tw"><table><thead><tr><th>指标</th><th>判定线（预设）</th><th>不达标怎么办</th></tr></thead><tbody><tr><td>视觉事件召回率</td><td><strong>&lt; 60% → 这条路死</strong></td><td>放弃</td></tr><tr><td>决策点识别</td><td><strong>&lt; 3/5 → 只能当素材，不能当结构</strong></td><td>降级</td></tr><tr><td>关系变化识别</td><td>基本做不到 → 彻底否掉</td><td>放弃</td></tr></tbody></table></div>
+<p><strong>预设这三条时，我并不知道结果会是多少。</strong> 下面照实对照，包括没达标的那部分。</p>
+<hr>
+<h2>2. 为什么没跑真 VLM</h2>
+<p>先说清楚，免得读者以为这是"用捷径回避实测"：</p>
+<pre><code>$ nvidia-smi --query-gpu=name,memory.total --format=csv
+name, memory.total [MiB]
+NVIDIA GeForce GTX 1650, 4096 MiB
+
+$ python -c &quot;import torch&quot;
+ModuleNotFoundError: No module named &#x27;torch&#x27;</code></pre>
+<p>Qwen3-VL-8B 需约 6GB 显存，本机 4GB，未装 torch。[事实·本机实测]</p>
+<p>CPU offload 理论上能跑，但速度不可用，且跑出来的数字与真实部署条件不符（真实部署必然用 GPU）。<strong>硬跑一个不可信的数字，比不跑更糟。</strong></p>
+<p>所以改用<strong>理想 OCR 上界</strong>：</p>
+<blockquote><p>设真 VLM 输出为 <strong>M</strong>，理想 OCR（100% 准确读取屏幕全部文字）为 <strong>O</strong>。在"只用屏幕信息"的约束下 <strong>M ≤ O</strong>。 若 <strong>O &lt;</strong> 判定线，则 <strong>M &lt;</strong> 判定线必然成立。</p></blockquote>
+<p>这不是替代实测，是<strong>把实测推到它的理论上限</strong>。上界都不够，实测必然不够。</p>
+<p><strong>caveat（必须写在前面）</strong>：VLM 可能凭先验知识"猜对"屏幕外的内容（认出知名游戏、记得剧情）。这会让 <strong>M</strong> 在某些字段上超过 <strong>O</strong>。但那是"记得"不是"捕捉"，对自有/原创游戏完全不适用，且无法验证。所以这个例外不改变结论。</p>
+<hr>
+<h2>3. 方法</h2>
+<h3>3.1 数据来源：屏幕与日志必须同源</h3>
+<p>用 V4 的《七日·柳驿》定稿局（<code>open → barn → fight → medicine → share</code>）。</p>
+<p>不是"分开跑一次屏幕、再用旧日志比"——那样两边可能不是同一局。做法是：</p>
+<ol><li>用最小 DOM 桩真跑 <code>liuyi.html</code> 的内联脚本（复用 <code>smoke_ui.js</code> 的沙箱）</li><li>按定稿局序列点按钮，在<strong>决策页</strong>和<strong>结果页</strong>各抓一帧</li><li>同一局结束，直接从引擎 <code>S.log</code> 取出日志</li></ol>
+<p><strong>自检</strong>：脚本断言决策序列 <code>open→barn→fight→medicine→share</code> 与定稿局一致、事件数 46 → <code>OK</code>。</p>
+<p>抓帧结果：11 帧（5 决策页 + 5 结果页 + 1 结局页）。</p>
+<h3>3.2 屏幕文本的边界（严格版 vs 作弊版）</h3>
+<p>这个 demo 的右侧有一块<strong>遥测流</strong>，实时打印日志原文。它是为调试加的，真实游戏没有。</p>
+<p>如果屏幕捕捉"看整屏"，它就等于直接读日志 —— 实验会虚假通过。所以：</p>
+<div class="tw"><table><thead><tr><th>版本</th><th>包含的信号源</th><th>用途</th></tr></thead><tbody><tr><td><strong>严格版</strong></td><td>章节标题、叙事正文、选项按钮（label+hint）、资源数值、关系数值、结局页统计</td><td>主结论</td></tr><tr><td><strong>作弊版（B0）</strong></td><td>严格版 + 遥测流</td><td>仅作对照，证明"游戏自曝日志时实验无意义"</td></tr></tbody></table></div>
+<p><strong>A0~A4 全部是严格版。</strong></p>
+<h3>3.3 字段级可观测性分三级</h3>
+<p>把 46 条事件拆成 <strong>454 个原子字段单元</strong>（每个 key 算一个），其中技术信封 184 个（<code>ts</code>/<code>player_id</code>/<code>session_id</code>/<code>build_version</code>）单独剔除——它们本就该在屏幕上没有，不剔除会稀释比例。</p>
+<p>剩 <strong>270 个内容字段单元</strong>，逐个判：</p>
+<div class="tw"><table><thead><tr><th>级别</th><th>含义</th></tr></thead><tbody><tr><td><strong>V</strong></td><td>直接可读：屏幕上写着同样的值</td></tr><tr><td><strong>D</strong></td><td>需跨帧推断：屏幕上没有，但前后帧可唯一确定</td></tr><tr><td><strong>X</strong></td><td>不可观测：屏幕无对应信号，或存在多解</td></tr></tbody></table></div>
+<p>判定规则写在 <code>exp/field_matrix.py</code> 的 <code>RULES</code> 表里，<strong>每个字段一行，可逐条复核</strong>。</p>
+<h3>3.4 消融：这才是主实验</h3>
+<p>单给一个总分意义不大，因为"召回率"严重依赖界面长什么样。所以逐个关掉信号源：</p>
+<div class="tw"><table><thead><tr><th>场景</th><th>关掉什么</th><th>近似什么游戏</th></tr></thead><tbody><tr><td>A0</td><td>无</td><td>文字/数值驱动的策略游戏（本 demo）</td></tr><tr><td>A1</td><td>选项的代价文案</td><td>只给选项不给后果的游戏</td></tr><tr><td>A2</td><td>资源/关系数值</td><td>有选项文案、无数值 HUD 的游戏</td></tr><tr><td>A3</td><td>代价文案 + 数值</td><td><strong>叙事/动作 3A 游戏</strong>（字幕 + 血条）</td></tr><tr><td>A4</td><td>以上全部，只留叙事正文</td><td>纯过场/播片</td></tr><tr><td>B0</td><td>加上遥测流</td><td>作弊对照</td></tr></tbody></table></div>
+<h3>3.5 人工逐条核对</h3>
+<p>规则表对"叙事文本里隐含"的字段只能一刀切，会高估。所以对 <code>irreversible.what</code> 做了逐条人工核对（3 条），用"屏幕原文能否推出该事件已不可逆"作判据，结果烘焙进脚本（<code>MANUAL_AUDIT</code>）。</p>
+<h3>3.6 复现</h3>
+<pre><code>cd V5_屏幕捕捉评估_2026-10-21
+node exp/capture_frames.js      # 抓 11 帧 → exp/frames.json
+python exp/field_matrix.py      # 算矩阵 → exp/results.json</code></pre>
+<p>两个脚本都是 0 依赖、0 成本、可重复（引擎用固定种子）。</p>
+<hr>
+<h2>4. 结果</h2>
+<h3>4.1 主表</h3>
+<div class="tw"><table><thead><tr><th>场景</th><th>V</th><th>D</th><th>X</th><th>直接可读</th><th>V+D</th><th>13 类核心字段</th><th>hint</th></tr></thead><tbody><tr><td><strong>A0 完整界面</strong></td><td>84</td><td>98</td><td>88</td><td>31.1%</td><td><strong>67.4%</strong></td><td><strong>11/13</strong></td><td>可读</td></tr><tr><td>A1 去掉代价文案</td><td>79</td><td>98</td><td>93</td><td>29.3%</td><td>65.6%</td><td>11/13</td><td>丢失</td></tr><tr><td>A2 去掉数值</td><td>45</td><td>22</td><td>203</td><td>16.7%</td><td>24.8%</td><td>5/13</td><td>可读</td></tr><tr><td><strong>A3 无文案无数值</strong>（≈3A）</td><td>40</td><td>22</td><td>208</td><td>14.8%</td><td><strong>23.0%</strong></td><td><strong>5/13</strong></td><td>丢失</td></tr><tr><td>A4 只剩正文</td><td>35</td><td>18</td><td>217</td><td>13.0%</td><td>19.6%</td><td>3/13</td><td>丢失</td></tr><tr><td>B0 作弊对照</td><td>138</td><td>61</td><td>71</td><td>51.1%</td><td>73.7%</td><td>13/13</td><td>可读</td></tr></tbody></table></div>
+<h3>4.2 13 类核心字段逐项</h3>
+<p>只列 <code>run_all.py</code> / <code>regress.py</code> 里<strong>真被读取</strong>的字段（已逐条 grep 核实）：</p>
+<div class="tw"><table><thead><tr><th>字段</th><th>V4 里的用途</th><th>A0</th><th>A3</th></tr></thead><tbody><tr><td><code>relation_change.delta</code></td><td>S3 conflict / relchg 打分</td><td>D</td><td><strong>X</strong></td></tr><tr><td><code>relation_change.flipped</code></td><td>S3 转折点加权（×2）</td><td>D</td><td><strong>X</strong></td></tr><tr><td><code>relation_change.a</code> / <code>.b</code></td><td>S3 按角色累计关系净值</td><td>D</td><td><strong>X</strong></td></tr><tr><td><code>state_change.delta</code></td><td>S3 cost 维度</td><td>D</td><td><strong>X</strong></td></tr><tr><td><code>state_change.after</code></td><td>S3 归零判定（代价）</td><td>V</td><td><strong>X</strong></td></tr><tr><td><code>irreversible.what</code></td><td>S4 canon_events 正史禁区</td><td>D（2/3）</td><td>D（2/3）</td></tr><tr><td><code>dialogue.character</code></td><td>S4 behavior_evidence 取证</td><td>V</td><td>V</td></tr><tr><td><code>dialogue.line</code></td><td>S4 取证 / S5 台词素材</td><td>V</td><td>V</td></tr><tr><td><code>decision.option</code></td><td>S2 beat 归属 / S5 选材</td><td>X</td><td>X</td></tr><tr><td><code>decision.option_label</code></td><td>S5 渲染简报</td><td>V</td><td>V</td></tr><tr><td><code>outcome.text</code></td><td>S5 渲染素材</td><td>V</td><td>V</td></tr><tr><td><code>decision.dwell_ms</code></td><td>只透传，未参与打分</td><td>X</td><td>X</td></tr></tbody></table></div>
+<p><strong>A3 保住的 5 类，全是"文字类"：台词、选项文案、结果叙述、不可逆（部分）、结局。</strong> <strong>丢掉的 6 类，全是"状态与因果类"。</strong></p>
+<p>这个切分不是巧合：文字本来就在屏幕上，状态和因果需要对比前后帧才能算出来，而 3A 游戏不给你对比的数值。</p>
+<h3>4.3 事件级：能不能"认出发生了这件事"</h3>
+<p>用户原话是"捕捉关键性动作"。这是事件级问题，不是字段级。</p>
+<div class="tw"><table><thead><tr><th>事件类型</th><th>条数</th><th>A0</th><th>A3</th></tr></thead><tbody><tr><td><code>scene_enter</code></td><td>5</td><td>完整</td><td>完整（章节标题写着）</td></tr><tr><td><code>dialogue</code></td><td>8</td><td>完整</td><td>完整（台词打在画面上）</td></tr><tr><td><code>outcome</code></td><td>5</td><td>完整</td><td>完整（结果即正文）</td></tr><tr><td><code>session_end</code></td><td>1</td><td>完整</td><td>完整（结局页有统计）</td></tr><tr><td><code>decision</code></td><td>5</td><td>完整（含代价）</td><td><strong>部分</strong>（知道选了哪个，不知道代价）</td></tr><tr><td><code>state_change</code></td><td>7</td><td>完整（HUD 相减）</td><td><strong>认不出</strong></td></tr><tr><td><code>relation_change</code></td><td>11</td><td>完整（关系条相减）</td><td><strong>认不出</strong></td></tr><tr><td><code>irreversible</code></td><td>3</td><td>部分（2/3）</td><td>部分（2/3）</td></tr><tr><td><code>session_start</code></td><td>1</td><td>部分</td><td>认不出</td></tr></tbody></table></div>
+<ul><li>A0：完整 7 种 / 部分 2 种 / 认不出 0 种</li><li>A3：完整 4 种 / 部分 2 种 / <strong>认不出 3 种</strong></li></ul>
+<p><strong>注意</strong>：决策点本身在两场景下都是 <strong>5/5 可识别</strong>（按钮就在屏幕上）。丢的不是"这里有个决定"，而是"这个决定付出了什么"。</p>
+<h3>4.4 与预设判定线对照</h3>
+<div class="tw"><table><thead><tr><th>指标</th><th>判定线</th><th>A0 实测</th><th>A3 实测</th><th>结论</th></tr></thead><tbody><tr><td>事件召回（V+D）</td><td>&lt; 60% → 死</td><td><strong>67.4%</strong> ✅</td><td><strong>23.0%</strong> ❌</td><td><strong>视游戏类型而定</strong></td></tr><tr><td>决策点识别</td><td>&lt; 3/5 → 只能当素材</td><td><strong>5/5</strong> ✅</td><td><strong>5/5</strong> ✅</td><td>通过，但信息不全（无代价）</td></tr><tr><td>关系变化识别</td><td>做不到 → 否掉</td><td>可（需 HUD）✅</td><td><strong>不可</strong> ❌</td><td><strong>依赖 HUD 是否存在</strong></td></tr></tbody></table></div>
+<p><strong>结果与我的预设部分冲突，必须直说：</strong></p>
+<p>我原以为会得到一个"行"或"不行"的二值答案。实际得到的是<strong>一个取决于 UI 的函数</strong>。判定线本身没错，错的是我预设了"召回率是一个固定值"。</p>
+<p><strong>这个函数关系比任何单一数字都重要</strong> —— 它说明"屏幕捕捉行不行"这个问题问得不到位，该问"对什么游戏行"。</p>
+<hr>
+<h2>5. 三项关键发现</h2>
+<h3>5.1 UI 信息密度是决定性变量，不是模型能力</h3>
+<p>A0 → A3 只改了一件事：把界面上的数值和代价文案拿掉。召回率从 67.4% 掉到 23.0%，核心字段从 11/13 掉到 5/13。</p>
+<p><strong>换更强的模型不会改变这个数</strong>，因为屏幕上就是没有那些信息。</p>
+<h3>5.2 <code>dwell_ms</code> 在所有场景下都不可观测</h3>
+<p>犹豫时长在屏幕上没有任何直接信号。理论替代方案"看画面静止多久"：</p>
+<ul><li>有持续动画即失效（本 demo 的飘雪 canvas 就是）</li><li>玩家可能在干别的事，静止 ≠ 思考</li></ul>
+<p>这条对二创内容影响很大：<strong>"我在这里犹豫了八秒"是最有感染力的素材，而屏幕永远拿不到它。</strong></p>
+<h3>5.3 推断会产生"看起来对、实际错"的结果</h3>
+<p>3 条不可逆事件逐条核对：</p>
+<div class="tw"><table><thead><tr><th>日志</th><th>屏幕原文</th><th>判定</th><th>问题</th></tr></thead><tbody><tr><td>马厩被拆，老马<strong>当夜</strong>冻死</td><td>老马是<strong>第二天早上</strong>硬掉的</td><td>⚠️</td><td>能推出"马死了"，但<strong>时间对不上</strong></td></tr><tr><td>韩七右手<strong>筋被咬断</strong>，此后<strong>不能再拉弓</strong></td><td>右手垂着，血顺着袖口往下滴</td><td>❌</td><td>只看到"受伤"，"不可逆"赖以成立的两点画面上没有</td></tr><tr><td>药箱<strong>从此是空的</strong></td><td>空药箱…以后谁再病，就只能看着了</td><td>✅</td><td>对白直接点明</td></tr></tbody></table></div>
+<p><strong>第 2 条是最危险的</strong>：如果模型只看"右手流血"，它可能推断出"韩七受伤了"，然后写成"韩七包扎后继续拉弓"。而真相是这只手废了，这是全剧最重的一笔代价。</p>
+<p>对 V4 的资产层（<code>behavior_evidence</code> 必须挂真实事件 ID）来说，<strong>这种"合理的错"比"缺失"更难发现、危害更大</strong>。</p>
+<hr>
+<h2>6. 实验本身的缺陷</h2>
+<p>必须列清，否则上面的数字会被误用。</p>
+<div class="tw"><table><thead><tr><th>缺陷</th><th>影响</th><th>严重程度</th></tr></thead><tbody><tr><td><strong>n=1 游戏</strong></td><td>只测了自研的文字/数值驱动 demo。A3/A4 是用"关掉 UI 元素"<strong>模拟</strong> 3A 游戏，不是真跑一个 3A 游戏</td><td><strong>高</strong>。A3 的 23.0% 是"模拟值"，不是实测值</td></tr><tr><td><strong>单局</strong></td><td>只跑定稿局（46 事件）。换一局可能不同，但字段级结论与具体选择关系不大</td><td>中</td></tr><tr><td><strong>判定规则是我写的</strong></td><td><code>RULES</code> 表 60 余条，主观判断。可逐条复核，但换个人可能判得不同（尤其"部分可推断"这类边界）</td><td>中</td></tr><tr><td><strong>只测文本可观测性</strong></td><td>没测画面描述质量（镜头、构图、美术）。那是屏幕捕捉唯一明确有价值的用途，本文<strong>没有验证</strong></td><td><strong>高</strong></td></tr><tr><td><strong>理想 OCR ≠ 真 VLM</strong></td><td>真实模型有 OCR 错、漏读、幻觉，实际召回必然低于本文数字</td><td>低（方向确定，只低不高）</td></tr><tr><td><strong>遥测流可能污染 A0</strong></td><td>已剔除，但 <code>resBox</code>/<code>relBox</code> 本身是 HUD，真实游戏不一定有数值化 HUD</td><td>中</td></tr></tbody></table></div>
+<p><strong>最该补的是第四条</strong>：本文证明的是"屏幕拿不到因果"，没证明"屏幕拿得到画面"。后者才是它可能的立足点。</p>
+<hr>
+<h2>7. 下一步（按价值排序）</h2>
+<div class="tw"><table><thead><tr><th>优先</th><th>动作</th><th>成本</th><th>能回答什么</th></tr></thead><tbody><tr><td>1</td><td>找一台 ≥8GB 显存的机器，真跑 Qwen3-VL-8B 对 11 帧做识别</td><td>0 元（本地）</td><td>理想上界与真实模型的差距</td></tr><tr><td>2</td><td>真跑一个 3A 游戏（有授权/自有）的 10 分钟录屏，做同样比对</td><td>0 元</td><td>A3 的 23.0% 是模拟值，需要真实值替换</td></tr><tr><td>3</td><td>测"画面描述质量"：让模型描述本 demo 的画面，人工评分</td><td>0 元</td><td>屏幕捕捉唯一可能的价值所在</td></tr></tbody></table></div>
+<p><strong>注意：这三条都不改变 V4 的商业结论。</strong> 它们只决定"输入层要不要接"，不决定"产品卖给谁"。</p>
+<hr>
+<p>*实验版本：V5.0　|　日期：2026-10-21　|　代码：<code>exp/capture_frames.js</code>、<code>exp/field_matrix.py</code>　|　数据：<code>exp/frames.json</code>、<code>exp/results.json</code>*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

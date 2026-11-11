@@ -1,0 +1,41 @@
+<Slide style={{
+  width: 1280, height: 720, padding: 60,
+  background: '#F7F4EC',
+  fontFamily: 'Microsoft YaHei, Helvetica, Arial, sans-serif',
+  display: 'flex', flexDirection: 'column', position: 'relative',
+}}>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 30, height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>史官 · SHIGUAN</Text>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>10 / 11</Text>
+  </Box>
+  <Box style={{ flexDirection: 'column', height: 600 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.2 }}>接下来 12 个月，只走三步</Text>
+    <Box style={{ width: '100%', height: 1, background: '#A8843C', marginTop: 16, marginBottom: 20 }} />
+    <Box style={{ flexDirection: 'column', height: 498, justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'column', gap: 20 }}>
+        <Box style={{ width: '100%', height: 2, background: '#A8843C' }} />
+        <Box style={{ flexDirection: 'row', gap: 20 }}>
+          <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: 20, flexDirection: 'column', gap: 10 }}>
+            <Text style={{ fontSize: 16, color: '#B33A2B' }}>0–3 月</Text>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>先补两个缺口</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>一手客户访谈（V9 最大证据缺口）；游戏 UI 上的 OCR 准确率实测（V6 最大未知项）。</Text>
+          </Box>
+          <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: 20, flexDirection: 'column', gap: 10 }}>
+            <Text style={{ fontSize: 16, color: '#B33A2B' }}>3–6 月</Text>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>跑最小闭环</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>≤3 个客户，验证「单价 ≥5000 元、复购 ≥1 次」，不扩大团队、不投流。</Text>
+          </Box>
+          <Box style={{ flex: 1, background: '#1C1B19', borderRadius: 8, padding: 20, flexDirection: 'column', gap: 10 }}>
+            <Text style={{ fontSize: 16, color: '#A8843C' }}>6–12 月</Text>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#F7F4EC' }}>复购验证与止损</Text>
+            <Text style={{ fontSize: 18, color: '#F7F4EC', lineHeight: 1.5 }}>过线才继续；不过线就换行业，不做第 13 个月的坚持。</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1C1B19' }}>这一版刻意不做重工程</Text>
+        <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>V10 明确：零用户阶段不写新代码、不建契约 / 断言集 / demo；参赛材料不新增研究结论。判断一个动作该不该做，只看它能不能换来第一个真实用户反馈。</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

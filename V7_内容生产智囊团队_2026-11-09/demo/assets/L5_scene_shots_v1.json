@@ -1,0 +1,596 @@
+{
+  "_meta": {
+    "purpose": "L5_scene[] 镜级骨架 —— 12 镜，含 shot_index / beat_role / cause_type / visual_evidence[]，供 pipeline-engineer 合并进 NAP_v0.2.json",
+    "source": "03_影像导演层.md §2.4 导演定稿表（12 镜，58s）+ 04_prompt_layers.json v1.3 的 L5_scene.visual_evidence_schema",
+    "owner": "visual-director（字段定义与取值）；合并进 NAP_v0.2.json 由 pipeline-engineer 执行",
+    "semantics": "L5_scene[] 是**镜级**（每镜一条），不是章级。章级场景信息（loc/light/note）保留在 scene_bible[]。",
+    "duration_total_sec": 58,
+    "note": "cause_type 与 beat_role 的取值来自 L1_facts.events[]（事件级）；A34 要求镜头语法由二者映射得出，不得手写。",
+    "version_note": "v2 相对 v1：镜 3 加前景药锅（A16 药汁深褐近黑落点）、镜 10 改刀刃上雪+右手垂着+血顺袖口滴（narrative-lead 图像验证断指证据 4/4 命中）、镜 11 改灶房四只碗+拨稠的（payoff 账结清）、镜 12 镜级语法改 cliff。镜长与三段切点不变（A 0-14 / B 14-38 / C 38-58），总 58s。",
+    "adjudication": "本版用两个机器可判的硬判据裁定（第四次镜表漂移的收口）：A27（每个 canon 至少一镜 evidence_type==event）→ demo#017→镜8、demo#026→镜9/10、demo#034→镜12；R-C2（不可逆事件须有中镜）→ demo#026 cause 镜9 + cost 镜10。beat_role 分布：hook×1/setup×3/turn×3/cost×2/echo×1/cliff×1/payoff×1（镜11 的 payoff 在 events 层，镜级语法按 echo）。"
+  },
+  "scene_bible": [
+    {
+      "node": "d4_fever",
+      "loc": "药柜前 / 土炕",
+      "light": "灶火橙，全场唯一暖光源",
+      "note": "全片唯一暖光在这里"
+    },
+    {
+      "node": "d2_wood",
+      "loc": "柳驿正堂 / 后院马厩",
+      "light": "冷蓝月光 + 雪地反光",
+      "note": "横梁已有裂痕（伏笔）"
+    },
+    {
+      "node": "d3_wolves",
+      "loc": "外栏 / 雪地 / 门口",
+      "light": "马灯孤光 + 逆光剪影",
+      "note": "只给反光不给狼身"
+    },
+    {
+      "node": "d5_last",
+      "loc": "灶房",
+      "light": "将熄的灶火",
+      "note": "四个碗，不要拍第五个"
+    }
+  ],
+  "L5_scene": [
+    {
+      "shot_index": 1,
+      "node": "d4_fever",
+      "beat_role": "hook",
+      "cause_type": "linear",
+      "duration_s": 5,
+      "time_in": 0,
+      "time_out": 5,
+      "shot_size": "ECU",
+      "cam_move": "固定，微手持呼吸感",
+      "cam_height": "ground",
+      "lens_mm": 85,
+      "screen_dir": "NEUTRAL",
+      "axis_id": "ax_d4_fever",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "visual_zh": "一只摊开的手掌，掌心三小截深褐色干根；手指在抖",
+      "must_show": [
+        "掌心恰好三截干根",
+        "手指在抖"
+      ],
+      "must_not_show": [
+        "现代物件",
+        "霓虹色",
+        "卡通脸",
+        "角色微笑",
+        "第五个人"
+      ],
+      "ref_assets": [
+        "@liuniang_ref"
+      ],
+      "visual_evidence": []
+    },
+    {
+      "shot_index": 2,
+      "node": "d4_fever",
+      "beat_role": "setup",
+      "cause_type": "linear",
+      "duration_s": 4,
+      "time_in": 5,
+      "time_out": 9,
+      "shot_size": "MS",
+      "cam_move": "缓推",
+      "cam_height": "waist",
+      "lens_mm": 50,
+      "screen_dir": "R",
+      "axis_id": "ax_d4_fever",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "visual_zh": "药柜前柳娘背影，药包放在案上未拆；墙上影子很大",
+      "must_show": [
+        "柳娘深蓝布袄",
+        "低挽发髻",
+        "墙上放大的影子"
+      ],
+      "must_not_show": [
+        "现代物件",
+        "帽子",
+        "手套",
+        "角色微笑"
+      ],
+      "ref_assets": [
+        "@liuniang_ref"
+      ],
+      "visual_evidence": []
+    },
+    {
+      "shot_index": 3,
+      "node": "d4_fever",
+      "beat_role": "turn",
+      "cause_type": "linear",
+      "duration_s": 5,
+      "time_in": 9,
+      "time_out": 14,
+      "shot_size": "CU",
+      "cam_move": "固定",
+      "cam_height": "eye",
+      "lens_mm": 85,
+      "screen_dir": "NEUTRAL",
+      "axis_id": "ax_d4_fever",
+      "state_in": "ashi.fever",
+      "state_out": "ashi.fever",
+      "visual_zh": "土炕上阿石的脸红得发亮，嘴唇干裂；柳娘手背贴额；前景带药锅，深褐近黑的药汁翻滚",
+      "must_show": [
+        "阿石左眉尾浅疤",
+        "嘴唇干裂",
+        "柳娘手背贴额",
+        "深褐近黑的药汁"
+      ],
+      "must_not_show": [
+        "胡须",
+        "绿色药汁",
+        "现代物件",
+        "角色微笑"
+      ],
+      "ref_assets": [
+        "@ashi_ref",
+        "@liuniang_ref"
+      ],
+      "visual_evidence": [],
+      "action_en": "a boy lying on an earthen kang, face flushed bright red, lips cracked, a woman's hand laid on his forehead, a small iron pot of dark herbal decoction simmering in the near foreground, close shot, locked-off camera"
+    },
+    {
+      "shot_index": 4,
+      "node": "d2_wood",
+      "beat_role": "setup",
+      "cause_type": "linear",
+      "duration_s": 4,
+      "time_in": 14,
+      "time_out": 18,
+      "shot_size": "MS2",
+      "cam_move": "固定，不切",
+      "cam_height": "eye",
+      "lens_mm": 35,
+      "screen_dir": "L",
+      "axis_id": "ax_door",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "visual_zh": "韩七站在门框外，半边身子在暗处；柳娘不回头",
+      "must_show": [
+        "韩七灰白短须",
+        "左手小指断一截",
+        "门框明暗分割"
+      ],
+      "must_not_show": [
+        "两人对视",
+        "现代物件",
+        "角色微笑"
+      ],
+      "ref_assets": [
+        "@hanqi_ref",
+        "@liuniang_ref"
+      ],
+      "visual_evidence": []
+    },
+    {
+      "shot_index": 5,
+      "node": "d2_wood",
+      "beat_role": "cliff",
+      "cause_type": "linear",
+      "duration_s": 5,
+      "time_in": 18,
+      "time_out": 23,
+      "shot_size": "ECU",
+      "cam_move": "微推",
+      "cam_height": "ground",
+      "lens_mm": 85,
+      "screen_dir": "NEUTRAL",
+      "axis_id": "ax_door",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "visual_zh": "驿丞的手按下药包；画面内不出现脸",
+      "must_show": [
+        "一只按在纸药包上的手",
+        "worn sleeve"
+      ],
+      "must_not_show": [
+        "驿丞的脸",
+        "现代物件",
+        "角色微笑"
+      ],
+      "ref_assets": [],
+      "visual_evidence": []
+    },
+    {
+      "shot_index": 6,
+      "node": "d2_wood",
+      "beat_role": "setup",
+      "cause_type": "reverse",
+      "duration_s": 5,
+      "time_in": 23,
+      "time_out": 28,
+      "shot_size": "LS",
+      "cam_move": "白闪后固定",
+      "cam_height": "low",
+      "lens_mm": 24,
+      "screen_dir": "NEUTRAL",
+      "axis_id": "ax_barn",
+      "state_in": "hanqi.healthy",
+      "state_out": "hanqi.healthy",
+      "visual_zh": "雪地过曝，后院马厩；仰角横梁。上一帧叠加 white flash 作闪回时间标记",
+      "must_show": [
+        "马厩横梁已有裂痕",
+        "过曝雪地",
+        "低机位仰角"
+      ],
+      "must_not_show": [
+        "直射阳光",
+        "现代物件",
+        "狼"
+      ],
+      "ref_assets": [],
+      "visual_evidence": [
+        {
+          "evidence_type": "symbol",
+          "event_ids": [
+            "demo#017"
+          ],
+          "visible_cue": "马厩横梁上的裂痕（伏笔）",
+          "assert_id": "A1.beam.crack"
+        }
+      ]
+    },
+    {
+      "shot_index": 7,
+      "node": "d2_wood",
+      "beat_role": "turn",
+      "cause_type": "irreversible",
+      "duration_s": 5,
+      "time_in": 28,
+      "time_out": 33,
+      "shot_size": "MS",
+      "cam_move": "手持微晃",
+      "cam_height": "eye",
+      "lens_mm": 35,
+      "screen_dir": "R",
+      "axis_id": "ax_barn",
+      "state_in": "hanqi.right_hand_ok",
+      "state_out": "hanqi.right_hand_ok",
+      "visual_zh": "韩七扛斧站在梁下，老马在画外打响鼻；呼吸可见",
+      "must_show": [
+        "斧扛在右肩",
+        "右手能握斧",
+        "呼出的白气"
+      ],
+      "must_not_show": [
+        "右手垂落",
+        "右手抬起挥斧",
+        "现代物件"
+      ],
+      "ref_assets": [
+        "@hanqi_ref"
+      ],
+      "visual_evidence": []
+    },
+    {
+      "shot_index": 8,
+      "node": "d2_wood",
+      "beat_role": "cost",
+      "cause_type": "irreversible",
+      "duration_s": 5,
+      "time_in": 33,
+      "time_out": 38,
+      "shot_size": "ECU",
+      "cam_move": "固定",
+      "cam_height": "ground",
+      "lens_mm": 85,
+      "screen_dir": "NEUTRAL",
+      "axis_id": "ax_barn",
+      "state_in": "hanqi.right_hand_ok",
+      "state_out": "hanqi.right_hand_ok",
+      "visual_zh": "斧刃切进木梁，木屑飞起；只对斧刃做运动模糊",
+      "must_show": [
+        "斧刃有缺口",
+        "木屑飞起"
+      ],
+      "must_not_show": [
+        "完好的斧刃",
+        "现代物件"
+      ],
+      "ref_assets": [
+        "@hanqi_ref"
+      ],
+      "visual_evidence": [
+        {
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#017"
+          ],
+          "visible_cue": "斧刃切进横梁（梁被劈开的那一刻）",
+          "assert_id": "A1.beam.split"
+        }
+      ]
+    },
+    {
+      "shot_index": 9,
+      "node": "d3_wolves",
+      "beat_role": "turn",
+      "cause_type": "irreversible",
+      "duration_s": 5,
+      "time_in": 38,
+      "time_out": 43,
+      "shot_size": "MS",
+      "cam_move": "手持",
+      "cam_height": "eye",
+      "lens_mm": 35,
+      "screen_dir": "R",
+      "axis_id": "ax_barn",
+      "state_in": "hanqi.right_hand_ok",
+      "state_out": "hanqi.right_hand_ok",
+      "visual_zh": "韩七从梁上取下刀；手抖，刀掉一次又捡起",
+      "must_show": [
+        "从梁上取刀",
+        "手抖",
+        "刀掉落后捡起"
+      ],
+      "must_not_show": [
+        "右手已垂落",
+        "现代物件"
+      ],
+      "ref_assets": [
+        "@hanqi_ref"
+      ],
+      "visual_evidence": [
+        {
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#026"
+          ],
+          "visible_cue": "手抖着从梁上取刀（不可逆事件的前兆）",
+          "assert_id": "A2.hanqi.hand_tremble"
+        }
+      ]
+    },
+    {
+      "shot_index": 10,
+      "node": "d3_wolves",
+      "beat_role": "cost",
+      "cause_type": "irreversible",
+      "duration_s": 4,
+      "time_in": 43,
+      "time_out": 47,
+      "shot_size": "CU",
+      "cam_move": "固定",
+      "cam_height": "waist",
+      "lens_mm": 50,
+      "screen_dir": "NEUTRAL",
+      "axis_id": "ax_door",
+      "state_in": "hanqi.right_hand_ok",
+      "state_out": "hanqi.right_hand_limp",
+      "visual_zh": "刀刃上雪；右手垂着无力，血顺着袖口往下滴；雪地一道深色湿血痕",
+      "must_show": [
+        "右手垂着无力",
+        "血从右袖渗出滴落",
+        "雪地深色湿血痕",
+        "左手小指缺失（可见愈合残端）"
+      ],
+      "must_not_show": [
+        "右手握刀",
+        "右手抬起",
+        "现代物件"
+      ],
+      "ref_assets": [
+        "@liuniang_ref"
+      ],
+      "visual_evidence": [
+        {
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#026"
+          ],
+          "visible_cue": "刀刃上雪 + 右手垂着 + 血顺袖口滴落",
+          "assert_id": "A2.hanqi.hand"
+        }
+      ],
+      "action_en": "a short blade lying in the snow, the old soldier's right arm hanging limp, blood running from the sleeve and dripping onto the snow leaving a dark wet stain, close shot, locked-off camera",
+      "light_en": "a single overturned lantern, cold blue moonlight, faint green reflections in the snow, film grain, low saturation, shallow depth of field"
+    },
+    {
+      "shot_index": 11,
+      "node": "d5_last",
+      "beat_role": "echo",
+      "cause_type": "parallel",
+      "duration_s": 5,
+      "time_in": 47,
+      "time_out": 52,
+      "shot_size": "MS",
+      "cam_move": "固定",
+      "cam_height": "eye",
+      "lens_mm": 35,
+      "screen_dir": "R",
+      "axis_id": "ax_d5",
+      "state_in": "hanqi.right_hand_limp",
+      "state_out": "hanqi.right_hand_limp",
+      "visual_zh": "灶房一锅稀粥，四只碗，没有第五只；柳娘把碗里稠的拨给阿石",
+      "must_show": [
+        "恰好四只碗",
+        "不得出现第五只碗",
+        "柳娘把稠的拨给阿石"
+      ],
+      "must_not_show": [
+        "第五只碗",
+        "满碗",
+        "现代物件"
+      ],
+      "ref_assets": [
+        "@liuniang_ref",
+        "@ashi_ref"
+      ],
+      "visual_evidence": [],
+      "action_en": "a thin porridge in an iron pot over a dying stove, four bowls on the counter and no fifth, a woman spooning the thicker part of the porridge into a boy's bowl, medium shot, locked-off camera",
+      "light_en": "a dying stove fire, reflections on the porridge surface, film grain, low saturation",
+      "beat_role_note": "镜 11 的 beat_role 在 L1_facts.events 层标为 payoff（柳娘把稠的拨给阿石 = 账结清），镜级语法按 echo（长镜、静止、极暗）。这是叙事层 role 与镜级语法的正常分工。"
+    },
+    {
+      "shot_index": 12,
+      "node": "d5_last",
+      "beat_role": "cliff",
+      "cause_type": "parallel",
+      "duration_s": 6,
+      "time_in": 52,
+      "time_out": 58,
+      "shot_size": "ECU",
+      "cam_move": "缓拉",
+      "cam_height": "eye",
+      "lens_mm": 85,
+      "screen_dir": "NEUTRAL",
+      "axis_id": "ax_d5",
+      "state_in": "hanqi.right_hand_limp",
+      "state_out": "hanqi.right_hand_limp",
+      "visual_zh": "倒扣的空药箱，柳娘拿布擦；缓拉，窗外雪里两点绿眼反光",
+      "must_show": [
+        "药箱内部为空",
+        "布擦木箱",
+        "窗外两点绿光"
+      ],
+      "must_not_show": [
+        "药箱内有物件",
+        "狼身",
+        "现代物件"
+      ],
+      "ref_assets": [
+        "@liuniang_ref"
+      ],
+      "beat_role_note": "镜 12 的 beat_role 在 L1_facts.events 层标为 payoff（药箱从此是空的 = 账结清），镜级语法按 cliff（特写、拉远揭示、悬置）。",
+      "visual_evidence": [
+        {
+          "evidence_type": "event",
+          "event_ids": [
+            "demo#034"
+          ],
+          "visible_cue": "倒扣的空药箱（药箱从此是空的）",
+          "assert_id": "A1.medicine.empty"
+        }
+      ]
+    }
+  ],
+  "L6_render_additions": {
+    "_note": "以下两项挂在 L6_render 顶层（不在角色下），供 pipeline-engineer 合并",
+    "third_party_material_refs": [],
+    "third_party_material_gate": "assert_self_build_empty",
+    "third_party_material_gate_rule": "按 capture_method 分支：self_build → 必须为 []，非空即违规（R2/R3）；written_auth → 每项须有 {source:'official_asset_library'|'self_recorded_gameplay', license_ref, 授权范围含'可露出该游戏画面'}（仅发行人任务适用）",
+    "human_edit": {
+      "_note": "渲染侧记录（影像层 owner）。契约侧 human_edit_marked 由渲染时投影生成：A33 detect 要求产物携带 human_edit_marked[]，为空即失败。",
+      "type_enum": [
+        "script_rewrite",
+        "shot_reorder",
+        "voiceover_add",
+        "hand_fix",
+        "caption_fix"
+      ],
+      "type_semantics": {
+        "script_rewrite": "台词人工改写（须仍过 A12 出处检查）",
+        "shot_reorder": "镜头顺序人工调整",
+        "voiceover_add": "补录旁白 / 改写解说",
+        "hand_fix": "手部等局部缺陷的手工修补重渲染（≈1/3 成本，非整镜重抽）",
+        "caption_fix": "字幕人工校对修正"
+      },
+      "voice_source_enum": [
+        "ai_synthetic",
+        "human_recorded"
+      ],
+      "voice_source_rule": "取 human_recorded 触发 R14（真人声纹须书面授权）",
+      "projection_rule": "human_edit_marked[] = human_edit[] 中 type ∈ {script_rewrite, shot_reorder, voiceover_add, hand_fix, caption_fix} 的条目，投影带 type + at_frame + note 三件套；source_event_id 为影像层可回溯增强项，建议保留"
+    }
+  },
+  "export_spec": {
+    "resolution": "1080x1920",
+    "fps": 30,
+    "fps_note": "必须统一 30fps。demo/audio_probe/FINAL.mp4 曾为 25fps，而 V2 已确认帧率插值不成立，批次间参数不一致会污染 S6 回归判定。",
+    "video_codec": "H.264",
+    "audio_codec": "AAC",
+    "audio_bitrate": "192k",
+    "ffmpeg_cmd_hint": "concat + -c:v copy + libx264 + aac 192k + -r 30",
+    "subtitle_margin_v_px": 320,
+    "subtitle_margin_note": "抖音底部 UI 占 200-380px，320 留 20px 余量；字幕带 300-480px",
+    "ai_label": {
+      "min_display_seconds": 2,
+      "min_display_seconds_note": "GB 45438-2025 国标底线 ≥2 秒（不是 3 秒）；常驻角标远超此数",
+      "font_px": 54,
+      "font_px_note": "最短边 1080 × 5%",
+      "position": "top_right, y 250-320（避开顶部 220-288 / 底部 200-380 遮挡带）",
+      "opacity": "0.4-0.6 + 深色描边或深色底条",
+      "opacity_note": "镜 1（雪地亮画面）用深色不透明底条 70-80% + 白字；暗场镜用半透明 40-50% + 浅描边。渲染前把最亮 3 帧截图确认角标仍可读。",
+      "allowed_wordings": [
+        "AI 生成",
+        "AI 合成",
+        "数字人出演",
+        "AI 辅助创作"
+      ],
+      "rejected_wordings": [
+        "AI 辅助",
+        "AI 生成",
+        "科技制作",
+        "虚拟人"
+      ],
+      "audio_prompt_seconds": 1.5
+    }
+  },
+  "negatives_rules": {
+    "_note": "回应 narrative-lead 的 D21：negatives 必须逐镜派生，且不得与该镜要展示的锚点冲突",
+    "rule_1_derive_per_shot": "negatives 不得按场景组共用，必须逐镜派生",
+    "rule_2_conflict_check": "把该镜 appearance_anchors / must_show 的反向表述（intact left hand / all five fingers / 完整的手 / 完好的斧刃）自动加入 negatives 冲突清单，命中即 FAIL",
+    "rule_3_count_constraints": "数量约束（干根恰好3截 / 全片仅4人 / 恰好4只碗）不进主 prompt，走 negatives + 后期帧检（Kling 数不准）",
+    "rule_4_negatives_budget": "A19 断言：主 prompt 内否定式数量 ≤2；negatives 独立成字段",
+    "rule_5_no_action_reuse": "D23：L-D_action 串不得在两镜之间重复（demo 镜3 与镜10 曾完全相同 → A34 无法区分）",
+    "conflict_check_examples": [
+      {
+        "shot": 4,
+        "must_not_conflict": [
+          "intact left hand",
+          "all five fingers"
+        ]
+      },
+      {
+        "shot": 7,
+        "must_not_conflict": [
+          "intact left hand",
+          "all five fingers"
+        ]
+      },
+      {
+        "shot": 8,
+        "must_not_conflict": [
+          "intact left hand",
+          "all five fingers"
+        ]
+      },
+      {
+        "shot": 10,
+        "must_not_conflict": [
+          "intact left hand",
+          "all five fingers"
+        ]
+      },
+      {
+        "shot": 2,
+        "must_not_conflict": [
+          "short hair",
+          "unbound hair"
+        ]
+      },
+      {
+        "shot": 3,
+        "must_not_conflict": [
+          "beard"
+        ]
+      },
+      {
+        "shot": 11,
+        "must_not_conflict": [
+          "fifth bowl",
+          "five bowls"
+        ]
+      }
+    ]
+  }
+}

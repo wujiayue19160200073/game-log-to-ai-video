@@ -1,0 +1,47 @@
+<Slide style={{
+  width: 1280, height: 720, padding: 60,
+  background: '#F7F4EC',
+  fontFamily: 'Microsoft YaHei, Helvetica, Arial, sans-serif',
+  display: 'flex', flexDirection: 'column', position: 'relative',
+}}>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 30, height: 20, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>史官 · SHIGUAN</Text>
+    <Text style={{ fontSize: 14, color: '#6B665C' }}>07 / 11</Text>
+  </Box>
+  <Box style={{ flexDirection: 'column', height: 600 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1C1B19', lineHeight: 1.2 }}>输入层的门槛，比模型选型更硬</Text>
+    <Box style={{ width: '100%', height: 1, background: '#A8843C', marginTop: 16, marginBottom: 20 }} />
+    <Box style={{ flexDirection: 'column', height: 498, justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'column', gap: 16 }}>
+        <Box style={{ flexDirection: 'row', gap: 16 }}>
+          <Box style={{ flex: 1.2, background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 16, color: '#B33A2B' }}>C1</Text>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>自有 / 授权游戏</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>输入端必须先有干净的权利来源。</Text>
+          </Box>
+          <Box style={{ flex: 0.8, background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 16, color: '#B33A2B' }}>C2</Text>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>无日志接口</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>有日志就不需要读屏幕。</Text>
+          </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 16 }}>
+          <Box style={{ flex: 0.8, background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 16, color: '#B33A2B' }}>C3</Text>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1C1B19' }}>只需画面级信息</Text>
+            <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>因果与停留时长不可观测。</Text>
+          </Box>
+          <Box style={{ flex: 1.2, background: '#1C1B19', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 16, color: '#A8843C' }}>C4</Text>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#F7F4EC' }}>授权书须覆盖四条</Text>
+            <Text style={{ fontSize: 18, color: '#F7F4EC', lineHeight: 1.5 }}>录屏 + AI 画面理解 + 二创 + 商业分发。V8 新增，因为厂商 EULA 明文禁止未经许可录屏。</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 18, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B33A2B' }}>还有三条不能省</Text>
+        <Text style={{ fontSize: 18, color: '#6B665C', lineHeight: 1.5 }}>《人工智能拟人化互动服务管理暂行办法》2026-07-15 施行：安全评估、算法备案、AI 身份提示、不得诱导沉迷。<br />产品是否落入第 2 条适用范围，须法务先定（V8 Step 0）；连续动态画面权属归厂商，法院生效裁判已确认。</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

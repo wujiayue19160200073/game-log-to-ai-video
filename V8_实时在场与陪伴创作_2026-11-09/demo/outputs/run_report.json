@@ -1,0 +1,162 @@
+{
+  "version": "V8.1 fixture 自检",
+  "date": "2026-11-09",
+  "mode": "fixture",
+  "scope": {
+    "scope_id": "scope_v8_fixture_01",
+    "region": {
+      "window": "自有 demo 游戏《七日·柳驿》",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    "conditions": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "C4": true
+    },
+    "persist_frames": false,
+    "record_audio": false,
+    "audio_enabled": false,
+    "retention_seconds": 0,
+    "excluded_surfaces": [
+      "telemetry",
+      "debug_panel",
+      "other_windows"
+    ],
+    "mode": "fixture",
+    "note": "fixture 模式不接触真实屏幕；live 模式需用户逐项授权后才允许实现"
+  },
+  "p1": {
+    "frames_total": 11,
+    "triggered": 11,
+    "trigger_note": "fixture 里每帧叙事文本都变，故 11 帧全触发；真实静止画面会远少"
+  },
+  "p2": {
+    "observations": 95,
+    "vdx_count": {
+      "V": 55,
+      "D": 7,
+      "X": 33
+    },
+    "low_confidence_upgrade": {
+      "upgrade_frames": [
+        "f02",
+        "f04",
+        "f06",
+        "f08",
+        "f10"
+      ],
+      "model": "GLM-4.6V",
+      "executed": false,
+      "note": "fixture 模式只算出该升级哪些帧，未真调用"
+    }
+  },
+  "p3": {
+    "turns": 3,
+    "texts": [
+      "粮变了。",
+      "柴变了。",
+      "雪还没停。"
+    ]
+  },
+  "p4": {
+    "candidates": 5,
+    "confirmed": 2,
+    "confirmed_ids": [
+      "hc_f02",
+      "hc_f04"
+    ]
+  },
+  "p5": {
+    "events_written": 2,
+    "metrics": {
+      "fact_yield": 0.667,
+      "fact_yield_grade": "[待验证] fixture 结构值，不等于真实玩家数据",
+      "player_confirm_rate": 0.4,
+      "online_api_cost_per_session": null,
+      "online_api_cost_grade": "[未知·需实测] 本机无 API key，未调用任何模型",
+      "not_executable": 0
+    }
+  },
+  "assertions": {
+    "passed": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10"
+    ],
+    "failed": [],
+    "not_executable": [],
+    "assertion_pass_rate": 1.0,
+    "assertion_pass_rate_note": "这是在场层断言自检通过率，不是 V7 闸门的 first_pass_rate",
+    "comparable": true,
+    "gate_note": "可比",
+    "details": {
+      "P1": {
+        "status": "passed",
+        "detail": "21 条 ref 全部可解析"
+      },
+      "P2": {
+        "status": "passed",
+        "detail": "C1/C2/C3/C4 全通过，窗口区域已显式指定"
+      },
+      "P3": {
+        "status": "passed",
+        "detail": "不落盘 / 不录音 / 不留存，均为默认值"
+      },
+      "P4": {
+        "status": "passed",
+        "detail": "95 条 observation 字段完整且 vdx ∈ {V,D,X}"
+      },
+      "P5": {
+        "status": "passed",
+        "detail": "证据文本零遥测泄漏；telemetry 帧已在 P1 裁剪阶段排除"
+      },
+      "P6": {
+        "status": "passed",
+        "detail": "3 轮话术全部通过 V7 hard_invariants / banned_claims"
+      },
+      "P7": {
+        "status": "passed",
+        "detail": "2 条资产全部来自玩家确认；未确认候选 3 条被拦下"
+      },
+      "P8": {
+        "status": "passed",
+        "detail": "只存新观测值 + ref；not_executable = 0"
+      },
+      "P9": {
+        "status": "passed",
+        "detail": "AI 身份提示/单独同意/2 小时提醒/未成年人/退出/§5.6 持续标识全部就位"
+      },
+      "P10": {
+        "status": "passed",
+        "detail": "仅 fixture 产物；上线安全评估与算法备案标记为前置条件，适用性待法务确认"
+      }
+    },
+    "selftest": {
+      "P2": true,
+      "P4": true,
+      "P5": true,
+      "P6": true,
+      "P7": true,
+      "P8": true,
+      "P9": true,
+      "P10": true
+    },
+    "selftest_note": "True = 该断言能抓到人为塞入的反例；False = 断言形同虚设"
+  },
+  "honest_boundary": [
+    "本契约定义的是在场层的字段与断言，不是已跑通的实时系统",
+    "fixture 模式产出的一切数字都是结构自检结果，不代表真实模型能力",
+    "真屏幕捕捉、真语音、真模型调用均需用户显式授权与 API key，本版未做"
+  ]
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游戏日志 → AI 内容：可行性研究报告</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1a1d23; --ink2:#4a5060; --ink3:#7b8194;
+    --line:#e3e6ec; --red:#c0392b; --redbg:#fdecea; --amber:#c87f0a; --amberbg:#fdf4e3;
+    --green:#1e7d5a; --greenbg:#e8f6f0; --blue:#2c5aa0; --bluebg:#eaf1f9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:0 0 80px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:56px 0 48px;margin-bottom:32px}
+  header h1{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px}
+  header .sub{color:#cbd5e1;font-size:14px}
+  header .meta{margin-top:18px;font-size:13px;color:#94a3b8}
+  h2{font-size:21px;font-weight:700;margin:44px 0 18px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16px;font-weight:650;margin:26px 0 12px;color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px}
+  .verdict{background:var(--card);border-left:5px solid var(--red);border-radius:0 12px 12px 0;padding:22px 26px;margin-bottom:16px}
+  .verdict p{font-size:15px;margin-bottom:12px}
+  .verdict p:last-child{margin-bottom:0}
+  .verdict strong{color:var(--red)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;margin:18px 0;font-size:14px}
+  th{background:#eef0f4;text-align:left;padding:11px 14px;font-weight:650;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line)}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:650;white-space:nowrap}
+  .t-red{background:var(--redbg);color:var(--red)}
+  .t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}
+  .t-blue{background:var(--bluebg);color:var(--blue)}
+  .big{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}
+  .stat{flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .stat .n{font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
+  .stat .l{font-size:12.5px;color:var(--ink3);margin-top:6px}
+  .dir{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:16px;overflow:hidden}
+  .dir-h{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .dir-h h3{margin:0;font-size:17px}
+  .dir-b{padding:20px 24px}
+  ul{padding-left:22px;margin:10px 0}
+  li{margin-bottom:7px;font-size:14.5px}
+  .quote{border-left:3px solid var(--blue);background:var(--bluebg);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;color:var(--ink2)}
+  code{background:#eef0f4;padding:2px 6px;border-radius:4px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:14px;position:relative}
+  .phase-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;margin-right:10px}
+  .phase h4{font-size:15.5px;font-weight:650;display:inline;vertical-align:middle;margin-right:10px}
+  .phase .kill{margin-top:12px;padding:11px 15px;background:var(--redbg);border-radius:8px;font-size:13.5px;color:#8b2a1f}
+  .stop{margin-top:24px;background:var(--redbg);border:1px solid #f5c6c0;border-radius:12px;padding:20px 24px}
+  .stop h4{color:var(--red);font-size:15.5px;font-weight:700;margin-bottom:10px}
+  .stop ul{margin:0}
+  .stop li{color:#8b2a1f}
+  .foot{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  .lvl{font-weight:700;font-family:ui-monospace,monospace;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>游戏日志 → AI 文学/影像</h1>
+    <div class="sub">可行性研究报告 · 实事求是版</div>
+    <div class="meta">研究日期 2026-10-17 &nbsp;|&nbsp; 方法：求是研究法 &nbsp;|&nbsp; 所有数字标注来源级别</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="verdict">
+  <p><strong>1. 技术成立，法律有明确死因。</strong>「适配市面上大部分游戏做采集插件」与腾讯、网易的用户协议和反作弊体系正面冲突，且已有判例。腾讯诉火山小视频案判赔 800 万元，网易诉《梦幻西游》直播案判 4 倍惩罚性赔偿。这不是灰色地带，是有判决书的行为。</p>
+  <p><strong>2. 「AI 批量生成卖流量」当前单位经济为负。</strong>最接近的对照组 AI 短剧，2026 上半年 22.19 万部新剧，破亿率 0.47%，回本率不足 1.3%。你的方案没有比它更强的护城河。</p>
+  <p><strong>3. 唯一被数据支持的版本是转向 B 端。</strong>给游戏厂商做「玩家行为日志 → 叙事/难度/QA 工具」。客户本身就是版权方，法律风险消失，而厂商正在往生态里投钱。</p>
+</div>
+
+<h2>核心数字</h2>
+<div class="big">
+  <div class="stat"><div class="n" style="color:var(--red)">0.47%</div><div class="l">AI 短剧破亿率（22.19 万部中仅 1055 部）</div></div>
+  <div class="stat"><div class="n" style="color:var(--red)">800 万</div><div class="l">腾讯诉火山小视频案判赔金额（元）</div></div>
+  <div class="stat"><div class="n" style="color:var(--red)">$1,728</div><div class="l">2026 付费 Steam 游戏收入中位数（截至 9 月）</div></div>
+  <div class="stat"><div class="n" style="color:var(--green)">37.8%</div><div class="l">Roblox 创作者有效分成（2026-06 起）</div></div>
+</div>
+
+<h2>一、死亡清单</h2>
+<p style="color:var(--ink2);font-size:14.5px;margin-bottom:6px">研究任何商业想法，第一优先级不是「为什么可行」，而是「什么能让它一夜归零」。顺序固定：法律 → 平台规则 → 单位经济 → 竞争 → 技术 → 需求。</p>
+<table>
+<thead><tr><th style="width:30px">#</th><th style="width:300px">风险</th><th style="width:70px">等级</th><th>证据</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>读取第三方游戏内存/数据违反用户协议，可能构成「外挂」</td><td><span class="tag t-red">致命</span></td><td>腾讯协议 7.3(4) 明确禁止对内存数据、客户端与服务端交互数据「复制、挂接或创作衍生作品」；网易协议定义「未经许可的第三方软件」含「辅助性质外挂」，处罚含永久封号</td></tr>
+<tr><td>2</td><td>游戏画面著作权归厂商，玩家无独创性贡献</td><td><span class="tag t-red">致命</span></td><td>广州知产法院认定《王者荣耀》连续画面著作权归腾讯，判火山小视频赔 800 万元；广州互联网法院驳回《梦幻西游》直播案「合理使用」抗辩，判 4 倍惩罚性赔偿</td></tr>
+<tr><td>3</td><td>平台已系统性压低 AI 生成内容收益</td><td><span class="tag t-red">致命</span></td><td>番茄小说累计拒签 AI 生成低质书籍 16 万本、处置近 5.4 万本、处置量产账号 5621 个；起点已下架均订过万的 AI 痕迹作品</td></tr>
+<tr><td>4</td><td>AI 内容标识是法定义务</td><td><span class="tag t-amber">严重</span></td><td>《人工智能生成合成内容标识办法》2025-09-01 施行，显式+隐式双标识，不得恶意删除或隐匿</td></tr>
+<tr><td>5</td><td>微短剧需分级备案、先备案后上线</td><td><span class="tag t-amber">严重</span></td><td>国家广电总局《微短剧发展管理办法》2026-09-01 实施，AI 生成微短剧须每集显著位置标注 AI 标识</td></tr>
+<tr><td>6</td><td>依赖外挂式插件的隐私合规风险</td><td><span class="tag t-green">可控</span></td><td>若自研游戏，采集自己的数据不涉及此问题</td></tr>
+</tbody>
+</table>
+
+<div class="quote">
+第 1、2 条直接决定了「通用插件适配第三方游戏」在商业上无法成立——不是因为难，是因为<strong>你在做一个可能被起诉、被封禁、被平台下架的产品</strong>。腾讯自 2018 年起已就游戏直播/短视频提起十余起诉讼并申请诉讼禁令，平台方普遍被迫停止服务。
+</div>
+
+<h2>二、单位经济实算</h2>
+
+<h3>成本侧：AI 生成视频（可灵官方 API，2026-08 核验）</h3>
+<table>
+<thead><tr><th>规格</th><th>单价</th><th>10 秒成本</th></tr></thead>
+<tbody>
+<tr><td>1080p 无音轨</td><td>$0.112/秒</td><td>$1.12</td></tr>
+<tr><td>1080p 含音轨</td><td>$0.14/秒</td><td>$1.40</td></tr>
+<tr><td>4K</td><td>$0.42/秒</td><td>$4.20</td></tr>
+</tbody>
+</table>
+<p style="font-size:14.5px;color:var(--ink2);margin-top:12px">官方<strong>按「生成秒数」计费，不是「最终采用片段」</strong>。这意味着重试成本全在你。按通行重试率 5 次计算，一条 30 秒 1080p 视频的真实生成成本 ≈ <code>$21</code> ≈ ¥150，尚未计算失败内容的沉没成本。</p>
+
+<h3>收入侧：对照组 AI 短剧的公开数据</h3>
+<ul>
+<li>抖音端新上线 AI 剧/漫剧 <strong>22.19 万部</strong>，破亿仅 <strong>1055 部</strong>，破亿率 <strong>0.47%</strong></li>
+<li>行业盈亏线约 <strong>5000 万播放</strong>，能回本的<strong>不足 1.3%</strong> ≈ 每 77 部仅 1 部打平</li>
+<li>投流成本占全链路总成本 <strong>70%</strong>，成熟投流团队 ROI 多在 1.03–1.07，普通创作者 ROI <strong>&lt;0.8</strong></li>
+<li>千次播放收益从 2025 下半年约 60 元降至 2026 年 <strong>15–30 元</strong>，近乎腰斩</li>
+<li>红果「千部计划」单部保底从约 200 万降至 13–22 万元，制作方只分得 <strong>25% 流水</strong></li>
+<li>阅文 AI 技术负责人陈炜：播放超 4000 万次才有机会盈利，这类爆款占比不到 1%</li>
+</ul>
+
+<h3>诚实评估</h3>
+<div class="card">
+<p style="font-size:15px">目前<strong>看不到</strong>你的方案相对 AI 短剧的优势。AI 短剧已有成熟剧本团队、投流团队、工业化产线；你在脚本、投流、产线三点上都不占优。</p>
+<p style="font-size:15px;margin-top:12px">唯一可能的差异化是<strong>素材真实性</strong>（真实对局比编造剧情更可信）——但这恰恰是最需要厂商授权、也最容易被判定为二创侵权的地方。</p>
+</div>
+
+<h2>三、供给与竞争</h2>
+
+<h3>赛道已经非常拥挤，而且对手持有合法授权</h3>
+<ul>
+<li><strong>抖音官方「超级梦工厂」</strong>：官方开放素材库 + 分成（比普通发行人高 5–15%）+ 潜力新品选品池，明确鼓励 AI 批量生成玩法</li>
+<li><strong>《率土之滨》星推计划</strong>：播放量直接换现金，并联合抖音举办 AI 短剧大赛；真实案例：00 后大学生做同盟博弈 AI 短片月均 5–6 万</li>
+<li><strong>PUBG 生态创作激励</strong>：单期抖音短视频现金池 25 万 + 生态短视频 60.07 万</li>
+</ul>
+<div class="quote">你在和一个<strong>有版权方补贴、有流量倾斜、有现成素材库</strong>的对手竞争。作为个人或小团队，正面对撞必输。</div>
+
+<h3>官方 UGC 生态在加钱——这才是有真实预算的地方</h3>
+<ul>
+<li><strong>《蛋仔派对》</strong>：注册用户超 7 亿，UGC 开发者超 4000 万，累计地图超 2 亿张；<strong>创作者分成突破 2 亿元</strong>，另投 1 亿扶持</li>
+<li><strong>Roblox</strong>：2026 Q1 DAU 1.32 亿（+35%），预订额 $17 亿（+43%）；<strong>创作者有效分成从 26.6% 提升至 37.8%</strong></li>
+<li><strong>EA 模拟人生 4</strong>：创作者分成 30%，平台承担全部发布成本</li>
+</ul>
+
+<h2>四、技术现实</h2>
+
+<h3>核心假设的学术证据比想象薄</h3>
+<div class="card">
+<p style="font-size:14.5px;color:var(--ink2)"><strong>微软研究院《Player-Driven Emergence in LLM-Driven Game Narrative》</strong>（IEEE CoG 2024, arXiv:2404.17027）：用 GPT-4 把游戏日志转为叙事图，28 名玩家，文本冒险游戏。</p>
+<p style="font-size:14.5px;color:var(--ink2);margin-top:10px"><strong>它证明的是</strong>：LLM 能把游戏日志转成结构化叙事图，用于分析玩家偏离设计的程度——本质是<strong>玩家行为研究工具</strong>。</p>
+<p style="font-size:14.5px;color:var(--ink2);margin-top:10px"><strong>它没有证明</strong>：能生成文学级小说或影视级剧本。28 人、1 小时、文本冒险的样本量，距离「大师级创作」极远。</p>
+<p style="font-size:14.5px;color:var(--ink2);margin-top:10px">玩家反馈的真实问题：<strong>40% 抱怨 LLM 响应延迟</strong>、10% 发现角色前后不一致、10% 发现 NPC 回应重复。</p>
+</div>
+
+<h3>关键洞察：最值钱的位置不是「生成内容」，是「分析玩家行为」</h3>
+<div class="card">
+<p style="font-size:14.5px">AI NPC 在 2026 年已进生产：NVIDIA ACE 约 12 款游戏接入，Inworld AI 与 Disney/Niantic/Ubisoft 合作，腾讯做多 NPC 编排平台。</p>
+<p style="font-size:14.5px;margin-top:10px"><strong>但三道墙仍在</strong>：① 声音权利（SAG-AFTRA 罢工条款，克隆演员声音有法律风险）② 延迟（16ms 帧预算 vs 300ms LLM 往返）③ 成本（百万 DAU × 实时推理无法承受）。GDC 2026 调查中 52% 开发者对生成式 AI 持负面态度。</p>
+<p style="font-size:14.5px;margin-top:12px;color:var(--blue)">而 JOGA 2026 报告：100% 日本网游公司使用生成式 AI，但<strong>用途已从内容创作转向数据分析与玩家行为预测</strong>。</p>
+<p style="font-size:15px;margin-top:12px"><strong>推论：做「生成内容」撞内容审核和版权墙；做「分析玩家行为」是纯 B 端降本需求，一堵墙都不撞。</strong></p>
+</div>
+
+<h2>五、分方向评价</h2>
+
+<div class="dir">
+  <div class="dir-h"><h3>方向 A：适配市面上大部分游戏的采集插件</h3><span class="tag t-red">建议放弃</span></div>
+  <div class="dir-b">
+    <table style="margin-top:0">
+    <tbody>
+      <tr><td style="width:200px">不违反目标游戏用户协议</td><td><span class="lvl">❌</span> 腾讯 7.3(4)、网易协议明确禁止</td></tr>
+      <tr><td>不构成外挂/第三方软件</td><td><span class="lvl">❌</span> 内存读取+数据挂接是反作弊核心打击目标</td></tr>
+      <tr><td>画面著作权可用</td><td><span class="lvl">❌</span> 判例明确归厂商</td></tr>
+      <tr><td>平台不下架</td><td><span class="lvl">❌</span> 腾讯十余起诉讼 + 诉讼禁令先例</td></tr>
+    </tbody>
+    </table>
+    <p style="margin-top:14px;font-size:14.5px"><strong>死因不是技术难，是这个产品本身违法。</strong>即使技术完美，也会被厂商诉讼、被平台下架。已有 800 万判赔先例证明对方真的会打。<br><strong>唯一可救的形态：</strong>放弃通用适配，转为与厂商官方合作（见方向 C）。</p>
+  </div>
+</div>
+
+<div class="dir">
+  <div class="dir-h"><h3>方向 B：自己做一个游戏 + 日志→AI 叙事工作流</h3><span class="tag t-amber">有价值但前置赌注极高</span></div>
+  <div class="dir-b">
+    <table style="margin-top:0">
+    <tbody>
+      <tr><td style="width:200px">游戏本身能活下来</td><td><span class="lvl">❌</span> 2026 付费 Steam 游戏收入中位数 $1,728，回本率 10–20%</td></tr>
+      <tr><td>从第一天埋点做日志</td><td><span class="lvl">✅</span> 完全可控</td></tr>
+      <tr><td>日志→叙事的技术假设</td><td><span class="lvl">⚠️</span> 学术支持「分析」，不支持「生成杰作」</td></tr>
+    </tbody>
+    </table>
+    <p style="margin-top:14px;font-size:14.5px"><strong>死因：</strong>把内容变现作为游戏主要收入 = 用 10–20% 概率先赌游戏成功，再用不确定的 AI 内容变现能力乘一次。<strong>两次低概率相乘，期望值为负。</strong></p>
+    <p style="margin-top:12px;font-size:14.5px;background:var(--greenbg);padding:12px 16px;border-radius:8px"><strong>但有一个正确用法：</strong>不要指望游戏内容赚钱，要指望游戏成为「数据资产 + AI 叙事基础设施」。内容是游戏内的差异化卖点（提升留存与口碑），而非独立现金流业务。这样即使内容变现失败，游戏本体仍有价值。</p>
+  </div>
+</div>
+
+<div class="dir">
+  <div class="dir-h"><h3>方向 C（补充）：给游戏厂商做 AI 叙事/BT 工具</h3><span class="tag t-green">最有前景</span></div>
+  <div class="dir-b">
+    <p style="font-size:14.5px;margin-bottom:14px"><strong>门槛从「写代码」变成「卖服务」，但这是唯一不撞墙的位置。</strong></p>
+    <table style="margin-top:0">
+    <tbody>
+      <tr><td style="width:200px">厂商真实痛点</td><td><span class="lvl">✅</span> 52% 开发者对 AI 负面但 100% 日本厂商在用；AI NPC 的三道墙（延迟/成本/失控）催生「评测管线 + 一致性维持」工具需求</td></tr>
+      <tr><td>厂商付费能力</td><td><span class="lvl">✅</span> Roblox 分成提到 37.8%、蛋仔分成破 2 亿、EA 自担发布成本</td></tr>
+      <tr><td>法律风险</td><td><span class="lvl">✅</span> 客户本身就是版权方，风险消失</td></tr>
+      <tr><td>竞争位置</td><td><span class="lvl">🟡</span> Convai/Charisma/Inworld 占的是「AI NPC 运行时」；「行为日志 → 叙事化 / QA / 难度调优」相对空</td></tr>
+    </tbody>
+    </table>
+    <p style="margin-top:16px;font-size:14.5px"><strong>三个可切入的产品假设：</strong></p>
+    <ul>
+      <li><strong>叙事一致性守护器</strong>：给已有 LLM NPC 的厂商做「角色不崩、设定不跑偏」的评测与回归测试管线</li>
+      <li><strong>日志 → 关卡难度调优</strong>：把玩家行为日志转成难度曲线建议，替代人工 QA（这正是厂商已在用 AI 做的主要用途）</li>
+      <li><strong>官方 UGC 内容生成 SDK</strong>：帮厂商把「玩家二创」变成可审核、可控、可分成的正规生态</li>
+    </ul>
+  </div>
+</div>
+
+<h2>六、90 天验证实验</h2>
+<p style="color:var(--ink2);font-size:14.5px;margin-bottom:16px">成本上限 <strong>¥10,000</strong>。验证目标是「厂商是否愿意为日志→叙事/QA 工具付费」，<strong>不是</strong>验证技术可行性。</p>
+
+<div class="phase">
+  <h4><span class="phase-n">1</span>技术可行性自证 · Day 1–20</h4>
+  <p style="font-size:14.5px;margin-top:12px;color:var(--ink2)">做一个开源 Demo：接入 UE5 + GameAnalytics SDK 的玩家日志，用 LLM 转为结构化叙事图 + 关卡难度建议报告。<strong>用自己的游戏或开源样例，不碰第三方商业游戏。</strong></p>
+  <div class="kill">证伪条件：20 天内无法产出可展示的完整报告 → 砍掉</div>
+</div>
+
+<div class="phase">
+  <h4><span class="phase-n">2</span>需求验证（核心）· Day 21–60</h4>
+  <p style="font-size:14.5px;margin-top:12px;color:var(--ink2)">接触 30 家中小独立游戏团队（Steam 页可查、有在线运营迹象），免费或低价提供该报告，<strong>只问一个问题</strong>：「如果这份报告能帮你省下 X 小时/周 QA 或提升 Y% 留存，你愿意付多少钱？」</p>
+  <div class="kill">证伪条件：30 家中愿意付费的 &lt; 3 家 → 停止</div>
+</div>
+
+<div class="phase">
+  <h4><span class="phase-n">3</span>定价验证 · Day 61–90</h4>
+  <p style="font-size:14.5px;margin-top:12px;color:var(--ink2)">对有兴趣的 3–5 家报出真实价格（¥2000–5000/月 SaaS，或按项目 ¥1–3 万），尝试成交 1 单。</p>
+  <div class="kill">证伪条件：0 单成交 → 明确承认该方向当前不成立，停止投入并复盘</div>
+</div>
+
+<div class="stop">
+  <h4>⚠️ 硬性止损线</h4>
+  <ul>
+    <li>累计投入超过 <strong>¥10,000</strong> → 停止，无论进展如何</li>
+    <li>第二阶段 30 家触达中付费意愿 <strong>&lt; 3 家</strong> → 停止</li>
+    <li>第三阶段 <strong>0 单成交</strong> → 停止，承认需求不成立</li>
+  </ul>
+</div>
+
+<h3>这个实验本身可能失败的原因（不粉饰）</h3>
+<ul>
+  <li>独立游戏团队可能没钱，尤其刚起步的</li>
+  <li>他们可能已有 GameAnalytics / Unity Analytics，感知不到新工具价值</li>
+  <li>你的销售能力可能不足以在 60 天内触达 30 家决策人 —— <strong>这是最大的执行风险，且无法提前验证</strong></li>
+</ul>
+
+<h3>这个实验无法验证的</h3>
+<ul>
+  <li>大厂是否会采购（验证周期以年计，90 天看不到）</li>
+  <li>是否能规模化到「日志自动生成可售内容」—— 这一条已被 §2 的公开数据证明为负</li>
+</ul>
+
+<h2>附：来源分级</h2>
+<div class="card" style="font-size:13.5px;line-height:1.9">
+<p><span class="tag t-green">一手</span> 腾讯/网易用户协议原文 · 《AI生成合成内容标识办法》(cac.gov.cn) · 腾讯诉火山小视频案判决 · 网易诉梦幻西游直播案 · 番茄/起点 AI 治理公告 · 微软研究院 arXiv:2404.17027 · 可灵官方 API 定价页 · Steam 独立游戏 2026 数据 · Roblox Q1 财报 · 蛋仔创作者大会 · JOGA 2026 报告</p>
+<p style="margin-top:12px"><span class="tag t-amber">二手待验</span> AI 短剧统计（DataEye/意联科技，经媒体转述，建议核对原报告）· 抖音超级梦工厂分成（需以官方后台为准）· 率土创作者月入案例（单例，幸存者偏差）</p>
+<p style="margin-top:12px"><span class="tag t-red">完全未知</span> AI 内容在实体出版/版权采买中的接受度 · 中小独立游戏团队的真实付费意愿（本报告核心待验证项）· 你的销售触达能力</p>
+</div>
+
+<div class="foot">
+  方法论见 <code>.workbuddy/skills/grounded-research/SKILL.md</code>。本报告刻意把否定信息放在最前面——能帮你尽快止损的调研，比能让你感觉良好的调研更值钱。
+</div>
+
+</div>
+</body>
+</html>

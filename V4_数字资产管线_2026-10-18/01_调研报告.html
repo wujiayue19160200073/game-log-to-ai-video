@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游戏日志 → AI 数字资产 → 四产物：V4 调研报告</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>游戏日志 → AI 数字资产 → 四产物：V4 调研报告</h1><div class="meta">研究日期：2026-10-18　|　版本：V4　|　上游：V1 可行性研判 · V2 技术专题 · V3 方案设计</div></div></header>
+<div class="wrap">
+<p><strong>研究日期</strong>：2026-10-18 <strong>版本</strong>：V4（承接 V1 可行性研判、V2 技术专题、V3 方案设计） <strong>方法</strong>：求是研究法 —— 每个数字标注来源级别；宣传口径标 <code><span class="tag t-amber">待验证</span></code>；算不出来的标 <code><span class="tag t-red">未知</span></code>。 <strong>这份报告和前三次的区别</strong>：前三次在回答"这条路能不能走"，这一次回答"这条链的哪一格真的有钱，哪一格是幻觉"。</p>
+<hr>
+<h2>结论先行（四句话）</h2>
+<ol><li><strong>加了"AI 数字资产"这四个字，商业结构确实变了，但变的地方不是你想的那个地方。</strong> 变的不是"内容能卖钱了"，而是<strong>计价单位从"条"变成了"次复用"</strong>。内容仍然是一次性消耗品，资产才是生产资料。</li><li><strong>四个出口的单位经济排序，和你的直觉是反的。</strong> 按"正毛利且可规模化"排：<strong>剧本 &gt; 解说 &gt; 有声 &gt; AI 视频 &gt; 小说</strong>。你最看重的小说和视频，恰好是账最难算的两格。</li><li><strong>"数字资产"在 2026 年已经不是概念，是有登记处、有判例、有产业联盟的基础设施。</strong> 但它登记的是"数字角色"（三视图 + 表情动作库 + 人设），不是 NFT，也不是"AI 生成的内容"。</li><li><strong>最大的风险不是技术，是买方在通缩。</strong> 短剧剧本成本只占产业链 10%、单集稿酬跌 70%、有声录书时薪从 800 跌到 50 —— <strong>一个在打价格战的行业，不会为"资产"付费，只会买更便宜的产能。</strong> 这是本报告最重要、也最不受欢迎的一条发现。</li></ol>
+<hr>
+<h2>〇、承接：前三次判断里，哪些被推翻，哪些没变</h2>
+<div class="tw"><table><thead><tr><th>前序结论</th><th>V4 的判断</th><th>说明</th></tr></thead><tbody><tr><td>V1：采集第三方游戏日志违法（腾讯 7.3(4)、800 万判赔）</td><td><strong>不变</strong>，且更严格</td><td>新增司法趋势：AI 换脸/深度合成类案件明确"不适用技术中立抗辩"</td></tr><tr><td>V1/V3：AI 内容卖流量单位经济为负</td><td><strong>不变</strong></td><td>AI 剧 400 亿市场，爆款率仍 0.47%，日更 1500 部</td></tr><tr><td>V1：番茄/起点已封杀 AI 小说</td><td><strong>不变</strong></td><td>小说出口按"平台分发"计 = 0</td></tr><tr><td>V3：应转向 B 端，卖降本不卖增收</td><td><strong>部分修正</strong></td><td>方向对，但"降本"这个词错了 —— 客户要的不是降本报告，是<strong>能直接投产的资产</strong></td></tr><tr><td>V3：独立游戏中位收入 $1,728，不能指望游戏赚钱</td><td><strong>不变</strong></td><td>自研游戏只能当"数据源 + 验证场"，不能当现金流</td></tr><tr><td>V2：480p 粗筛 → 定稿重渲染，省约 80%</td><td><strong>不变，且被本报告采纳为管线默认策略</strong></td><td>见设计书 §4</td></tr></tbody></table></div>
+<p><strong>V4 唯一的新增变量</strong>：把"AI 数字资产"当作<strong>独立的计价层</strong>插在日志和四个产物之间。前三次都是"日志 → 内容"的直连，这一次是"日志 → 资产 → 内容"。</p>
+<hr>
+<h2>一、先把问题定义纠正过来：瓶颈不是"生成"</h2>
+<h3>1.1 产业方自己说的痛点，和"生成质量"无关</h3>
+<p>2026 云栖大会短漫剧论坛，快看漫画 IP 内容授权负责人邵远的原话 <code>[事实，证券日报报道]</code>：</p>
+<blockquote><p><strong>"3 秒惊艳，10 秒出戏。"</strong> —— 角色崩脸、色调闪烁、情绪断层，使 AI 生成的炫技片段无法转化为完播率与付费率。</p>
+<p><strong>"模型更新极快，唯有建立自有角色四视图、表情与动作库、场景与光影资产，才能把看天吃饭的抽卡式生产变为搭积木的标准化产线。"</strong></p></blockquote>
+<p>这两句话把问题钉死了：</p>
+<ul><li><strong>不是"生成不出来"，是"第 10 秒就崩"</strong> —— 缺的是<strong>跨镜头的一致性</strong>。</li><li><strong>一致性的载体不是提示词，是资产</strong> —— 四视图、表情库、动作库、场景光影。</li></ul>
+<p>也就是说：<strong>"AI 数字资产"不是营销词，是这个行业对"一致性成本"的工程回答。</strong></p>
+<h3>1.2 技术文献说的是同一件事，只是换了语言</h3>
+<p>Dwarf Fortress 的"传奇模式（Legends Mode）"是"日志 → 叙事"这条路上跑了二十年的活样本 <code><span class="tag t-blue">事实</span></code>：世界生成时把战争、迁徙、王朝兴衰、每个历史人物的生死全部记进同一份编年史，玩家在游戏里发生的事会<strong>追加进同一份历史</strong>。</p>
+<p>但真正有价值的是社区研究指出的那个缺陷 <code>[事实，kellymears.me 的程序化叙事分析]</code>：</p>
+<blockquote><p>"一段矮人要塞的传奇读起来是引人入胜的历史摘要——<strong>从模拟日志里抽出来的一段</strong>。但实时经历同样的事件通常是乏味的，因为<strong>生成器没有戏剧节奏感：它不知道它生产的一千个事件里，哪一个值得被前景化。</strong>"</p></blockquote>
+<p>这句话直接定义了 AI 在这条链上的<strong>唯一不可替代的位置</strong>：</p>
+<blockquote><p><strong>不是"写故事"，是"从日志里挑出值得写的那几个事件，并把它们连成因果。"</strong></p></blockquote>
+<p>而"挑"这件事，恰好是 LLM 今天做得最好、也最难被规则系统替代的事。Wildermyth 用 35 万单词的程序化文本 + 传承系统证明了玩家确实愿意为"自己打出来的故事"付费 <code><span class="tag t-blue">事实</span></code>，但它是<strong>人工写的模板 + 规则拼装</strong>，产能天花板在内容量上。LLM 打掉的正是这个天花板。</p>
+<h3>1.3 由此得到"日志"的真实稀缺性</h3>
+<p>日志不是"素材"，日志是<strong>人设的证据链</strong>。</p>
+<div class="tw"><table><thead><tr><th>常规 AI 内容生产</th><th>日志驱动的生产</th></tr></thead><tbody><tr><td>人设是<strong>写</strong>出来的（提示词里声明"他冷酷"）</td><td>人设是<strong>长</strong>出来的（日志里他 7 次放弃救援、2 次独吞战利品）</td></tr><tr><td>一致性靠提示词约束，越写越长，越写越飘</td><td>一致性靠<strong>行为记录</strong>约束，可回溯到具体事件</td></tr><tr><td>崩人设时无法判断哪里错了</td><td>崩人设时可定位到"第 34 场之后他本应不再信任队友"</td></tr><tr><td>换模型就要重新调</td><td>换模型只需重跑一致性回归</td></tr></tbody></table></div>
+<p><strong>这就是"游戏日志"在这条链上唯一的、别人抢不走的位置。</strong> 不是"我有素材"，是"我有因果"。</p>
+<hr>
+<h2>二、四个出口的真实行情（外加一个你没提但必须算的）</h2>
+<p>先统一口径：以下全部按"一条可发布成品"计，成本含 API + 人力（人力按 ¥100/小时折算，一人团队按机会成本计）。</p>
+<h3>2.1 解说：唯一单位经济为正的出口，但天花板极低</h3>
+<p><code><span class="tag t-blue">事实</span></code></p>
+<ul><li>平台流量分成：<strong>万播放 10–30 元</strong>（多个 2026 年实操拆解口径一致，与此前 V1 记录的 15–30 元区间吻合）</li><li>商单：万粉报价约 <strong>500–1000 元/条</strong>；垂直头部单条可到 5 万 <code>[单案例，幸存者偏差]</code></li></ul>
+<p>3 分钟解说实算 <code>[推断，基于上述单价]</code>：</p>
+<pre><code>素材：自录游戏画面          ≈ ¥0（时间成本另计）
+文案：AI 起草 + 人改        ≈ ¥3
+配音：AI TTS 或自录         ≈ ¥2
+剪辑：约 30 分钟人工        ≈ ¥50
+────────────────────────────────
+总成本                      ≈ ¥55
+收入（10 万播放）           ≈ ¥100–300
+毛利                        ≈ ¥45–245</code></pre>
+<p><strong>判断</strong>：正的，但<strong>它为正的原因是"素材成本为零"，不是"AI 厉害"</strong>。这带来两个后果：</p>
+<ul><li>✅ 可以立刻做，是四个出口里唯一能当月见钱的</li><li>❌ <strong>不值得为它建资产包</strong>（见 §5 的临界点计算：需要 1600 条才回本），它应该"零资产化"运营</li><li>❌ 天花板锁死在"账号权重 × 更新频率"，本质是体力活，不是资产生意</li></ul>
+<h3>2.2 AI 视频：市场最大，账最难看</h3>
+<p><code><span class="tag t-blue">事实</span></code></p>
+<ul><li>2026 年 AI 剧及漫剧市场规模预计 <strong>400 亿元，同比 +138%</strong>；上半年抖音端新增 <strong>22.19 万部</strong>，<strong>爆款率 0.47%</strong></li><li>2026 上半年全网微短剧 <strong>36.7 万部</strong>，其中 AI 新剧占比超 <strong>74%</strong>，<strong>日均上线超 1500 部</strong>（中国网络视听协会）</li></ul>
+<p>60 秒 AI 视频实算 <code>[推断，基于可灵官方 API 定价]</code>：</p>
+<pre><code>生成：60 秒 × $0.14（1080p 含音轨）× 5 次重试 = $42 ≈ ¥300
+配音/字幕/剪辑                                    ≈ ¥80
+────────────────────────────────────────────────
+总成本                                            ≈ ¥380
+收入（10 万播放）                                 ≈ ¥100–300
+毛利                                              ≈ -¥80 到 -¥280</code></pre>
+<p><strong>判断</strong>：负的。<strong>而且这不是"效率问题"，是"供给问题"</strong> —— 日均 1500 部新剧涌入，单价只会继续往下走。任何"我把成本降到 ¥200 就能盈利"的算法，都会在下一次降价里失效。</p>
+<p>⚠️ <strong>唯一例外</strong>：当这条视频是<strong>为资产做"展示样品"</strong>（给买方看"这套资产能渲成什么样"），它的成本应记在<strong>销售费用</strong>而不是<strong>内容成本</strong>。这是本次调研对"视频"这个出口最重要的重新定位。</p>
+<h3>2.3 小说：出口已关闭，但作为"资产的文本形态"仍有价值</h3>
+<p><code><span class="tag t-blue">事实</span></code> 番茄 2026 年 7 月治理：累计拒签 AI 生成低质书 <strong>16 万本</strong>，处置 <strong>5.4 万本</strong>，处置量产账号 <strong>5621 个</strong>；起点下架均订过万的 AI 痕迹作品；16 家平台签署反洗稿公约。</p>
+<p><strong>判断</strong>：按"平台分发变现"计，<strong>期望值为 0</strong>。不争论。</p>
+<p>但它有一个被忽略的用法：<strong>小说是资产包最便宜的"完整性检验器"</strong>。一个资产包如果能把 10 万字小说写完而不崩人设，说明世界规则、角色关系、时间线三样东西是自洽的 —— 这比任何评测指标都直接。所以小说应该被定位为<strong>内部质检产物</strong>，不是收入产物。</p>
+<h3>2.4 剧本：唯一"回本快 + 有买家"的出口</h3>
+<p>这是本次调研最重要的正面发现。<code>[事实，红果/抖音集团短剧版权中心公开政策]</code></p>
+<div class="tw"><table><thead><tr><th>征稿类型</th><th>保底</th><th>分成</th><th>时间</th></tr></thead><tbody><tr><td>真人剧本（现行）</td><td><strong>2–10 万元</strong>，按编剧等级与剧本评级</td><td>15%–20%</td><td>2026-05 更新</td></tr><tr><td><strong>AI 仿真人剧本</strong></td><td><strong>2–8 万元</strong>（评级 A–S+）</td><td><strong>统一 20%</strong></td><td>2026-01 公布</td></tr></tbody></table></div>
+<p><strong>这意味着：AI 剧本有一条官方收购通道，且明码标价。</strong> 这跟"AI 小说被封杀"是完全相反的待遇 —— 因为平台要的是<strong>可拍的分集结构</strong>，不是文笔。</p>
+<p>但同时必须看另一面 <code><span class="tag t-blue">事实</span></code>：</p>
+<ul><li>短剧单集稿酬从 2000–5000 元跌到 <strong>800–2000 元，跌幅超 70%</strong>，低价单跌破 500 元</li><li><strong>剧本在整条产业链的成本占比只有 10%</strong></li></ul>
+<p><strong>判断</strong>：✅ 有买家、有价格、回本快（见 §5：13 集即回本）；⚠️ 但单价在快速下滑，且<strong>过稿率未知</strong>（评级机制不透明）—— 这是本出口唯一的致命不确定项。</p>
+<h3>2.5 有声：你没提，但它是"成本被换了底座"的典型</h3>
+<p><code><span class="tag t-blue">事实</span></code></p>
+<ul><li>中国有声阅读年营收 <strong>134.35 亿元（+8.6%）</strong>，听众 <strong>6.17 亿</strong>（中国音像与数字出版协会，2026-04）</li><li>全球有声市场 <strong>$6.8B</strong>，<strong>86% 听众严格偏好真人声音</strong>（APA 调查）</li><li>AI 有声收购报价上限约 <strong>7.9 元/万字</strong>；真人录书时薪从 800 元跌到 <strong>50 元</strong></li><li>AI 配音市价 20–30 元/分钟，合成成本 0.5–5 元/分钟；真人 300–800 元/分钟</li></ul>
+<p><strong>判断</strong>：⚠️ 成本侧的确被 AI 重构了（差 7–10 倍），但<strong>收购价低到无法覆盖人工校对成本</strong>（100 万字 ≈ 80 小时音频，校对工时远超 790 元收购价）。而且 86% 的用户偏好真人声音，意味着 AI 有声是"填补长尾"，不是"替代主干"。</p>
+<p><strong>结论</strong>：有声不是出口，是<strong>资产的第四个"授权场景"</strong> —— 当资产包里有角色声纹时，有声制作方会买"声纹一致性"，而不是买"整本有声书"。</p>
+<h3>2.6 汇总：五个出口的单位经济排序</h3>
+<div class="tw"><table><thead><tr><th>排序</th><th>出口</th><th>单件成本</th><th>单件收入</th><th>毛利</th><th>有买家？</th><th>可规模化？</th></tr></thead><tbody><tr><td>1</td><td><strong>剧本</strong></td><td>¥200/集</td><td>¥670–2700/集（2–8万÷30集）</td><td><strong>正且高</strong></td><td>✅ 官方收购</td><td>✅ 可分集批量</td></tr><tr><td>2</td><td><strong>解说</strong></td><td>¥55/条</td><td>¥100–300/10万播放</td><td><strong>正但薄</strong></td><td>✅ 平台分成</td><td>⚠️ 靠体力</td></tr><tr><td>3</td><td><strong>有声</strong></td><td>¥300–500/本</td><td>¥790/100万字</td><td><strong>薄正/负</strong></td><td>⚠️ 价太低</td><td>❌ 校对卡死</td></tr><tr><td>4</td><td><strong>AI 视频</strong></td><td>¥380/分钟</td><td>¥100–300/10万播放</td><td><strong>负</strong></td><td>❌ 供给过剩</td><td>✅ 但越产越亏</td></tr><tr><td>5</td><td><strong>小说</strong></td><td>¥3,000/10万字</td><td>≈0</td><td><strong>负</strong></td><td>❌ 平台已封</td><td>—</td></tr></tbody></table></div>
+<p><strong>这张表和你的原始排序（小说、剧本、解说、视频）几乎相反。这就是这次调研最该被记住的一页。</strong></p>
+<hr>
+<h2>三、"AI 数字资产"到底是什么：制度基础设施已经就位</h2>
+<h3>3.1 先排除一个错误理解</h3>
+<p>"数字资产"在这个语境下<strong>不是</strong>：</p>
+<ul><li>❌ NFT / 数字藏品（国内平台普遍关闭二级流转，监管明确禁止炒作 <code>[事实，需以当期监管口径为准]</code>）</li><li>❌ "我生成的视频文件"（那是产物，不是资产）</li><li>❌ "我的账号"（那是渠道，随时可被封）</li></ul>
+<p>"数字资产"在这个语境下<strong>是</strong>：<strong>可登记、可授权、可复用、可追溯的数字角色 / 场景 / 声音</strong>。</p>
+<h3>3.2 登记处：已经开张了</h3>
+<p><code>[事实，中国经济网 2026-09-15]</code> 2026-09-10 服贸会，中国网络视听协会与 ACV-Lab 上线<strong>国内首个"数字人版权服务中心"</strong>，提供：</p>
+<ul><li><strong>区块链存证</strong></li><li><strong>数字水印</strong></li><li><strong>授权管理</strong></li><li><strong>侵权监测</strong></li></ul>
+<p>登记信息包括：<strong>权利人或权利机构、数字角色名称、人物设定、三视图、表情动作库</strong> —— 官方表述是"相当于给数字人提供一份出生证明"。</p>
+<p><strong>这条信息的价值</strong>：你的资产包<strong>不需要自己发明登记格式</strong>，直接对齐它的登记项即可。这意味着"资产"从今天起是一个<strong>可交付、可核验、可交易的法律客体</strong>，而不是一个比喻。</p>
+<h3>3.3 司法：三条判例把边界画清楚了</h3>
+<p><code>[事实，2026 年 Q1 及此前]</code></p>
+<ul><li>北京互联网法院：AI 换脸短剧侵权案 —— 制作方构成肖像权侵权，<strong>播出平台因未尽合理审查义务同样担责</strong></li><li>杭州互联网法院：AI 换脸 App 侵害肖像权案 —— 开发者赔礼道歉并赔偿</li><li>上海嘉定法院：AI 换脸著作权案 —— <strong>"利用 AI 技术提供网络服务者负有侵权风险合理注意义务，不适用技术中立抗辩"</strong></li></ul>
+<p><strong>判断</strong>：<strong>"我只是提供工具"这个抗辩已经不成立了。</strong> 这条对设计书的影响是决定性的：管线里必须内建"素材来源证明 + AI 标识 + 授权链"，不能事后补。</p>
+<h3>3.4 交易：资产授权已经在真实发生</h3>
+<p><code><span class="tag t-blue">事实</span></code></p>
+<ul><li>明星数字分身授权成型：王祖贤、戚薇、吴启华、游本昌等授权 AI 形象；戚薇推出独立数字分身"韩清夏"用于 AI 漫剧《末日盛夏》—— <strong>从"被动维权"转为"主动把数字形象作为商业资产运营"</strong></li><li>红果短剧、阅文等已建立标准化肖像授权、IP 确权机制，明确版权边界、授权流程、收益分配规则</li><li>阿里云联合快看漫画、书旗、掌阅、优酷、点众等发起<strong>短漫剧产业发展联盟</strong>，链路是"<strong>IP 授权—AI 制作—平台发行—合规保障</strong>"</li></ul>
+<p><strong>判断</strong>：资产的"授权—分成"结构已经跑通，且有平台在做确权。<strong>这对个人/小团队是双向消息</strong>：资产可以卖，但<strong>头部 IP 方正在自建资产能力</strong>（快看明确说在投），所以你的买方不是头部。</p>
+<h3>3.5 但必须说清楚"资产"的价值来自哪里</h3>
+<p>资产不产生价值，<strong>资产的复用次数</strong>才产生价值。一件只能用在一条视频里的"资产"，本质是<strong>更贵的素材</strong>。</p>
+<p>所以"AI 数字资产"这个词如果不带一个数字（复用率），它就是空话。§5 给出这个数字。</p>
+<hr>
+<h2>四、位置判断：这条链上，你在哪一格</h2>
+<p>把产业链拆成五格，看每格的定价权和你的可进入性：</p>
+<div class="tw"><table><thead><tr><th>格</th><th>谁在这</th><th>他们靠什么赚钱</th><th>你能进吗</th></tr></thead><tbody><tr><td>① IP 源头</td><td>阅文、快看、番茄、游戏厂商</td><td>版权授权</td><td>❌ 需要存量 IP</td></tr><tr><td>② 资产生产</td><td><strong>快看（自建中）、各制作方（自建中）</strong></td><td>卖资产/降自己成本</td><td>⚠️ <strong>这就是你的位置，但头部自建</strong></td></tr><tr><td>③ 内容制作</td><td>短剧/漫剧公司、MCN</td><td>制作费 + 分成</td><td>❌ 价格战，毛利 10%</td></tr><tr><td>④ 分发</td><td>抖音/红果/B站</td><td>流量</td><td>❌</td></tr><tr><td>⑤ 终端</td><td>观众</td><td>付费/注意力</td><td>—</td></tr></tbody></table></div>
+<p><strong>你的位置是 ②，且只能服务 ②③ 之间的腰部。</strong></p>
+<p>原因很直接：① 有 IP 但自建资产（快看明确说"沉淀数字资产是重点投入方向"）；③ 在打价格战，<strong>剧本成本只占 10%，他们没有买资产的预算，只有买更便宜人工的预算</strong>。</p>
+<p><strong>因此买方只有两类</strong>：</p>
+<ol><li><strong>腰部漫剧/短剧团队</strong>（10–50 人，有项目但没能力建资产库）—— 需求真、预算薄</li><li><strong>中小独立游戏团队</strong>（需要 NPC 人设与行为库）—— 需求真、预算更薄（中位收入 $1,728）</li></ol>
+<blockquote><p>⚠️ <strong>这是本报告认为最容易被忽略的致命点</strong>：一个正在通缩的行业不买资产。2026 年短剧编剧稿酬跌 70%、有声录书时薪跌 94%，说明整条下游在<strong>用 AI 换人工</strong>，而不是<strong>用资产换效率</strong>。买资产的前提是客户有利润率；没有利润率的客户只会买更便宜的人力。</p></blockquote>
+<hr>
+<h2>五、单位经济：资产化什么时候才划算（这是全文最该记住的公式）</h2>
+<h3>5.1 临界点</h3>
+<p>设：</p>
+<ul><li><code>C_full</code> = 每次从零做一条内容的成本</li><li><code>C_asset</code> = 建资产包的一次性成本</li><li><code>C_render</code> = 有资产包后每次渲染的成本</li><li><code>N*</code> = 回本所需的内容条数</li></ul>
+<pre><code>N* = C_asset ÷ (C_full − C_render)</code></pre>
+<p><strong>资产化只有在 <code>实际产出条数 N &gt; N*</code> 时才成立。</strong> 这是一个可以算的判据，不是信仰。</p>
+<h3>5.2 四个出口的实算</h3>
+<p>统一假设 <code><span class="tag t-purple">推断</span></code>：一个最小可用资产包（世界规则 + 3 个角色四视图/表情/动作 + 关系图 + 编年史 + 提示词模板）约 <strong>40 人时 ≈ ¥8,000</strong>。</p>
+<div class="tw"><table><thead><tr><th>出口</th><th>C_full</th><th>C_render</th><th>每条省</th><th><strong>N\*（回本条数）</strong></th><th>现实 N</th><th>结论</th></tr></thead><tbody><tr><td><strong>剧本</strong></td><td>¥800/集</td><td>¥200/集</td><td>¥600</td><td><strong>13 集</strong></td><td>一部 30–100 集</td><td>✅ <strong>成立</strong></td></tr><tr><td><strong>小说</strong></td><td>¥3,000/部</td><td>¥1,500/部</td><td>¥1,500</td><td><strong>5.3 部</strong></td><td>0（无买家）</td><td>⚠️ 账面成立，需求为 0</td></tr><tr><td><strong>AI 视频</strong></td><td>¥380/条</td><td>¥190/条（重试率 5→2.5）</td><td>¥190</td><td><strong>42 条</strong></td><td>需系列化</td><td>⚠️ 必须做成系列才成立</td></tr><tr><td><strong>解说</strong></td><td>¥55/条</td><td>¥50/条</td><td>¥5</td><td><strong>1,600 条</strong></td><td>靠日更 3 年</td><td>❌ <strong>不成立</strong></td></tr></tbody></table></div>
+<p><strong>四条可操作的结论</strong>：</p>
+<ol><li><strong>剧本是这个项目唯一"一上手就正循环"的出口。</strong> 13 集回本，而一部短剧最少 30 集 —— 也就是说<strong>第一部剧就该是赚的</strong>。</li><li><strong>解说要做，但绝不能为它建资产。</strong> 它的成本基数太低（¥55），资产化的分母太小，永远回不了本。解说应该是"纯手工 + AI 辅助"的现金流业务，用来养资产建设。</li><li><strong>视频只有在"系列化"时成立</strong>（N &gt; 42）。单条视频永远亏；40 集以上的系列才把资产成本摊薄。这直接否定了"一条爆款"的思路。</li><li><strong>小说不要做，除非它服务于别的目的</strong>（质检、IP 沉淀、出版谈判）。</li></ol>
+<h3>5.3 换个算法：资产化的真实收益不是省钱，是"降低崩坏率"</h3>
+<p>上面的算法只算了"省多少钱"，漏掉了更值钱的那部分。对照快看的"10 秒出戏"：</p>
+<div class="tw"><table><thead><tr><th></th><th>无资产</th><th>有资产</th></tr></thead><tbody><tr><td>重试率</td><td>5 次/镜头</td><td>2.5 次/镜头 <code>[推断，需实测]</code></td></tr><tr><td>成片可用率</td><td>10%–20%</td><td>40%–60% <code><span class="tag t-purple">推断</span></code></td></tr><tr><td>人设崩坏</td><td>靠人盯</td><td>自动回归检测</td></tr><tr><td>换模型成本</td><td>全部重调</td><td>重跑回归</td></tr></tbody></table></div>
+<p><strong>如果能用率从 15% 提到 45%，等效于成本降到 1/3</strong> —— 这比"省 50% 单价"大得多。而这只在<strong>资产包含有"不变项清单（invariants）"</strong>时才可能实现。这是设计书 §3 的核心。</p>
+<hr>
+<h2>六、结论：成立 / 不成立 / 不知道</h2>
+<h3>✅ 成立的</h3>
+<ol><li><strong>"日志 → 资产"这条转化在技术上有明确路径，且有二十年的人肉验证</strong>（Dwarf Fortress 的编年史、Wildermyth 的传承系统）。缺的不是方法，是工程化。</li><li><strong>"挑事件"这个动作是 LLM 的真实强项</strong>，且正好补上程序化叙事二十年来的短板（无戏剧节奏感）。</li><li><strong>剧本是唯一"有官方收购价 + 快回本"的出口</strong>（AI 仿真人剧本 2–8 万 + 20% 分成）。</li><li><strong>资产的登记与授权基础设施已就位</strong>（数字人版权服务中心、区块链存证、数字水印），可以直接对接，不用自建标准。</li><li><strong>解说能当月产生正现金流</strong>，可作为养资产的血液。</li></ol>
+<h3>❌ 不成立的</h3>
+<ol><li><strong>"用 AI 批量生成内容卖流量"</strong> —— 不变，且更差（日均 1500 部，爆款率 0.47%）。</li><li><strong>"采集第三方游戏日志"</strong> —— 不变，且司法更严（不适用技术中立抗辩）。</li><li><strong>"为解说建资产包"</strong> —— 数学上不成立（需 1600 条回本）。</li><li><strong>"卖给短剧/漫剧制作方"</strong> —— 需求真、预算假：<strong>该行业剧本成本占比 10%，在打价格战，不买资产只买更便宜的人工</strong>。</li><li><strong>"小说作为收入来源"</strong> —— 平台已关闭。</li></ol>
+<h3>❓ 不知道（必须自己测的）</h3>
+<ol><li><strong>你的资产包能把重试率降到多少？</strong> 这是整个模型里最大的变量。从 5 降到 2.5 是假设，不是事实。</li><li><strong>AI 仿真人剧本的实际过稿率是多少？</strong> 评级机制不透明，2–8 万是"收购价"不是"过稿率"。</li><li><strong>腰部团队愿不愿意为资产付费？</strong> 本报告判断"预算薄"，但没有实证。</li><li><strong>一致性回归测试能不能做到自动判定"崩人设"？</strong> 技术上可行，但没有现成方案，属于要自己造的部分。</li></ol>
+<hr>
+<h2>附：来源清单</h2>
+<h3>一手/权威 <code><span class="tag t-blue">事实·高可信</span></code></h3>
+<ul><li>快看漫画 IP 内容授权负责人邵远，2026 云栖大会短漫剧论坛发言（证券日报报道）—— "3 秒惊艳，10 秒出戏"；"建立自有角色四视图、表情与动作库、场景与光影资产"</li><li>中国网络视听协会 / ACV-Lab，"数字人版权服务中心"2026-09-10 上线（中国经济网）—— 区块链存证、数字水印、授权管理、侵权监测；登记项含三视图、表情动作库</li><li>红果短剧 / 抖音集团短剧版权中心征稿政策（2026-01 与 2026-05，蓝鲸新闻、界面新闻报道）—— AI 仿真人剧本保底 2–8 万、分成 20%；真人剧本 2–10 万、分成 15%–20%</li><li>中国音像与数字出版协会 2026-04 报告 —— 有声阅读年营收 134.35 亿元（+8.6%），听众 6.17 亿</li><li>DataEye 研究院 —— 2026 年 AI 剧及漫剧市场规模 400 亿元（+138%），爆款率 0.47%</li><li>中国网络视听协会 —— 2026 上半年微短剧 36.7 万部，AI 新剧占比超 74%，日均上线超 1500 部</li><li>北京互联网法院 AI 换脸短剧案；杭州互联网法院 AI 换脸 App 案；上海嘉定法院 AI 换脸著作权案（不适用技术中立抗辩）</li><li>Audio Publishers Association —— 全球有声市场 $6.8B；86% 听众偏好真人声音</li><li>阿里云 × 快看/书旗/掌阅/优酷/点众 短漫剧产业发展联盟（"IP 授权—AI 制作—平台发行—合规保障"）</li><li>可灵官方 API 定价（1080p 含音轨 $0.14/秒，按秒计费）—— 沿用 V2 核验结果</li></ul>
+<h3>二手/单案例 <code><span class="tag t-amber">待验证</span></code></h3>
+<ul><li>抖音/快手 万播放 10–30 元、万粉商单 500–1000 元（多个 2026 年实操拆解，口径一致但非官方后台）</li><li>短剧单集稿酬跌 70%（800–2000 元/集）、剧本成本占比 10%（行业自媒体拆解，n 不明）</li><li>有声 AI 收购价上限 7.9 元/万字、真人录书时薪 800→50 元（媒体报道 + 从业者自述）</li><li>Dwarf Fortress / Wildermyth 的叙事机制（官方页与社区分析，机制可信，量化结论不外推）</li></ul>
+<h3>完全未知 <code>[未知·需你实测]</code></h3>
+<ul><li>资产包对重试率与成片可用率的真实改善幅度</li><li>AI 仿真人剧本的实际过稿率与评级分布</li><li>腰部制作方对"资产"（而非"更便宜的人工"）的付费意愿</li><li>一致性回归测试的可自动化程度</li></ul>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

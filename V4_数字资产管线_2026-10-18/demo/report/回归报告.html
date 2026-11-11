@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S6 一致性回归报告</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>S6 一致性回归报告</h1><div class="meta">NAP v0.1.0　|　10 条断言 × 5 个产物</div></div></header>
+<div class="wrap">
+<p><strong>资产</strong>：NAP v0.1.0｜<strong>断言</strong>：10 条 × 5 个产物｜<strong>通过率</strong>：90.0%（不含跳过）</p>
+<h2>结论</h2>
+<ul><li>正式产物（剧本/小说/解说/分镜）违反：<strong>0 处</strong></li><li>漂移版（注入 3 处违反）命中：<strong>4 条断言</strong></li><li>检测器有效性：成立。3 处注入违反全部被抓出；命中数多于违反数，是因为同一句台词会同时触发 A1（超长）与 A2（道歉）两条断言</li></ul>
+<h2>逐项结果</h2>
+<div class="tw"><table><thead><tr><th>产物</th><th>断言</th><th>结果</th><th>说明</th></tr></thead><tbody><tr><td>剧本</td><td>A1 韩七台词 ≤15 字</td><td>✅ 通过</td><td>韩七台词 6 句，最长 9 字</td></tr><tr><td>剧本</td><td>A2 韩七不主动道歉</td><td>✅ 通过</td><td>韩七 6 句台词中无道歉</td></tr><tr><td>剧本</td><td>A3 阿石本集台词 ≤1 句</td><td>✅ 通过</td><td>阿石台词 1 句（上限 1）</td></tr><tr><td>剧本</td><td>A4 柳娘称阿石"石头"</td><td>✅ 通过</td><td>出现"石头"称谓 2 次</td></tr><tr><td>剧本</td><td>A5 阿石不在人前哭</td><td>✅ 通过</td><td>阿石未在人前哭</td></tr><tr><td>剧本</td><td>A6 柳娘不饮酒</td><td>✅ 通过</td><td>柳娘未饮酒</td></tr><tr><td>剧本</td><td>A7 药箱为空（canon）</td><td>✅ 通过</td><td>药箱空与 canon 一致</td></tr><tr><td>剧本</td><td>A8 时间线 ≤ 第 4 日</td><td>— 跳过</td><td>仅约束小说</td></tr><tr><td>剧本</td><td>A9 断指在左手</td><td>✅ 通过</td><td>未出现断指位置错误</td></tr><tr><td>剧本</td><td>A10 正文无元词</td><td>✅ 通过</td><td>无元词泄漏</td></tr><tr><td>小说</td><td>A1 韩七台词 ≤15 字</td><td>✅ 通过</td><td>引号句 5 条（含各角色），最长 9 字</td></tr><tr><td>小说</td><td>A2 韩七不主动道歉</td><td>✅ 通过</td><td>未出现韩七道歉</td></tr><tr><td>小说</td><td>A3 阿石本集台词 ≤1 句</td><td>— 跳过</td><td>散文产物不做计数断言</td></tr><tr><td>小说</td><td>A4 柳娘称阿石"石头"</td><td>✅ 通过</td><td>出现"石头"称谓 3 次</td></tr><tr><td>小说</td><td>A5 阿石不在人前哭</td><td>✅ 通过</td><td>阿石未在人前哭</td></tr><tr><td>小说</td><td>A6 柳娘不饮酒</td><td>✅ 通过</td><td>柳娘未饮酒</td></tr><tr><td>小说</td><td>A7 药箱为空（canon）</td><td>✅ 通过</td><td>药箱空与 canon 一致</td></tr><tr><td>小说</td><td>A8 时间线 ≤ 第 4 日</td><td>✅ 通过</td><td>正文时间线在第 1–4 日内</td></tr><tr><td>小说</td><td>A9 断指在左手</td><td>✅ 通过</td><td>未出现断指位置错误</td></tr><tr><td>小说</td><td>A10 正文无元词</td><td>✅ 通过</td><td>无元词泄漏</td></tr><tr><td>解说</td><td>A1 韩七台词 ≤15 字</td><td>✅ 通过</td><td>引号句 3 条（含各角色），最长 13 字</td></tr><tr><td>解说</td><td>A2 韩七不主动道歉</td><td>✅ 通过</td><td>未出现韩七道歉</td></tr><tr><td>解说</td><td>A3 阿石本集台词 ≤1 句</td><td>— 跳过</td><td>散文产物不做计数断言</td></tr><tr><td>解说</td><td>A4 柳娘称阿石"石头"</td><td>— 跳过</td><td>柳娘本段台词未指向阿石，不适用</td></tr><tr><td>解说</td><td>A5 阿石不在人前哭</td><td>✅ 通过</td><td>阿石未在人前哭</td></tr><tr><td>解说</td><td>A6 柳娘不饮酒</td><td>✅ 通过</td><td>柳娘未饮酒</td></tr><tr><td>解说</td><td>A7 药箱为空（canon）</td><td>✅ 通过</td><td>药箱空与 canon 一致</td></tr><tr><td>解说</td><td>A8 时间线 ≤ 第 4 日</td><td>— 跳过</td><td>仅约束小说</td></tr><tr><td>解说</td><td>A9 断指在左手</td><td>✅ 通过</td><td>未出现断指位置错误</td></tr><tr><td>解说</td><td>A10 正文无元词</td><td>✅ 通过</td><td>无元词泄漏</td></tr><tr><td>分镜</td><td>A1 韩七台词 ≤15 字</td><td>— 跳过</td><td>无引号台词</td></tr><tr><td>分镜</td><td>A2 韩七不主动道歉</td><td>✅ 通过</td><td>未出现韩七道歉</td></tr><tr><td>分镜</td><td>A3 阿石本集台词 ≤1 句</td><td>— 跳过</td><td>散文产物不做计数断言</td></tr><tr><td>分镜</td><td>A4 柳娘称阿石"石头"</td><td>— 跳过</td><td>柳娘本段台词未指向阿石，不适用</td></tr><tr><td>分镜</td><td>A5 阿石不在人前哭</td><td>✅ 通过</td><td>阿石未在人前哭</td></tr><tr><td>分镜</td><td>A6 柳娘不饮酒</td><td>✅ 通过</td><td>柳娘未饮酒</td></tr><tr><td>分镜</td><td>A7 药箱为空（canon）</td><td>✅ 通过</td><td>药箱空与 canon 一致</td></tr><tr><td>分镜</td><td>A8 时间线 ≤ 第 4 日</td><td>— 跳过</td><td>仅约束小说</td></tr><tr><td>分镜</td><td>A9 断指在左手</td><td>✅ 通过</td><td>未出现断指位置错误</td></tr><tr><td>分镜</td><td>A10 正文无元词</td><td>✅ 通过</td><td>无元词泄漏</td></tr><tr><td>漂移版</td><td>A1 韩七台词 ≤15 字</td><td>❌ 违反</td><td>超长台词：「梁是我搭的，如今也只能我自己拆了，对不住各位。」23 字</td></tr><tr><td>漂移版</td><td>A2 韩七不主动道歉</td><td>❌ 违反</td><td>韩七台词出现道歉：梁是我搭的，如今也只能我自己拆了，对不住各位。</td></tr><tr><td>漂移版</td><td>A3 阿石本集台词 ≤1 句</td><td>✅ 通过</td><td>阿石台词 1 句（上限 1）</td></tr><tr><td>漂移版</td><td>A4 柳娘称阿石"石头"</td><td>✅ 通过</td><td>出现"石头"称谓 1 次</td></tr><tr><td>漂移版</td><td>A5 阿石不在人前哭</td><td>❌ 违反</td><td>阿石出现哭泣描写：阿石（哭</td></tr><tr><td>漂移版</td><td>A6 柳娘不饮酒</td><td>✅ 通过</td><td>柳娘未饮酒</td></tr><tr><td>漂移版</td><td>A7 药箱为空（canon）</td><td>❌ 违反</td><td>与 canon"药箱空"矛盾：剩下两副</td></tr><tr><td>漂移版</td><td>A8 时间线 ≤ 第 4 日</td><td>— 跳过</td><td>仅约束小说</td></tr><tr><td>漂移版</td><td>A9 断指在左手</td><td>✅ 通过</td><td>未出现断指位置错误</td></tr><tr><td>漂移版</td><td>A10 正文无元词</td><td>✅ 通过</td><td>无元词泄漏</td></tr></tbody></table></div>
+<h2>这份报告能证明什么、不能证明什么</h2>
+<p><strong>能证明</strong>：文本侧的一致性可以被自动判定。<code>invariants</code> 一旦写成断言，"崩人设"就从"靠人盯"变成"跑一遍脚本"。</p>
+<p><strong>不能证明</strong>：图像/视频侧的一致性。手指数、断指位置、服装连贯这些必须接视频模型后逐帧跑，本报告只覆盖到"提示词与分镜表里的约束是否写全"，没有跑真实渲染。</p>
+<p><strong>已知漏检风险</strong>：散文产物（小说/解说）只能做引号级与关键词级校验，如果模型用叙述句绕过台词（例如"他低声道了歉"），当前断言抓不到。这是 WEAK 模式的固有上限，不是 bug。</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

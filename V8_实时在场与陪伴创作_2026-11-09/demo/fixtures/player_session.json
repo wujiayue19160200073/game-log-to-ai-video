@@ -1,0 +1,16 @@
+{
+  "session_id": "fixture_session_01",
+  "note": "模拟玩家一局：自有 demo 游戏《七日·柳驿》，显式指定窗口区域，确认了 2 个高光片段，共 3 轮互动。本文件是结构自检用的假数据，不是真实玩家记录。",
+  "scope": {
+    "conditions": {"C1": true, "C2": true, "C3": true, "C4": true},
+    "region": {
+      "window": "自有 demo 游戏《七日·柳驿》",
+      "x": 0, "y": 0, "w": 1280, "h": 720
+    }
+  },
+  "confirm_frame_ids": ["f02", "f04"],
+  "chat_turn_count": 3,
+  "audio_requested": false,
+  "publish_requested": false,
+  "grade": "[待验证] fixture 假数据，仅用于验证代码结构"
+}

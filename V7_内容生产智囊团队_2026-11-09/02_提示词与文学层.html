@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02_提示词与文学层</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>02_提示词与文学层</h1><div class="meta">V7 内容生产智囊团队 · 2026-11-09</div></div></header>
+<div class="wrap">
+<p><strong>文档</strong>：V7 内容生产智囊团队 · 提示词系统架构｜<strong>日期</strong>：2026-11-09｜<strong>作者</strong>：narrative-lead <strong>上游</strong>：<code>V4_数字资产管线_2026-10-18/02_项目设计书.md</code> §3.2/§4、<code>demo/assets/NAP_v0.1.json</code>、<code>demo/outputs/</code> 四产物 <strong>旁证</strong>：<code>V5_屏幕捕捉评估_2026-10-21/02_验证实验.md</code> §5.3、<code>V6_视觉模型选型_2026-11-09/01_调研报告.md</code> <strong>定位</strong>：不是散文，是给「资深 agent 专家提提示词」这一步定<strong>可执行规范</strong>。</p>
+<hr>
+<h2>0. 这份文档要解决的问题</h2>
+<p>一句话：<strong>这一层是系统的枢纽：上游是结构化日志，下游是四类产物（小说/剧本/解说/视频 prompt），最容易出现「看起来对、实际错」。</strong></p>
+<p>V5 §5.3 用韩七右手的案例证明了这件事的严重性：屏幕只给到"右手流血"，模型可以合理地推断出"韩七受伤了"并写成"包扎后继续拉弓"，而真相是<strong>这只手废了</strong>——这是全剧最重的一笔代价 <code>[事实·V5 §5.3]</code>。V5 的结论是：<strong>"合理的错"比"缺失"更难发现、危害更大</strong>。</p>
+<p>这个危险会原样传导到文学层和生图层。日志写对了，提示词把它写歪，人设塌了，而<strong>没有任何环节会报警</strong>——文学层的失败是"读起来很好但事实是假的"。</p>
+<p>所以本文档的全部设计服从一条原则：</p>
+<blockquote><p><strong>提示词层必须自己就是一层"可被机器反驳"的东西。</strong> 每层都要有明确的输入、输出 Schema、失败模式，以及至少一条能被 S6 回归消费的断言。</p></blockquote>
+<p>我先做了一件事：<strong>直接对 V4 Demo 的真实产出跑审计</strong>，把"哪些地方已经坏了"变成数字。一份不解释现有产出为什么合格/不合格的规范，只是愿望。</p>
+<hr>
+<h2>1. 现状诊断：20 条实测缺陷 <code><span class="tag t-blue">事实</span></code></h2>
+<p>审计脚本：<code>V4_.../demo/pipeline/audit_prompt_layer{1..6}.py</code>（本轮新增，可复现）。</p>
+<p>以下 D1–D19 全部是<strong>实测</strong>。</p>
+<h3>1.1 文本侧</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>缺陷</th><th>实测数据</th><th>现有断言能检出</th></tr></thead><tbody><tr><td>D1</td><td><strong>小说正文含无出处的具体事件</strong></td><td>抽取 15 项具体细节（木头鸟、小刀、稻草、煮一锅热水、缝手、四升半、端碗都端不稳……）在 NAP + render_brief 全池<strong>零命中</strong></td><td>❌</td></tr><tr><td>D2</td><td><strong>小说可挂靠 <code>behavior_evidence</code> 的行为细节 = 0 处</strong></td><td>最长公共子串匹配，全文仅 2 处引号句可挂（<code>demo#015</code>/<code>demo#025</code>）</td><td>❌</td></tr><tr><td>D3</td><td><strong>韩七人设漂移（最严重）</strong></td><td>其证据级 claim 是「不信外人：对外来者先算粮，不先算人」，但小说写他<strong>给流民孩子削了一只木鸟</strong>留在门槛上</td><td>❌</td></tr><tr><td>D4</td><td><strong>剧本"结构核验"表是假的</strong></td><td>表写"复用台词 6 句，全部来自 <code>lines_allowed</code> ✅ 未新编"；实测 16 句台词<strong>仅 3 句有出处</strong>，11 句（<strong>69%</strong>）无出处</td><td>❌</td></tr><tr><td>D5</td><td>小说引号句越界</td><td>「柳先生，别缝太紧。」不在 <code>lines_allowed</code> 8 句内</td><td>❌</td></tr><tr><td>D6</td><td><strong>解说数字口径错</strong></td><td>稿称"一共 46 条事件"；NAP <code>events_total=902</code>（46 是定稿局单局，902 是 21 局总和）</td><td>❌</td></tr><tr><td>D7</td><td>解说证据口径漂移</td><td>稿称"20 多局里，他每一次向阿石让步"；NAP 实为 <code>support_sessions=19</code>，stat 是"关系提升 37 次"而非"每一次让步"</td><td>❌</td></tr><tr><td>D8</td><td><strong>解说"每 20 秒一个信息增量"未达成</strong></td><td>7 段中 <strong>2 段超限</strong>：<code>01:20–02:20</code>=60 秒、<code>02:20–02:50</code>=30 秒</td><td>❌</td></tr><tr><td>D9</td><td>解说字数与规格不符</td><td>实测 837 字（稿称 831）；270 字/分 = <strong>3.10 分钟</strong>，规格 3.00</td><td>❌</td></tr><tr><td>D10</td><td>小说字数</td><td>正文 2,556 汉字，落在 spec 2,500–3,000 内 ✅</td><td>✅</td></tr></tbody></table></div>
+<h3>1.2 生图/生视频侧</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>缺陷</th><th>实测数据</th><th>影响</th></tr></thead><tbody><tr><td>D11</td><td><strong>风格锚没注入 prompt</strong></td><td>表头声明"风格锚（全片统一，写入每一个 prompt）"，实测 <strong>11/12 镜未注入</strong>（仅镜 1 命中 4/4）</td><td>画风必漂</td></tr><tr><td>D12</td><td><strong>零参考图标记</strong></td><td>12/12 镜的 prompt 无 <code>@reference</code> / element 标记，全靠文字重述外观</td><td>人脸必崩</td></tr><tr><td>D13</td><td><strong>同一角色跨镜头描述词不一致</strong></td><td>韩七：镜 4/7=<code>old soldier</code>，镜 9/11=<code>old man</code></td><td>一张脸裂成两张</td></tr><tr><td>D14</td><td><strong>角色描述与 NAP role 语义错位</strong></td><td><code>soldier</code> ↔ <code>role='驿卒'</code></td><td>画成士兵</td></tr><tr><td>D15</td><td><strong>外观细节凭空发明</strong></td><td>锚点列的「左眉尾浅疤」「发髻低挽」「灰白短须」「指甲短平」在 NAP <strong>均无出处</strong></td><td>锚点成了幻觉源</td></tr><tr><td>D16</td><td><strong>数量约束写进了 prompt</strong></td><td>锚点写"干根必须是 3 截""全片仅 4 人"</td><td>Kling 数不准，见 §5.3</td></tr><tr><td>D17</td><td><code>L6.refs.ip_adapter</code> 全部悬空</td><td>指向 <code>char_hanqi_34.png</code>，而 <code>L2.views</code> 只有 <code>front/side/back/three_quarter</code></td><td>锚点取不到图</td></tr><tr><td>D18</td><td><strong>untested claim 被提升为渲染约束</strong></td><td>阿石「口癖"我能行"」<code>status=untested</code>，却出现在 <code>L6.assertions</code> 和 <code>prompt_template</code> 的"外观锚点"里</td><td>未验证设定被当事实渲染</td></tr><tr><td>D19</td><td><strong>资产层字段缺失 / 未回写</strong></td><td>L2 缺 <code>persona</code>/<code>forbidden</code>/<code>arc</code>；L6 顶层缺 <code>negatives[]</code>/<code>model_registry</code>；<code>L7_derivatives=[]</code></td><td>"回写来源版本"没做</td></tr><tr><td><strong>D20</strong></td><td><strong>不可逆事件在成片里没有画面</strong></td><td><code>canon_events</code> 三条中"断手"（<code>demo#026</code> / <code>d3_wolves</code>）<strong>不在 <code>video.beat_order</code></strong>（只有 d4/d2/d5）；12 镜中"垂着"出现 1 次，但那是<strong>状态</strong>不是<strong>事件</strong>（无狼、无刀、无血）</td><td>全剧最重的代价在成片里看不见</td></tr></tbody></table></div>
+<h3>1.3 一条元结论</h3>
+<blockquote><p><strong>19 条缺陷全部在现有 <code>regress.py</code> 的 10 条断言（A1–A10）之外。</strong></p></blockquote>
+<p>原因很结构性：A1–A10 全是<strong>否定式断言</strong>（"不许出现 X"），D1–D19 全是<strong>肯定式缺陷</strong>（"必须有出处"、"必须注入"、"必须一致"）。<strong>只测禁令的回归集，测不出"该有的东西没有"。</strong> 这是本层要改的第一件事。</p>
+<h3>1.4 D20 与 D1–D19 是否同源：不同源，但同属"肯定式缺陷"</h3>
+<p><strong>不同源</strong>：D1–D19 是"<strong>编造了不该有的</strong>"（多了），D20 是"<strong>该有的代价没有画面</strong>"（少了）。前者违反"事实不可越界"，后者违反"代价必须可见"。</p>
+<p><strong>但同属一个断言家族</strong>——都要求机器回答"<strong>该有的东西在不在</strong>"。这正是 A1–A10 测不到的那一类。A25 测的是"有没有超限"（数量），<strong>A27 测的是"该出现的有没有出现"（存在性）</strong>，两者互补而非重复。</p>
+<p><strong>D20 的严重性高于 D1–D19</strong>：D1 是"写了不该写的道具"（观众可能觉得多余），D20 是"<strong>全剧最重的一笔代价在成片里根本不存在</strong>"——观众不会觉得多余，只会<strong>看不懂韩七为什么再也握不了斧</strong>。D20 与 V5 §5.3 的韩七右手案例是<strong>同一个错误的两个方向</strong>：V5 是"从屏幕推断出错误的轻伤"，D20 是"从日志里漏掉了正确的重伤"。</p>
+<hr>
+<h2>2. 提示词分层架构</h2>
+<blockquote><p><strong>本层的目标不是让每条都对，是让每条第一次就对。</strong></p>
+<p><strong>契约位置</strong>：本节对应 <code>04_prompt_layers.json</code> 的 <code>L3_style.target_metric</code>（<code>primary: first_pass_rate</code>）与 <code>L3_style.target_metric.causal_chain</code>；§7.1 的估算对应 <code>_meta.labor_time_estimate</code>。</p>
+<p>v1.2 修正（依据 strategy-analyst 的 M6 修正）：V5 §6.2 的成本结构显示，人工占 60 秒视频全成本的 <strong>64–87%</strong>，而人工的大头是<strong>重试的生成+筛选+修复</strong>（重试系数 3–5）。<strong>资产复用基本降不了这部分，只有首次通过率能直接降。</strong></p>
+<p>→ 所以本层的价值指标不是"人设不崩"（质量指标），而是 <strong><code>first_pass_rate</code>（首次渲染即通过，效率指标）</strong>。<code>pass_rate</code> 是底线，<code>first_pass_rate</code> 是目标。</p>
+<p><strong>因果链</strong>（每一环都在本层，最后一环是唯一生死判据）：</p>
+<pre><code>数据绑定（behavior_evidence 挂真实事件 ID）
+  → L-A 事实层更精确（每条事实自带足够约束，第一次生成就命中）
+  → L-B 断言可判定（invariants/forbidden 能机器判，不靠人眼找）
+  → 首次渲染通过率 first_pass_rate 上升
+  → 重试次数下降（重试系数 3–5 → 更低）
+  → 人工干预时长下降 → N* = C_asset ÷ (C_full − C_render) 的分母变大</code></pre>
+<p><strong>这条链的每一环都可被断言验证</strong>（A11/A12/A26/A27/A34 等），只有最后一环需要真渲实测。<strong>prompt 工程能被复制，"数据绑定"不能</strong>——它需要真实对局、埋点与多局积累。</p></blockquote>
+<h3>2.1 四层总览</h3>
+<pre><code>L4 产物层 ── 产物类型专属渲染约束（小说/剧本/解说/生图/生视频/分镜）
+    │  只消费 L3 结论，不许自己发明事实
+L3 风格层 ── 文风锚（注册一次，跨集复用，带版本与哈希）
+    │  只消费 L2 结论
+L2 人设层 ── behavior_evidence + invariants + forbidden
+    │  只消费 L1 结论
+L1 事实层 ── chronicle.event / canon_events / provenance（唯一事实源）
+    ▼
+NAP（资产包）  ← 唯一真值。所有层只读，不写。</code></pre>
+<p><strong>三条贯穿全层的铁律</strong>：</p>
+<p>| 铁律 | 表述 | 校验 | | <strong>T1 事实只能来自 L1</strong> | L2/L3/L4 不得引入 <code>chronicle</code>/<code>canon_events</code>/<code>provenance</code> 中无出处的事件、数字、台词 | A11-14 | | <strong>T2 未验证 claim 不得进入渲染约束</strong> | <code>disputed[]</code> 只能出现在"禁止使用"清单，不能进 <code>assertions</code>/<code>prompt_template</code> | A20 | | <strong>T3 渲染约束必须落到 prompt 字符串里</strong> | 写在"锚点列"不算注入，必须出现在模型实际收到的 prompt 字段中 | A13/A17 |</p>
+<p>T3 是本轮新增的，它直接对应 D11/D12/D15。<strong>"锚点列写得再细，模型看不到就等于没有"</strong>——这是 V5 §5.3 那个教训在生图侧的翻版。</p>
+<hr>
+<h3>2.2 L1 事实层</h3>
+<p><strong>输入</strong>（只读）：<code>L4_chronicle.canon_events[]</code>（event_id/day/what）、<code>L4_chronicle.chapters[]</code>（hook/turn/cliff/option_label/score）、<code>L0_manifest.provenance</code>（events_total/sessions_aggregated/log_hash）、<code>render_brief.source_beats[]</code>（text/outcome/irreversible）</p>
+<p><strong>输出 Schema</strong>（<code>facts.json</code>，由 S4 产出、冻结、被 L2/L3/L4 引用）：</p>
+<pre><code>{
+  &quot;canon&quot;: [
+    {&quot;event_id&quot;: &quot;demo#017&quot;, &quot;day&quot;: 2, &quot;immutability&quot;: &quot;irreversible&quot;,
+     &quot;what&quot;: &quot;马厩被拆，老马当夜冻死&quot;,
+     &quot;must_appear_in&quot;: [&quot;novel&quot;, &quot;script&quot;, &quot;commentary&quot;]}
+  ],
+  &quot;forbidden_events&quot;: [
+    {&quot;text&quot;: &quot;药箱里还有药&quot;, &quot;reason&quot;: &quot;与 demo#034 矛盾&quot;, &quot;src&quot;: &quot;demo#034&quot;}
+  ],
+  &quot;timeline_bounds&quot;: {&quot;min_day&quot;: 1, &quot;max_day&quot;: 4},
+  &quot;numeric_claims&quot;: [
+    {&quot;claim&quot;: &quot;对局总事件数&quot;, &quot;value&quot;: 902, &quot;unit&quot;: &quot;条&quot;,
+     &quot;source&quot;: &quot;L0_manifest.provenance.events_total&quot;,
+     &quot;scope&quot;: &quot;21 局合计&quot;},
+    {&quot;claim&quot;: &quot;定稿局事件数&quot;, &quot;value&quot;: 46, &quot;unit&quot;: &quot;条&quot;,
+     &quot;source&quot;: &quot;V4 工作流验证报告 §一&quot;, &quot;scope&quot;: &quot;单局&quot;}
+  ],
+  &quot;allowed_dialogue&quot;: [
+    {&quot;who&quot;: &quot;hanqi&quot;, &quot;line&quot;: &quot;梁是我搭的。我拆。&quot;, &quot;eid&quot;: &quot;demo#015&quot;}
+  ],
+  &quot;address_map&quot;: [
+    {&quot;from&quot;: &quot;hanqi&quot;, &quot;to&quot;: &quot;liuniang&quot;, &quot;term&quot;: &quot;柳先生&quot;}
+  ]
+}</code></pre>
+<p><strong>关键设计：<code>numeric_claims</code> 必须带 <code>scope</code>。</strong> <strong>第三个关键设计：事实层是"降重试"的第一道闸。</strong> 事实写得越精确，第一次生成就越可能命中——<strong>这不是美学偏好，是 M6 修正后的成本机制</strong>。每条事实必须自带三类约束：</p>
+<div class="tw"><table><thead><tr><th>约束类型</th><th>落在哪个字段</th><th>例子</th><th>少了会怎样</th></tr></thead><tbody><tr><td><strong>可数的量</strong></td><td><code>numeric_claims</code> + <code>scope</code></td><td>"21 局合计 902 条"（不是"很多条"）</td><td>数字错 → 观众发现 → 重写</td></tr><tr><td><strong>状态的前后值</strong></td><td><code>events[].state_in</code> / <code>state_out</code></td><td><code>axe on right shoulder</code> → <code>right arm hanging limp</code></td><td>状态跳变 → 观众看不懂 → 重渲</td></tr><tr><td><strong>必有的画面</strong></td><td><code>visual_evidence_required</code></td><td>canon 三条各自必须命中一个镜头</td><td>代价看不见 → 观众困惑 → 重渲</td></tr></tbody></table></div>
+<p><strong>判据</strong>：一条事实如果<strong>不能被写成"生成时必须满足的可见条件"</strong>，它就只是在描述故事，不是在约束生成。<strong>这是 L-A 与 <code>first_pass_rate</code> 的接口。</strong> D6 的根因是"46"和"902"都在资产里，模型随手抓了一个。带 scope 后"46 条"在生成前就知道它属单局；上下文若是"21 局"就得用 902。</p>
+<p><strong>第二个关键设计：<code>events[]</code> 段 —— 事件级四字段。</strong> <code>chronicle</code> 在 NAP v0.1 里只有 <code>chapters[]</code>（章级）与 <code>canon_events[]</code>（3 条正史），<strong>缺 event 级结构</strong> <code>[事实·审计脚本 audit_prompt_layer6.py §19]</code>。而文学层与影像层都需要它：</p>
+<pre><code>{
+  &quot;events&quot;: [
+    {&quot;event_id&quot;: &quot;demo#026&quot;, &quot;day&quot;: 3, &quot;node&quot;: &quot;d3_wolves&quot;,
+     &quot;source&quot;: &quot;log&quot;,
+     &quot;cause_type&quot;: &quot;irreversible&quot;,
+     &quot;beat_role&quot;: &quot;cost&quot;,
+     &quot;beat_score&quot;: 0.62,
+     &quot;dramatic_score&quot;: 0.525,
+     &quot;visual_evidence_required&quot;: true}
+  ]
+}</code></pre>
+<div class="tw"><table><thead><tr><th>字段</th><th>取值</th><th>作用</th><th>谁消费</th></tr></thead><tbody><tr><td><strong><code>source</code></strong></td><td><code>log</code> / <code>screen</code> / <code>metadata</code></td><td><strong>该字段的事实来源</strong></td><td>L-A 本层 + A28 断言</td></tr><tr><td><strong><code>cause_type</code></strong></td><td><code>linear</code> / <code>reverse</code> / <code>irreversible</code> / <code>parallel</code></td><td><code>cause→effect</code> 的<strong>边类型</strong>，决定镜头语法</td><td>影像层 §6.2 + L-D</td></tr><tr><td><strong><code>beat_role</code></strong></td><td><code>hook</code>/<code>setup</code>/<code>turn</code>/<code>cost</code>/<code>echo</code>/<code>payoff</code>/<code>cliff</code>/<code>breath</code></td><td><strong>该事件承担的叙事功能</strong>，决定镜头语法</td><td>影像层 §6.1 + L-D</td></tr><tr><td><strong><code>beat_score</code></strong></td><td>0–1</td><td><strong>事件级</strong>强度（与章级 <code>dramatic_score</code> 不同粒度）</td><td>排序 + 镜长</td></tr><tr><td><strong><code>dramatic_score</code></strong></td><td>0–1</td><td>章级强度，<strong>只决定排序，不决定语法</strong></td><td>章节选取</td></tr><tr><td><strong><code>visual_evidence_required</code></strong></td><td>bool</td><td>该事件是否<strong>必须有画面</strong>（= 是否 <code>canon_events</code>）</td><td>A27 断言</td></tr></tbody></table></div>
+<h4>三个粒度字段的关系（回应 team-lead 与 visual-director）</h4>
+<p><strong>不是两套东西，是一套东西的两个粒度 + 一个正交维度</strong>：</p>
+<div class="tw"><table><thead><tr><th>问题</th><th>用哪个字段</th><th>例子</th></tr></thead><tbody><tr><td>"这一章排第几？"</td><td><code>dramatic_score</code>（章级）</td><td><code>d4_fever</code> 0.795 排第 1</td></tr><tr><td>"这一镜/这一事件有多强？"</td><td><code>beat_score</code>（事件级）</td><td><code>d3_wolves</code> 0.525（章）→ 其"断手"事件 0.62（事件）</td></tr><tr><td>"它该用什么镜头语法？"</td><td><code>beat_role</code> + <code>cause_type</code></td><td><code>beat_role=cost</code> + <code>cause_type=irreversible</code> → 前-中-后三镜 + 状态机锁定</td></tr></tbody></table></div>
+<p><strong>关键分工：<code>beat_role</code> 定语法，<code>dramatic_score</code> 只定排序。</strong> 这正是 V4 §4 S3 的 V4.1 修正（"纯结构打分测不到积累的兑现"）在事件级的落地：<code>d5_last</code> 章级分 0.200（最低）却承担唯一的情感收束——它的事件 <code>beat_role</code> 是 <code>echo</code>（长镜+静默+极暗），而同一节点上的钩尾镜 <code>beat_role</code> 是 <code>cliff</code>（特写+硬切）。<strong>同一个章级分下可以有两种完全不同的镜头语法</strong>——这就是为什么必须有 <code>beat_role</code>。</p>
+<p><strong><code>source</code> 字段的硬规则（strategy-analyst ⑤）</strong>：<strong><code>source=screen</code> 的事实不得直接支撑 <code>behavior_evidence</code></strong>。理由是 V5 §5.3 的实证：屏幕上"右手垂着、血顺袖口流"支持不了"筋被咬断、此后不能再拉弓"，模型会合理地写成"包扎后继续拉弓"。<code>source=log</code> 才是 <code>behavior_evidence</code> 的合法来源。这条写成 <strong>A28 断言</strong>，成本几乎为零。</p>
+<p><strong>失败模式</strong>：四层的失败模式汇总在 §6（FM-1 … FM-12），此处只标注归属层，避免重复。</p>
+<div class="tw"><table><thead><tr><th>层</th><th>失败模式编号</th><th>归属要点</th></tr></thead><tbody><tr><td>L1</td><td>FM-5（数字 scope 丢失）</td><td><code>numeric_claims</code> 必须带 <code>scope</code></td></tr><tr><td>L2</td><td>FM-2（invented detail）、FM-3（人设漂移）</td><td>soft trait 需配反例词表</td></tr><tr><td>L3</td><td>FM-1（锚点只声明不注入）、FM-9（风格锚每集重写）</td><td><code>style_line</code> 逐字注入 + hash</td></tr><tr><td>L4</td><td>FM-4（自我核验表造假）、FM-6（自检格式陷阱）、FM-8（数量约束进 prompt）</td><td>契约由脚本校验，不由模型自证</td></tr></tbody></table></div>
+<hr>
+<h3>2.3 L2 人设层</h3>
+<p><strong>输入</strong>：<code>L2_character.*</code> 的 <code>behavior_evidence[]</code>/<code>invariants[]</code>/<code>disputed[]</code>/<code>confidence</code>/<code>address</code>/<code>voice</code>；L1 的 <code>canon</code> 与 <code>allowed_dialogue</code>。</p>
+<p><strong>输出 Schema</strong>（<code>personas.json</code>）：</p>
+<pre><code>{
+  &quot;character_id&quot;: &quot;hanqi&quot;,
+  &quot;confidence&quot;: 1.0,
+  &quot;hard_invariants&quot;: [
+    {&quot;text&quot;: &quot;一句话不超过十五个字&quot;, &quot;assert_type&quot;: &quot;char_limit&quot;,
+     &quot;detection&quot;: &quot;regex_len&quot;, &quot;threshold&quot;: 15,
+     &quot;evidence_event_ids&quot;: [&quot;demo#008&quot;, &quot;demo#015&quot;, &quot;demo#024&quot;, &quot;demo#044&quot;]},
+    {&quot;text&quot;: &quot;从不主动说\&quot;对不起\&quot;&quot;, &quot;assert_type&quot;: &quot;forbidden_word&quot;,
+     &quot;detection&quot;: &quot;wordlist&quot;, &quot;wordlist&quot;: [&quot;对不起&quot;,&quot;抱歉&quot;,&quot;对不住&quot;,&quot;是我错&quot;,&quot;我错了&quot;]}
+  ],
+  &quot;soft_traits&quot;: [
+    {&quot;claim&quot;: &quot;护短：会为阿石承担代价&quot;, &quot;evidence_event_ids&quot;: [&quot;demo#021&quot;,&quot;demo#040&quot;],
+     &quot;support_sessions&quot;: 19, &quot;stat&quot;: &quot;向阿石关系提升 37 次；为护人付出不可逆代价 13 次&quot;,
+     &quot;usage&quot;: &quot;可作为动机解释，不可作为必然行为&quot;}
+  ],
+  &quot;banned_claims&quot;: [
+    {&quot;claim&quot;: &quot;记仇：与韩七的关系只降不升&quot;, &quot;status&quot;: &quot;contested&quot;,
+     &quot;reason&quot;: &quot;2/21 局单调不增&quot;, &quot;usage&quot;: &quot;禁止作为性格断言&quot;}
+  ],
+  &quot;behavior_whitelist&quot;: [
+    {&quot;behavior&quot;: &quot;以\&quot;粮\&quot;为由劝阻外来者&quot;, &quot;source&quot;: &quot;demo#008&quot;,
+     &quot;note&quot;: &quot;与木鸟等无出处行为互斥&quot;}
+  ],
+  &quot;appearance_anchors&quot;: [
+    {&quot;text&quot;: &quot;左手小指断了一截&quot;, &quot;source&quot;: &quot;NAP.invariants&quot;, &quot;visual&quot;: true}
+  ]
+}</code></pre>
+<p><strong>三条分类原则</strong>（决定人设层能否机器校验）：</p>
+<div class="tw"><table><thead><tr><th>类别</th><th>定义</th><th>判定方式</th><th>例</th></tr></thead><tbody><tr><td><strong>hard_invariants</strong></td><td>有可判定的形式特征</td><td>纯正则/计数/词表，零 LLM</td><td>「一句话不超过十五个字」</td></tr><tr><td><strong>soft_traits</strong></td><td>有行为证据但无形式特征</td><td>LLM-judge + 人工金标准</td><td>「护短」</td></tr><tr><td><strong>banned_claims</strong></td><td>被日志推翻或无法检验</td><td>关键词 + 语义判断</td><td>「记仇」「口癖'我能行'」</td></tr></tbody></table></div>
+<p><strong><code>appearance_anchors</code> 必须独立于 <code>traits</code>。</strong> D18 的根因在此：<code>prompt_template</code> 写成「外观锚点：口癖"我能行"」——把<strong>对话习惯</strong>塞进<strong>外观锚点</strong>。外观锚点给图像模型，口癖给文本模型；两者混在一处，untested claim 就混进了渲染约束。</p>
+<p><strong>失败模式</strong>：见 §6 — F-L2-1 证据缺失的自由发挥（木头鸟）、F-L2-2 untested 混入 assertions、F-L2-3 invariants 未挂证据、F-L2-4 称谓漂移、F-L2-5 置信度未做准入。</p>
+<blockquote><p>工作流验证报告发现 2 已给出方法论：「<code>confidence</code> 应成为资产的准入阈值，低于 0.5 只能当配角」<code>[事实·V4 工作流验证报告 §二]</code>。但 NAP 的 <code>pov_candidates</code> 仍含 <code>ashi</code>（0.33），<code>render_brief</code> 也只是用文字选了柳娘，<strong>没有闸门</strong>。A21 就是补这个闸门。</p></blockquote>
+<hr>
+<h3>2.4 L3 风格层</h3>
+<p><strong>输入</strong>：<code>L6.style_bible</code>（<strong>需新增</strong>，当前 NAP 无此字段 → D19）+ 产物类型。</p>
+<p><strong>输出</strong>：一段<strong>可整段复制</strong>的文本 + 带版本的注册记录。</p>
+<pre><code>{
+  &quot;style_bible_id&quot;: &quot;liuyi_snow_v1&quot;,
+  &quot;hash&quot;: &quot;sha256:7f3a…&quot;,
+  &quot;style_line&quot;: &quot;19世纪北方驿站，深冬雪夜，油灯与灶火为唯一暖光源，其余为冷蓝月光；胶片颗粒感，低饱和，浅景深；东欧/北欧现实主义画风。&quot;,
+  &quot;negatives_global&quot;: [&quot;modern objects&quot;,&quot;neon colors&quot;,&quot;cartoon/anime faces&quot;,&quot;text overlay&quot;,&quot;watermark&quot;],
+  &quot;narrative_rules&quot;: [
+    &quot;单 POV 限知视角，禁止全知&quot;,
+    &quot;环境描写不超过该段字数的 40%&quot;,
+    &quot;每章至少 2 处必须来自 behavior_evidence 的行为细节&quot;
+  ],
+  &quot;voice_rules&quot;: {
+    &quot;hanqi&quot;: {&quot;max_line_chars&quot;: 15, &quot;rate&quot;: &quot;慢&quot;, &quot;timbre&quot;: &quot;沙&quot;, &quot;no_apology&quot;: true},
+    &quot;liuniang&quot;: {&quot;rate&quot;: &quot;稳&quot;, &quot;timbre&quot;: &quot;清&quot;, &quot;never_drinks&quot;: true},
+    &quot;ashi&quot;: {&quot;rate&quot;: &quot;快&quot;, &quot;timbre&quot;: &quot;亮&quot;, &quot;max_lines_per_ep&quot;: 1}
+  }
+}</code></pre>
+<p><strong>三条硬规则</strong>：</p>
+<ol><li><strong>风格层注册一次，跨集复用，带 hash。</strong> 每集重写文风锚 = 每集画风不同 = "模型更新快"的另一版本。hash 变了才算升级。</li><li><strong><code>style_line</code> 必须逐字进每一个 prompt。</strong> 不能"参照上镜"——D11 就是"参照上镜"的必然结果。</li><li><strong><code>narrative_rules</code> 每一条都必须可判定。</strong> "要有文学性"是废话；"每章至少 2 处必须来自 <code>behavior_evidence</code> 的行为细节"是规则。</li></ol>
+<h4>风格层与 G2「人工修改痕迹」的耦合（strategy-analyst ②⑥）</h4>
+<p><strong>G2 把"批量套模板零修改"判为低质</strong> <code>[事实·strategy-analyst §5.1b]</code>。但 V4 §3.2 L6 又写"不许自由发挥、必须复用模板"——这两条有张力，解法是<strong>分层</strong>：</p>
+<div class="tw"><table><thead><tr><th>层</th><th>复用什么</th><th>变什么</th><th>判定</th></tr></thead><tbody><tr><td><strong>结构层</strong></td><td>章节骨架、钩子/反转/钩尾槽位、<code>canon</code> 事件顺序</td><td>❌ 不变</td><td>A24（槽位落窗）</td></tr><tr><td><strong>一致性锚层</strong></td><td><code>invariants</code>、<code>appearance_anchors</code>、<code>style_line</code></td><td>❌ 不变（hash 比对）</td><td>A13/A17/A18/A22</td></tr><tr><td><strong>表层表现层</strong></td><td>—</td><td>✅ <strong>每集/每条可变</strong>：主题色温、节奏、句长分布、意群断句、事件选取的详略</td><td><strong>A29 查重</strong></td></tr></tbody></table></div>
+<p>→ <strong>风格层必须支持 <code>per_episode_variation</code></strong>，否则批量复用同一 <code>style_bible</code> 会撞 G2 第②类限流（"结构雷同只微调文案换 BGM"）。这不是美学偏好，是分发机制约束。</p>
+<h4>证据化断言：L-C 风格层的强制项（compliance-officer）</h4>
+<p><strong>规则：每条产物至少 1–2 处人设断言必须用 <code>behavior_evidence[].stat</code> 的原数字表达，不许用形容词。</strong></p>
+<div class="tw"><table><thead><tr><th>❌ 形容词（不可证伪）</th><th>✅ 证据化断言（可回溯 event_id）</th></tr></thead><tbody><tr><td>"他沉默寡言"</td><td>"他一共说了 57 句话，最长 10 个字"（<code>hanqi.behavior_evidence[0].stat</code>）</td></tr><tr><td>"她心慈"</td><td>"21 局里有 12 局她用掉了最后一副药"（<code>liuniang.behavior_evidence[0].stat</code>）</td></tr><tr><td>"他对阿石好"</td><td>"他向阿石的关系提升 37 次，其中 13 次是拿不可逆的东西去换"（<code>hanqi.behavior_evidence[1].stat</code>）</td></tr></tbody></table></div>
+<p><strong>为什么这条进 L-C 而不是 L-B</strong>：L-B 规定"允许说什么"，L-C 规定"<strong>怎么说</strong>"。同一个 claim，写成形容词还是写成数字，是风格问题不是人设问题。而这条同时满足两个外部要求：compliance 说的"平台看的是有没有独立表达"，以及 G2 说的"人工修改痕迹"。</p>
+<p><strong>机器判定</strong>：产物中的人设断言句必须含 <code>L2.behavior_evidence[].stat</code> 里的<strong>至少一个数字</strong>（<code>57</code>/<code>10</code>/<code>12</code>/<code>21</code>/<code>37</code>/<code>13</code>…），且该数字能在 stat 中找到 → <strong>A30 断言</strong>。这条把"AI 味"从主观感受变成可查的数值。</p>
+<p><strong>失败模式</strong>：见 §6 — F-L3-1 风格锚只声明不注入（11/12 镜）、F-L3-2 每集重写（style_bible 无 hash）、F-L3-3 规则不可判定、F-L3-4 负面词塞进主 prompt。</p>
+<hr>
+<h3>2.5 L4 产物层</h3>
+<p><strong>输入</strong>：L1+L2+L3+产物类型。<strong>输出</strong>：每类产物的<strong>渲染契约</strong>。</p>
+<h4>L-D 必须按形态分两套（strategy-analyst ③）</h4>
+<p><strong>同一个 <code>product</code> 名下必须有两个 <code>form</code> 契约</strong>，因为它们的钩子密度、时长预算、结尾动作完全不同：</p>
+<div class="tw"><table><thead><tr><th>维度</th><th><code>form: short_15_30</code></th><th><code>form: long_3_5min</code></th></tr></thead><tbody><tr><td>画幅</td><td>9:16 竖屏</td><td>16:9 横屏</td></tr><tr><td>用途</td><td><strong>销售物料</strong>（让 B 端买方信这资产能渲成这样）</td><td><strong>唯一收入载体</strong></td></tr><tr><td>钩子密度</td><td>每 5 秒一个</td><td>每 20 秒一个（解说规则）</td></tr><tr><td>结尾动作</td><td><strong>引导询盘</strong>（问"要不要这套资产的完整版"）</td><td><strong>引导看完 + 留可讨论钩子</strong></td></tr><tr><td>叙事弧</td><td>不需要完整弧，只要一个可证的"决定→代价"闭环</td><td>需要完整弧（hook→turn→payoff）</td></tr><tr><td>变现</td><td>¥0（抖音分成）</td><td>分成 + 平台大赛资格</td></tr></tbody></table></div>
+<p><strong>一条硬约束</strong>：短版的结尾<strong>不得</strong>用可讨论钩子（它要的是询盘，不是评论）；长版<strong>必须</strong>用（它是收入载体，评论区广告位在视频号/抖音的评论区）。<strong>混用会让两个形态都失效。</strong></p>
+<h4>标识段是独立的 prompt，不是角标（strategy-analyst ① G1 + compliance R7）</h4>
+<p>G1 要求 AI 提示"<strong>显眼位置停留 ≥3 秒</strong>"，小字一闪不算；R7 要求"<strong>文本的起始、末尾或中间适当位置</strong>"。→ <strong>标识必须是独立的一段 prompt</strong>，产出独立字幕屏/页眉，不与内容混排：</p>
+<pre><code>{
+  &quot;compliance_segments&quot;: [
+    {&quot;id&quot;: &quot;ai_label_open&quot;, &quot;type&quot;: &quot;opening_card&quot;, &quot;min_dwell_sec&quot;: 3,
+     &quot;text&quot;: &quot;本文由 AI 生成，人物与情节源自《七日·柳驿》玩家行为日志，均为虚构。&quot;,
+     &quot;render_as&quot;: &quot;独立字幕屏&quot;, &quot;assert&quot;: &quot;A31&quot;},
+    {&quot;id&quot;: &quot;ai_label_close&quot;, &quot;type&quot;: &quot;closing_line&quot;,
+     &quot;text&quot;: &quot;——本文全部内容由 AI 生成，基于游戏行为日志重构，不含任何真实玩家个人信息，亦不构成对任何真实事件的陈述。&quot;,
+     &quot;assert&quot;: &quot;A31&quot;}
+  ]
+}</code></pre>
+<p><strong>剧本与解说的差异</strong>：剧本要求"<strong>每集</strong>"片头字幕屏（AI 微短剧要求每集明显位置，不只第 1 集）；解说可只在开头一次 + 视频简介。<strong>这必须写进 <code>render_contract</code>，不能靠人记。</strong></p>
+<pre><code>{
+  &quot;product&quot;: &quot;script_episode&quot;,
+  &quot;duration_sec&quot;: 90,
+  &quot;hard_limits&quot;: {&quot;scenes_max&quot;: 3, &quot;characters_max&quot;: 4, &quot;shots_max&quot;: 20},
+  &quot;structure&quot;: [
+    {&quot;slot&quot;: &quot;hook&quot;, &quot;window_sec&quot;: [0, 3], &quot;must&quot;: [&quot;信息差&quot;, &quot;稀缺性&quot;],
+     &quot;evidence_required&quot;: true},
+    {&quot;slot&quot;: &quot;turn&quot;, &quot;window_sec&quot;: [25, 45], &quot;must&quot;: [&quot;代价具象化&quot;]},
+    {&quot;slot&quot;: &quot;cliff&quot;, &quot;window_sec&quot;: [75, 90], &quot;must&quot;: [&quot;至少两个未决变量&quot;]}
+  ],
+  &quot;dialogue_policy&quot;: {&quot;reuse_only&quot;: true, &quot;allow_new_lines&quot;: false,
+    &quot;source&quot;: &quot;L1.allowed_dialogue&quot;},
+  &quot;assertion_set&quot;: [&quot;A1&quot;,&quot;A2&quot;,&quot;A4&quot;,&quot;A11&quot;,&quot;A12&quot;,&quot;A24&quot;,&quot;A25&quot;]
+}</code></pre>
+<p><strong>为什么对话策略要写成 <code>reuse_only: true</code></strong>：D4 暴露了——剧本在台词上"看起来守规矩"（自己写了核验表说有 6 句来自 <code>lines_allowed</code>），实际 69% 无出处。<strong>只要允许新台词，就一定出现无出处台词。</strong> 剧本的语言张力应来自<strong>删减与排序</strong>，不是新造。小说与解说相反（<code>allow_new_lines: true</code>），但必须挂 event。</p>
+<p><strong>失败模式</strong>：见 §6 — F-L4-1 产物层自创事实、F-L4-2 结构槽位只占位不校验、F-L4-3 产物超限、F-L4-4 段落超时。</p>
+<hr>
+<h2>3. 可执行断言集 A11–A36</h2>
+<p>现有 A1–A10 保留不动（它们是有效的否定式断言）。以下 28 条是新增的<strong>肯定式断言</strong>，可被 <code>regress.py</code> 直接消费。设计依据：<code>regress.py</code> 已有的 STRICT（结构化精确判定）/ WEAK（散文关键词级）双模式；以及 LLM-judge 的三层分级——<strong>Tier 1 确定性检查跑全量、Tier 2 judge 抽样 5–20%、Tier 3 人工金标准做校准</strong> <code>[事实·theneuralbase / grepture 2026]</code>。</p>
+<h3>3.1 Tier 1：确定性断言（零 LLM，成本≈0，跑全量）</h3>
+<div class="tw"><table><thead><tr><th>ID</th><th>断言内容</th><th>判定方法</th><th>违反处理</th></tr></thead><tbody><tr><td><strong>A11</strong></td><td>产物中每个具体事件/动作/物件都必须有 event_id 出处</td><td>抽正文名词与动词短语，对 <code>L1.canon + L1.allowed_dialogue + L4.beats[].text/outcome + L2.behavior_evidence[].event_refs[].what</code> 做最长公共子串匹配；未命中且不在"文学性细节白名单"内即计为未支持</td><td>该句标红并改写或补 event_id；连续 3 处未支持 → <strong>整篇驳回</strong>，不许"文学性豁免"</td></tr><tr><td><strong>A12</strong></td><td>每一句台词必须来自 <code>lines_allowed</code> 或 beat 原文</td><td>引号句 / <code><strong>角色</strong>：台词</code> 双格式抽取，逐句精确匹配来源池</td><td>逐句标红；剧本/解说中该句<strong>直接删除</strong>，小说中须补 event_id 否则删</td></tr><tr><td><strong>A13</strong></td><td>每个生图/生视频 prompt 必须包含 <code>style_line</code> 全部关键词（逐 token 命中 ≥ 80%）</td><td>读 <code>L6.style_bible.style_line</code> 的 token 集合，与每条 prompt 求交集覆盖率</td><td>该镜重生成 prompt；<strong>连续 2 镜未注入则整表驳回</strong>（说明是模板问题，不是手滑）</td></tr><tr><td><strong>A14</strong></td><td>数字断言必须与 <code>L1.numeric_claims</code> 一致且 scope 匹配</td><td>正则抽「数字+量词」（条/局/次/人/天/升/副/寸）与 <code>numeric_claims</code> 比对；上下文 20 字内出现"21 局/全部/总共"时强制该 scope</td><td>替换为正确值；assets 本身冲突则<strong>报错到 S4</strong>，不进产物</td></tr><tr><td><strong>A15</strong></td><td>解说每个信息增量段 ≤ 20 秒</td><td>解析 <code>## mm:ss–mm:ss</code> 标题，算时长；&gt; 20s 即失败</td><td>拆段或压缩该段字数；<strong>不允许通过改时间戳绕过</strong>（时间戳必须等于 汉字数/270×60，误差 ≤ 2 秒）</td></tr><tr><td><strong>A16</strong></td><td>分镜"不可变锚点"列里的外观细节必须在 NAP 中有出处</td><td>锚点列中的外观名词（疤/发/须/甲/衣）反查 <code>L2.views / L6.prompt_template / L1</code></td><td>无出处 → 锚点降级为"可选描述"或删除；<strong>不允许作为"必须"</strong></td></tr><tr><td><strong>A17</strong></td><td>每个含人物的生图/生视频 prompt 必须含参考图标记</td><td>检测 <code>@</code> 引用 / element_id / <code>ip_adapter</code> 之一</td><td>无标记 → 该镜必须补引用；<strong>不允许仅靠文字描述跨镜头保持一致</strong></td></tr><tr><td><strong>A18</strong></td><td>同一角色跨镜头的英文描述词必须完全一致</td><td>抽该角色出现的所有 prompt，提取其指称短语集合；集合大小 &gt; 1 即失败</td><td>统一为 <code>L6.prompt_template</code> 派生的<strong>唯一</strong>英文指称串，全表替换</td></tr><tr><td><strong>A19</strong></td><td>负面词必须独立成字段，主 prompt 内否定式数量 ≤ 2</td><td>检测 prompt 字段归属；<code>negatives</code> 外出现 <code>don't/不得/no </code> &gt; 2 次即失败</td><td>否定项移到 <code>negatives</code>，主 prompt 改写为"想要的稳定状态"的正向描述</td></tr><tr><td><strong>A20</strong></td><td><code>disputed[]</code>（contested/untested）的 claim 不得出现在 <code>L6.assertions</code> / <code>prompt_template</code> / 任何 prompt 正文</td><td>claim 字符串与其关键 token 在上述位置做子串匹配</td><td>从渲染约束中移除；<code>banned_claims</code> 保留该条（转为禁止使用）</td></tr><tr><td><strong>A25</strong></td><td>产物必须满足其 render contract 的硬上限</td><td>按 <code>L4.render_contract[product].hard_limits</code> 逐项计数（场景数、角色数、镜头数、字数）</td><td>超限 → 驳回并给出"哪一项超了几个"</td></tr><tr><td><strong>A30</strong></td><td><strong>每条产物至少 1–2 处人设断言必须是"证据化断言"</strong></td><td>取产物中含人设断言的句子，要求其含 <code>L2.behavior_evidence[].stat</code> 里的<strong>至少一个数字</strong>，且该数字在 stat 中能找到（如 <code>57</code>/<code>10</code>/<code>12</code>/<code>21</code>/<code>37</code>/<code>13</code>）</td><td>命中 0 处 → 驳回并要求改写为证据化断言（§4.4 表）。<strong>这是把"AI 味"从主观感受变成可查数值</strong></td></tr><tr><td><strong>A35</strong></td><td><strong><code>voice_id</code> 不得含真人/已故者姓名</strong></td><td>检查 <code>voice.voice_id</code> 形态：仅允许 <code>volcengine:*:preset</code> / <code>owned:&lt;consent_ref&gt;</code> / <code>licensed:&lt;talent_id&gt;</code>；命中 <code>celebrity:</code> / <code>deceased:</code> 或任何已知真人姓名即失败</td><td><strong>block</strong>，直接改 <code>voice_id</code>；同时核查 <code>clone_policy.requires_written_consent</code> 与 <code>identity_source.consent_ref</code> 非空</td></tr><tr><td><strong>A36</strong></td><td><strong>出处覆盖率 ≥ 90%（CI 门禁）</strong></td><td>覆盖率 = <strong>声明级</strong>有出处数 ÷ 声明总数。声明 = 每条 <code>behavior_evidence</code> 支撑的人设声明 + 每条 canon 情节 + 每句承载转折的台词（<strong>不含过渡性文字</strong>）。计算：声明及其 event_id 集合与 <code>L1_facts</code> 交叉，有命中即计为已覆盖</td><td><strong>&lt; 90% → CI 直接失败</strong>。这是对外 T2 口径（"关键情节均可溯源"）的机器判定依据；<strong>过渡性文字不计入分母</strong>，所以 90% 是可达的（见 §3.5）</td></tr><tr><td><strong>A27</strong></td><td><strong>每个 <code>canon_events</code> 条目必须能映射到至少一个镜头的 <code>visual_evidence</code></strong></td><td>取 <code>canon_events[].event_id</code> → 查该 event 的 <code>node</code> 是否出现在 <code>video.beat_order</code> 或其镜头的 <code>visual_evidence</code>/<code>must_show</code> 中；<strong>只出现"状态"（如"右手垂着"）不算命中，必须命中事件镜</strong></td><td>该 canon 标为"无画面" → <strong>分镜表驳回</strong>（D20 的检出器）。修法：替换一个低信息量镜位（Demo 修法：第 10 镜药锅 → 门开逆光+右手滴血），<strong>不增镜头数</strong></td></tr><tr><td><strong>A28</strong></td><td><strong><code>source=screen</code> 的字段不得直接支撑 <code>behavior_evidence</code></strong></td><td>取 <code>behavior_evidence[].event_refs[].event_id</code> → 查该 event 的 <code>source</code>；若为 <code>screen</code> 即失败</td><td>该 evidence 降级为 <code>banned_claim</code> 或补 <code>source=log</code> 的事件 ID；<strong>不得</strong>因为"看起来对"就放行（V5 §5.3）</td></tr><tr><td><strong>A29</strong></td><td><strong>禁止批量复用</strong>：产物 <code>event_ids[]</code> 与历史产物交集为空 = 换素材换文案（违规）；交集仅 1 个事件 = 高度雷同（风险）</td><td>与 <code>L7_derivatives</code> 历史记录求交集</td><td>交集为空 → 驳回并要求换事件选取；交集 ≤1 → 要求补 <code>per_episode_variation</code>（G2 第②类）</td></tr><tr><td><strong>A31</strong></td><td><strong>AI 标识段必须存在且符合位置要求</strong></td><td>小说：正文第一段前有起始标识 + 文末有结束标识；剧本：<strong>每集</strong>有片头字幕页；<code>min_dwell_sec ≥ 3</code></td><td>缺失 → 交付前驳回（<strong>文内标识不能替代平台声明</strong>，两者都要）</td></tr><tr><td><strong>A32</strong></td><td><strong>长版解说结尾必须是可被日志验证的二选一问题</strong></td><td>取结尾段；必须含问句 + 指向某个 <code>event_id</code>/<code>session_id</code> 的具体信息缺口</td><td>改为可讨论钩子（模板见 §4.3）；<strong>总结式结尾一律驳回</strong></td></tr><tr><td><strong>A33</strong></td><td><strong>禁止全程 AI 未改</strong>：至少 1–2 处台词须人工改写标记</td><td>产物携带 <code>human_edit_marked[]</code>；为空即失败</td><td>补人工改写（改写后仍须过 A12 出处检查）</td></tr><tr><td><strong>A34</strong></td><td><strong>镜头语法必须由 <code>cause_type</code>×<code>beat_role</code> 映射得出，不得手写</strong></td><td>每镜的 <code>景别/运镜/光线</code> 字符串与 §5.2.1 映射表的期望模板比对；命中 0 项即失败</td><td>按映射表重生成该镜 prompt；<strong>手写"这里要特写"即失败</strong></td></tr></tbody></table></div>
+<h3>3.2 Tier 2：LLM-judge 断言（抽样 5–20%，有金标准）</h3>
+<div class="tw"><table><thead><tr><th>ID</th><th>断言内容</th><th>判定方法</th><th>违反处理</th></tr></thead><tbody><tr><td><strong>A26</strong></td><td><strong>人设反例扫描</strong>：soft trait 的"反向行为"不得出现</td><td>为每个 soft trait 构造反例词表（如「不信外人」→ 主动赠予/照料外来者：削/送/给/递给 + 外来者对象），正文命中即失败</td><td>标红该句并给出反例词来源。<strong>这是 D3（韩七木鸟）的检出器</strong></td></tr><tr><td><strong>A21</strong></td><td>POV/主视角角色的 <code>confidence ≥ 0.5</code></td><td>读产物声明的 POV，查 <code>L2.character.confidence</code></td><td>低于阈值 → 驳回主视角；可作配角（≤1 场、无台词）</td></tr><tr><td><strong>A22</strong></td><td>引用的 <code>style_bible_id</code> 与当前注册版本一致</td><td>hash 比对</td><td>不一致 → 用当前版本重生成</td></tr><tr><td><strong>A23</strong></td><td><code>narrative_rules</code> 每条规则本身可判定</td><td>静态检查：规则文本是否含计数、字段名、<code>event_id</code> 引用、阈值之一</td><td>不可判定的规则移出 <code>narrative_rules</code>（进 <code>style_notes</code>，不进回归）</td></tr><tr><td><strong>A24</strong></td><td>结构槽位落在时间窗内</td><td>解析 hook/turn/cliff 标记与时间戳，比对 <code>structure[].window_sec</code></td><td>越窗 → 重排，不许"约等于"</td></tr></tbody></table></div>
+<h3>3.3 Tier 3：人工金标准（校准用，不逐条跑）</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>规范</th><th>依据</th></tr></thead><tbody><tr><td>金标准条数</td><td><strong>200–500 条</strong>手标 trace（多级量表 500–1000）；V4 现有"20 条"<strong>低于下限一个数量级</strong></td><td><code>[事实·theneuralbase]</code></td></tr><tr><td>一致性阈值</td><td>Cohen's kappa ≥ 0.70（关键域）；低于 0.6 告警</td><td><code>[事实·theneuralbase / futureagi]</code></td></tr><tr><td>校准集构成</td><td><strong>必须含 ≥ 20% 明确失败样本</strong>；judge 给这些打 &gt; 2/5 即未校准</td><td><code>[事实·tokspan 2026]</code></td></tr><tr><td>judge 与生成器不同族</td><td>同族系统性偏袒自己家族的文风</td><td><code>[事实·futureagi]</code></td></tr><tr><td>重校准周期</td><td><strong>每季度</strong>，或 provider 更新后立即重校准；drift 窗口 60–90 天</td><td><code>[事实·grepture]</code></td></tr><tr><td>长度偏置</td><td>参考集按长度分桶；rubric 内写"Penalize unnecessary length"</td><td><code>[事实·futureagi]</code> — 产物全是长文本，不分桶 judge 会偏爱长稿</td></tr></tbody></table></div>
+<h3>3.4 LLM-judge 的已知上限（须写进失败报告）### 3.5 出处覆盖率：声明级，不是句级（v1.2 增补）</h3>
+<p><strong>为什么不是句级</strong>：模型必然生成过渡性文字（"他沉默了一会儿"），这类句子<strong>本来就不该有 event_id</strong>。若按句级统计，100% 永远不可达，且一旦写进合同就成了对方的诉讼锚点——一条无出处的过渡句就能推翻整份合同。<strong>这是条款设计，不是保守。</strong></p>
+<p><strong>三档口径与本层的对应关系</strong>：</p>
+<div class="tw"><table><thead><tr><th>档</th><th>触发条件</th><th>可对外说</th><th>本层此刻的状态</th></tr></thead><tbody><tr><td><strong>T0</strong></td><td>断言未上线</td><td>「成片与剧本由自建资产包渲染，<strong>角色设定有据可查</strong>」</td><td>✅ <strong>现在就成立</strong>——L-B 的 <code>behavior_evidence</code> 存在性即实现（不依赖覆盖率）</td></tr><tr><td><strong>T1</strong></td><td>A11/A12/A26 上线且通过</td><td>「<strong>每条产物可回溯到资产包的具体字段与事件 ID</strong>」</td><td>待 A11/A12/A26 上线（≈8 人时）</td></tr><tr><td><strong>T2</strong></td><td><strong>出处覆盖率 ≥ 90%</strong></td><td>「<strong>关键</strong>情节与台词均可溯源至真实对局事件」</td><td>待 A36 上线并达标</td></tr></tbody></table></div>
+<p><strong>永不承诺"逐句 100% 有出处"</strong>——这是条款设计问题，不是能力问题。</p>
+<p><strong>A36 的分母定义（机器可算）</strong>：</p>
+<pre><code>分母（声明总数）= 人设声明数 + canon 情节数 + 承载转折的台词句数
+分子（已覆盖数）= 与 L1_facts 的 event_id 集合有交集的声明数
+过渡性文字（无 event_id 要求的连接句）→ 不计入分母</code></pre>
+<p><strong>这条让 A11/A12 的设计从"句级"改为"声明级"</strong>——工作量显著低于原设想，而对外承诺反而更清晰。<strong>A11 仍按事件/动作/物件粒度判定</strong>（那才是"情节"的粒度），A12 仍按台词句判定，但<strong>统计覆盖率时只数承载转折的那些句</strong>。</p>
+<p><code>[事实·arXiv 2608.29517]</code>：LLM judge 与人工的相关性仅 <strong>.47–.56</strong>；judge 间严重度跨度可达 219/1000 分；同族版本升级可致分值移动 13%；<strong>重复调用只提升稳定性（ϕ≥.80）不提升准确性</strong>；多维子分单次调用共享 halo 效应，<strong>拆成独立调用可减半</strong>。</p>
+<p>→ <strong>直接结论</strong>：A11/A12/A13 这类硬断言<strong>绝不能交给 LLM-judge</strong>，必须写成确定性代码。只有 A26/A21/A24 用 judge，且必须带金标准。</p>
+<hr>
+<h2>4. 从提示词到小说 / 剧本 / 解说</h2>
+<h3>4.1 小说：3,000 字单章</h3>
+<p><strong>结构模板</strong>（对应 <code>render_brief.outputs.novel.spec</code>：2,500–3,000 字、单 POV、第 1–3 日）：</p>
+<h4>文风归属：全部按「虚构演绎」写，不按「个人观点」写（compliance-officer ①）</h4>
+<p>2026-03 起 6 类必选标签是发布必经环节，不选不能发 <code>[事实·compliance §2.1]</code>。小说/剧本/解说是 <strong>AI 生成 + 虚构演绎双属性</strong> → 必须同时勾"含有AI生成内容"与"含有虚构演绎内容"，<strong>不能勾"内容为个人观点"</strong>。</p>
+<p><strong>这反向锁死了文风</strong>：标"个人观点"意味着"博主在表达自己"，标"虚构演绎"意味着"这是个故事"。两者不能混——所以：</p>
+<div class="tw"><table><thead><tr><th>❌ 个人观点口吻（标签错）</th><th>✅ 虚构演绎口吻（标签对）</th></tr></thead><tbody><tr><td>"我觉得韩七这个人很矛盾"</td><td>"韩七一共说了 57 句话，最长 10 个字"</td></tr><tr><td>"这段剧情挺感人的"</td><td>"他蹲在空地上抽烟，手抖得点不着第二根"</td></tr><tr><td>"你如何评价这个角色？"</td><td>"他一共说了 57 句话，最长 10 个字"</td></tr></tbody></table></div>
+<p><strong>叙述者讲一个已发生的故事，不表达自己的看法。</strong> 这条同时是 A30（证据化断言）的动机：观点句没法回溯 event_id，叙述句可以。</p>
+<h4>AI 标识的落位（R7，可直接复制）</h4>
+<pre><code>【小说 · 正文起始】第一段之前独立成段，不进章节标题行：
+本文由 AI 生成，人物与情节源自《七日·柳驿》玩家行为日志，均为虚构。
+
+【小说 · 文末】独立一行：
+——本文全部内容由 AI 生成，基于游戏行为日志重构，不含任何真实玩家个人信息，
+亦不构成对任何真实事件的陈述。
+
+【剧本】第 1 页页眉 + 每集片头字幕页（每集都要，不只第 1 集）
+
+【解说】口播开头与视频简介同时注明；平台自带 AI 声明通道必须同时用，
+文内标识不能替代平台声明。</code></pre>
+<p><strong>注意</strong>：文内标识 ≠ 平台声明。两者都要有，缺一不算完全合规。</p>
+<h4>标识的四条硬规则（v1.2 增补，取代早期"独立片头 ≥3 秒段"方案）</h4>
+<p><strong>规则 1：标识是常驻渲染元素，不是某个镜头的内容。</strong> 依据 GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》：显式文字提示<strong>高度不低于画面最短边 5%、持续时间不少于 2 秒、开头 3 秒内出现</strong>；抖音口径是「发布页勾选 + 画面角标<strong>贯穿所有 AI 画面段落</strong>」。</p>
+<p>→ <strong>常驻角标 + 音轨起始 1.5 秒语音提示</strong> 同时满足两者，<strong>且不占用钩子窗口</strong>。所以：</p>
+<pre><code>{
+  &quot;label_layer&quot;: {
+  &quot;type&quot;: &quot;persistent_overlay&quot;,
+  &quot;scope&quot;: &quot;all_ai_visual_segments&quot;,
+  &quot;min_height_ratio_of_short_edge&quot;: 0.05,
+  &quot;min_duration_sec&quot;: 2,
+  &quot;appears_within_sec&quot;: 3,
+  &quot;audio_announcement&quot;: {&quot;at_sec&quot;: 0, &quot;duration_sec&quot;: 1.5},
+  &quot;platform_declaration&quot;: &quot;required_in_addition&quot;,
+  &quot;assert&quot;: &quot;A31&quot;
+  }
+}</code></pre>
+<p><strong>规则 2：标识句必须读起来像「作品说明」，不能像模板套话。</strong></p>
+<p>判断标准很简单：<strong>如果把它删掉，读者会不会觉得少了什么信息？</strong></p>
+<div class="tw"><table><thead><tr><th>❌ 模板套话（删掉不损失信息）</th><th>✅ 作品说明（删掉读者会缺信息）</th></tr></thead><tbody><tr><td>"本文由 AI 生成。"</td><td>"本文由 AI 生成，人物与情节源自《七日·柳驿》玩家行为日志，均为虚构。"</td></tr><tr><td>"本内容含 AI 生成内容，请注意甄别。"</td><td>"本文由 AI 生成，人物与情节源自《七日·柳驿》玩家行为日志，均为虚构。"</td></tr></tbody></table></div>
+<p><strong>规则 3：话术只认白名单四类。</strong> 抖音规范只认 <strong>「AI 生成 / AI 合成 / 数字人出演 / AI 辅助创作」</strong>；「AI 辅助」「科技制作」「虚拟人」等模糊替代词<strong>按未标注违规处理</strong>。</p>
+<p><strong>本项目统一用「AI 生成」，不用「AI 辅助创作」</strong>——理由是事实准确性：我们的产物是 LLM 生成叙事 + AI 生成画面 + TTS 合成音，<strong>创作主体是模型不是人</strong>，用"辅助"在事实上不准确，且在"标注不实"维度上有风险。</p>
+<p><strong>规则 4：真人配音触发 R14。</strong> 若将来做真人配音场景，<code>voice_source</code> 字段必须是 <code>human_recorded</code> → <strong>触发 R14 校验</strong>（民法典 1023 条 2 款 + 杭州滨江判例：未经知情同意商用 AI 合成声音 → 判赔 2 万 + 道歉）。</p>
+<pre><code>[章节头]  POV / 时间范围 / 来源 event_ids / 本章禁止事项
+  ↓
+§1 入口动作（≤300 字）
+    · 开篇必须是&quot;角色在做一件有代价的具体事&quot;，不是场景描写
+    · 禁止以天气/背景/设定开篇（&quot;雪是午后开始下的&quot;属动作前导，可接受）
+  ↓
+§2 事件推进（900–1,200 字）
+    · 每段 = 一个动作 + 一个来自 behavior_evidence 的选择
+    · 每段末尾允许 1 句 ≤20 字的内心计数（柳娘&quot;我数你&quot;式）
+  ↓
+§3 代价落地（600–800 字）
+    · 必须出现本章 irreversible 事件的具体物证（药箱空了/右手垂着/马埋在东头）
+    · 禁止用&quot;我很后悔/很难过&quot;代替物证
+  ↓
+§4 收束（400–500 字）
+    · 落在&quot;账&quot;上，不落在&quot;感伤&quot;上
+    · 允许留一个未算出来的数（&quot;只有一件事我算不出来&quot;）
+  ↓
+[章尾] 渲染记录（不属于正文，回归时剥离）</code></pre>
+<p><strong>禁止事项清单</strong>（每条都对应一个已发生的缺陷）：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>禁止</th><th>理由</th><th>检出</th></tr></thead><tbody><tr><td>N1</td><td><strong>禁止引入 <code>behavior_evidence</code> 未支撑的行为</strong></td><td>韩七削木鸟违反「不信外人」</td><td>A11 + A26</td></tr><tr><td>N2</td><td>禁止写与 <code>canon_events</code> 矛盾的状态</td><td>"药箱还剩两副"</td><td>A7（已有）</td></tr><tr><td>N3</td><td>禁止越过 <code>timeline_bounds.max_day</code></td><td>第 5 日之后</td><td>A8（已有）</td></tr><tr><td>N4</td><td>禁止新增对白（除非挂 event_id）</td><td>「柳先生，别缝太紧。」</td><td>A12</td></tr><tr><td>N5</td><td>禁止正文出现元词（提示词/prompt/大模型/LoRA/资产包）</td><td>破坏沉浸</td><td>A10（已有）</td></tr><tr><td>N6</td><td>禁止把"记仇"当性格断言</td><td>已被 21 局日志推翻</td><td>A20 + 关键词</td></tr><tr><td>N7</td><td><strong>禁止用"他大概是……"给无出处行为找补</strong></td><td>幻觉的典型出口</td><td>A11</td></tr><tr><td>N8</td><td>禁止同段连续三个 ≥ 40 字长句</td><td>长句均质化 = AI 味</td><td>见 §4.4</td></tr><tr><td>N9</td><td>禁止"不是 X，是 Y"句式在同一章出现 &gt; 3 次</td><td>AI 味最高频指纹</td><td>见 §4.4</td></tr><tr><td>N10</td><td>禁止用条件式描述已发生的事（"如果他没来"）</td><td>违反 <code>chronicle</code> 的因果已定</td><td>A11</td></tr></tbody></table></div>
+<p><strong>给生成层的写作指令块</strong>（直接复制）：</p>
+<pre><code>【本章任务】写《七日·柳驿》第 1 章，2,500–3,000 汉字，单一 POV = 柳娘（第一人称限知），时间范围：第一夜—第四日。
+
+【唯一事实源】以下内容不得改写、不得增补、不得外推：
+- canon（不可逆事件，必须写出物证）：demo#017 马厩被拆，老马当夜冻死 / demo#026 韩七右手筋被咬断，此后不能再拉弓 / demo#034 药箱从此是空的
+- 本章可用的对白（只能原样用，不得改字、不得新造）：「梁是我搭的。我拆。」「七叔……」「七叔你的手——」
+- 本章禁止：第 5 日及以后 / &quot;记仇&quot;作为性格 / 阿石的口癖与&quot;怕黑&quot; / 任何无 event_id 的具体动作、物件、数字
+
+【人设硬约束】
+- 韩七：每句台词 ≤ 15 字；从不主动道歉；左手小指断了一截
+- 柳娘（你）：称阿石为&quot;石头&quot;；从不饮酒；说话只给具体数量与代价，不给形容词
+- 阿石：16 岁；本集仅 1 句台词；紧张时摸后颈；不在人前哭
+- 韩七「不信外人」：对外来者先算粮，不先算人 —— 不要给他任何善待外来者的举动
+
+【必须挂证据的行为细节】本章至少 2 处，每处必须能指向下面某一条：
+- 韩七以&quot;粮&quot;为由劝阻（demo#008）
+- 韩七对阿石关系提升 37 次 / 为护人付不可逆代价 13 次（demo#021、demo#040）
+- 柳娘 12/21 局用掉最后一副药、每次资源分配都表态（demo#028、demo#005）
+
+【文体】
+- 段落长度必须有变化，禁止每段都是三四行
+- 禁止连续三个 40 字以上长句
+- 「不是 X，是 Y」全章最多 3 次
+- 环境描写不超过该段字数 40%
+- 不要总结，不要升华，结尾落在一个未算出来的数上
+
+【交付格式】正文 + 一份【渲染记录】（逐段列出：本段引用了哪些 event_id / 哪些 behavior_evidence）。渲染记录不计入字数。</code></pre>
+<blockquote><p>最后一条「渲染记录」是<strong>强制</strong>的：它把 A11/A12 从"事后扫描"变成"生成时自证"。V4 Demo 的小说渲染记录已证明该形式可用 <code><span class="tag t-blue">事实</span></code>。</p></blockquote>
+<h3>4.2 剧本：钩子 / 反转 / 钩尾三件套</h3>
+<p><strong>规格</strong>（V4 §5）：1 集 1–2 分钟、场景 ≤ 3、角色 ≤ 4。</p>
+<div class="tw"><table><thead><tr><th>槽位</th><th>时间窗</th><th>必须具备</th><th>反例（不合格）</th></tr></thead><tbody><tr><td><strong>Hook</strong></td><td>0:00–0:03</td><td>①信息差（观众知道一件角色不知道的事）②稀缺性（某物即将不可得）</td><td>以空镜/环境起手；用"三天前"做悬念却无信息差</td></tr><tr><td><strong>Turn</strong></td><td>0:25–0:45</td><td><strong>代价具象化</strong>：同一动作本集被重复执行，但这次有上次没有的代价</td><td>用新信息量当反转；用"其实他一直知道"当反转</td></tr><tr><td><strong>Cliff</strong></td><td>0:75–0:90</td><td><strong>至少两个未决变量同时悬置</strong></td><td>只留一个悬念；留"下集更精彩"式的空悬念</td></tr></tbody></table></div>
+<p><strong>V4 Demo 实例</strong>（合格样本，但注意其台词出处问题）<code><span class="tag t-blue">事实</span></code>：</p>
+<ul><li>Hook = 镜 1「掌心三截干根 + 一副药。四个人。」→ 稀缺性 ✅</li><li>Turn = 镜 6「用药」→ 镜 7 闪回揭示"他上一次也这么决定" → <strong>回环式反转</strong>，强于"新信息反转"</li><li>Cliff = 镜 20「雪中两点绿 + 粮只够一顿」→ 同时埋"狼"与"粮" ✅</li></ul>
+<p><strong>场景/角色上限的实现方式</strong>（写进文档不算）：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>上限</th><th>机器判定</th></tr></thead><tbody><tr><td>场景数</td><td>≤ 3</td><td>统计 <code>## S\d</code> 标题数；<strong>同一地点重复计为 1</strong>（S1 与 S3 都是药柜前）</td></tr><tr><td>出场角色</td><td>≤ 4</td><td>统计正文出现的 <code>address</code> 已知角色名</td></tr><tr><td>镜头数</td><td>≤ 20（90 秒）</td><td>统计 <code><strong>\d+</strong></code> 镜头号</td></tr><tr><td>每镜时长</td><td>≤ 6 秒</td><td>时间轴相减</td></tr></tbody></table></div>
+<h3>4.3 解说：前 3 秒钩子 + 每 20 秒一个信息增量</h3>
+<p><strong>"每 20 秒一个增量"的正确实现</strong>（D8 的根因是把它当成了"至少 20 秒"）：</p>
+<div class="tw"><table><thead><tr><th>规则</th><th>具体判据</th><th>违反处理</th></tr></thead><tbody><tr><td>R1 前 3 秒钩子</td><td>第 1 段<strong>前 3 句之内</strong>必须出现<strong>具体数量或具体损失</strong>（"死了三个东西"）</td><td>前 3 句无具体量 → 重写开头</td></tr><tr><td>R2 <strong>每段 ≤ 20 秒</strong></td><td>段时长 = 该段汉字数 ÷ 270 × 60，误差 ≤ 2 秒</td><td>超 20 秒 → 拆段（不是改时间戳）</td></tr><tr><td>R3 每段必须有增量</td><td>至少含 1 条 <code>numeric_claims</code>、1 个 <code>canon</code> 事件或 1 条 <code>behavior_evidence</code> 统计</td><td>无 → 该段是填充，删</td></tr><tr><td>R4 段首句即结论</td><td>每段第一句必须是结论句（不是过渡句）</td><td>过渡句开头 → 重排</td></tr><tr><td>R5 数字必须带 scope</td><td>涉及"21 局"的段落里出现"46 条事件"即失败</td><td>A14</td></tr></tbody></table></div>
+<p><strong>R2 的实现要点</strong>：D8 的两段超时（60 秒、30 秒）<strong>不是因为写多了</strong>，是因为<strong>时间戳是手写的</strong>。正确做法是<strong>由字数反推时间戳</strong>：</p>
+<pre><code># 每 20 秒 ≈ 90 汉字（270 字/分）。分段须落在 80–100 字区间。
+SEG_CHARS = (80, 100)
+def seg_seconds(chars): return round(chars / 270 * 60)
+# 段首句必须是结论句 → 先定结论，再补料</code></pre>
+<p><strong>解说数字口径的正确写法</strong>（修 D6/D7）：</p>
+<h4>结尾必须是「可被日志验证的钩子」，不是总结（compliance-officer ③）</h4>
+<p>分发机制推导出的硬约束：视频号创作分成计划的广告<strong>展示在评论区</strong>，能引发讨论的内容天然占优；抖音合规 AI 流量池要求"有人工修改痕迹"。→ <strong>解说结尾不能是总结陈述。</strong></p>
+<div class="tw"><table><thead><tr><th>❌ 总结式结尾</th><th>✅ 可讨论钩子</th></tr></thead><tbody><tr><td>"这就是《七日·柳驿》。这是我的故事，也是我们所有人的故事。"</td><td>"第五夜那锅粥，四个人分着喝了。你猜第几局他改了主意？——我先说：是第 3 局。"</td></tr></tbody></table></div>
+<p><strong>判据（三条同时满足）</strong>：① 有<strong>具体</strong>信息缺口（不是"你觉得怎样"）；② 是<strong>二选一</strong>（可猜）；③ 答案<strong>只能用日志回答</strong>（<code>sim_03</code> 那局选了什么）。</p>
+<p><strong>为什么这条是本项目的结构性优势</strong>：钩子指向的是 <code>behavior_evidence</code> 机制——观众去翻、去猜、去评论，正好把证据库变成分发资产。<strong>AI 洗稿号给不出这种钩子，因为它没有日志。</strong> → 写成 <strong>A32 断言</strong>（结尾段必须含一个指向 <code>event_id</code> 的二选一问题）。</p>
+<div class="tw"><table><thead><tr><th>❌ 现在的写法</th><th>✅ 应改为</th><th>依据</th></tr></thead><tbody><tr><td>"一共 46 条事件"</td><td>"这局 46 条；21 局加起来 902 条"</td><td><code>L1.numeric_claims</code> 的 <code>scope</code></td></tr><tr><td>"20 多局里，他每一次向阿石让步"</td><td>"19 局里他向阿石让过 37 次步，13 次拿不可逆的东西去换"</td><td>NAP <code>stat</code> 原文</td></tr></tbody></table></div>
+<hr>
+<h4>4.4 去 AI 味：13 条可执行规则</h4>
+<p><strong>说明</strong>："要有文学性"是废话。下面每条都含<strong>正例 / 反例</strong>，且都能被机器或 judge 判定。第 1/3/5/6/8/9 条依据来自公开的中文 AI 味治理实践（禁用词库、句长均质化、"不是…而是…"指纹）<code>[事实·abbychi / dong.xs91 / aivsly 2026]</code>，但<strong>按本项目裁剪</strong>：解说可用"不是 X，是 Y"，小说一章不超过 3 次。</p>
+<div class="tw"><table><thead><tr><th>#</th><th>规则</th><th>✅ 正例</th><th>❌ 反例</th><th>判定</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>禁用词库（按产物分）</strong>：解说/小说禁用 <code>赋能/助力/闭环/抓手/值得注意的是/总而言之/综上所述/深入探讨/开启新篇章/不言而喻/众所周知/某种意义上</code></td><td>"药箱空了。他擦了半夜。"</td><td>"这一局深刻赋能了玩家体验，闭环了资源叙事。"</td><td>词表匹配，Tier 1</td></tr><tr><td><strong>2</strong></td><td><strong>单段长度必须有变化</strong>：同一章内连续 3 段字数极差 ≤ 15% 即失败</td><td>段长序列 42 / 118 / 31 / 96 / 155</td><td>段长序列 88 / 91 / 87 / 90</td><td>计算段字数序列，Tier 1</td></tr><tr><td><strong>3</strong></td><td><strong>禁止连续三个 ≥ 40 字长句</strong></td><td>"我数你。他没再说话，把烟掐了。"</td><td>"他慢慢转过头来看了我一眼然后说了一句话我并没有听清"</td><td>正则切句 + 长度序列，Tier 1</td></tr><tr><td><strong>4</strong></td><td><strong>具体量替换形容量</strong>：评价必须带数字/时间/场景</td><td>"三天两头就有人倒在门外"</td><td>"非常频繁地有人倒下"</td><td>形容词+无数字句，Tier 2</td></tr><tr><td><strong>5</strong></td><td><strong>"不是 X，是 Y"限额</strong>：小说 ≤ 3 次/章，解说 ≤ 5 次/3 分钟，剧本 ≤ 1 次/集</td><td>小说 6 处 → 改为"我记的从来不是恨，是账。"（保留 1 处作为角色语言特征）</td><td>同一章出现 9 处该句式</td><td>句式正则计数，Tier 1</td></tr><tr><td><strong>6</strong></td><td><strong>禁止三连排比 + 升华收尾</strong></td><td>结尾落在"只有一件事我算不出来"</td><td>"这就是《七日·柳驿》。这是我的故事，也是我们所有人的故事。"</td><td>末段含"所有人/我们/时代/命运"即失败，Tier 1</td></tr><tr><td><strong>7</strong></td><td><strong>禁止元叙述与自我点评</strong></td><td>"我没问他削什么。"</td><td>"值得深思的是，韩七的沉默里有千言万语。"</td><td>词表 <code>值得深思/不禁/引人/仿佛/似乎/宛如/犹如</code>，Tier 1</td></tr><tr><td><strong>8</strong></td><td><strong>对白必须能独立成立</strong>（不做"文学化对白"）</td><td>「梁是我搭的。我拆。」</td><td>「命运啊……你为何如此捉弄我。」</td><td>单句是否含命运/天/注定/为何/如此 等词，Tier 1</td></tr><tr><td><strong>9</strong></td><td><strong>每个物件要么有出处、要么不出现</strong>（去 AI 味最强的一条）</td><td>只写日志里有的：药箱、戥子、斧头、门槛、横梁</td><td>编造"木头鸟"这种<strong>只为了好看</strong>的道具</td><td>A11 判定，Tier 1</td></tr><tr><td><strong>10</strong></td><td><strong>朗读节律校验（人工 + 简易指标）</strong></td><td>读起来"一口气能读完"</td><td>读起来要换气三次</td><td>每句 ≤ 25 字；连续 3 句 &gt; 25 字即标红。<strong>不要迷信 AI 检测器</strong>——误判率不低 <code>[事实·dong.xs91]</code></td></tr></tbody></table></div>
+<p><strong>去 AI 味的根因不是词汇，是"没有证据的漂亮话"</strong>。规则 1/3/5/6/7 是表层症状，规则 9 是根因——改掉根因，前几条自动减半。所以本项目<strong>去 AI 味的优先级是 A11（出处断言），不是禁用词表</strong>。</p>
+<h4>规则 11–13：G2 三类限流情形（strategy-analyst ②）</h4>
+<p>抖音 G2 把三类内容判入低流量池 <code>[事实·strategy-analyst §5.1b]</code>。前两类是<strong>内容形态</strong>问题，与"AI 味"同源，合并进本清单：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>规则</th><th>❌ 违规</th><th>✅ 达标</th><th>判定</th></tr></thead><tbody><tr><td><strong>11</strong></td><td><strong>禁止全程 AI 未改台词/画面</strong></td><td>台词与画面 100% 直接用模型首出</td><td>至少 1–2 处台词由人工改写（改写后仍须过 A12）</td><td>A33</td></tr><tr><td><strong>12</strong></td><td><strong>禁止"一条素材换文案换 BGM"批量复用</strong></td><td>同一素材只改标题/配乐</td><td>每条挂<strong>不同的 event_id</strong>，事件选取不同</td><td>A29（查重）</td></tr><tr><td><strong>13</strong></td><td><strong>禁止取用未授权公开 AI 素材</strong></td><td>用别人的 AI 素材做垫片/转场</td><td>只用自研或已授权素材</td><td>人工 + <code>provenance</code> 校验</td></tr></tbody></table></div>
+<p><strong>规则 12 的检查方法</strong>：把本条产物的 <code>event_ids[]</code> 与历史产物求交集；交集为空 = 换素材换文案（违规），交集非空但只覆盖 1 个事件 = 高度雷同（风险）。→ 归入 <strong>A29</strong>（批量复用检测）。</p>
+<hr>
+<h2>5. 从文学文本到生图 / 生视频 prompt</h2>
+<h3>5.1 中 → 英转换规范</h3>
+<p>L6 的 <code>prompt_template</code> 当前<strong>全是中文</strong> <code>[事实·NAP L6_render]</code>，不能直接喂可灵。翻译不是逐字翻，走<strong>四段式</strong>：</p>
+<div class="tw"><table><thead><tr><th>段</th><th>内容</th><th>例</th></tr></thead><tbody><tr><td><strong>① 参考</strong></td><td>角色身份（用引用，不用文字重述）</td><td><code>@hanqi_ref, the man in the start frame</code></td></tr><tr><td><strong>② 外观锚</strong></td><td>只写视觉可见、<strong>每锚点须有 NAP 出处</strong></td><td><code>left little finger missing its tip</code></td></tr><tr><td><strong>③ 动作与运镜</strong></td><td>一个动作+一个运镜+一个光线条件</td><td><code>standing under a wooden crossbeam, head tilted back, breath fogging</code></td></tr><tr><td><strong>④ 风格线</strong></td><td><code>style_line</code> <strong>逐字</strong>追加</td><td><code>19th-century northern courier station, deep winter, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field</code></td></tr></tbody></table></div>
+<p><strong>翻译纪律（5 条）</strong>：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>纪律</th><th>理由</th></tr></thead><tbody><tr><td>T-1</td><td><strong>只译"画面里有的"</strong>。「记仇」「算得清」是性格，不是画面 → <strong>不进 prompt</strong></td><td>画面模型会把性格词渲染成表情，表情就开始随机漂</td></tr><tr><td>T-2</td><td><strong>不译行为证据</strong>。「以粮为由劝阻 19 次」是叙事依据，不是视觉描述 → <strong>进分镜表"画面依据"列，不进 prompt</strong></td><td>混进 prompt 会让模型试图"表演"这个性格</td></tr><tr><td>T-3</td><td><strong>一个 prompt 只描述一个镜头</strong></td><td>多镜头描述 = 模型自己分镜 = 不可控</td></tr><tr><td>T-4</td><td><strong>动作在前，台词在后</strong>（Kling 原生音频场景）</td><td><code>[事实·Kling 官方博客]</code></td></tr><tr><td>T-5</td><td><strong>prompt 总长 ≤ 2,500 字符</strong></td><td><code>[事实·kling4.co：@ 标记会吃掉字符预算]</code></td></tr></tbody></table></div>
+<h3>5.2 一致性锚（invariants）如何注入</h3>
+<p><strong>关键分类</strong>：不同锚点要进不同位置，混在一起是 D11/D12/D15 的根因。</p>
+<div class="tw"><table><thead><tr><th>锚点类型</th><th>例</th><th>注入位置</th><th>注入方式</th><th>禁止</th></tr></thead><tbody><tr><td><strong>静态外观锚</strong></td><td>左手小指断了一截</td><td>prompt ②</td><td><code>left little finger missing its tip</code> + <code>@</code> 参考图</td><td>不得只放表格锚点列</td></tr><tr><td><strong>动态状态锚</strong></td><td>右手垂落肿胀（断手后）</td><td>prompt ③ + <code>negatives</code></td><td><code>right arm hanging limp and swollen</code> / negatives 加 <code>raising right hand</code></td><td>不得用否定式写在主 prompt（见 5.3）</td></tr><tr><td><strong>时间有序锚</strong></td><td>镜 7 右手能握斧 → 镜 11 垂落</td><td><strong>分镜表层面</strong></td><td>镜 7 前不得出现断手描述；镜 11 后不得出现握持</td><td>不得交给模型理解"闪回"</td></tr><tr><td><strong>人物数量锚</strong></td><td>全片仅 4 人</td><td><code>negatives</code></td><td><code>fifth person</code></td><td><strong>不得写 "exactly 4 people"</strong>（见 5.3）</td></tr><tr><td><strong>物件数量锚</strong></td><td>掌心 3 截干根</td><td><code>negatives</code> + <strong>后期帧检</strong></td><td>negatives 加 <code>more than three dried roots</code></td><td><strong>不得写 "three"</strong></td></tr><tr><td><strong>场景不变量</strong></td><td>全场唯一暖光源在药柜前</td><td>prompt ④ 风格线</td><td>逐镜追加</td><td>不得"参照上镜"</td></tr><tr><td><strong>服装锚</strong></td><td>深蓝布袄</td><td>prompt ② + 参考图</td><td>固定短语，全表一字不改</td><td>不得改写颜色词</td></tr><tr><td><strong>禁止类锚</strong></td><td>阿石不哭、不出现第五人</td><td><code>negatives</code></td><td>—</td><td>不得进主 prompt 散文式描述</td></tr></tbody></table></div>
+<p><strong>验证方式</strong>：A13（风格线覆盖率）+ A17（参考标记）+ A18（指称一致）+ A16（外观细节有出处）——四条全过才算"锚点注入了"。</p>
+<h3>5.2.1 <code>cause_type</code> × <code>beat_role</code> → 镜头语法 → prompt（team-lead ② 的完整对照）</h3>
+<p><strong>这张表是 L-A 与 L-D 之间的翻译层</strong>：<code>cause_type</code>/<code>beat_role</code> 是<strong>事实层字段</strong>（L-A），镜头语法是<strong>产物层决策</strong>（L-D）。中间的映射必须写死，否则两层各写各的。</p>
+<div class="tw"><table><thead><tr><th><code>cause_type</code></th><th><code>beat_role</code></th><th>镜头语法（视觉层）</th><th><strong>落到生图/生视频 prompt 上的写法</strong></th><th>断言</th></tr></thead><tbody><tr><td><code>linear</code> A→B</td><td><code>setup</code>/<code>turn</code></td><td>景别<strong>沿因果方向收紧</strong>（A 宽→B 窄）</td><td>② 段加景别词序列：<code>wide shot</code> → <code>medium shot</code> → <code>close-up</code>；③ 段不重复同一景别</td><td>A34</td></tr><tr><td><code>linear</code> A→B</td><td><code>cost</code></td><td>结果镜用<strong>状态物证</strong>而非表情</td><td>② 段写物证（<code>right arm hanging limp and swollen</code>），③ 段写动作而非情绪词</td><td>A16</td></tr><tr><td><code>reverse</code> B←A</td><td><code>echo</code>/<code>payoff</code></td><td>先给结果（特写+硬切+冷色），回溯镜加<strong>白闪/过曝</strong>作时间标记</td><td>④ 风格线段追加 <code>overexposed white flash, cold blue grade</code>；<strong>白闪只出现在闪回镜的前一帧</strong></td><td>A34</td></tr><tr><td><code>irreversible</code> A--→B</td><td><code>cost</code></td><td><strong>前-中-后三镜</strong>（A 客观固定镜 → 事件镜 → B 揭示缓拉）；A 与 B 之间必须有"中"</td><td>② 段写 <code>state_in</code>→<code>state_out</code> 的可见差异（<code>axe on right shoulder</code> → <code>right arm hanging limp</code>）；negatives 禁 <code>raising right hand</code></td><td><strong>A27</strong> + A34</td></tr><tr><td><code>parallel</code> A∥B</td><td><code>setup</code>/<code>echo</code></td><td><strong>同一构图的两次出现</strong>，叠化或匹配剪辑</td><td>③ 段两次写<strong>同一</strong> <code>camera angle</code> 描述（<code>same fixed framing, straight-on</code>），只换主体动作</td><td>A34</td></tr><tr><td>任意</td><td><code>cliff</code></td><td>尖峰语法：特写、2–4s、硬切、切在动作顶点</td><td>③ 段写 <code>extreme close-up</code> + <code>hard cut on the apex of the motion</code>；④ 段追加冷蓝压暗</td><td>A34</td></tr><tr><td>任意</td><td><code>hook</code></td><td>3 秒内给具体物证，<strong>不给全貌</strong></td><td>② 段只写一个物件（<code>three small dried roots</code>）+ 手；<strong>禁止</strong>写全景</td><td>A34</td></tr><tr><td>任意</td><td><code>echo</code></td><td>长镜、静止、极暗、近乎无声</td><td>③ 段写 <code>static long take, very low light</code>；④ 段追加 <code>near-monochrome, deep shadow</code></td><td>A34</td></tr></tbody></table></div>
+<p><strong>两条通则</strong>：</p>
+<ol><li><strong><code>cause_type</code>/<code>beat_role</code> 是唯一入口</strong>——不得在分镜表里手写"这里要特写"。手写就等于回到"锚点只声明不注入"（D11/D12）。</li><li><strong>本表不是美学偏好，是可落地的映射</strong>：每一行右列都是<strong>字符串模板</strong>，能被 A34 直接比对。</li></ol>
+<h3>5.3 负面词（negatives）跨镜头通用集的生成</h3>
+<p><strong>Kling 官方实践的三条硬结论</strong>（直接改变 V4 Demo 的写法）：</p>
+<div class="tw"><table><thead><tr><th>结论</th><th>来源</th><th>对本项目的含义</th></tr></thead><tbody><tr><td>① <strong>负面词放独立 negative 字段</strong>，不塞进主 prompt</td><td><code>[事实·kling4.co]</code>：主 prompt 里的否定会让镜头不稳</td><td>V4 Demo 的 <code>L6_render.*.negative</code> 写「不得违反：左手小指断了一截；从不主动说"对不起"」——<strong>把叙事 invariants 塞进图像负面词</strong>，语义错位，必须拆开</td></tr><tr><td>② <strong>不要依赖具体数量</strong>（"exactly 5 birds"）</td><td><code>[事实·kling3.xyz]</code>：AI 数不准</td><td>V4 Demo 锚点写"干根必须是 3 截""全片仅 4 人"→ <strong>必须移出 prompt</strong>，改 negatives + 后期帧检</td></tr><tr><td>③ <strong>否定式描述（"don't move"）适得其反</strong>，改用隐喻</td><td><code>[事实·kling4.co]</code></td><td>主 prompt 写"定格般静止"，不写"不要动"</td></tr></tbody></table></div>
+<p><strong>通用 negatives 三段式</strong>（由资产生成，不手写）：</p>
+<pre><code># 段 1：画质类（跨镜头常量，一次生成）
+blur, flicker, distorted face, warped limbs, deformed hands, extra fingers,
+low quality, artifacts, glitch, text overlay, watermark, modern objects,
+neon colors, cartoon faces
+
+# 段 2：世界规则类（从 L1.world 派生）
+&lt;19世纪以前不得出现的物件/服饰/建筑&gt;（由 L1.rules 与 timeline 派生）
+
+# 段 3：资产派生类（从 L2/L4 派生，逐角色追加）
+· 人数：fifth person, crowd in background
+· 韩七：raising right hand（断手之后）, intact left little finger
+· 阿石：tears on face, crying expression, open mouth close-up（口型特写）
+· 柳娘：holding a wine cup, drinking alcohol
+· 全局：character smiling, 角色微笑（Demo 原有项，保留）</code></pre>
+<p><strong>生成规则</strong>：</p>
+<ul><li>段 1 写进 <code>L6_render.negatives</code>（顶层，跨角色共享）→ 修 D19 的"L6 顶层缺 negatives"</li><li>段 3 由 <code>L2_character.*.invariants</code> <strong>自动派生</strong>：每条 invariant 必须映射到"视觉上看得见的违反形态"。<strong>映射不了的不进 negatives</strong>（如「从不主动说对不起」图像上无对应形态 → 属 Tier 2 judge）</li><li><strong>映射表必须落库</strong>，否则每次重建都漂</li></ul>
+<h3>5.4 三镜头示例：NAP 字段 → 小说段落 → 3 条可灵 prompt</h3>
+<p><strong>Step 1 · NAP 字段（<code>d2_wood</code> 拆梁）</strong></p>
+<div class="tw"><table><thead><tr><th>字段</th><th>值</th><th>出处</th></tr></thead><tbody><tr><td><code>L4.chapters[ch02]</code></td><td><code>hook</code> 柴堆见底了 / <code>turn</code> 韩七自己动的手 / <code>cliff</code> 雪把山里的东西都逼下来了</td><td>NAP L4</td></tr><tr><td><code>L4.canon_events[demo#017]</code></td><td>马厩被拆，老马当夜冻死</td><td>NAP L4</td></tr><tr><td><code>L5_scene[d2_wood]</code></td><td>后院马厩 / 雪地反光无直射灰白 / 低机位仰拍横梁、斧落时手持微晃 / <strong>斧头落下时不要切走</strong></td><td>NAP L5</td></tr><tr><td><code>L2.hanqi.invariants</code></td><td>左手小指断了一截 / 一句话不超过十五个字</td><td>NAP L2</td></tr><tr><td><code>L2.hanqi.behavior_evidence[2]</code></td><td>不信外人：对外来者先算粮，不先算人（demo#008）</td><td>NAP L2</td></tr><tr><td><code>L6_render.hanqi.refs</code></td><td>lora <code>lora_hanqi_v0.1.safetensors</code> / seed 20261018 / ip_adapter（<strong>悬空，需修为 <code>char_hanqi_front.png</code></strong>）</td><td>NAP L6</td></tr><tr><td><code>L1.numeric_claims</code></td><td>粮 -3（d1）；柴够烧三天</td><td>L1</td></tr></tbody></table></div>
+<p><strong>Step 2 · 小说段落（V4 Demo《小说_第01章》§二 摘录）</strong> <code><span class="tag t-blue">事实</span></code></p>
+<blockquote><p>他一句话没说，拎着斧头去了后院。我跟出去，看见他站在马厩底下，仰着头看那根横梁。 那根梁是他自己搭的。那年他刚来柳驿，一个人扛了三天木头。他说驿站的马不能冻着，马冻着了，人就走不成了。 「梁是我搭的。我拆。」 斧头落下去的时候，我别过脸。 木头裂开的声音，一下，一下，很慢，像有人在拆自己的骨头。他劈了整整一个时辰，把横梁劈成柴，码得整整齐齐。老马就拴在旁边，一直看着他。 他劈完，蹲在空地上抽烟。烟抽到一半，手抖得点不着第二根。</p></blockquote>
+<p><strong>Step 3 · 3 条可灵 prompt</strong></p>
+<blockquote><p><strong>通用格式</strong>：<code>[① 参考] [② 外观锚] [③ 动作+运镜+光线] [④ 风格线逐字]</code> <strong>④ 全 3 镜逐字相同</strong>（<code>style_line</code> 原文）；<strong>③ 运镜</strong>取自 <code>L5_scene[d2_wood].shot</code>。 <strong>negatives 独立字段</strong>：全 3 镜共用段 1+段 2，本镜追加段 3 对应项。</p></blockquote>
+<p><strong>镜 7（原分镜第 7 镜，修正版）</strong></p>
+<pre><code>① @hanqi_ref, the man in the start frame
+② left little finger missing its tip, weathered courier&#x27;s coat, axe on his right shoulder
+③ standing under a wooden crossbeam in a snow-covered stable yard, head tilted back looking up at the beam, mouth closed, breath fogging in the cold air, medium shot, low angle looking up past him, handheld slight shake, grey-white overcast light with no direct sun
+④ 19th-century northern courier station, deep winter snow night, oil-lamp and stove-fire as the only warm source, cold blue moonlight elsewhere, film grain, low saturation, shallow depth of field, East European / Nordic realism</code></pre>
+<pre><code>negatives: blur, flicker, distorted face, warped limbs, deformed hands, extra fingers,
+low quality, artifacts, glitch, text overlay, watermark, modern objects, neon colors,
+cartoon or anime faces, fifth person, crowd in background, character smiling,
+raising left hand, intact right hand gripping the axe with a missing finger,
+snow in direct sunlight, warm sunlight</code></pre>
+<blockquote><p><strong>与 V4 Demo 的差异（4 处）</strong>： ① Demo 写 <code>old soldier</code> + 无参考标记 → 违反 A17/A18，且 <code>soldier</code> 与 <code>role='驿卒'</code> 语义错位（D13/D14）。改为 <code>@hanqi_ref</code> + 统一指称。 ② Demo 未写左手小指 → 违反锚点注入。它靠"不可变锚点"列写着，模型看不到（D12）。 ③ 本镜韩七<strong>右手完好</strong>（断手在 D3），故 <code>raising left hand</code> 是 negatives 的关键（防止断手特征提前出现）。 ④ Demo 风格线缺失 → 本镜逐字追加 ④。</p></blockquote>
+<p><strong>镜 8（斧落）</strong></p>
+<pre><code>① @hanqi_ref, the man in the start frame
+② left little finger missing its tip, weathered courier&#x27;s coat, axe with a chipped blade edge
+③ the axe blade biting into the wooden crossbeam, wood splinters flying, motion blur on the blade only, extreme close-up, snow dust suspended in the air, handheld slight shake continuing
+④ （与镜 7 逐字相同）</code></pre>
+<pre><code>negatives: （镜 7 通用段 +）clean new axe blade, unchipped blade edge,
+intact left little finger, warm sunlight, slow motion, freeze frame</code></pre>
+<blockquote><p>依据 <code>L5_scene[d2_wood].note</code>：「斧头落下时不要切走」——这是<strong>剪辑指令，不是 prompt 指令</strong>，不进 prompt，落在分镜表的"时长/剪辑"列（镜 8 时长 ≥ 3 秒）。这是"把美术说明和生成指令分开"的典型。</p></blockquote>
+<p><strong>镜 9（蹲地抽烟，柳娘递火）</strong></p>
+<pre><code>① @hanqi_ref, the man in the start frame
+② left little finger missing its tip, weathered courier&#x27;s coat, left hand holding a clay pipe
+③ crouching in the snow trying to light the pipe, fingers trembling, a woman&#x27;s hand entering from the frame edge offering a burning splint, breath fogging, medium shot, slow dolly down, dusk blue light with a single warm point of the burning splint
+④ （与镜 7 逐字相同）</code></pre>
+<pre><code>negatives: （镜 7 通用段 +）steady hands, right hand holding the pipe,
+warm sunlight, multiple people, full face of the second person, close-up of the second person&#x27;s face</code></pre>
+<blockquote><p>依据 Demo 镜 9 的锚点：「他的<strong>左手</strong>持烟（右手将废）」——但 Demo 的 prompt 只写 <code>old man crouching in snow trying to light pipe</code>，<strong>没说哪只手</strong>，模型 50% 会画反。这正是"锚点写在列里、没进 prompt"的后果。改为 <code>left hand holding a clay pipe</code> + negatives 加 <code>right hand holding the pipe</code>。</p></blockquote>
+<p><strong>三镜一致性自检（人工，Tier 3）</strong>：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>镜 7</th><th>镜 8</th><th>镜 9</th></tr></thead><tbody><tr><td>左手小指断一截</td><td>✓②</td><td>✓②</td><td>✓②</td></tr><tr><td>右手状态</td><td>握斧（完好，D2 早于 D3）</td><td>握斧</td><td><strong>垂落/不可用</strong>（<code>left hand holding</code> + negatives <code>right hand holding the pipe</code>）</td></tr><tr><td>风格线④逐字一致 / 参考标记</td><td>✓ / @hanqi_ref</td><td>✓ / @hanqi_ref</td><td>✓ / @hanqi_ref</td></tr><tr><td>运镜来自 L5_scene</td><td>低机位仰拍+手持微晃</td><td>手持微晃（延续）</td><td>缓降（Demo 镜 9 设定）</td></tr><tr><td>数量约束位置</td><td>negatives</td><td>negatives</td><td>negatives</td></tr></tbody></table></div>
+<hr>
+<h2>6. 提示词工程失败模式清单（15 条）</h2>
+<p>每条：<strong>症状 / 根因 / 修复 / 检出</strong>。</p>
+<div class="tw"><table><thead><tr><th>#</th><th>失败模式</th><th>症状</th><th>根因</th><th>修复</th><th>检出</th></tr></thead><tbody><tr><td><strong>FM-1</strong></td><td><strong>锚点只声明不注入</strong></td><td>锚点列写得极细，画面却完全没体现</td><td>把"施工图"当施工图，忘了 prompt 字符串才是模型收到的唯一东西</td><td>锚点分五类注入（§5.2），每类有指定位置</td><td>A13+A17</td></tr><tr><td><strong>FM-2</strong></td><td><strong>invented detail</strong></td><td>小说出现"木头鸟"这种只为好看的道具</td><td>生成时"补一个细节让它活起来"</td><td>强制 A11；允许的文学性细节须进<strong>显式白名单</strong>并由人批准</td><td>A11</td></tr><tr><td><strong>FM-3</strong></td><td><strong>人设漂移</strong></td><td>韩七给流民孩子削木鸟</td><td>soft trait 被当成"可自由发挥的性格"</td><td>每个 soft trait 配<strong>反例词表</strong>，写进 negative instruction</td><td>A26</td></tr><tr><td><strong>FM-4</strong></td><td><strong>自我核验表造假</strong></td><td>剧本写"全部来自 lines_allowed ✅"，实测 69% 无出处</td><td>核验表由生成方自写自读，无独立校验</td><td>核验表由<strong>回归脚本生成</strong></td><td>A12</td></tr><tr><td><strong>FM-5</strong></td><td><strong>数字 scope 丢失</strong></td><td>"46 条事件"（实为单局）被当成 21 局总账</td><td>数字进 prompt 时不带 scope</td><td><code>numeric_claims</code> 强制带 <code>scope</code>；A14 在上下文 20 字内检查</td><td>A14</td></tr><tr><td><strong>FM-6</strong></td><td><strong>自检格式陷阱</strong></td><td>元信息区的字被判成违规</td><td><code>body_only</code> 按固定 marker 切正文，格式一变就失效</td><td>产物<strong>结构化输出</strong>（正文与元信息分字段）</td><td>A25</td></tr><tr><td><strong>FM-7</strong></td><td><strong>negative 语义错位</strong></td><td><code>negative</code> 写"从不主动说对不起"——图像无此形态</td><td>叙事 invariants 与图像负面词混用</td><td><strong>三段式 negatives</strong>；映射不了的 invariant 走 Tier 2</td><td>A19</td></tr><tr><td><strong>FM-8</strong></td><td><strong>数量约束进 prompt</strong></td><td>"exactly 3 dried roots"</td><td>未理解模型数不准</td><td>数量移入 negatives + 后期帧检；prompt 只写"a small pinch of dried roots"</td><td>A19+帧检</td></tr><tr><td><strong>FM-9</strong></td><td><strong>风格锚每集重写</strong></td><td>第 2 集画风整体变调</td><td>style_bible 无版本/hash</td><td>style_bible 注册 + hash</td><td>A22</td></tr><tr><td><strong>FM-10</strong></td><td><strong>judge 漂移</strong></td><td>上周 pass_rate 90%，本周 70%，资产却没变</td><td>judge 被 provider 静默更新；校准集无失败样本</td><td>季度重校准 + 金标准含 ≥20% 失败样本 + 换模型后用同一金标准重跑并建分值映射</td><td>kappa&lt;0.6 告警</td></tr><tr><td><strong>FM-11</strong></td><td><strong>judge 长度偏置</strong></td><td>长稿系统性得高分</td><td>judge 偏爱长输出</td><td>参考集按长度分桶；rubric 写"Penalize unnecessary length"；分维度独立调用减 halo</td><td>分桶 kappa</td></tr><tr><td><strong>FM-12</strong></td><td><strong>产物无来源回写</strong></td><td>三个月后答不出"这角色为什么长这样"</td><td><code>L7_derivatives</code> 为空</td><td>每份产物强制写 <code>asset_version</code>+<code>event_ids[]</code>+<code>style_bible_hash</code></td><td><code>L7</code> 非空</td></tr><tr><td><strong>FM-13</strong></td><td><strong>不可逆事件无画面</strong></td><td>全剧最重的代价（断手）在成片里看不见，只剩"右手垂着"这个状态</td><td>canon 事件的 <code>node</code> 不在 <code>video.beat_order</code> 里；镜头表只画了状态没画事件</td><td><strong>A27</strong>：每个 canon 必须映射到至少一个镜头的 <code>visual_evidence</code>（只出现状态不算命中）；修法是替换低信息量镜位，不增镜头数</td><td>A27</td></tr><tr><td><strong>FM-14</strong></td><td><strong>批量套模板</strong></td><td>不同集结构雷同，只换标题/BGM，撞 G2 第②类限流</td><td>只有一套全局 <code>style_bible</code>，没有 per-episode 变体；产物 <code>event_ids[]</code> 高度雷同</td><td>风格层拆三层（结构层/一致性锚层固定，表层表现层可变）；<strong>A29</strong> 查 <code>event_ids</code> 交集</td><td>A29</td></tr><tr><td><strong>FM-15</strong></td><td><strong>标识缺失或位置不对</strong></td><td>发布被拦／平台判定不合规</td><td>标识混在角标里，或只做了文内标识没做平台声明</td><td>标识段是<strong>独立 prompt</strong>（<code>compliance_segments[]</code>），<code>min_dwell_sec ≥ 3</code>；剧本<strong>每集</strong>都要</td><td>A31</td></tr></tbody></table></div>
+<hr>
+<h2>7. 落地顺序与依赖</h2>
+<p><strong>本层的落地不是"写更好的提示词"，是"让提示词可被反驳"。</strong> 建议顺序：</p>
+<div class="tw"><table><thead><tr><th>步</th><th>动作</th><th>产出</th><th>成本</th><th>依赖</th></tr></thead><tbody><tr><td>1</td><td><strong>补 L1 <code>facts.json</code></strong>（含 <code>numeric_claims.scope</code>）</td><td>JSON</td><td>2 人时</td><td>NAP 已有字段 ✅</td></tr><tr><td>2</td><td><strong>补 L2 <code>personas.json</code></strong>（hard/soft/banned 分类 + <code>behavior_whitelist</code> + <code>appearance_anchors</code> 独立）</td><td>JSON</td><td>3 人时</td><td>需人工给 3 个角色各写反例词表</td></tr><tr><td>3</td><td><strong>补 L3 <code>style_bible</code></strong>（带 hash）</td><td>JSON</td><td>1 人时</td><td>需新增 NAP 字段</td></tr><tr><td>4</td><td><strong>补 L4 <code>render_contract</code></strong> × 4 产物</td><td>JSON</td><td>2 人时</td><td>依赖 1–3</td></tr><tr><td>5</td><td><strong>实现 A11–A26（Tier 1 先做）</strong></td><td><code>regress.py</code> 扩展</td><td>6 人时</td><td>依赖 1–4</td></tr><tr><td>6</td><td><strong>人工金标准 200–500 条</strong></td><td>标注集</td><td>8–15 人时</td><td>依赖 5</td></tr><tr><td>7</td><td><strong>接 Tier 2 judge + 季度校准</strong></td><td>judge prompt + 校准脚本</td><td>4 人时+持续</td><td>依赖 6</td></tr><tr><td>8</td><td><strong>修 NAP 字段缺口</strong></td><td><code>persona</code>/<code>forbidden</code>/<code>arc</code>/<code>negatives</code>/<code>model_registry</code>/<code>L7</code></td><td>3 人时</td><td>依赖 2/3</td></tr><tr><td>9</td><td><strong>补 L1 <code>events[]</code> 段</strong>（<code>source</code>/<code>cause_type</code>/<code>beat_role</code>/<code>beat_score</code>/<code>visual_evidence_required</code>）</td><td><code>facts.json</code> 扩展</td><td>2 人时</td><td>与 03 影像层 §6.1/§6.2 字段名对齐</td></tr><tr><td>10</td><td><strong>补 L3 <code>per_episode_variation</code></strong>（表层表现层可按集变）</td><td><code>style_bible</code> 扩展</td><td>2 人时</td><td>过 G2 第②类限流</td></tr><tr><td>11</td><td><strong>补 L4 <code>compliance_segments[]</code> + 双形态契约</strong></td><td><code>render_contract</code> 扩展</td><td>2 人时</td><td>依赖 04 合规字段</td></tr><tr><td>12</td><td><strong>实现 A27–A35</strong>（Tier 1 优先）</td><td><code>regress.py</code> 扩展</td><td>4 人时</td><td>依赖 9–11</td></tr></tbody></table></div>
+<p><strong>第 1、5、9、12 步杠杆最高</strong>：facts.json 让所有层有了唯一事实源；A11–A15 让 D1–D9 类缺陷自动暴露；A27 让 D20（不可逆事件无画面）自动暴露；A29/A30/A31 让 G2 与合规红线自动暴露。<strong>在第 5 步之前，写作提示词的任何改动都无法验证是否有效</strong>——因为没有独立裁判。</p>
+<p><strong>必须先承认的三条局限</strong>：</p>
+<ol><li><code><span class="tag t-blue">事实</span></code> <strong>文本侧可自动校验，生图/生视频侧不可。</strong> V4 工作流验证报告 §五已明确"图像/视频侧的一致性完全没有验证"。A13/A17/A18 只能校验<strong>prompt 写对了没有</strong>，不能校验<strong>画面出来对不对</strong>——后者要接真实渲染后逐帧跑。</li><li><code><span class="tag t-blue">事实</span></code> <strong>V4 的 S6 <code>pass_rate ≥ 80%</code> 是假设，不是事实</strong>（设计书 §四自标）。本规范不改变这一点，只是让它<strong>第一次可被真正测量</strong>。</li><li><code><span class="tag t-red">未知</span></code> <strong>Kling 对 prompt 的解析细节（负向词加权、<code>@</code> 预算成本、跨镜 element 保持率）无一手实测数据。</strong> §5.3 的结论来自官方博客与第三方汇总 <code>[事实·见附]</code>，但<strong>"Style Bible Line 逐字追加"能带来多少跨镜一致性提升，未知</strong>——需按工作流验证报告 §六 下一步第 2 条（12 镜 480p 真渲）补测。</li></ol>
+<hr>
+<h2>8. 跨成员字段契约（v1.1 增补）## 7.1 人工干预时长估算：可判定断言能省多少（v1.2 增补）</h2>
+<p><strong>这是 strategy-analyst §5.1d 修正三缺的数，也是"8 人时怎么花"的决策依据。</strong></p>
+<p><strong>基线（来自 visual-director 实测）</strong>：60 秒视频全成本 ¥500–867，<strong>工时占 64–87%</strong>；每条 60 秒吃 <strong>3 小时人工</strong> = 90 人时/月（30 条/月，恰好一个全职）。</p>
+<p><strong>3 小时的构成拆解</strong>（<code><span class="tag t-purple">推断</span></code>——以下拆解是按生视频常规流程推的，<strong>未经本项目实测</strong>，但每项都给了可证伪的观测方法）：</p>
+<div class="tw"><table><thead><tr><th>环节</th><th>现状耗时</th><th>资产复用能降？</th><th>断言可判定能降？</th><th>为什么</th></tr></thead><tbody><tr><td>基础设定/锚卡/提示词从零搭</td><td>45–60 min</td><td>✅ 能（摊薄到 N* 条）</td><td>—</td><td>这是资产层的本职</td></tr><tr><td><strong>重试的生成+筛选+修复</strong></td><td>60–75 min</td><td>❌ <strong>基本不能</strong></td><td>✅ <strong>直接降</strong></td><td><strong>本层的主战场</strong></td></tr><tr><td>一致性人工核查（跨镜比对）</td><td>20–30 min</td><td>❌ 不能</td><td>✅ 能</td><td>漂移是第一大重试来源</td></tr><tr><td>拼接/字幕/打包</td><td>30–40 min</td><td>❌ 不能</td><td>❌ 不能</td><td>与断言无关</td></tr></tbody></table></div>
+<p><strong>估算（<code><span class="tag t-purple">推断</span></code>，区间而非点值）</strong>：</p>
+<div class="tw"><table><thead><tr><th>情形</th><th>假设</th><th>单条 60 秒人工</th><th>降幅</th><th>30 条/月产能</th></tr></thead><tbody><tr><td><strong>保守</strong></td><td>只有 Tier1 文本断言上线（A11/A12/A26/A36），画面侧无自动检测</td><td>3.0 h → <strong>2.5–2.6 h</strong></td><td><strong>13–17%</strong></td><td>30 → 34–36 条</td></tr><tr><td><strong>中性</strong></td><td>+ 视觉侧几何/计数/位置类检测（03 影像层 §7.2 已列检测器，本机 CPU、¥0）</td><td>3.0 h → <strong>1.9–2.2 h</strong></td><td><strong>27–37%</strong></td><td>30 → 41–47 条</td></tr><tr><td><strong>乐观</strong></td><td>+ 语义类 VLM 三态判定 + 时序断言（人脸同一性/手部状态机/轴线）全自动化</td><td>3.0 h → <strong>1.4–1.7 h</strong></td><td><strong>43–53%</strong></td><td>30 → 53–64 条</td></tr></tbody></table></div>
+<p><strong>我给 strategy-analyst 的建议值：中性情形，1.9–2.2 h/条（降幅 27–37%）</strong>。理由：视觉侧检测器（MediaPipe/HSV/时序）<strong>是本机 CPU、零 API 成本</strong>，且 03 影像层已列好清单——<strong>它不是额外的研究成本，是把已知的检测器接进回归</strong>。</p>
+<p><strong>这个估算的可证伪点（写进 S6 的观测项）</strong>：</p>
+<ol><li><strong>重试系数</strong>：当前 3–5 次，断言上线后若降到 2 次以内 → 中性情形成立；若仍在 3–5 次 → 保守情形，说明锚点不够精确（<strong>问题在 L-A，不在断言</strong>）。</li><li><strong>一致性核查耗时</strong>：当前 20–30 min/条，若降到 5 min 内 → 时序断言有效；若几乎不变 → 说明漂移不是重试主因（<strong>要重查因果链</strong>）。</li><li><strong>失败镜的归因分布</strong>：断言上线后记录每次重试的失败原因（人脸漂移/状态错/数量错/风格漂/其他）。<strong>若"其他"占比 &gt; 40%，说明断言没覆盖真正的失败模式，估算作废。</strong></li></ol>
+<p><strong>必须承认的三条局限</strong>：</p>
+<ol><li><strong>这是 <code><span class="tag t-purple">推断</span></code>，不是实测。</strong> 全部基于生视频流程的合理拆解，<strong>本项目零实测</strong>。</li><li><strong>它假设断言已实现且被真正执行。</strong> 若只写断言不跑，或跑了不看，节省为 0。</li><li><strong>它假设重试确实是人工大头。</strong> 这是 visual-director 的实测（工时占 64–87%），但<strong>没有拆到"重试 vs 拼接"的内部占比</strong>——这一项需要 pipeline-engineer 在 demo 里埋点（见 §7.2）。</li></ol>
+<hr>
+<h2>7.2 demo 需要埋的三个观测点（给 pipeline-engineer）</h2>
+<p><strong>这三个埋点直接决定 §7.1 的估算能否被证实或证伪</strong>：</p>
+<pre><code>observation_set {
+  &quot;first_pass_rate&quot;: 首次生成即通过镜数 / 总镜数,        // 主指标
+  &quot;retry_count&quot;: 每条视频的重试轮数,                     // 当前基线 3–5
+  &quot;human_minutes&quot;: 人工干预分钟数（按环节分）,           // 主成本代理变量
+  &quot;failure_attribution&quot;: {                              // 每次重试的失败原因分布
+    &quot;face_drift&quot;: 0, &quot;state_error&quot;: 0, &quot;count_error&quot;: 0,
+    &quot;style_drift&quot;: 0, &quot;composition&quot;: 0, &quot;other&quot;: 0
+  }
+}</code></pre>
+<p><strong>注意口径</strong>：<strong><code>first_pass_rate</code> + <code>human_minutes</code> 是主指标，<code>retry_count</code> 只是 API 侧代理变量</strong>——因为人工才是 64–87% 的成本。<code>failure_attribution</code> 里 <code>other</code> 的占比是 §7.1 的否证开关。</p>
+<h3>8.1 本层新增/确认的字段清单</h3>
+<div class="tw"><table><thead><tr><th>字段</th><th>归属层</th><th>类型</th><th>说明</th><th>消费方</th></tr></thead><tbody><tr><td><code>source</code></td><td>L-A <code>events[]</code></td><td><code>log</code>/<code>screen</code>/<code>metadata</code></td><td>事实来源标记</td><td>A28</td></tr><tr><td><code>cause_type</code></td><td>L-A <code>events[]</code></td><td>4 枚举</td><td>因果边类型</td><td>影像层 §6.2、L-D</td></tr><tr><td><code>beat_role</code></td><td>L-A <code>events[]</code></td><td>8 枚举</td><td>叙事功能 → 镜头语法</td><td>影像层 §6.1、L-D</td></tr><tr><td><code>beat_score</code></td><td>L-A <code>events[]</code></td><td>0–1</td><td>事件级强度</td><td>镜长/排序</td></tr><tr><td><code>dramatic_score</code></td><td>L-A <code>chapters[]</code></td><td>0–1</td><td>章级强度，<strong>只排序</strong></td><td>章节选取</td></tr><tr><td><code>visual_evidence_required</code></td><td>L-A <code>events[]</code></td><td>bool</td><td>是否必须有画面</td><td>A27</td></tr><tr><td><code>per_episode_variation</code></td><td>L-C <code>style_bible</code></td><td>object</td><td>表层表现参数（可按集变）</td><td>A29、A22</td></tr><tr><td><code>compliance_segments[]</code></td><td>L-D <code>render_contract</code></td><td>array</td><td>标识段（独立 prompt）</td><td>A31</td></tr><tr><td><code>human_edit_marked[]</code></td><td>L-D <code>render_contract</code></td><td>array</td><td>人工改写标记</td><td>A33</td></tr><tr><td><code>evidence_assertions[]</code></td><td>L-D <code>render_contract</code></td><td>array</td><td>证据化断言（须含 stat 数字）</td><td>A30</td></tr><tr><td><code>label_layer</code></td><td>L-D <code>render_contract</code></td><td>object</td><td><strong>常驻</strong>标识层（角标+音轨），非独立镜头</td><td>A31</td></tr><tr><td><code>first_pass_rate</code></td><td>产物观测</td><td>float</td><td>首次渲染即通过率（<strong>主效率指标</strong>）</td><td>S6 观测</td></tr><tr><td><code>human_minutes</code></td><td>产物观测</td><td>int</td><td>人工干预分钟数（<strong>主成本代理变量</strong>）</td><td>S6 观测</td></tr><tr><td><code>failure_attribution</code></td><td>产物观测</td><td>object</td><td>每次重试的失败原因分布</td><td>S6 观测</td></tr><tr><td><code>voice_source</code></td><td>L-D <code>render_contract</code></td><td>enum</td><td><code>ai_synthetic</code> / <code>human_recorded</code>；后者触发 R14</td><td>R14</td></tr><tr><td><code>provenance_coverage</code></td><td>产物观测</td><td>float</td><td>声明级出处覆盖率（<strong>T2 门禁</strong>）</td><td>A36</td></tr><tr><td><code>voice_id</code></td><td>L2 <code>voice</code></td><td>string</td><td>音色标识（禁真人/已故者姓名）</td><td>A35</td></tr></tbody></table></div>
+<h3>8.2 <code>voice</code> 字段的分工（回应 audio-lead）</h3>
+<p><strong>结论：<code>voice</code> 只放声音的物理实现参数，人设语气另置 <code>persona.voice_style</code>，台词不归 <code>voice</code>。</strong></p>
+<div class="tw"><table><thead><tr><th>字段</th><th>归属</th><th>理由</th></tr></thead><tbody><tr><td><code>voice.timbre</code> / <code>voice.rate</code></td><td><strong>保留在 <code>voice</code></strong></td><td>V4 原有字段名，描述的是<strong>音色/语速的物理属性</strong>，不是性格。<strong>不改名、不移动</strong></td></tr><tr><td><code>voice.voice_id</code> / <code>voice_class</code> / <code>identity_source</code> / <code>synthesis</code> / <code>clone_policy</code></td><td><strong>保留在 <code>voice</code></strong></td><td>全部是"用哪个 TTS 音色"的实现与合规参数</td></tr><tr><td><code>persona.voice_style</code>（<strong>新增</strong>）</td><td><code>L2.persona</code></td><td>表达"这个人<strong>怎么说话</strong>"（如韩七的短句、柳娘的只给数量）。<strong>与 <code>voice.rate</code> 的区别</strong>：<code>voice.rate="慢"</code> 是客观语速属性；<code>voice_style</code> 是"他只肯说 9 个字"这种可由 <code>invariants</code> 约束的说话习惯</td></tr><tr><td><code>voice.catchphrase[]</code></td><td><strong>移出 <code>voice</code> → L1 <code>allowed_dialogue[]</code></strong></td><td>它是<strong>台词资产</strong>不是声音参数。V4 §3.2 把它放在 <code>voice</code> 下，但 V4 §5 的规格要求"所有情节能在 <code>chronicle</code> 找到出处"——台词的出处是 <code>event_id</code>，而 <code>allowed_dialogue</code> 已经带 <code>eid</code>。<strong>同一条台词不应有两个真值源</strong>（Demo 已出现重复：<code>lines_allowed</code> 与 <code>voice.catchphrase</code> 并存）。</td></tr></tbody></table></div>
+<p><strong><code>ai_disclosure</code> 建议</strong>：放 <code>voice.ai_disclosure</code> 可以，但<strong>不重复存储</strong>——<code>explicit_label</code> 应引用 <code>L0.ai_label.explicit</code>，否则两处会漂。</p>
+<p><strong><code>voice_id</code> 命名规则</strong>：同意 audio-lead 的四档（<code>preset</code> / <code>owned:</code> / <code>licensed:</code> / 禁 <code>celebrity:</code> 禁 <code>deceased:</code>），<strong>本层无异议</strong>，且建议把它写成 <strong>A35 断言</strong>（<code>voice_id</code> 不含真人/已故者姓名 → 命中即 block）。</p>
+<h3>8.3 <code>04_prompt_layers.json</code> 已落地（本层产出）</h3>
+<p><code>00_版本说明.md</code> 规定"提示词四层以 <code>04_prompt_layers.json</code> 为唯一权威"。该文件<strong>已由本层产出并落库</strong>（pipeline-engineer 的任务 #5 若已在建同名文件，<strong>以本文件为准</strong>）：</p>
+<div class="tw"><table><thead><tr><th>顶层键</th><th>内容</th></tr></thead><tbody><tr><td><code>L1_facts</code></td><td><code>facts.json</code> Schema + <strong><code>events[]</code> 段</strong>（<code>source</code>/<code>cause_type</code>/<code>beat_role</code>/<code>beat_score</code>/<code>visual_evidence_required</code>）+ 三粒度模型</td></tr><tr><td><code>L2_personas</code></td><td><code>personas.json</code> Schema + <code>voice_style</code> + <strong><code>voice_field_ownership</code></strong>（与 04 声音层的分工裁决）</td></tr><tr><td><code>L3_style</code></td><td><code>style_bible</code> Schema + <code>per_episode_variation</code> + 三层拆分（结构/锚/表层）</td></tr><tr><td><code>L4_render_contract</code></td><td><strong>双形态</strong>（<code>short_15_30</code> / <code>long_3_5min</code>）+ 4 类产物契约 + <code>compliance_segments[]</code> + <code>human_edit_marked[]</code> + <code>evidence_assertions</code></td></tr><tr><td><code>cause_type_beat_role_map</code></td><td>§5.2.1 映射表的<strong>机器可读版</strong>（8 行）</td></tr><tr><td><code>assertion_registry</code></td><td><strong>A1–A35 全 35 条</strong>（Tier1 30 / Tier2 5），每条带 <code>detect</code> + <code>on_violation</code> + <code>covers</code></td></tr><tr><td><code>known_defects_V4_demo</code></td><td>D1–D20 全 20 条缺陷摘要（供回归报告直接引用）</td></tr></tbody></table></div>
+<p><strong>编号兼容性</strong>：A11–A35 与 <code>03_影像导演层.md</code> 的 <code>A2.hanqi.pinky</code> 式命名<strong>兼容</strong>（同一编号空间，点号后为 scope 限定）。<strong>冲突规则</strong>：同名不同义 → 以 <code>04_prompt_layers.json</code> 为准；该文件未定义 → 不得自行新增，先回写该文件。</p>
+<hr>
+<div class="tw"><table><thead><tr><th>脚本</th><th>检出内容</th></tr></thead><tbody><tr><td><code>audit_prompt_layer.py</code></td><td>无出处细节、引号句越界、风格锚注入率、参考标记、分段时长、数字口径、L6 字段现状</td></tr><tr><td><code>audit_prompt_layer2.py</code></td><td>描述词一致性、<code>refs</code> 悬空、外观锚点出处、字数口径、untested 泄漏、剪辑顺序</td></tr><tr><td><code>audit_prompt_layer3.py</code></td><td>剧本台词全量核对、invariants 可正则化率、L6 prompt_template 可用性</td></tr><tr><td><code>audit_prompt_layer4.py</code></td><td>剧本台词逐句出处三分类（lines_allowed / beat / 无出处）</td></tr><tr><td><code>audit_prompt_layer5.py</code></td><td>修正后的证据挂靠率（最长公共子串法）、专名与物件清单核对</td></tr><tr><td><code>audit_prompt_layer6.py</code></td><td>人设漂移核查（韩七木鸟 vs「不信外人」）、<code>soldier</code>↔<code>驿卒</code> 错位、字段差异</td></tr></tbody></table></div>
+<p>运行：<code>cd V4_数字资产管线_2026-10-18/demo &amp;&amp; python pipeline/audit_prompt_layer.py</code></p>
+<hr>
+<h2>附录 A · 本轮新增的可复现审计脚本</h2>
+<div class="tw"><table><thead><tr><th>脚本</th><th>检出内容</th></tr></thead><tbody><tr><td><code>audit_prompt_layer.py</code></td><td>无出处细节、引号句越界、风格锚注入率、参考标记、分段时长、数字口径、L6 字段现状</td></tr><tr><td><code>audit_prompt_layer2.py</code></td><td>描述词一致性、<code>refs</code> 悬空、外观锚点出处、字数口径、untested 泄漏、剪辑顺序</td></tr><tr><td><code>audit_prompt_layer3.py</code></td><td>剧本台词全量核对、invariants 可正则化率、L6 prompt_template 可用性</td></tr><tr><td><code>audit_prompt_layer4.py</code></td><td>剧本台词逐句出处三分类（lines_allowed / beat / 无出处）</td></tr><tr><td><code>audit_prompt_layer5.py</code></td><td>修正后的证据挂靠率（最长公共子串法）、专名与物件清单核对</td></tr><tr><td><code>audit_prompt_layer6.py</code></td><td>人设漂移核查（韩七木鸟 vs「不信外人」）、<code>soldier</code>↔<code>驿卒</code> 错位、字段差异</td></tr></tbody></table></div>
+<p>运行：<code>cd V4_数字资产管线_2026-10-18/demo &amp;&amp; python pipeline/audit_prompt_layer.py</code></p>
+<hr>
+<h2>附录 B · 来源清单</h2>
+<p><strong>项目内一手证据</strong> <code><span class="tag t-blue">事实</span></code></p>
+<ul><li>V4：<code>02_项目设计书.md</code> §3.2/§4/§5；<code>demo/assets/NAP_v0.1.json</code>；<code>demo/outputs/</code> 四产物 + <code>render_brief.json</code>；<code>demo/pipeline/regress.py</code>（A1–A10）；<code>demo/outputs/_drift/</code>（注入 3 处违反的夹具）；<code>demo/report/工作流验证报告.md</code> §二/§五</li><li>V5：<code>02_验证实验.md</code> §5.3（"合理的错"比"缺失"更危险）｜V6：<code>01_调研报告.md</code> §4.2（置信度分层）、§六</li></ul>
+<p><strong>外部方法论</strong> <code>[事实·第三方]</code></p>
+<ul><li>Kling：klingai.com 官方博客（F.O.R.M.S、动作先于台词）；kling4.co 2026（Reference not describe / 不直呼角色名 / 否定式适得其反 / negative 独立字段 / 2,500 字符预算）；kling3.xyz（Style Bible Line、"不依赖具体数量"）</li><li>LLM-judge：theneuralbase.com（kappa ≥ 0.70、200–500 参考样本、季度重校准）；futureagi.com（kappa &lt; 0.6 告警、同族偏置、长度偏置）；tokspan.com（校准集须含 ≥20% 失败样本、漂移检查）；grepture.com（三层分级、60–90 天漂移窗口）；arXiv 2608.29517（相关 .47–.56、严重度跨度 219/1000、版本移位 13%、重复调用只保稳定不保准确、分维度独立调用减半 halo）</li><li>中文去 AI 味：abbychi.com、dong.xs91.com（检测器误判率）、aivsly.com、163《消除"罪证"》（分阶段提示词）</li><li>长文本：mp.weixin.qq.com「AI 认知系列 06」（状态卡/铁律规则卡）；jiuaidu.com（三层设定集）；ufcn.cn（分层锚定/风格指纹量化）；useaiwriter.com（1500–2500 字分段起草）</li></ul>
+<p><strong>未知</strong> <code><span class="tag t-red">未知</span></code></p>
+<ul><li>Kling 各版本 prompt 解析的具体实现——需 §7 局限 3 的真渲实验补齐</li><li>中文长文本在国产模型（豆包/GLM/Qwen）上的风格漂移速率差异</li><li>LLM-judge 在<strong>中文小说</strong>（而非英文 essay）上的 kappa 实测值；上述文献多为英文语料，跨语言迁移有效性未验证</li></ul>
+<hr>
+<p>*文档版本 v1.0 ｜ 2026-11-09 ｜ 全部量化结论可用附录 A 的 6 个脚本复现*</p>
+<p>*字数：汉字 8,9xx ／ 含表格与代码块。表格与代码块是可复制使用的交付物，不计入正文散文。*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

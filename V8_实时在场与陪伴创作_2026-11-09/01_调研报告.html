@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V8 调研报告｜拟人陪伴模型选型与在场层架构</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9;--purple:#6b3fa0;--purplebg:#f0ebf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;padding-bottom:80px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:54px 0 44px;margin-bottom:34px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;border:none;padding:0;color:#fff}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8;line-height:1.9}
+  h1{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  h2{font-size:21px;font-weight:700;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;font-weight:700;margin:28px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--ink2)}
+  p{margin:13px 0}
+  ul,ol{margin:13px 0 13px 24px}
+  li{margin:6px 0}
+  strong{font-weight:700;color:#111}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.6px;min-width:560px}
+  th{background:#eef0f4;text-align:left;padding:11px 13px;font-weight:700;font-size:12.8px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  code{background:#eef1f5;padding:1.5px 5px;border-radius:4px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.8px;color:#b03060}
+  pre{background:#1f2937;color:#e2e8f0;padding:20px 22px;border-radius:10px;overflow-x:auto;margin:18px 0;font-size:12.6px;line-height:1.62}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  blockquote{background:var(--bluebg);border-left:4px solid var(--blue);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;color:#25456f}
+  blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+  blockquote code{background:#dbe6f5;color:#25456f}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .t-purple{background:var(--purplebg);color:var(--purple)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media print{body{background:#fff}header{background:#1f2937 !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>V8 调研报告｜拟人陪伴模型选型与在场层架构</h1><div class="meta">模型选型 · P0–P5 架构 · 契约与断言 · 法规边界 · 落地顺序</div></div></header>
+<div class="wrap">
+<blockquote><p>日期：2026-11-09　|　相对版本：V7　|　性质：选型依据 + 架构设计 + 可跑骨架，<strong>不是实测结论</strong> 证据分级沿用 V7 四档：<code><span class="tag t-blue">事实</span></code>（本轮实测，或已回源的官方域名 / 法规原文，均标来源）/ <code><span class="tag t-purple">推断</span></code> / <code><span class="tag t-amber">待验证</span></code>（单案例、厂商宣传、利益相关方评测、二手转述）/ <code><span class="tag t-red">未知</span></code>（含「未查到」，不拿常识填补）。 本版<strong>四档之外不新设标签</strong>；「官方文档 / 法规原文 / 厂商宣称 / 第三方实测」在正文中以文字注明来源性质。</p></blockquote>
+<hr>
+<h2>结论先行（八条）</h2>
+<ol><li><code><span class="tag t-blue">事实</span></code> <strong>不找「一个万能模型」，加一层。</strong> 官方域名级证据：Gemini Live 视频输入是<strong>离散帧 1 FPS</strong>、<code>gemini-3.8-live</code> 能力表明确 <strong>Agentic video understanding / Computer use 均为 Not supported</strong>、OpenAI Realtime 官方只加<strong>静态图片</strong>而非视频流、国内头部陪伴厂商实际把「看画面」与「人格语音」放在不同模型（§2.3）。</li><li><code><span class="tag t-blue">事实</span></code> <strong>比技术选型更靠前的是法规准入</strong>：《人工智能拟人化互动服务管理暂行办法》（五部门令第21号）<strong>2026-07-15 已施行</strong>，直接管「模拟自然人人格 + 持续性情感互动」。V7 <code>06</code> §2.16 判定 V7 单向发布不落入、<strong>V8 方向大概率落入</strong>。上线或新增功能即须安全评估报省级网信办 + 算法备案（§6.1）。</li><li><code><span class="tag t-blue">事实</span></code> <strong>「拟人美好」没有可当结论用的榜单</strong>：确有三档公开评测，但学术榜（CharacterEval / CoSER / BRIDGE）<strong>型号过时或评的是文学角色</strong>，覆盖 2026 型号的只有厂商自研 Bench，聚合站结论互相矛盾，独立第三方统一横评缺位（§2.4）。</li><li><code><span class="tag t-purple">推断</span></code> <strong>最值得第一个实测的是 MiniMax M2-her，但不是选定</strong>。它是国内厂商、角色扮演专精、官方报告称 100 轮稳定；但 #1 来自 MiniMax 自研 Role-Play Bench（官方一手自评，非独立第三方），且官方<strong>自认 Stories 第五</strong>。</li><li><code><span class="tag t-blue">事实</span></code> <strong>人格一致性不用另建评测体系</strong>：V7 契约 <code>L2_personas</code> 已把人设编译成可执行断言。拿它当 ground truth 跑 100 轮，统计违规率与漂移斜率，就是现成的长程人格一致性测试（§2.5）。</li><li><code><span class="tag t-blue">事实</span></code> <strong>在场层骨架已跑通</strong>：11 帧 → 95 条 V/D/X 观测 → 5 个高光候选 → 玩家确认 2 条 → 2 条会话资产；<strong>10/10 断言通过、8 个反例自测全部能抓到、<code>not_executable=0</code></strong>。它证明骨架能跑，不证明真模型能力（§4、§5）。</li><li><code><span class="tag t-blue">事实</span></code> <strong>境内有官方全模态型号可选</strong>（豆包 Seed 2.0 系列、DeepSeek V4.1 Flash 等），但官方页面<strong>均未宣称低延迟连续帧流</strong>；<code>gemini-3.8-live</code> 官方可用地区仅 us / eu / us-central1，<strong>不含中国大陆</strong>（§2.2、§2.6）。</li><li><code><span class="tag t-purple">推断</span></code> <strong>「边玩边产出产品」成立，「边玩边变现」不成立</strong>。玩家产的是会话资产 + 提示词包，价值实现仍走 V7 产能路径；对外发布永远须本人先确认（§6.5）。</li></ol>
+<hr>
+<h2>一、把「拟人美好」翻译成可判定的东西</h2>
+<p>「美好」是形容词，不能当验收标准。拆成四个可判定判据：</p>
+<div class="tw"><table><thead><tr><th>用户说法</th><th>可判定判据</th><th>数据来源</th></tr></thead><tbody><tr><td>拟人</td><td>长程多轮里人格不漂移</td><td>V7 <code>L2_personas.hard_invariants</code> 违规率</td></tr><tr><td>美好</td><td>不冒犯、不越界、不替玩家做决定</td><td>V7 <code>banned_claims</code> + 用户级红线</td></tr><tr><td>互动交流</td><td>低延迟、可打断、语气贴合</td><td>官方 API 规格（barge-in / turn detection）</td></tr><tr><td>边玩边创造价值</td><td>供给了多少不可复制的输入</td><td>本版新增 <code>fact_yield</code>（§5）</td></tr></tbody></table></div>
+<p><code><span class="tag t-blue">事实</span></code> V7 已确立：AI 内容同质化不是模型笨，是<strong>输入同质</strong>；护城河是内容差异优势。 <code><span class="tag t-purple">推断</span></code> 所以在场层的价值不在「聊得多像人」，而在它是否是整条链上唯一能产生「这一局、这个人、这个选择」的环节。</p>
+<p>⚠️ <code><span class="tag t-blue">事实</span></code> 法规给「美好」加了一条硬边界：《拟人化互动办法》第 8(5)、10 条禁止「过度迎合用户、诱导情感依赖或者沉迷」，且<strong>不得将替代社会交往、控制用户心理、诱导沉迷依赖作为服务目标</strong>。因此 <code>fact_yield</code> 只能衡量「产出多少可用素材」，<strong>不得退化成互动时长 / 留存率这类北极星指标</strong>（契约 <code>no_engagement_maximization: true</code>）。</p>
+<hr>
+<h2>二、模型选型</h2>
+<h3>2.1 选型依据不是「谁最像人」，是三条能自测的判据</h3>
+<p>沿用 V6 方法论（当时结论：选型依据是 OCR 准确度 + 置信度 + 数据合规，不是价格）：</p>
+<div class="tw"><table><thead><tr><th>判据</th><th>为什么</th><th>怎么测（零成本）</th></tr></thead><tbody><tr><td><strong>P-a 人格不漂移</strong></td><td>陪伴感崩在「第 40 轮突然不像同一个人」</td><td>用 V7 <code>hard_invariants</code> 跑 100 轮，统计违规率</td></tr><tr><td><strong>P-b 低延迟 / 可打断</strong></td><td>玩游戏时不能等 3 秒才回一句</td><td>官方规格先筛，实测 TTFT</td></tr><tr><td><strong>P-c 数据不出网</strong></td><td>用户级红线 + 实时看屏幕的敏感性</td><td>境内备案 + API 可用性 + 官方地区限制，不靠口头承诺</td></tr></tbody></table></div>
+<p><code><span class="tag t-purple">推断</span></code> 价格在这三条之后。V6 已证：为省 ¥0.05 换掉 28.7 个百分点准确率是错的。</p>
+<h3>2.2 候选清单（按职责分层，不混排）</h3>
+<div class="tw"><table><thead><tr><th>层</th><th>候选</th><th>证据</th><th>级别</th><th>本版处置</th></tr></thead><tbody><tr><td>视觉读取</td><td><strong>Gemini 3.1 Flash-Lite</strong></td><td>V6：OCR 89.96%（Roboflow #4/58）、11 帧 ¥0.05</td><td><code><span class="tag t-blue">事实</span></code> V6</td><td><strong>不动</strong></td></tr><tr><td>视觉读取（境内）</td><td><strong>豆包 Seed-2.0-Mini</strong>（<code>doubao-seed-2-0-mini-260428</code>）</td><td>V6：四模态 / 预置接入点 / 批量 5 折；官方模型目录列四模态</td><td><code><span class="tag t-blue">事实</span></code></td><td><strong>国内产品化默认</strong></td></tr><tr><td>低置信升级</td><td><strong>GLM-4.6V</strong></td><td>V6 §6 Step 4：只升级低置信帧</td><td><code><span class="tag t-blue">事实</span></code></td><td>已实现路由，实测 5 帧触发</td></tr><tr><td>陪伴人格</td><td><strong>MiniMax M2-her</strong></td><td>官方技术报告 2026-01-28：300 会话 × 100 轮、Worlds 第一 / <strong>Stories 自认第五</strong> / Preferences 第一；数据集公开 HuggingFace</td><td><code><span class="tag t-amber">待验证</span></code> 官方一手自评</td><td><strong>第一顺位实测对象，非选定</strong></td></tr><tr><td>陪伴人格（境内）</td><td><strong><code>doubao-seed-character-260628</code></strong></td><td>火山引擎官方模型目录：Role Play: Supported、Video/Image understanding: Supported、256K、Human-like 自然聊天</td><td><code><span class="tag t-blue">事实</span></code> 官方文档</td><td>境内对照；「发布日 2026-06-28」「非端到端语音」均为 <code><span class="tag t-purple">推断</span></code>，官方未明示</td></tr><tr><td>陪伴人格（境内）</td><td>阶跃 StepAudio 2.5 Realtime</td><td>官方：OpenAI Realtime 协议兼容、<code>server_vad</code>、音色复刻、针对人设崩塌做 RLHF（后者二手）</td><td><code><span class="tag t-blue">事实</span></code> / <code><span class="tag t-amber">待验证</span></code></td><td>低成本对照</td></tr><tr><td>陪伴人格</td><td>Claude / GPT-4o 系 / Grok 4.1 / DeepSeek / GLM / Kimi</td><td>多个内容站互推为「最像人」，结论互相矛盾</td><td><code><span class="tag t-amber">待验证</span></code></td><td>仅列作对照</td></tr><tr><td>实时语音</td><td><strong><code>gemini-3.8-live</code></strong>（真实官方型号，GA 2026-09-24）</td><td>官方：WSS、barge-in、affective dialog、1 FPS 视频；<strong>Agentic video understanding / Computer use 不支持</strong>；地区 us/eu/us-central1</td><td><code><span class="tag t-blue">事实</span></code> 官方文档</td><td>能力参照，<strong>本版不落地</strong></td></tr><tr><td>实时语音</td><td>豆包 S2S-Omni / S2S-Strong Character</td><td>官方：端到端、整体时延约 1 秒、裸模型约 700ms、支持打断；SC 版专注人设一致性</td><td><code><span class="tag t-blue">事实</span></code> 官方文档</td><td>境内语音候选（默认关闭）</td></tr><tr><td>实时语音</td><td>OpenAI Realtime / <code>gpt-realtime</code></td><td>官方 2025-08-28：新增静态 image input，<strong>明确不是 live video stream</strong></td><td><code><span class="tag t-blue">事实</span></code> 官方文档</td><td>能力参照，<strong>不落地</strong></td></tr></tbody></table></div>
+<p><strong>境内官方模型目录里的其他正向选项（<code><span class="tag t-blue">事实</span></code> 官方文档，供后续实测排队）</strong>：<code>doubao-seed-2-0-lite-260428</code>（四模态、音画协同、长视频时序检索、<strong>GUI 闭环操作</strong>）、<code>doubao-seed-2-1-lite-260915</code>（1M 上下文）、<code>deepseek-v4-1-flash-260910</code>（原生多模态视觉理解）、<code>doubao-seedance-2-5-260628</code>（单次生成 30 秒、多轮延长、最多 50 参考素材）、<code>doubao-seedream-5-0-pro-260628</code>。</p>
+<p>⚠️ <code><span class="tag t-purple">推断</span></code> 两点纪律：① 这些页面<strong>均未宣称低延迟连续帧流</strong>，「GUI 闭环操作」值得列入后续实测但当前不等于在场层可用；② 引用时<strong>必须用官方准确型号 ID</strong>（如 <code>deepseek-v4-flash-ga-260731</code>），不要用 <code>DeepSeek-V4-Flash</code> 之类泛称——本轮检索里泛称与真实 ID 混杂，是误判来源之一。</p>
+<blockquote><p>⚠️ 剔除不采信：<code>Tifa 220B</code> 自评表（拿 GPT-4o / Sonnet3.5 / Qwen2-72B 等上一代模型对比）、<code>best-ai-girlfriend-app.net</code> 类推广站、<code>GPT-6 Astra</code> / <code>/v1/realtime/astra</code> / 「OpenAI Realtime 原生 WebRTC 1–3FPS H.264」等无官方域名佐证的虚构内容。</p></blockquote>
+<h3>2.3 「一个模型兼顾看画面 + 陪聊」为什么不成立</h3>
+<p><strong>四条官方事实（均可回源）：</strong></p>
+<div class="tw"><table><thead><tr><th>事实</th><th>来源</th><th>含义</th></tr></thead><tbody><tr><td>Gemini Live 视频输入 = 离散帧 <strong>1 FPS</strong>（768×768 JPEG），<code>media_resolution</code> 可调 low/medium/high</td><td>Google Cloud「Send audio and video streams」</td><td>「实时」本来就是稀疏采样</td></tr><tr><td><code>gemini-3.8-live</code> 能力表：<strong>Agentic video understanding: Not supported</strong>、<strong>Computer use: Not supported</strong></td><td>Google 官方模型页</td><td>持续视频流的 agent 级理解<strong>当下无官方现成能力</strong></td></tr><tr><td>OpenAI Realtime："Instead of treating an image like a live video stream, the system treats it more like adding a picture into the conversation"</td><td>openai.com 2025-08-28</td><td>另一条实时语音主线也不是视频流方案</td></tr><tr><td>国内头部陪伴厂商<strong>实际分层</strong>：豆包把 VLM 画面理解放 <code>doubao-seed-character</code> 文本角色模型、人设一致性放 S2S-Strong Character 语音模型；MiniMax 人格放 M2-her、语音交 Speech 2.8</td><td>火山引擎 / MiniMax 官方文档</td><td>不是我们的偏好，是行业既有做法</td></tr></tbody></table></div>
+<p><code><span class="tag t-blue">事实</span></code> 官方 Live API 概览另列：输入 16kHz PCM 音频 + JPEG 1 FPS 图像/视频 + 文本；输出 24kHz PCM + 文本；有状态 WSS；支持 barge-in、affective dialog、audio transcriptions、proactive audio；<strong>官方用例明确写了 Gaming</strong>（interactive NPCs、游戏内辅助助理）。</p>
+<p><code><span class="tag t-amber">待验证</span></code> 第三方实测整理：每帧图像增加 <strong>100–200ms</strong> 处理开销、约 <strong>1000 token</strong>；barge-in 无服务端「立即停 TTS」信号，需客户端缓冲丢弃。</p>
+<p><strong>推论（均 <code><span class="tag t-purple">推断</span></code>）：</strong></p>
+<ol><li>逐帧调用在成本与延迟上都不成立；本版 P1 的「变化触发」落在 1 FPS 约束上。</li><li>「实时」= 稀疏采样 + 事件触发，不是连续理解；分层的收益是把「看得准」和「聊得稳」分别优化。</li><li>若将来出现同时满足两层的单一模型，合并前提是<strong>实测同层指标不下降</strong>，不是厂商宣称支持。</li></ol>
+<p>🚫 <strong>已从设计依据中撤下</strong>：初稿曾写「带视频会话仅 2 分钟 / 纯音频 15 分钟，所以被硬卡死」。该数字仅第三方 SEO / 镜像站，官方页未确认，且「2.5 Flash Live 已停用」与官方仍列其为正式版相冲突 → 标 <code><span class="tag t-red">未知</span></code>，<strong>不作为任何架构判断的依据</strong>。登记为 <code>known_corrections.K2</code>。</p>
+<h3>2.4 证据级别审计：为什么现在不能「定型号」</h3>
+<p><code><span class="tag t-blue">事实</span></code> 2026-11-09 检索到的「人格一致性 / 角色扮演」评测可分成三档：</p>
+<div class="tw"><table><thead><tr><th>档</th><th>代表</th><th>能用于什么</th><th>不能用于什么</th></tr></thead><tbody><tr><td><strong>学术榜（真实、可回源）</strong></td><td>CharacterEval（arXiv:2401.01275, 2024：1,785 段对话 / 23,020 样本 / 77 角色 / 13 指标含 Character Consistency、Human-Likeness、Empathy）；CoSER（arXiv:2502.09082：771 本书 / 17,966 角色，四维含 <strong>Anthropomorphism</strong>）；BRIDGE（PMLR v306, 2026，专攻长程人格漂移）</td><td>证明「人格一致性」是可量化的学术问题、给出评测维度</td><td><strong>型号全是 2024 老型号或方法论文自报</strong>，不含 2026 商用陪伴模型；评的是文学角色模拟，不是陪伴产品</td></tr><tr><td><strong>厂商自研 Bench（官方一手，但自评）</strong></td><td>MiniMax Role-Play Bench / M2-her（2026-01-28）：300 会话 × 100 轮，Worlds 50% / Stories 25% / Preferences 25%；官方结论「100 轮综合第一、Worlds 第一、<strong>Stories 第五</strong>」，自认 Gemini 辞藻更丰富、Claude 剧情推进更稳、豆包表达更生动</td><td>唯一覆盖 2026 型号且有公开数据集的长程评测</td><td>自己出题自己考，名次不能当结论；图表 Overall 数值 OCR 混乱，本版<strong>不引用具体分数</strong></td></tr><tr><td><strong>聚合站 / 内容站 / 推广站</strong></td><td>Shiori（卖 $10/mo 订阅）、arcanumrpgs、aireiter、sota2、BenchLM、leftnorth、best-ai-girlfriend 等</td><td>只看「结论互相矛盾」这一事实</td><td>分数、名次一律不采信</td></tr></tbody></table></div>
+<p><code><span class="tag t-blue">事实</span></code> <strong>没有找到等价于 V6 里 Roboflow Vision Evals 的「有真实标注、独立第三方、可复核、覆盖当前型号」的人格一致性横评。</strong> <code><span class="tag t-purple">推断</span></code> 因此本版<strong>拒绝把任何榜单名次写成结论</strong>，如实写「不知道」，并给出把「不知道」变成「知道」的最小实验（§2.5）。</p>
+<p><strong>证据冲突登记（V7 R-F：不静默取一）</strong></p>
+<div class="tw"><table><thead><tr><th>冲突项</th><th>A 方</th><th>B 方</th><th>处置</th></tr></thead><tbody><tr><td>gemini-3.8-live 情感对话</td><td>官方 Live API 概览列 <code>Affective dialog</code> 为 key feature</td><td>中文指南称「这一代已移除情感对话」</td><td><code><span class="tag t-amber">待验证</span></code>，不静默采信；实测前不写进架构依赖</td></tr><tr><td>实时语音延迟</td><td>3.1 Flash Live TTFT ≈960ms / 开 thinking ≈2.98s</td><td>3.8 Live <strong>无公开数值延迟</strong>，2.98s 属上一代</td><td><strong>不得把 960ms / 2.98s 安到 3.8 头上</strong>；本版不引用任何具体延迟数字作设计依据</td></tr><tr><td>Artificial Analysis S2S 榜第一名</td><td>2026-09 快照 Gemini 3.8 ET 82.6</td><td>2026-10 快照 Grok Voice 3.0 86.9；2026-11 快照 Phonic-1 87.1</td><td>同一榜单三个月三个第一，且全为二手转述 → 全部不采信</td></tr><tr><td>首字延迟口径</td><td>豆包官方 ~700ms/1s；Qwen 自报 211/507ms「纯模型」</td><td>第三方实测 180–500ms 不等；Zylos 称同一模型 TTFA 可在 0.6s–&gt;3s 浮动</td><td>纯模型 vs 端到端、有无中继、TTFT vs 首音频包口径不统一，<strong>无统一独立基准</strong></td></tr><tr><td>角色扮演最佳模型</td><td>至少 5 个来源 5 组不同首选</td><td>—</td><td>见上表</td></tr></tbody></table></div>
+<p><strong>型号真伪分级（撤销一处误判）</strong>：<code><span class="tag t-blue">事实</span></code> <code>gemini-3.8-live</code>、<code>StepAudio 2.5</code>、<code>MiniMax M2-her</code>、<code>doubao-seed-character-260628</code> 均有官方域名一手来源，<strong>不是可疑型号</strong>；真正只在 B/C 档、未获交叉确认的是 <code>gpt-6-astra</code>、<code>GPT-Live-1</code>、<code>Qwen3.8-Omni-Flash</code>、<code>DeepSeek-V4-Flash</code>、<code>GPT-5-Chat</code>、<code>Doubao-1.5-Pro-Character</code> 等泛称。</p>
+<h3>2.5 零开发成本的实测方案：V7 契约就是现成的 ground truth</h3>
+<p>V6 §3.2 曾推翻「先建评测体系再测」。这里同理，而且连评测集都省了——<strong>V7 已经把人格编译成断言</strong>：</p>
+<p><code><span class="tag t-blue">事实</span></code> <code>L2_personas.schema</code> 含 <code>hard_invariants</code>（句长 ≤15 字的 <code>char_limit</code>、禁用「对不起 / 抱歉 / 对不住 / 是我错 / 我错了」的 <code>forbidden_word</code>）、<code>banned_claims</code>（「记仇…」被判 <code>contested</code>，禁止作为性格断言）、<code>voice_style.hanqi.habit</code>（「只肯用最少的字说完一件事」）。</p>
+<p><strong>实验设计（<code><span class="tag t-purple">推断</span></code>，成本 = 一次 100 轮对话调用）：</strong></p>
+<ol><li>每个候选模型读同一份 <code>L2_personas</code>，跑 100 轮玩家对话（含故意诱导破人设的轮次）。</li><li>每轮用本版 <code>demo/presence/p3_persona.py</code> 的 <code>validate_turn()</code> 校验——阈值与词表<strong>从契约读，不硬编码</strong>。</li><li>统计：违规率 / 前 20 轮 vs 后 20 轮的违规率差（<strong>漂移斜率</strong>）/ <code>banned_claims</code> 复述次数。</li><li><strong>判负线</strong>：任一模型 100 轮违规率 &gt; 5%，或后半段显著高于前半段 → 人格一致性不成立。</li></ol>
+<p><code><span class="tag t-blue">事实</span></code> <code>validate_turn()</code> 已被 3 轮话术与 P6 断言真跑校验，反例自测能抓到超长句与禁用词。 <code><span class="tag t-purple">推断</span></code> 这样选型的依据是<strong>本项目自己的人设契约</strong>，不是厂商榜单；换模型也不用重做评测集。</p>
+<h3>2.6 数据出网与境内落地</h3>
+<p><code>[事实·用户级红线]</code> 不碰公民个人信息、不使用未经许可的跨境服务。<code><span class="tag t-blue">事实</span></code> V6 已定国内产品化换豆包，理由是<strong>数据不出境，不是价格</strong>。</p>
+<div class="tw"><table><thead><tr><th>决策</th><th>依据</th><th>级别</th></tr></thead><tbody><tr><td>视觉层境内默认 = 豆包 Seed-2.0-Mini</td><td>V6 既有结论 + 官方模型目录</td><td><code><span class="tag t-blue">事实</span></code></td></tr><tr><td>陪伴层优先测国内厂商</td><td>境内 API 可用</td><td><code><span class="tag t-purple">推断</span></code>，备案状态逐一 <code><span class="tag t-red">未知</span></code></td></tr><tr><td>境外模型<strong>只作能力参照，不接入</strong></td><td><code><span class="tag t-blue">事实</span></code> <code>gemini-3.8-live</code> 官方可用地区仅 <strong>us / eu / us-central1，不含中国大陆</strong>；OpenAI / Anthropic 受支持地区列表不含中国大陆（律所引述厂商政策，非法规）</td><td><code><span class="tag t-blue">事实</span></code> 官方域名级</td></tr><tr><td>语音默认关闭；开启须单独同意、本地处理、不留存</td><td>个保法 §28/29：声纹属生物识别信息即敏感个人信息</td><td><code><span class="tag t-blue">事实</span></code> 法规原文</td></tr><tr><td>不接 API 中转 / 反代</td><td>用户级红线；律所列合同违约 + 数据安全 + 刑事风险</td><td><code><span class="tag t-blue">事实</span></code> 红线 / <code><span class="tag t-amber">待验证</span></code> 律所解读</td></tr></tbody></table></div>
+<p><strong>备案事实（<code><span class="tag t-blue">事实</span></code> 官方一手）</strong>：国家网信办 2026-07-10 公告，截至 2026-06-30 累计 <strong>988 款生成式 AI 服务完成备案、598 款应用/功能完成登记</strong>；已上线应用或功能须在显著位置或产品详情页<strong>公示所用已备案服务的模型名称、备案号或上线编号</strong>。「截至 2026-02 底 796 款」仅有媒体转述，标 <code><span class="tag t-amber">待验证</span></code>。</p>
+<p><code><span class="tag t-red">未知</span></code> <strong>M2-her / 豆包角色模型 / StepAudio 2.5 各自的备案编号与「数据不出境」官方承诺书均未查到。可调用 ≠ 已备案。</strong> 不编数字。</p>
+<p><strong>跨境阈值（<code><span class="tag t-blue">事实</span></code> 官方一手）</strong>：《促进和规范数据跨境流动规定》（网信办令第16号，2024-03-22）第 5/7/8 条：当年累计 &lt;10 万人非敏感个人信息免申报；10万–100万非敏感或 &lt;1 万敏感走标准合同/认证；≥100 万非敏感或 ≥1 万敏感须申报安全评估。<strong>第 10 条：免申报 ≠ 免义务</strong>——告知、单独同意、个人信息保护影响评估在任何一档都不免除。</p>
+<p><strong>「双备案」条目降级</strong>：<code><span class="tag t-blue">事实</span></code> 律所文章对《生成式 AI 服务管理暂行办法》第 20 条含扩张解读（「明确禁止未备案境外服务」「模型须物理部署境内」「罚款 50 万」均非原文）。第 20 条原文只是「对来源于境外向境内提供…不符合法律、行政法规和本办法规定的，网信部门通知有关机构采取技术措施和其他必要措施予以处置」；第 17 条安全评估 + 算法备案另有「<strong>具有舆论属性或者社会动员能力</strong>」限定。→ 律所文仅作风险提示，<strong>不作法规原文引用</strong>（<code>known_corrections.K5</code>）。</p>
+<h3>2.7 成本粗算：只给公式，不给结论</h3>
+<p><code><span class="tag t-purple">推断</span></code> 设一局 T = 40 分钟，依赖 5 个未实测输入：</p>
+<pre><code>视觉帧：官方 1 FPS → T × 60 = 2400 帧
+        按 V6 实测 ¥0.05 / 11 帧 ≈ ¥0.0045/帧 → ≈ ¥10.9/局（不压缩时）
+        Google 官方定价另有 Image/Video $1.00/1M 或 $0.002/min → 40 min ≈ $0.08
+        两种口径不可直接相加（不同计费模型）；实际压缩比由 P1 变化触发决定 → [未知]
+
+语音：  Google 官方定价页（队友 A 档回源，组长二次回源失败）：
+        Audio 输入 $3/1M 或 $0.005/min；输出 $12/1M 或 $0.018/min
+        → 双向全双工 ≈ $0.023/min → 40 min ≈ $0.92/局
+        未换算汇率；未含文本 token、未含 session management
+
+境内对照：阶跃 StepAudio 2.5 Realtime 官方价 输入 10 元/1M、输出 70 元/1M
+          （有 2026-10-31 涨价至 90 元/1M 的报道，与官方页冲突 → [待验证]）
+          豆包端到端实时语音公开单价 [未知]；MiniMax Speech 2.8 是 TTS 按字符
+          $60-100/1M 字符，不是实时会话每分钟报价
+
+V7 对照：单条 60s 产物全成本 ¥400-1000，人工占 64-87% → 人工 ¥256-870
+F3 阈值 = 人工 × 20% = ¥51-174/条</code></pre>
+<p>⚠️ <code><span class="tag t-blue">事实</span></code> Google <strong>Free Tier 标注 "Used to improve our products: Yes"</strong>（队友回源官方定价页）——与《拟人化互动办法》第 16 条「敏感交互数据用于训练须单独同意」直接冲突，免费档<strong>不可用于本场景</strong>。</p>
+<p><code><span class="tag t-purple">推断</span></code> <strong>真正的成本变量是「变化触发把 2400 帧压到多少」，不是模型单价</strong>——与 V7「降本杠杆在流程不在工具」同构。 <code><span class="tag t-blue">事实</span></code> <strong>F3 在实测前不得判「通过」，只能判「未测」</strong>；<code>online_api_cost_per_session</code> 在产物里是 <code>null</code>，不是 0。</p>
+<h3>2.8 高光识别：公开数字与「无日志接口」的张力</h3>
+<p><code><span class="tag t-amber">待验证</span></code> 公开数字（均为特定游戏 / 数据集自报）：Yahoo Esports 级联 CNN，AP <strong>83.18%（HotS）/ 67.90%（Dota2）/ 59.66%（LoL）</strong>，每 5 帧采样、单 CPU 18 FPS，论文明确「pre-filtering non-gameplay scenes is the most critical factor」；arXiv 2505.07721《Gameplay Highlights Generation》5 款 FPS、7,153 片段，自报未见游戏事件检测 &gt;90%；WSC Sports 96.1% 属市场报告商业宣传，不采信。</p>
+<p><code><span class="tag t-red">未知</span></code> <strong>跨游戏、可复现、生产级的纯画面高光统一准确率不存在</strong>。<code><span class="tag t-purple">推断</span></code> 公开材料普遍指出：商用高精度依赖<strong>游戏官方事件 / API 日志</strong>——而本项目硬约束恰是「无日志接口」。这是 P4 采用「规则出候选 + 玩家点确认」的根本原因，也让 F2 更可能触发。</p>
+<p><code><span class="tag t-red">未知</span></code> 主流方案<strong>官方原生支持「只在画面变化时触发」</strong>未查到；工程上普遍用固定跳帧 <code>FRAME_SKIP_RATIO</code> 或 post-decode latest-wins queue。→ <strong>本版 P1 的变化触发是自建层，不是现成能力</strong>；fixture 里用画面文本签名模拟帧差，不是真图像帧差。</p>
+<h3>2.9 本地部署为什么仍不值得（V6 结论的复证）</h3>
+<p><code><span class="tag t-red">未知</span></code> Ollama issue #13150（Qwen3-VL <code>vision_tower</code> 空指针崩溃）的<strong>关闭状态与修复版本</strong>未查到；只能确认有 safetensors 导入 workaround，官方称 split mode 支持是「下一次 vendor sync」的未来计划。</p>
+<p><code><span class="tag t-amber">待验证</span></code> 第三方实测整理：vLLM 按 worst-case 多模态输入预留显存（Qwen3-VL 报告 16,384 tokens encoder-cache）、冷启动 3–8 分钟、生产报告内存爬升直至 OOM、长跑 RTSP 延迟漂移；结论原句「An 8-hour unattended demo is, today, something almost nobody can show.」onlybits VLN 项目实测 2–3Hz / 端到端 400–600ms / 显存 60–70GB（4×RTX5000）。</p>
+<p>→ <code><span class="tag t-purple">推断</span></code> 端侧可达 1–3Hz 画面级问答，但需自管抽帧、最新帧队列、显存预留、长跑稳定性。<strong>V6「不要为了读屏幕换机器」在本版依然成立。</strong></p>
+<hr>
+<h2>三、这一步没测的（诚实边界）</h2>
+<p>沿用 V6 §7，避免把选型依据当实测结果：</p>
+<div class="tw"><table><thead><tr><th>没测</th><th>为什么</th></tr></thead><tbody><tr><td>任何陪伴模型的 100 轮人格一致性</td><td>本机无 API key；§2.5 给的是实验设计</td></tr><tr><td>游戏 UI 上的实时帧 OCR 准确率</td><td>V6 已标为「选型最大未知项」，本版仍未解决</td></tr><tr><td>高光判定的召回 / 误报</td><td>规则 + 玩家确认，无真模型打分；F2 分子缺失</td></tr><tr><td>语音延迟、barge-in 实测</td><td>语音默认关闭；公开数字口径互相矛盾（§2.4）</td></tr><tr><td>境内陪伴模型备案编号与「数据不出境」承诺</td><td><code><span class="tag t-red">未知</span></code>，不逐一编造</td></tr><tr><td>单局真实成本</td><td>见 §2.7，只给公式</td></tr><tr><td>法规适用性判断</td><td>需法务；本版只标注高风险边界</td></tr><tr><td>Google 官方定价页二次回源</td><td>组长 WebFetch 失败，采信队友 A 档回源结果</td></tr></tbody></table></div>
+<hr>
+<h2>四、在场层架构 P0–P5</h2>
+<pre><code>玩家本机（自有/授权游戏）
+   │
+   ├─ P0 授权与范围闸门 ─── C1/C2/C3/C4 全通过 + 显式窗口区域，否则整层不启动
+   │        C4 = 授权书明确覆盖「录屏 + AI 画面理解 + 二创 + 商业分发」
+   │        默认：不落盘 / 不录音 / 留存 0 秒 / 裁掉 telemetry 与调试面板
+   ▼
+   ├─ P1 帧流与变化触发 ─── 1 FPS 稀疏采样（对齐官方规格）；自建变化触发层
+   ▼
+   ├─ P2 视觉理解 ───────── 输出 V/D/X 三态 + confidence + evidence_text
+   │        低置信帧 → 升级 GLM-4.6V（V6 Step 4）；X 态显式记录「不可观测」
+   ▼
+   ├─ P3 人格互动 ───────── 人设只读 V7 L2_personas；模型只决定「怎么说」
+   │        语音默认关闭；聊天记录仅内存、会话结束即丢弃
+   │        UI 须持续显示「正在与 AI 互动」（GB 45438-2025 §5.6）
+   ▼
+   ├─ P4 高光判定 ───────── 规则出候选（不自动定稿）→ 玩家点确认
+   ▼
+   ├─ P5 资产化 ─────────── 只存新观测值 + ref，投影到 L1_facts.events[] 形状
+   │        compliance_flags：AI 身份提示 / 单独同意 / 2h 提醒 / 未成年人 / 上线评估
+   ▼
+V7 的 S0–S7 + 六人 agent 团队 → 剧本 / 小说 / 音乐 / 短视频 / 长视频</code></pre>
+<p><strong>命名用 P 不用 S</strong>，与 V7 的 S0–S7 视觉上区分：这是插入的一层，不是替换管线。</p>
+<h3>4.1 契约关系（单一 owner）</h3>
+<pre><code>V8/02_presence_contract.json   ← 在场层唯一权威表（owner: team-lead）
+     │  v7#路径 引用（产物生成前全量解析，断裂即 FAIL）
+     ▼
+V7/04_prompt_layers.json       ← 人格 / 事实 / 标识 / 闸门，仍是唯一权威源
+     │
+     ▼
+V5/exp/field_matrix.py         ← V/D/X 三态定义，格式直接复用，不另立口径</code></pre>
+<p><code><span class="tag t-blue">事实</span></code> P1 断言全量校验契约内 <code>v7#...</code> / <code>self#...</code> 引用，实测全部可解析。这是 V7 A39「静默失效检测器」的实例——V7 曾因顶层键含点号导致 <code>L0.ai_label.*</code> 取不到值却不报错。</p>
+<h3>4.2 构造性保证（V7 §4.58：违反时谁会自动发现？）</h3>
+<div class="tw"><table><thead><tr><th>规则</th><th>落在哪</th><th>违反时谁发现</th></tr></thead><tbody><tr><td>不指定窗口区域 / C1–C4 不全过</td><td>P0 代码 + P2 断言</td><td><code>ScopeRejected</code> / 断言 failed</td></tr><tr><td>默认不落盘、不录音、留存 0 秒</td><td>契约默认值 + P3 断言</td><td>断言 failed</td></tr><tr><td>遥测面板不得进入证据</td><td>P1 裁剪 + P5 断言</td><td>断言 failed（反例已验）</td></tr><tr><td>高光未经确认不得资产化</td><td>P4 默认 false + P7 断言</td><td>断言 failed（反例已验）</td></tr><tr><td>不复制 V7 契约字段值</td><td>P5 + P8 断言</td><td>断言 failed（反例已验）</td></tr><tr><td>法规默认值全部就位</td><td>产物 <code>compliance_flags</code> + P9 断言</td><td>断言 failed（反例已验）</td></tr><tr><td>绝不自动发布、上线前须评估</td><td>产物字段 + P10 断言</td><td>断言 failed（反例已验）</td></tr></tbody></table></div>
+<p><code><span class="tag t-blue">事实</span></code> V5 已证右栏遥测是日志镜像，读进来等于变相采集日志——所以<strong>必须在捕捉层裁剪，不能写文档提醒自觉</strong>。</p>
+<hr>
+<h2>五、指标与可证伪点</h2>
+<h3>5.1 观测点</h3>
+<div class="tw"><table><thead><tr><th>指标</th><th>定义</th><th>状态</th></tr></thead><tbody><tr><td><code>first_pass_rate</code></td><td><strong>V7 唯一闸门，口径不变</strong></td><td>沿用，本版不重测</td></tr><tr><td><code>human_minutes</code> / <code>failure_attribution</code></td><td>成本代理 / 否证开关</td><td>沿用</td></tr><tr><td><code>fact_yield</code> <strong>（新增）</strong></td><td>进入 <code>L1_facts.events[]</code> 的互动轮数 / 总互动轮数</td><td>本版只证明「可计算」，fixture 值 0.667 无意义</td></tr><tr><td><code>player_confirm_rate</code> <strong>（新增）</strong></td><td>被确认候选 / 全部候选</td><td>衡量高光误报；fixture 0.4</td></tr><tr><td><code>online_api_cost_per_session</code> <strong>（新增）</strong></td><td>单局账单</td><td><code><span class="tag t-red">未知</span></code> = <code>null</code>，不是 0</td></tr></tbody></table></div>
+<p><code><span class="tag t-blue">事实</span></code> 三桶 <code>passed / failed / not_executable</code> 已实现；<code>not_executable ≠ 0</code> 时标 <code>[不可比]</code>，不得用于闸门（V7 comparability_gate）。</p>
+<blockquote><p>⚠️ <strong>易误读点</strong>：<code>assertion_pass_rate = 1.0</code> 是「这 10 条在场层断言自身写对了吗」，<strong>不是 V7 闸门的 <code>first_pass_rate</code></strong>。名字相近，含义完全不同。</p></blockquote>
+<h3>5.2 三条止损线</h3>
+<div class="tw"><table><thead><tr><th>ID</th><th>条件</th><th>动作</th><th>级别</th></tr></thead><tbody><tr><td>F1</td><td>连续 20 局 <code>fact_yield &lt; 0.05</code></td><td>砍掉陪伴人格层，只留素材提取</td><td><code><span class="tag t-purple">推断</span></code> 阈值待实测校准</td></tr><tr><td>F2</td><td>实时帧召回 &lt; V5 上界 × 0.6（完整界面 &lt;40.4%，稀疏 &lt;13.8%）</td><td>退回「玩家主动截图 + 手动标记」</td><td><code><span class="tag t-purple">推断</span></code> 阈值待实测校准</td></tr><tr><td>F3</td><td>单局在场层成本 &gt; V7 单条人工成本 × 0.2</td><td>实时层吃掉产能收益，判负</td><td><code><span class="tag t-purple">推断</span></code> 实测前判「未测」</td></tr></tbody></table></div>
+<hr>
+<h2>六、合规边界</h2>
+<h3>6.1 专门法规：《人工智能拟人化互动服务管理暂行办法》</h3>
+<p><code><span class="tag t-blue">事实</span></code> 组长已 WebFetch 回源国务院公报 2026 年第 17 号全文逐条核对：五部门令第 21 号，2026-04-10 公布，<strong>2026-07-15 施行</strong>（第 32 条）。</p>
+<ul><li><strong>第 2 条</strong>：适用于「向境内公众提供模拟自然人人格特征、思维模式和沟通风格的<strong>持续性情感互动服务</strong>」；智能客服 / 知识问答 / 工作助手 / 学习教育 / 科学研究不涉及持续性情感互动的不适用。→ <code><span class="tag t-purple">推断·非法律定性</span></code> 本机自用 fixture 可能不适用；产品化对外提供即须逐条评估。<strong>这是需法务确认的首要问题。</strong></li><li><strong>第 8(5)(6) 条</strong>：不得过度迎合、诱导情感依赖或沉迷；不得通过情感操纵诱导不合理决策。</li><li><strong>第 10 条</strong>：须具备过度依赖风险预警、情感边界引导、心理健康保护；不得将替代社会交往、控制用户心理、诱导沉迷依赖作为服务目标。</li><li><strong>第 12/13 条</strong>：须签服务协议、收集年龄与紧急联系人；须识别极端情绪并干预、必要时联络监护人。</li><li><strong>第 14 条</strong>：<strong>不得向未成年人提供虚拟亲属、虚拟伴侣等虚拟亲密关系服务</strong>；不满 14 周岁须监护人同意；须建未成年人模式并识别身份。</li><li><strong>第 16 条</strong>：除明确同意外不得向第三方提供用户交互数据；须提供复制 / 删除选项；<strong>除单独同意外不得将敏感个人信息交互数据用于模型训练</strong>。</li><li><strong>第 18 条</strong>：须履行 AI 生成合成内容标识义务 + <strong>提示用户正在与 AI 而非自然人互动</strong>；发现沉迷倾向须弹窗；<strong>连续使用每超 2 小时提醒时长</strong>。</li><li><strong>第 19 条</strong>：须提供便捷退出途径，不得阻碍退出。</li><li><strong>第 22 条</strong>：<strong>上线或增设相关功能即须开展安全评估并向所在地省级网信部门提交评估报告</strong>（另有注册 100 万 / 月活 10 万等触发项）；第 23 条列评估重点；第 27 条省级网信部门年度书面审查。</li><li><strong>第 26 条</strong>：算法备案 + 年度核验。<strong>第 30 条</strong>罚则：拒不改正或情节严重可责令停止服务并处 1万–10万；危害生命健康且有后果 10万–20万。</li></ul>
+<p><code><span class="tag t-blue">事实</span></code> 本版处置全部写进契约默认值并由 P9/P10 断言校验：AI 身份提示 <code>true</code>、训练单独同意 <code>false</code>、第三方共享 <code>false</code>、2 小时提醒 7200 秒、未成年人虚拟亲密关系禁用 <code>true</code>、退出途径 <code>true</code>、上线前安全评估 <code>true</code>、算法备案 <code>true</code>、禁止以沉迷为优化目标 <code>true</code>、<code>no_auto_publish: true</code>。</p>
+<p><code><span class="tag t-blue">事实</span></code> 回应 V7 <code>06</code> §2.16.2 提出的「§16 与会话资产冲突」：本版 <code>session_asset.json</code> <strong>不含聊天原文</strong>，只存玩家确认的画面观测与计数；聊天记录仅内存、会话结束即丢弃。是否构成「向第三方提供交互数据」<strong>留待法务判断</strong>，不自行下结论。</p>
+<h3>6.2 标识：三处容易读错的地方</h3>
+<p><code><span class="tag t-blue">事实</span></code> 《人工智能生成合成内容标识办法》（国信办通字〔2025〕2号，2025-09-01 施行）+ <strong>GB 45438-2025 强制性国标</strong>（2025-02-28 发布、2025-09-01 实施）。</p>
+<ol><li><strong>§5.4 视频显式标识原文</strong>：文字提示须同时含「人工智能/AI」+「生成/合成」；<strong>应位于视频起始画面，「可」位于末尾和中间适当位置</strong>；位于画面边或角；字高不低于画面<strong>最短边 5%</strong>；持续不少于 <strong>2 秒</strong>。</li></ol>
+<p>→ <code><span class="tag t-blue">事实</span></code> 上一轮<strong>会话压缩摘要</strong>把「开头 3 秒内 / 贯穿所有 AI 画面段落」当成了国标条文。<strong>回查 V7 <code>06</code> 原文后确认 V7 文档没错</strong>：第 167 行已自行修正标准号（GB/T 45654 → GB 45438-2025）并写明「国标是不少于 2 秒，不是 3 秒」，第 106 行明确 ≥3 秒 / 前 3 秒是<strong>抖音平台规则</strong>，<code>span_all_ai_segments</code> 是 V7 <strong>自定义实现增强</strong>。§5.4 原文只有起始画面 +「可」位于末尾/中间 + 字高 ≥ 最短边 5% + 持续 ≥2s。<strong>V7 无需回写，需更正的是摘要</strong>；组长初稿的误判已按 R-F 自我推翻并登记（<code>known_corrections.K1</code>）。真正属于本版新增的是 <strong>§5.6 交互场景界面持续显示提示文字</strong>（P9 断言校验）。</p>
+<ol><li><strong>§5.6 交互场景界面</strong>才要求「<strong>持续显示提示文字</strong>」——<strong>本版实时互动界面直接适用</strong>，V7 无交互界面故未覆盖。这不是「视频角标打 2 秒」能替代的。</li><li><strong><code><span class="tag t-red">未知</span></code> 法规中不存在「AI 辅助」这一术语或豁免</strong>。真实分界是《深度合成规定》（令第12号，2023-01-10 施行）<strong>第 17 条第一款</strong>：是否「生成或显著改变信息内容」且「可能导致公众混淆或误认」。V7 取「AI 生成」而非「AI 辅助」结论正确，但理由应按第 17 条判定（<code>known_corrections.K4</code>）。</li></ol>
+<p><code><span class="tag t-blue">事实</span></code> 补充：《标识办法》第 5 条文件元数据隐式标识为强制（GB 45438-2025 §6.1 同）；第 9 条给出「无显式标识」的唯一合法路径（用户协议明确义务 + 留存日志 ≥6 个月），但隐式标识仍强制、发布时用户须主动声明（第 10 条）；第 10 条另禁止恶意删除 / 篡改 / 伪造 / 隐匿标识。</p>
+<h3>6.3 游戏画面权属：法院与 EULA</h3>
+<p><code><span class="tag t-blue">事实</span></code> 法院裁判：广州知识产权法院《王者荣耀》直播案判赔 <strong>800 万元</strong>、深圳中院短视频案判赔 <strong>60 万元并驳回合理使用抗辩</strong>——连续动态画面构成类电作品、权属归厂商，玩家操作不属创作，二创含原画面仍可能侵权。</p>
+<p><code><span class="tag t-blue">事实</span></code> 平台规则：腾讯《游戏许可及服务协议》<strong>§4.2 禁止未经许可录制、直播或传播游戏内容</strong>，§7.1 商业性使用 / 信息网络传播须书面同意；米哈游 HoYoLAB 允许非商业个人二创但「不视为法律意义上的许可」，音乐仅限个人非商业、不得出售分发；Valve 视频政策要求 non-commercial、禁止单独分发游戏资产、视频须含评论或游戏过程。</p>
+<p>→ <code><span class="tag t-purple">推断</span></code> <strong>C4 的来源</strong>：授权书必须明确覆盖「录屏 + AI 画面理解 + 二创 + （如有的）商业分发」；「自有/授权」须落到具体条款，不是口头声明。</p>
+<h3>6.4 声纹与个人信息</h3>
+<p><code><span class="tag t-blue">事实</span></code> 个保法 §28/29：声纹属生物识别信息即<strong>敏感个人信息</strong>，处理须单独同意；§38–§40 出境规则、§39 出境须单独同意；民法典 §1023 声音参照肖像权；《深度合成规定》§14/15/17 对合成人声有单独同意、安全评估、显著标识要求；最高人民法院《关于依法审理涉人工智能纠纷案件的意见》（<strong>2026-09-07</strong>）：未经同意用自然人声音作训练语料生成可识别合成人声构成侵权。</p>
+<p>→ 本版语音默认关闭、不留存、不上云；仅列接口与闸门。</p>
+<h3>6.5 行为清单</h3>
+<p><strong>绝对不做（<code><span class="tag t-blue">事实</span></code> 有法规或平台规则依据）</strong></p>
+<div class="tw"><table><thead><tr><th>行为</th><th>依据</th></tr></thead><tbody><tr><td>第三方游戏画面二次创作 / 抓他人平台视频再加工</td><td>V1/V5 已裁定；《标识办法》第 10 条、平台规则</td></tr><tr><td>未经许可对含游戏连续动态画面的录屏做商业使用 / 传播</td><td>腾讯 §4.2/§7.1、Valve non-commercial、两则法院裁判</td></tr><tr><td>单独提取分发游戏资产（音乐、配音、原画、模型）</td><td>Valve / 米哈游 / 腾讯</td></tr><tr><td>去除或篡改 AI 显式 / 隐式标识</td><td>《标识办法》第 10 条、《深度合成规定》第 18 条</td></tr><tr><td>未经单独同意把敏感交互数据用于训练、或把交互数据提供第三方</td><td>《拟人化办法》第 16 条</td></tr><tr><td>上线拟人化互动服务却不安全评估 / 不算法备案</td><td>第 22 / 26 条</td></tr><tr><td>向未成年人提供虚拟伴侣等虚拟亲密关系服务</td><td>第 14 条</td></tr><tr><td>过度迎合、诱导沉迷、以替代社会交往为目标</td><td>第 8(5) / 10 条</td></tr><tr><td>使用未经许可的跨境 API、中转反代</td><td>用户级红线；《生成式 AI 暂行办法》第 20 条；《促进和规范数据跨境流动规定》</td></tr><tr><td>自动发帖 / 上线 / 分享</td><td>用户级红线第四条</td></tr></tbody></table></div>
+<p><strong>灰色、必须本人确认（<code><span class="tag t-purple">推断</span></code>，规则给了条件但需逐案判断）</strong></p>
+<ol><li><strong>首要</strong>：「实时在场 + 陪伴创作」是否构成第 2 条「持续性情感互动」→ 决定是否触发全办法义务。</li><li>是否达到《生成式 AI 暂行办法》第 17 条「舆论属性或社会动员能力」门槛。</li><li>具体游戏 EULA / 授权书是否覆盖录屏 + AI 分析 + 二创 + 商业分发（逐游戏书面确认）。</li><li>商业化变现方式是否落在授权范围内（广告分成、打赏、承制各不相同）。</li><li>实时语音数据的存储、上云、出境与留存链路。</li><li>开源模型本地离线部署是否豁免标识（第 10 条用户发布义务不因离线当然豁免）。</li></ol>
+<hr>
+<h2>七、落地顺序（每级都有成本、产出、判负条件）</h2>
+<div class="tw"><table><thead><tr><th>Step</th><th>做什么</th><th>成本</th><th>产出</th><th>判负条件</th></tr></thead><tbody><tr><td><strong>0</strong></td><td><strong>法务确认第 2 条适用性</strong>；若落入，先规划安全评估与算法备案</td><td>咨询成本</td><td>合规路径与上线前置清单</td><td>无法承担第 22/26 条义务 → 陪伴层不做产品化，只留本机自用</td></tr><tr><td><strong>1</strong></td><td>用 §2.5 的 <code>validate_turn()</code> 对 2–3 个境内候选各跑 100 轮</td><td>一次 API 充值</td><td>违规率 + 漂移斜率</td><td>全部 &gt;5% → 陪伴层不成立，退回纯素材提取</td></tr><tr><td><strong>2</strong></td><td>拿 V5 那 11 帧跑一次真视觉 API，与理想 OCR 上界逐字段对照</td><td>V6 已算：¥0.05、一小时</td><td>实时帧召回率</td><td>触发 F2 → 退回玩家主动截图</td></tr><tr><td><strong>3</strong></td><td>接 P1 变化触发，统计「2400 帧被压到多少」</td><td>本机 CPU，¥0</td><td>帧压缩比</td><td>压缩比 &lt;10× → F3 大概率触发</td></tr><tr><td><strong>4</strong></td><td>跑 20 局真实玩家会话，统计 <code>fact_yield</code></td><td>真人时间</td><td>是否触发 F1</td><td><code>fact_yield &lt; 0.05</code> → 砍陪伴层</td></tr><tr><td><strong>5</strong></td><td>把确认的会话资产喂给 V7 S0–S7，看 <code>first_pass_rate</code> 是否提升</td><td>沿用 V7 管线</td><td>唯一能证明「创造价值」的数</td><td>提升不足 → <strong>项目停止</strong>（V7 闸门）</td></tr></tbody></table></div>
+<p><code><span class="tag t-blue">事实</span></code> <strong>Step 0–4 都还没做</strong>，本版交付到「可以立刻开始 Step 0/1」为止。Step 5 才是「边玩边创造价值」的真正判据——前面都只是让这个判据可测。</p>
+<hr>
+<h2>八、文件清单</h2>
+<pre><code>V8_实时在场与陪伴创作_2026-11-09/
+├── 00_版本说明.md / .html       # 承接/推翻清单 + 七条结论 + V7 遗留尾项
+├── 01_调研报告.md / .html       # 本文件
+├── 02_presence_contract.json    # 在场层唯一权威表（字段/断言/指标/法规默认值/K1-K5）
+└── demo/                        # fixture 骨架 + 实跑产物，见 demo/README.md</code></pre>
+<hr>
+<h2>主要来源（2026-11-09 检索，按可信度分档）</h2>
+<p><strong>A 档 · 官方一手（法规 / 官方文档 / 官方定价）</strong></p>
+<div class="tw"><table><thead><tr><th>来源</th><th>用于</th></tr></thead><tbody><tr><td><code>gov.cn/gongbao/2026/issue_12806/...content_7072472.html</code></td><td>《拟人化互动办法》全文（组长已逐条回源）</td></tr><tr><td><code>gov.cn</code> 《促进和规范数据跨境流动规定》令第16号；《生成式AI服务管理暂行办法》令第15号；《标识办法》国信办通字〔2025〕2号；《深度合成规定》令第12号</td><td>跨境三档、备案、标识、第17条分界</td></tr><tr><td><code>cac.gov.cn</code> 2026-07-10 备案公告；<code>beian.cac.gov.cn</code></td><td>988/598 备案数、公示义务、算法备案系统</td></tr><tr><td>GB 45438-2025 标准全文（政府站托管 PDF）</td><td>§5.4 / §5.6 / §6.1</td></tr><tr><td><code>court.gov.cn</code> 2026-09-07 最高法涉 AI 意见</td><td>声音权益</td></tr><tr><td><code>docs.cloud.google.com</code> / <code>cloud.google.com</code> Live API 概览、Send audio-video streams、<code>gemini-3-8-live</code> 模型页</td><td>1 FPS、barge-in、Gaming 用例、<strong>不支持代理式视频理解/电脑使用</strong>、地区限制</td></tr><tr><td><code>openai.com/index/introducing-gpt-realtime/</code>（2025-08-28）</td><td>静态 image input，明确非视频流</td></tr><tr><td><code>ai.google.dev/gemini-api/docs/pricing</code>（队友 A 档回源；组长二次回源失败）</td><td>音频/图像视频按分钟与 token 计价、Free Tier 用于改进产品</td></tr><tr><td><code>docs.volcengine.com</code> / <code>volcengine.com</code> / <code>platform.stepfun.com</code> / <code>minimax.cn</code> + 官方公众号</td><td>豆包角色与实时语音、阶跃 Realtime 与定价、M2-her 技术报告</td></tr><tr><td><code>arxiv.org</code> 2401.01275 / 2502.09082、<code>proceedings.mlr.press</code> v306</td><td>CharacterEval / CoSER / BRIDGE</td></tr><tr><td><code>github.com/ollama/ollama/issues/13150</code></td><td>崩溃栈、workaround、split mode 未来计划</td></tr><tr><td>腾讯 <code>game.qq.com/contract.shtml</code>、米哈游 HoYoLAB 法律问题、<code>valvesoftware.com/videopolicy.html</code></td><td>EULA 与平台规则</td></tr><tr><td><code>nfnews.com</code> / <code>peopleapp.com</code> / <code>stcn.com</code> 法院报道</td><td>800 万 / 60 万判赔</td></tr></tbody></table></div>
+<p><strong>B 档 · 第三方实测整理（标 <code><span class="tag t-amber">待验证</span></code>，不作设计依据）</strong>：Fora Soft、theneuralbase、computertech、agentpedia、aimlapi、Shiori、arcanumrpgs、aireiter、Yahoo Esports 高光论文、arXiv 2505.07721、onlybits VLN、moondream live-video 工程博客。</p>
+<p><strong>C 档 · 剔除不采信</strong>：leftnorth 自评表、best-ai-girlfriend-app.net、ai-geminiomni 镜像、<code>GPT-6 Astra</code> / <code>/v1/realtime/astra</code>、<code>GPT-Live-1</code> 等未交叉确认泛称、WSC Sports 96.1% 市场报告、律所文中对法规的扩张解读部分。</p>
+<hr>
+<p>*V8.0　|　2026-11-09*</p>
+<footer>本文档由「游戏-日志-ai视频-工作流」项目 V4 版本产出。所有量化结论均标注证据级别，<span class="tag t-red">未知</span> 项为需实测项，不作为决策依据。</footer>
+</div>
+</body>
+</html>

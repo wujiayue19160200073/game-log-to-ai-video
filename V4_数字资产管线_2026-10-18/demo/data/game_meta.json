@@ -1,0 +1,262 @@
+{
+  "build": "0.1.0",
+  "title": "七日·柳驿",
+  "characters": {
+    "hanqi": {
+      "id": "hanqi",
+      "name": "韩七",
+      "age": 52,
+      "role": "驿卒",
+      "traits": [
+        "寡言",
+        "护短",
+        "不信外人"
+      ],
+      "invariants": [
+        "左手小指断了一截",
+        "从不主动说\"对不起\"",
+        "一句话不超过十五个字"
+      ],
+      "address": {
+        "liuniang": "柳先生",
+        "ashi": "小子",
+        "player": "驿丞"
+      },
+      "voice": {
+        "rate": "慢",
+        "timbre": "沙"
+      }
+    },
+    "liuniang": {
+      "id": "liuniang",
+      "name": "柳娘",
+      "age": 34,
+      "role": "随驿医女",
+      "traits": [
+        "仁心",
+        "记仇",
+        "算得清"
+      ],
+      "invariants": [
+        "称阿石为\"石头\"",
+        "救人不问代价，但事后一定讨回来",
+        "从不饮酒"
+      ],
+      "address": {
+        "hanqi": "韩爷",
+        "ashi": "石头",
+        "player": "驿丞"
+      },
+      "voice": {
+        "rate": "稳",
+        "timbre": "清"
+      }
+    },
+    "ashi": {
+      "id": "ashi",
+      "name": "阿石",
+      "age": 16,
+      "role": "马夫学徒",
+      "traits": [
+        "胆大",
+        "想被认可",
+        "怕黑"
+      ],
+      "invariants": [
+        "口癖\"我能行\"",
+        "紧张时摸后颈",
+        "从不在人前哭"
+      ],
+      "address": {
+        "hanqi": "七叔",
+        "liuniang": "柳姨",
+        "player": "驿丞"
+      },
+      "voice": {
+        "rate": "快",
+        "timbre": "亮"
+      }
+    }
+  },
+  "resources": {
+    "grain": {
+      "label": "粮",
+      "max": 12
+    },
+    "wood": {
+      "label": "柴",
+      "max": 12
+    },
+    "med": {
+      "label": "药",
+      "max": 6
+    },
+    "morale": {
+      "label": "人心",
+      "max": 12
+    }
+  },
+  "nodes": [
+    {
+      "id": "d1_knock",
+      "day": 1,
+      "title": "第一夜 · 叩门",
+      "text": "雪从午后就没停。驿站的窗纸被风顶得一下一下往里鼓。\n入夜时，门外响起三下敲门声，很轻，像怕吵到人。韩七按住门闩没动，柳娘已经站起来了。\n门外是一家三口。男人怀里抱着孩子，女人的手已经冻成了青紫色。他们说只要一夜，天亮就走。",
+      "options": [
+        {
+          "id": "open",
+          "label": "开门，把人让进来",
+          "hint": "粮 −3　人心 +1",
+          "irreversible": [],
+          "has_roll": false
+        },
+        {
+          "id": "shut",
+          "label": "闭门，装作没听见",
+          "hint": "人心 −2　柳娘 −2",
+          "irreversible": [
+            "门外三人在当夜冻毙"
+          ],
+          "has_roll": false
+        },
+        {
+          "id": "half",
+          "label": "给半袋粮，不开门",
+          "hint": "粮 −1.5　柳娘 +1",
+          "irreversible": [],
+          "has_roll": false
+        }
+      ]
+    },
+    {
+      "id": "d2_wood",
+      "day": 2,
+      "title": "第二日 · 柴",
+      "text": "柴堆见底了。按这个烧法，撑不到雪停。\n马厩的横梁是干的，拆下来能烧三天。那是韩七亲手搭的，也是驿站唯一还拴着的一匹老马的所在。\n柳娘说后山有枯枝，但雪深及膝，来回要两个时辰。阿石已经把绳子往肩上套了。",
+      "options": [
+        {
+          "id": "barn",
+          "label": "拆马厩",
+          "hint": "柴 +4　韩七 −3",
+          "irreversible": [
+            "马厩被拆，老马当夜冻死"
+          ],
+          "has_roll": false
+        },
+        {
+          "id": "hill",
+          "label": "让阿石上山",
+          "hint": "柴 +3　风险：受伤",
+          "irreversible": [],
+          "has_roll": true
+        },
+        {
+          "id": "burn",
+          "label": "烧书和旧家具",
+          "hint": "柴 +2　柳娘 −1　人心 −1",
+          "irreversible": [
+            "《千金方》残卷焚毁"
+          ],
+          "has_roll": false
+        }
+      ]
+    },
+    {
+      "id": "d3_wolves",
+      "day": 3,
+      "title": "第三夜 · 狼",
+      "text": "雪把山里的东西都逼下来了。\n亥时，外栏的马灯被撞翻。十几对绿点亮在雪里，不远，也不近，就那么看着。\n韩七把刀从梁上取下来了。他的手今年冬天一直在抖。",
+      "options": [
+        {
+          "id": "fight",
+          "label": "让韩七出去",
+          "hint": "人心 +2　韩七 受伤",
+          "irreversible": [
+            "韩七右手筋被咬断，此后不能再拉弓"
+          ],
+          "has_roll": false
+        },
+        {
+          "id": "guard",
+          "label": "全员守夜，不出去",
+          "hint": "柴 −2　人心 −1",
+          "irreversible": [],
+          "has_roll": false
+        },
+        {
+          "id": "giveup",
+          "label": "弃外栏，缩进内院",
+          "hint": "粮 −1　柴 −1　人心 −1",
+          "irreversible": [
+            "外栏草料与半扇腌肉被啃食殆尽"
+          ],
+          "has_roll": false
+        }
+      ]
+    },
+    {
+      "id": "d4_fever",
+      "day": 4,
+      "title": "第四日 · 热",
+      "text": "阿石烧起来了。不是冻伤的那种烧，是从骨头里往外透的热。\n柳娘摸了脉，说还有救，但要用人参和附子——药箱里只剩最后一份。\n韩七说他有偏方，他娘当年用过。柳娘说那方子会死人。两个人都看着你。",
+      "options": [
+        {
+          "id": "medicine",
+          "label": "用掉最后一副药",
+          "hint": "药 −3（归零）　柳娘 +2",
+          "irreversible": [
+            "药箱从此是空的"
+          ],
+          "has_roll": false
+        },
+        {
+          "id": "endure",
+          "label": "硬熬，看他自己",
+          "hint": "风险：阿石可能死",
+          "irreversible": [],
+          "has_roll": true
+        },
+        {
+          "id": "folk",
+          "label": "用韩七的偏方",
+          "hint": "韩七 −2　60% 有效",
+          "irreversible": [],
+          "has_roll": true
+        }
+      ]
+    },
+    {
+      "id": "d5_last",
+      "day": 5,
+      "title": "第五夜 · 分粮",
+      "text": "雪小了。按老人的说法，明天午时前后能开出一条路。\n粮袋倒过来，还能抖出小半升。四个人，一天。\n墙角那袋麦种你没动过——那是明年春天的全部指望。",
+      "options": [
+        {
+          "id": "share",
+          "label": "把余粮全煮了",
+          "hint": "粮 −3　人心 +3",
+          "irreversible": [],
+          "has_roll": false
+        },
+        {
+          "id": "seed",
+          "label": "保住麦种，饿一夜",
+          "hint": "人心 −2　粮 +2（留种）",
+          "irreversible": [
+            "麦种被保下，代价是这一夜所有人空腹"
+          ],
+          "has_roll": false
+        },
+        {
+          "id": "leave",
+          "label": "自己走，把粮留下",
+          "hint": "不可逆：你离开驿站",
+          "irreversible": [
+            "驿丞独自离驿，此后再未回来"
+          ],
+          "has_roll": false
+        }
+      ]
+    }
+  ]
+}

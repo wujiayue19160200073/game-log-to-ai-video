@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V6 版本说明</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--ink2:#4a5060;--ink3:#7b8194;--line:#e3e6ec;
+    --red:#c0392b;--redbg:#fdecea;--amber:#c87f0a;--amberbg:#fdf4e3;
+    --green:#1e7d5a;--greenbg:#e8f6f0;--blue:#2c5aa0;--bluebg:#eaf1f9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding-bottom:70px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:50px 0 42px;margin-bottom:30px}
+  header h1{font-size:27px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+  header .meta{margin-top:14px;font-size:13px;color:#94a3b8}
+  h2{font-size:20px;font-weight:700;margin:38px 0 14px;padding-bottom:9px;border-bottom:2px solid var(--line)}
+  h3{font-size:15.5px;font-weight:650;margin:22px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;margin:16px 0;font-size:14px}
+  th{background:#eef0f4;text-align:left;padding:11px 14px;font-weight:650;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line)}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:650;white-space:nowrap}
+  .t-red{background:var(--redbg);color:var(--red)}.t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}.t-blue{background:var(--bluebg);color:var(--blue)}
+  .quote{border-left:3px solid var(--blue);background:var(--bluebg);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;color:var(--ink2)}
+  .warn{border-left:3px solid var(--red);background:var(--redbg);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;color:#8b2a1f}
+  .rule{border-left:3px solid var(--green);background:var(--greenbg);padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0;font-size:15px;font-weight:600;color:#14624a}
+  code{background:#eef0f4;padding:2px 6px;border-radius:4px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  ul{padding-left:22px;margin:10px 0}li{margin-bottom:7px;font-size:14.5px}
+  .foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>V6 版本说明：视觉模型选型这一版改了什么</h1>
+  <div class="meta">2026-11-09 &nbsp;|&nbsp; 相对版本 V5 &nbsp;|&nbsp; 新增变量：便宜的视觉大模型 API 与插件/skill 路线</div>
+</div></header>
+<div class="wrap">
+
+<div class="rule">结论一句话：<strong>不用换机器，也不该换机器。</strong>但"用便宜模型"的选型逻辑本身要改——在这个规模下，<strong>成本根本不是约束，OCR 准确度和置信度能力才是</strong>。</div>
+
+<h2>一、这一版在回答什么</h2>
+<p style="font-size:15px;color:var(--ink2)">V5 §7「下一步」列了三件事，前两件本机做不了：</p>
+<table>
+<thead><tr><th>V5 §7 待办</th><th>成本</th><th>阻塞原因</th></tr></thead>
+<tbody>
+<tr><td>1. 找 ≥8GB 显存的机器真跑 Qwen3-VL-8B 对 11 帧做识别</td><td>0 元（本地）</td><td><strong>本机 GTX 1650 只有 4GB</strong>，需约 6GB</td></tr>
+<tr><td>2. 真跑一个 3A 游戏的 10 分钟录屏</td><td>0 元</td><td>无授权素材</td></tr>
+<tr><td>3. 测"画面描述质量"：让模型描述画面，人工评分</td><td>0 元</td><td>需先有人做描述</td></tr>
+</tbody>
+</table>
+<p style="font-size:15px;color:var(--ink2);margin-top:12px">用户的问题：<strong>「做啥直接用便宜的大模型 API 就行了，你看那些模型便宜实惠，可以有视觉，或者通过插件或 skill 实现视觉」</strong></p>
+<p style="font-size:15px;color:var(--ink2)">这一版回答：<strong>不换机器，用便宜的 API 或现成插件，能不能把 V5 的两个坑填掉？</strong></p>
+
+<h2>二、承接上一版哪些结论（一条都没改）</h2>
+<table>
+<thead><tr><th>结论</th><th>来源</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>第三方游戏日志采集：不做</td><td>V1</td><td>不变</td></tr>
+<tr><td>AI 内容卖流量：不做</td><td>V1</td><td>不变</td></tr>
+<tr><td>小说平台分发：不做</td><td>V1</td><td>不变</td></tr>
+<tr><td>剧本是唯一交易出口</td><td>V4</td><td>不变</td></tr>
+<tr><td>低成本生成 + 超分：做</td><td>V2</td><td>不变</td></tr>
+<tr><td>屏幕捕捉不能替代日志，只能当可选输入层</td><td>V5</td><td>不变</td></tr>
+<tr><td><strong>UI 信息密度是决定性变量，不是模型能力</strong></td><td>V5 §5.1</td><td>不变（本版进一步用它约束选型）</td></tr>
+<tr><td><strong>「合理的错」比「缺失」更难发现、危害更大</strong></td><td>V5 §5.3</td><td>不变（本版把它变成选型硬标准）</td></tr>
+<tr><td>理想 OCR 上界 ≥ 真 VLM 实测</td><td>V5 §2</td><td>不变</td></tr>
+</tbody>
+</table>
+<div class="quote">原因：这一版只换「用什么模型去读屏幕」，不改变「屏幕能读到什么」和「产物卖给谁」。</div>
+
+<h2>三、推翻/修正了什么</h2>
+
+<h3>3.1 「本机显存不足」不再是阻塞项——但也不该换机器</h3>
+<p style="font-size:15px;color:var(--ink2)">V5 §2 用「理想 OCR 上界」替代真 VLM 实测，理由是本机跑不动。这一版发现，<strong>V5 §7 的第 1 条本身就问错了问题</strong>。算一笔账：</p>
+<table>
+<thead><tr><th>方案</th><th>成本</th></tr></thead>
+<tbody>
+<tr><td>Gemini 3.1 Flash-Lite 跑 11 帧</td><td style="color:var(--green)"><strong>$0.007 ≈ ¥0.05</strong></td></tr>
+<tr><td>租 RTX 4090 跑 1 个 5 秒片段</td><td style="color:var(--red)">$0.05</td></tr>
+</tbody>
+</table>
+<div class="warn"><strong>API 比本地部署便宜约 10 倍，还不用换硬件、不用装 torch、不用踩 Ollama 的 vision_tower bug。</strong><br><br><strong>修正</strong>：V5 §7 第 1 条「找 ≥8GB 机器」应改为「<strong>用 API 跑完那 11 帧</strong>」。本地部署只在数据绝对不能出网或需要微调时值得——<strong>本项目目前两个条件都不满足</strong>。</div>
+
+<h3>3.2 V5 §6 缺陷表第 4 条的补法被简化了</h3>
+<p style="font-size:15px;color:var(--ink2)">V5 写「没测画面描述质量」并列为最该补。这一版发现：<strong>不需要等"画面描述质量评测体系"建成</strong>，只需让模型描述一遍 + 人工评分，成本 ¥0.05、一小时可完成。原方案隐含的「先建体系再测」的顺序被推翻。</p>
+
+<h3>3.3 「便宜模型」的选型逻辑本身是错的（11 帧这个规模）</h3>
+<table>
+<thead><tr><th>候选</th><th>千张图成本</th><th>OCR 准确率</th></tr></thead>
+<tbody>
+<tr><td>GLM-4.5V</td><td>≈$0.01</td><td>「不令人印象深刻」</td></tr>
+<tr><td>Gemini 3.1 Flash-Lite</td><td>$0.63</td><td style="color:var(--green)"><strong>89.96%（#4/58）</strong></td></tr>
+<tr><td>Claude Haiku 5.5</td><td>$0.55</td><td style="color:var(--red)"><strong>61.2%（#28/49）</strong></td></tr>
+</tbody>
+</table>
+<p style="font-size:15px;color:var(--ink2);margin-top:12px">在 11 帧上，最贵与最便宜方案的差额是 <strong>¥0.05 级别</strong>。用这个量级的钱去换 <strong>28.7 个百分点的 OCR 准确率</strong>，显然划算。</p>
+<div class="rule">修正：选型标准不是「最便宜」，而是「<strong>OCR 准 + 能输出置信度 + 数据合规</strong>」。成本在这个规模上不是约束条件。</div>
+
+<h3>3.4 一条新发现：置信度必须自己设计</h3>
+<p style="font-size:15px;color:var(--ink2)">V5 §5.3 证明了「看起来对但错」比「缺失」更危险。这个结论此前<strong>没有落到可执行的工程要求上</strong>。这一版补上：模型必须输出 V5 已有的 <strong>V/D/X 三态 + 置信度 + 证据原文</strong>，而不是二态的有/无。</p>
+<div class="quote"><strong>这不是新发明</strong>——是把 V5 <code>field_matrix.py</code> 里那张人工规则表（RULES，60 余条）<strong>变成模型的输出格式</strong>。好处是：第 1 层的实测结果可以直接和 V5 的理想 OCR 上界逐字段对照，不用另立一套评测口径。</div>
+
+<h3>3.5 插件/skill 路线的定位被重新划定</h3>
+<table>
+<thead><tr><th>用法</th><th>判断</th></tr></thead>
+<tbody>
+<tr><td>❌ <strong>做执行者</strong>（写进 <code>run_all.py</code>，每晚自动跑 21 局）</td><td>不可复现（人在场）、不可批量、烧主模型 token</td></tr>
+<tr><td>✅ <strong>做标注者</strong>（跑一次，产出 ground truth 标注集，用于评测 API/本地模型）</td><td>零开发成本、一次性，正是 V5 §7 第 3 条需要的东西</td></tr>
+</tbody>
+</table>
+
+<h2>四、新增了什么</h2>
+<h3>4.1 一张带 ground truth 的视觉能力横评</h3>
+<p style="font-size:15px;color:var(--ink2)">Roboflow Vision Evals（2026-10-26 快照，65–77 个模型）是本次找到的<strong>唯一有真实标注的横向对比</strong>。关键数字见 <code>01_调研报告.md</code> §3.2。</p>
+<div class="quote"><strong>最重要的一条</strong>：Gemini 3.1 Flash-Lite 的 OCR（89.96%）比 Claude Haiku 5.5（61.2%）高 <strong>28.7 个百分点</strong>。而 V5 的字段抽取任务<strong>本质就是 OCR</strong>。</div>
+<h3>4.2 图片 token 化的逐家公式与账单</h3>
+<p style="font-size:15px;color:var(--ink2)">同一张 1920×1080 截图：OpenAI 1,105 / Anthropic 1,560 / Gemini 1,548 token。小图时 Gemini 258 vs Anthropic 1,400，<strong>差 5 倍以上</strong>。配套优化项（ROI 裁剪 -91%、OpenAI low detail -90%、Gemini <code>media_resolution</code>）见报告 §3.3。</p>
+<h3>4.3 一个成本实算结论（推翻直觉）</h3>
+<p style="font-size:15px;color:var(--ink2)"><strong>这个规模的成本是 ¥0.05–1.3，不是几千块。</strong>任何以「省钱」为由的选型讨论，在 11 帧这个规模上是无效的。</p>
+
+<h2>五、这一版的结论（四句话）</h2>
+<ol style="font-size:15.5px">
+<li><strong>不用换机器，也不用自建视觉能力</strong>——用 Gemini 3.1 Flash-Lite API，11 帧成本 ¥0.05。</li>
+<li><strong>选型依据是 OCR 准确度和置信度能力，不是价格。</strong>便宜 10 倍的模型可能带来 28 个百分点的准确率损失，而金额差只有 ¥0.05。</li>
+<li><strong>插件/skill 视觉的正确用法是做标注者（ground truth），不是做执行者。</strong></li>
+<li><strong>国内产品化时换豆包/GLM</strong>（四模态、预置接入点、批量 5 折、境内合规）——理由是合规，不是价格。</li>
+</ol>
+
+<h2>六、文件清单</h2>
+<pre style="background:#1f2937;color:#e5e7eb;padding:16px 20px;border-radius:10px;font-size:12.5px;line-height:1.85;overflow-x:auto">V6_视觉模型选型_2026-11-09/
+├── 00_版本说明.md / .html      <span style="color:#9ca3af"># 本文件</span>
+└── 01_调研报告.md / .html      <span style="color:#9ca3af"># 四种路径对比 + 模型横评 + 成本实算 + 落地顺序</span></pre>
+
+<h2>七、没做的事（避免读者误以为已覆盖）</h2>
+<table>
+<thead><tr><th>没做</th><th>为什么</th></tr></thead>
+<tbody>
+<tr><td><strong>真跑一次 API 拿实测数字</strong></td><td>需要 API key。且这一步本身就是报告 §6 的 Step 2——<strong>报告给出的是选型依据和落地顺序，不是实测结果</strong></td></tr>
+<tr><td>测游戏 UI 上的 OCR 准确率</td><td>Roboflow 榜单是通用数据集，<strong>游戏 UI（艺术字体、小字号、数值密集）可能显著更难</strong>。这是选型的最大未知项</td></tr>
+<tr><td>测美术/镜头描述质量</td><td>Roboflow 榜不测这一项，需人工评分（Step 1/3）</td></tr>
+<tr><td>测境内 API 网络延迟与稳定性</td><td>需要实际调用</td></tr>
+<tr><td>做 3A 录屏对照</td><td>仍无授权素材（V5 §7 第 2 条未解决）</td></tr>
+<tr><td>任何代码</td><td>这一版是选型报告，还没到写码的阶段</td></</tr>
+</tbody>
+</table>
+
+<div class="foot">*V6.0　|　2026-11-09*</div>
+</div>
+</body>
+</html>

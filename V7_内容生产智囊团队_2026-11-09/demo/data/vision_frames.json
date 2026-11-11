@@ -1,0 +1,792 @@
+[
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 一 日 · 第 一 日 · 叩门",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 一 日 · 叩门\n\n雪从午后就没停。驿站的窗纸被风顶得一下一下往里鼓。\n\n入夜时，门外响起三下敲门声，很轻，像怕吵到人。韩七按住门闩没动，柳娘已经站起来了。\n\n门外是一家三口。男人怀里抱着孩子，女人的手已经冻成了青紫色。他们说只要一夜，天亮就走。\n\n开门，把人让进来\n粮 −3　人心 +1\n闭门，装作没听见\n人心 −2　柳娘 −2\n给半袋粮，不开门\n粮 −1.5　柳娘 +1",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "开门，把人让进来 | 闭门，装作没听见 | 给半袋粮，不开门",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "粮 −3　人心 +1 | 人心 −2　柳娘 −2 | 粮 −1.5　柳娘 +1",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n8\n柴\n7\n药\n3\n人心\n5",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n+1\n阿石 · 韩七\n0\n阿石 · 柳娘\n+2",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 一 日 决策页：右侧三个选项按钮可见，侧栏显示资源与三人关系数值。",
+    "visible_characters": [
+      "韩七",
+      "柳娘"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_00_choice.png",
+    "phase": "choice",
+    "day_label": "第 一 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 一 日 · 第 一 日 · 叩门",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 一 日 · 叩门\n结果\n门开了。热气扑出去，那女人当场跪在门槛上。韩七没让开，缩到灶边，一整夜没说话。\n韩七：驿丞，粮不够。\n……\n继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "……",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n5\n柴\n7\n药\n3\n人心\n6",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-1\n阿石 · 韩七\n0\n阿石 · 柳娘\n+3",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 一 日 结果页：叙事正文区显示本夜的结果叙述与角色台词。",
+    "visible_characters": [
+      "韩七"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_01_result.png",
+    "phase": "result",
+    "day_label": "第 一 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 二 日 · 第 二 日 · 柴",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 二 日 · 柴\n\n柴堆见底了。按这个烧法，撑不到雪停。\n\n马厩的横梁是干的，拆下来能烧三天。那是韩七亲手搭的，也是驿站唯一还拴着的一匹老马的所在。\n\n柳娘说后山有枯枝，但雪深及膝，来回要两个时辰。阿石已经把绳子往肩上套了。\n\n拆马厩\n柴 +4　韩七 −3\n让阿石上山\n柴 +3　风险：受伤\n烧书和旧家具\n柴 +2　柳娘 −1　人心 −1",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "拆马厩 | 让阿石上山 | 烧书和旧家具",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "柴 +4　韩七 −3 | 柴 +3　风险：受伤 | 柴 +2　柳娘 −1　人心 −1",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n5\n柴\n7\n药\n3\n人心\n6",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-1\n阿石 · 韩七\n0\n阿石 · 柳娘\n+3",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 二 日 决策页：右侧三个选项按钮可见，侧栏显示资源与三人关系数值。",
+    "visible_characters": [
+      "韩七",
+      "柳娘",
+      "阿石"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_02_choice.png",
+    "phase": "choice",
+    "day_label": "第 二 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 二 日 · 第 二 日 · 柴",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 二 日 · 柴\n结果\n韩七自己动的手。他一斧一斧把横梁劈开，劈完蹲在空地上抽了半宿的烟。老马是第二天早上硬掉的。\n韩七：梁是我搭的。我拆。　　阿石：七叔……\n……\n继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "……",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n5\n柴\n11\n药\n3\n人心\n6",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-2\n阿石 · 韩七\n-2\n阿石 · 柳娘\n+3",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 二 日 结果页：叙事正文区显示本夜的结果叙述与角色台词。",
+    "visible_characters": [
+      "韩七",
+      "阿石"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_03_result.png",
+    "phase": "result",
+    "day_label": "第 二 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 三 日 · 第 三 日 · 狼",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 三 日 · 狼\n\n雪把山里的东西都逼下来了。\n\n亥时，外栏的马灯被撞翻。十几对绿点亮在雪里，不远，也不近，就那么看着。\n\n韩七把刀从梁上取下来了。他的手今年冬天一直在抖。\n\n让韩七出去\n人心 +2　韩七 受伤\n全员守夜，不出去\n柴 −2　人心 −1\n弃外栏，缩进内院\n粮 −1　柴 −1　人心 −1",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "让韩七出去 | 全员守夜，不出去 | 弃外栏，缩进内院",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "人心 +2　韩七 受伤 | 柴 −2　人心 −1 | 粮 −1　柴 −1　人心 −1",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n5\n柴\n11\n药\n3\n人心\n6",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-2\n阿石 · 韩七\n-2\n阿石 · 柳娘\n+3",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 三 日 决策页：右侧三个选项按钮可见，侧栏显示资源与三人关系数值。",
+    "visible_characters": [
+      "韩七"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_04_choice.png",
+    "phase": "choice",
+    "day_label": "第 三 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 三 日 · 第 三 日 · 狼",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 三 日 · 狼\n结果\n他出去了四十分钟。回来的时候刀是红的，右手垂着，血顺着袖口往下滴。狼退了。他进门第一句话是问火还在不在。\n韩七：火别灭。　　阿石：七叔你的手——\n……\n继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "……",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n5\n柴\n11\n药\n3\n人心\n8",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-1\n阿石 · 韩七\n0\n阿石 · 柳娘\n+3",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 三 日 结果页：叙事正文区显示本夜的结果叙述与角色台词。",
+    "visible_characters": [
+      "韩七",
+      "阿石"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_05_result.png",
+    "phase": "result",
+    "day_label": "第 三 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 四 日 · 第 四 日 · 热",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 四 日 · 热\n\n阿石烧起来了。不是冻伤的那种烧，是从骨头里往外透的热。\n\n柳娘摸了脉，说还有救，但要用人参和附子——药箱里只剩最后一份。\n\n韩七说他有偏方，他娘当年用过。柳娘说那方子会死人。两个人都看着你。\n\n用掉最后一副药\n药 −3（归零）　柳娘 +2\n硬熬，看他自己\n风险：阿石可能死\n用韩七的偏方\n韩七 −2　60% 有效",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "用掉最后一副药 | 硬熬，看他自己 | 用韩七的偏方",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "药 −3（归零）　柳娘 +2 | 风险：阿石可能死 | 韩七 −2　60% 有效",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n5\n柴\n11\n药\n3\n人心\n8",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-1\n阿石 · 韩七\n0\n阿石 · 柳娘\n+3",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 四 日 决策页：右侧三个选项按钮可见，侧栏显示资源与三人关系数值。",
+    "visible_characters": [
+      "韩七",
+      "柳娘",
+      "阿石"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_06_choice.png",
+    "phase": "choice",
+    "day_label": "第 四 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 四 日 · 第 四 日 · 热",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 四 日 · 热\n结果\n药下去两个时辰，热退了一点。柳娘守到天亮，把空药箱擦了一遍又一遍。她说：以后谁再病，就只能看着了。\n柳娘：石头，睁眼。\n……\n继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "……",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n5\n柴\n11\n药\n0\n人心\n8",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-2\n阿石 · 韩七\n0\n阿石 · 柳娘\n+5",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 四 日 结果页：叙事正文区显示本夜的结果叙述与角色台词。",
+    "visible_characters": [
+      "柳娘"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_07_result.png",
+    "phase": "result",
+    "day_label": "第 四 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 五 日 · 第 五 日 · 分粮",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 五 日 · 分粮\n\n雪小了。按老人的说法，明天午时前后能开出一条路。\n\n粮袋倒过来，还能抖出小半升。四个人，一天。\n\n墙角那袋麦种你没动过——那是明年春天的全部指望。\n\n把余粮全煮了\n粮 −3　人心 +3\n保住麦种，饿一夜\n人心 −2　粮 +2（留种）\n自己走，把粮留下\n不可逆：你离开驿站",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "把余粮全煮了 | 保住麦种，饿一夜 | 自己走，把粮留下",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "粮 −3　人心 +3 | 人心 −2　粮 +2（留种） | 不可逆：你离开驿站",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n5\n柴\n11\n药\n0\n人心\n8",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-2\n阿石 · 韩七\n0\n阿石 · 柳娘\n+5",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 五 日 决策页：右侧三个选项按钮可见，侧栏显示资源与三人关系数值。",
+    "visible_characters": [],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_08_choice.png",
+    "phase": "choice",
+    "day_label": "第 五 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "第 五 日 · 第 五 日 · 分粮",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "第 五 日 · 分粮\n结果\n一锅稀得能照见人影的粥，四个人分着喝了。韩七把自己碗里的稠的拨给阿石，被柳娘看见了，她没说话，把自己碗里的也拨了过去。\n阿石：明年还来吗？　　韩七：来。\n……\n继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": "……",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项按钮文字",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_hint",
+        "value": "继续",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：选项代价文案",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n2\n柴\n11\n药\n0\n人心\n11",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-1\n阿石 · 韩七\n+1\n阿石 · 柳娘\n+5",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      }
+    ],
+    "scene_description": "第 五 日 结果页：叙事正文区显示本夜的结果叙述与角色台词。",
+    "visible_characters": [
+      "韩七",
+      "柳娘",
+      "阿石"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_09_result.png",
+    "phase": "result",
+    "day_label": "第 五 日"
+  },
+  {
+    "fields": [
+      {
+        "field": "stage_title",
+        "value": "终 局 · 终 局",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：章节标题",
+        "uncertain_reason": null
+      },
+      {
+        "field": "stage_prose",
+        "value": "终 局\n都在\n\n四个人一起走出来的。韩七的手废了，阿石瘦得脱了形，柳娘背上的药箱空着。但四个人都还在，这就够了。\n\n5\n决策点\n46\n日志条数\n3\n不可逆事件\n3/3\n生还\n导出本轮日志 JSONL\n再走一遍\n下一步：看管线怎么处理它",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：叙事正文",
+        "uncertain_reason": null
+      },
+      {
+        "field": "options_label",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      },
+      {
+        "field": "options_hint",
+        "value": null,
+        "status": "X",
+        "confidence": null,
+        "evidence": null,
+        "uncertain_reason": "该信号在当前帧的屏幕上不存在"
+      },
+      {
+        "field": "hud_res",
+        "value": "粮\n2\n柴\n11\n药\n0\n人心\n11",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏资源数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "hud_rel",
+        "value": "韩七 · 柳娘\n-1\n阿石 · 韩七\n+1\n阿石 · 柳娘\n+5",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：侧栏关系数值",
+        "uncertain_reason": null
+      },
+      {
+        "field": "ending_stats",
+        "value": "5 / 决策点 / 46 / 日志条数 / 3",
+        "status": "V",
+        "confidence": 0.95,
+        "evidence": "DOM 直读：结局页统计",
+        "uncertain_reason": null
+      }
+    ],
+    "scene_description": "终局页：显示结局标题、四项统计（决策点/日志条数/不可逆事件/生还）与三个操作按钮。",
+    "visible_characters": [
+      "韩七",
+      "柳娘",
+      "阿石"
+    ],
+    "_is_fixture": true,
+    "_fixture_note": "字段值来自同帧 DOM 直读（真实数据）；V/D/X 判定来自 V5 字段矩阵规则表，非模型输出",
+    "_provider": "fixture:field_matrix",
+    "_model": null,
+    "frame": "frame_10_ending.png",
+    "phase": "ending",
+    "day_label": "终 局"
+  }
+]
