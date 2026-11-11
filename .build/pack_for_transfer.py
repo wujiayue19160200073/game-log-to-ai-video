@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 精简模式排除项（相对项目根的路径片段）
 EXCLUDE_DIR_PARTS = [
+    os.sep + '.git',                 # 版本库元数据（另有人走 git clone）
     os.sep + '__pycache__',
     os.sep + '_deprecated',
     os.sep + 'backup',
